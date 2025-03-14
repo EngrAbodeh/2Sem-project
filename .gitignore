@@ -24,8 +24,6 @@ obj/
 # Ignore ASP.NET Core specific files
 appsettings*.json
 
-# Ignore Avalonia-specific files
-*.axaml.cs
 
 # Ignore Postgres database files
 pgdata/
