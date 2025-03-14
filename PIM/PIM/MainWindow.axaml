@@ -5,5 +5,35 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="PIM.MainWindow"
         Title="PIM">
-    Welcome to PIM!
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="1*"/>
+      <!--<RowDefinition Height="9*"/>-->
+    </Grid.RowDefinitions>
+    
+    <TabControl Grid.Row="0">
+      <TabItem>
+        <TabItem.Header>
+            <TextBlock>Start</TextBlock>
+        </TabItem.Header>
+        <StackPanel>
+          <TextBlock HorizontalAlignment="Center" FontSize="30" Margin="5">
+            Welcome to PIM!
+          </TextBlock>
+        </StackPanel>
+      </TabItem>
+      
+      <TabItem>
+        <TabItem.Header>
+            <TextBlock>New</TextBlock>
+        </TabItem.Header>
+        <StackPanel>
+          <TextBlock HorizontalAlignment="Center" FontSize="30" Margin="5">
+            Copy his tab and add your own functionality.
+          </TextBlock>
+        </StackPanel>
+      </TabItem>
+      
+    </TabControl>
+  </Grid>
 </Window>
