@@ -1,7 +1,4 @@
--- How to use:
--- If your (local) database doesn't already have this function, skip step 1.
--- Execute the step 2 query.
-
+-- -- How to use:
 -- Below is an example of how to use this function.
 -- SELECT * FROM FilterProducts('Monitor');
 -- You may add any extra clauses eg. WHERE and JOINS, since the result 
@@ -10,11 +7,8 @@
 -- it returns all attributes associated with a normal product.
 -- The before mentioned is subject to change, since plans of merging this function, with a
 -- sorting/searching function, have been made.
+-- --
 
--- # Step 1
-DROP FUNCTION FilterProducts(filterTerm VARCHAR(50));
-
--- # Step 2
 CREATE OR REPLACE FUNCTION FilterProducts(filterTerm VARCHAR(50))
 RETURNS TABLE (
     sku INT,
