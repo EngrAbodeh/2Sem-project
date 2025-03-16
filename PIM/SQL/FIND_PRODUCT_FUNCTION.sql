@@ -1,15 +1,13 @@
--- -- How to use:
+-- --
 -- Below is an example of how to use this function.
--- SELECT * FROM FilterProducts('Monitor');
+-- SELECT * FROM FindProducts(filterTerm =>'Laptop', searchTerm => 'Pro')
 -- You may add any extra clauses eg. WHERE and JOINS, since the result 
 -- of this function, functions as a normal table.
 -- By default (as of 15/03/24, commit 78bf915a2066b5c7fada961c556068280f07669b), 
--- it returns all attributes associated with a normal product.
--- The before mentioned is subject to change, since plans of merging this function, with a
--- sorting/searching function, have been made.
+-- it returns all attributes associated with a product.
 -- --
-
-CREATE OR REPLACE FUNCTION FilterProducts(filterTerm VARCHAR(50))
+CREATE OR REPLACE FUNCTION FindProducts(filterTerm VARCHAR(50) DEFAULT null, 
+										   searchTerm VARCHAR(50) DEFAULT null)
 RETURNS TABLE (
     sku INT,
     name VARCHAR,
@@ -36,6 +34,7 @@ AS $$
 		FROM products
 		LEFT JOIN types ON products.sku = types.product
 		LEFT JOIN categories ON types.category = categories.id
-		WHERE categories.category = filterTerm;
+		WHERE (filterTerm IS NULL OR categories.category = filterTerm)
+		AND (searchTerm IS NULL OR products.name LIKE '%' || searchTerm || '%');
 	END;
 $$ LANGUAGE plpgsql;
