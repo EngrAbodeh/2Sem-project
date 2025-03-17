@@ -1,0 +1,18 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAM 1", "DAM 1\DAM 1.csproj", "{B37A6CDC-1B90-49FD-A850-5FCB0CB7D6DE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B37A6CDC-1B90-49FD-A850-5FCB0CB7D6DE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B37A6CDC-1B90-49FD-A850-5FCB0CB7D6DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B37A6CDC-1B90-49FD-A850-5FCB0CB7D6DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B37A6CDC-1B90-49FD-A850-5FCB0CB7D6DE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+	EndGlobalSection
+EndGlobal
