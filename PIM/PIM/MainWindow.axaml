@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="PIM.MainWindow"
+        Title="PIM">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="1*"/>
+      <!--<RowDefinition Height="9*"/>-->
+    </Grid.RowDefinitions>
+    
+    <TabControl Grid.Row="0">
+      <TabItem>
+        <TabItem.Header>
+            <TextBlock>Start</TextBlock>
+        </TabItem.Header>
+        <StackPanel>
+          <TextBlock HorizontalAlignment="Center" FontSize="30" Margin="5">
+            Welcome to PIM!
+          </TextBlock>
+        </StackPanel>
+      </TabItem>
+      
+      <TabItem>
+        <StackPanel HorizontalAlignment="Center" Margin="75">
+          <TextBlock FontSize="20" Margin="25">Avalonia -> Postgress DB Example</TextBlock>
+          <Label>Add number</Label>
+          <TextBox Name="input"></TextBox>
+          <Button Click="Button_Click">Apply</Button>
+
+          <Label Margin="0,10,0,0">Result:</Label>
+          <TextBox Name="output" Height="150"></TextBox>
+        </StackPanel>
+      </TabItem>
+      
+    </TabControl>
+  </Grid>
+</Window>
