@@ -9,7 +9,7 @@ using PIM;
 
 public partial class MainWindow : Window
 {
-    private const string ConnectionString = "Host=localhost;Port=5432;Username=postgres;Password=Kurdistan;Database=postgres";
+    private const string ConnectionString = "Host=localhost;Port=5432;Username=postgres;Password=Password;Database=postgres";
 
     public MainWindow()
     {
