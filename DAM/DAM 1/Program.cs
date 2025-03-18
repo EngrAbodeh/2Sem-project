@@ -3,7 +3,7 @@ using System;
 
 namespace Search_and_Replace;
 
-class DAM_Program
+class Program
 {
     // Initialization code. Don't use any Avalonia, third-party APIs or any
     // SynchronizationContext-reliant code before AppMain is called: things aren't initialized

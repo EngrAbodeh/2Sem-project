@@ -4,11 +4,11 @@ using System.IO;
 using Microsoft.Data.Sqlite;  // Use Microsoft.Data.Sqlite instead of System.Data.SQLite
 using Dapper;
 
-public class DAMFileDatabaseService
+public class FileDatabaseService
 {
     private readonly string _connectionString = "Data Source=dam_project.db;";
 
-    public DAMFileDatabaseService()
+    public FileDatabaseService()
     {
         if (!File.Exists("dam_project.db"))
         {

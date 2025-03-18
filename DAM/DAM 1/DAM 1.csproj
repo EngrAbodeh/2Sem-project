@@ -31,11 +31,15 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Compile Update="DAMApp.axaml.cs">
+      <Compile Update="App.axaml.cs">
         <DependentUpon>DAMApp.axaml</DependentUpon>
       </Compile>
-      <Compile Update="DAM_MainWindow.axaml.cs">
+      <Compile Update="MainWindow.axaml.cs">
         <DependentUpon>DAM_MainWindow.axaml</DependentUpon>
       </Compile>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Database\Media\" />
     </ItemGroup>
 </Project>

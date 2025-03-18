@@ -2,11 +2,11 @@
 using System.IO;
 using System.Threading.Tasks;
 
-public class DAMFileStorageService
+public class FileStorageService
 {
     private readonly string _storagePath = "C:\\DAM_Storage"; // Change this to your preferred storage path.
 
-    public DAMFileStorageService()
+    public FileStorageService()
     {
         if (!Directory.Exists(_storagePath))
         {

@@ -7,8 +7,8 @@ using System.Threading.Tasks;
 
 public class DAMFileViewModel : ReactiveObject
 {
-    private readonly DAMFileStorageService _fileService = new();
-    private readonly DAMFileDatabaseService _dbService = new();
+    private readonly FileStorageService _fileService = new();
+    private readonly FileDatabaseService _dbService = new();
 
     public ReactiveCommand<Unit, Unit> UploadFileCommand { get; }
 
