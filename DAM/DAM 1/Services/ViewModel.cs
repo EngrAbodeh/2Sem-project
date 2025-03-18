@@ -5,14 +5,14 @@ using ReactiveUI;
 using System.Reactive;
 using System.Threading.Tasks;
 
-public class DAMFileViewModel : ReactiveObject
+public class FileViewModel : ReactiveObject
 {
     private readonly FileStorageService _fileService = new();
     private readonly FileDatabaseService _dbService = new();
 
     public ReactiveCommand<Unit, Unit> UploadFileCommand { get; }
 
-    public DAMFileViewModel()
+    public FileViewModel()
     {
         UploadFileCommand = ReactiveCommand.CreateFromTask(UploadFile);
     }
