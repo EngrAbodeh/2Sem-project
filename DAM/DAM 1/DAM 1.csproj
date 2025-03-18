@@ -38,8 +38,4 @@
         <DependentUpon>DAM_MainWindow.axaml</DependentUpon>
       </Compile>
     </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="Database\Media\" />
-    </ItemGroup>
 </Project>
