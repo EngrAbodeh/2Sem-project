@@ -2,8 +2,6 @@ DROP TABLE types;
 DROP TABLE products;
 DROP TABLE categories;
 
-
-
 --Kategorier
 CREATE TABLE categories(
     id serial PRIMARY KEY,
@@ -77,8 +75,10 @@ INSERT INTO products (name, manufacturer, retail_price, sales_price_vat, height,
 ('MSI MEG X670E Ace', 'MSI', 1100, 3999, 305, 244, 6, 1.6, 'Black', 'MSI MEG X670E Ace er et avanceret AMD-bundkort med DDR5-understøttelse, PCIe 5.0 og udvidet VRM-køling for optimal ydeevne.'),
 -- Computer Cases
 ('Lian Li O11 Dynamic EVO', 'Lian Li', 350, 1699, 471, 285, 465, 10.8, 'Black', 'Lian Li O11 Dynamic EVO er et modulært mid-tower kabinet med høj luftstrøm, panoramisk glasdesign og plads til omfattende vandkølingsløsninger.'),
-('NZXT H7 Flow', 'NZXT', 200, 1299, 480, 230, 505, 9.5, 'Black', 'NZXT H7 Flow er et minimalistisk mid-tower kabinet med perforeret frontpanel for øget airflow, rummeligt interiør og nem kabelstyring.');
-
+('NZXT H7 Flow', 'NZXT', 200, 1299, 480, 230, 505, 9.5, 'Black', 'NZXT H7 Flow er et minimalistisk mid-tower kabinet med perforeret frontpanel for øget airflow, rummeligt interiør og nem kabelstyring.'),
+-- Desktop PC
+('Dell XPS Desktop', 'Dell', 12999, 12999, 350, 180, 400, 8.5, 'Black', 'Dell XPS Desktop is a high-performance computer with Intel Core i7 processor, 32GB RAM, 1TB SSD, and NVIDIA RTX 3060 graphics card, perfect for work and gaming.'),
+('HP Omen 45L', 'HP', 15999, 15999, 450, 200, 500, 10.2, 'Black', 'HP Omen 45L is a powerful gaming desktop with AMD Ryzen 9 processor, 64GB RAM, 2TB SSD, and NVIDIA RTX 4080, designed for extreme gaming performance and creative work.');
 
 
 --Match alle produkter med kategorier
@@ -88,33 +88,44 @@ CREATE TABLE types(
 );
 
 INSERT INTO types (product, category) VALUES
-(1, 4),
+(1, 2),
 (1, 5),
-(2, 4),
+(2, 2),
 (2, 5),
 (3, 2),
 (4, 2),
-(5, 3),
-(6, 3),
-(7, 7),
-(8, 7),
-(9, 9),
-(10, 9),
+(5, 7),
+(6, 7),
+(7, 9),
+(8, 9),
+(9, 5),
+(9, 7),
+(10, 5),
+(10, 7),
 (11, 4),
 (11, 6),
 (12, 4),
 (12, 6),
 (13, 7),
 (14, 7),
+(15, 8),
 (15, 10),
+(16, 8),
 (16, 10),
+(17, 8),
 (17, 11),
+(18, 8),
 (18, 11),
+(19, 8),
 (19, 12),
+(20, 8),
 (20, 12),
 (21, 13),
-(22, 13);
+(22, 13),
+(23, 1),
+(24, 1);
 
 SELECT * FROM products;
 SELECT * FROM types;
 SELECT * FROM categories;
+
