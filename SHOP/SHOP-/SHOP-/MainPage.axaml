@@ -11,6 +11,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" /> <!-- Footer row-->
         </Grid.RowDefinitions>
         
         <!-- Navigation Bar -->
@@ -54,5 +55,29 @@
                 </Border>
             </WrapPanel>
         </Grid>
+        <!-- Footer -->
+        <DockPanel Grid.Row="2" Background="DarkGray" Margin="10">
+            
+            <!-- Customer Support -->
+            <StackPanel DockPanel.Dock="Left" Margin="10">
+                <TextBlock Text="Customer Support" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="Contact Us" Foreground="White"/>
+                <TextBlock Text="Order Tracking" Foreground="White"/>
+                <TextBlock Text="Returns &amp; Refunds" Foreground="White"/>
+            </StackPanel>
+
+            <!-- Company Info -->
+            <StackPanel HorizontalAlignment="Center" Margin="10">
+                <TextBlock Text="About Us" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="Terms &amp; Conditions" Foreground="White"/>
+                <TextBlock Text="Privacy Policy" Foreground="White"/>
+            </StackPanel>
+
+            <!-- Social Media -->
+            <StackPanel DockPanel.Dock="Right" Margin="10">
+                <TextBlock Text="Follow Us" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="Facebook | Twitter | Instagram" Foreground="White"/>
+            </StackPanel>
+        </DockPanel>
     </Grid>
 </Window>
