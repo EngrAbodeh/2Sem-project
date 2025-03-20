@@ -1,0 +1,50 @@
+<Window xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SHOP.BasketGUI">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>   <!-- Navigation Bar -->
+            <RowDefinition Height="*"/>      <!-- Main Content -->
+            <RowDefinition Height="Auto"/>   <!-- Footer -->
+        </Grid.RowDefinitions>
+        
+        <!-- Navigation Bar -->
+        <DockPanel Background="LightGray" Height="50" Grid.Row="0">
+            <Button Content="🛒" Width="50" DockPanel.Dock="Right" Click="BasketButtonRedirect"/>
+            <TextBlock Text="ARNE" FontSize="20" Margin="10"/>
+            <TextBox x:Name="SearchTextBox" IsVisible="False" Width="400" Margin="10"/>
+            <Button Content="🔍" Width="50" Click="ToggleSearchVisibility"/>
+        </DockPanel>
+        <!-- Main Content -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            
+           
+            
+            <!-- Product Grid -->
+            <WrapPanel Grid.Column="1" Margin="10">
+                <Border Background="White" Width="200" Height="250" Padding="10" Margin="10">
+                    <StackPanel>
+                        <TextBlock Text="MSI MAG 27" FontWeight="Bold" />
+                        <TextBlock Text="$499" Foreground="Green" />
+                    </StackPanel>
+                </Border>
+                <Border Background="White" Width="200" Height="250" Padding="10" Margin="10">
+                    <StackPanel>
+                        <TextBlock Text="Samsung Odyssey G3" FontWeight="Bold" />
+                        <TextBlock Text="$399" Foreground="Green" />
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+        </Grid>
+        
+    </Grid>
+   
+</Window>

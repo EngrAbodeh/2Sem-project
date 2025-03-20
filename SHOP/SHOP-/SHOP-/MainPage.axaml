@@ -1,0 +1,58 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="SHOP.MainPage" 
+
+        Title="SHOP">
+    
+  <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        
+        <!-- Navigation Bar -->
+        <DockPanel Background="LightGray" Height="50">
+           
+            <Button Content="🛒" Width="50" DockPanel.Dock="Right" Click="BasketButtonRedirect"/>
+            <TextBlock Text="ARNE" FontSize="20" Margin="10" />
+            <TextBox x:Name="SearchTextBox" Width="400" Margin="10" IsVisible="False"/>
+            <Button Content="🔍" Width="50" DockPanel.Dock="Left" Click="ToggleSearchVisibility"/>
+        </DockPanel>
+        
+        <!-- Main Content -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            
+            <!-- Sidebar Filters -->
+            <StackPanel Background="#EEE">
+                <TextBlock Text="Filters" FontSize="16" FontWeight="Bold" />
+                <TextBlock Text="Price" FontSize="14" Margin="5,10,0,0" />
+                <Slider Minimum="699" Maximum="19049" />
+                <TextBlock Text="Screen Size" FontSize="14" Margin="5,10,0,0" />
+                <Slider Minimum="14" Maximum="57" />
+            </StackPanel>
+            
+            <!-- Product Grid -->
+            <WrapPanel Grid.Column="1" Margin="10">
+                <Border Background="White" Width="200" Height="250" Padding="10" Margin="10">
+                    <StackPanel>
+                        <TextBlock Text="MSI MAG 27" FontWeight="Bold" />
+                        <TextBlock Text="$499" Foreground="Green" />
+                    </StackPanel>
+                </Border>
+                <Border Background="White" Width="200" Height="250" Padding="10" Margin="10">
+                    <StackPanel>
+                        <TextBlock Text="Samsung Odyssey G3" FontWeight="Bold" />
+                        <TextBlock Text="$399" Foreground="Green" />
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+        </Grid>
+    </Grid>
+</Window>
