@@ -7,6 +7,8 @@ namespace SHOP;
 
 public partial class FrontPage : Window
 {
+    private bool _searchVisible = false;
+   
     public FrontPage()
     {
         InitializeComponent();
@@ -14,12 +16,16 @@ public partial class FrontPage : Window
 
     private void BasketButtonRedirect(object? sender, RoutedEventArgs e)
     {
-        throw new System.NotImplementedException();
+        // instantiating an object of the new (BasketGUI)
+        var basketGui = new BasketGUI();
+        basketGui.Show();
+        this.Close();
     }
 
     private void ToggleSearchVisibility(object? sender, RoutedEventArgs e)
     {
-        throw new System.NotImplementedException();
+        _searchVisible = !_searchVisible;
+        this.FindControl<TextBox>("SearchTextBox").IsVisible = _searchVisible;
     }
 
     private void Laptops_OnClick(object? sender, RoutedEventArgs e)
