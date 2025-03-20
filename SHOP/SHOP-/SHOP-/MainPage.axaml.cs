@@ -12,12 +12,7 @@ public partial class MainPage : Window
         InitializeComponent();
     }
 
-    private void ToggleSearchVisibility(object? sender, RoutedEventArgs e)
-    {
-        _searchVisible = !_searchVisible;
-        this.FindControl<TextBox>("SearchTextBox").IsVisible = _searchVisible;
-    }
-
+    // Basket Button logic
     private void BasketButtonRedirect(object? sender, RoutedEventArgs routedEventArgs)
     {
         // creating an instance of the new window (BasketGUI)
@@ -25,6 +20,15 @@ public partial class MainPage : Window
         basketWindow.Show();
         this.Close();
     }
+    
+    // Toggle Search Button logic
+    private void ToggleSearchVisibility(object? sender, RoutedEventArgs e)
+    {
+        _searchVisible = !_searchVisible;
+        this.FindControl<TextBox>("SearchTextBox").IsVisible = _searchVisible;
+    }
+
+    
     
    
 }
