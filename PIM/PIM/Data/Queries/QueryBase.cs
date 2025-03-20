@@ -10,7 +10,7 @@ public abstract class QueryBase
 {
     protected string query;
     Dictionary<string, object> parameters;
-    protected QueryBase(Dictionary<string, object> parameters)
+    protected QueryBase(Dictionary<string, object?> parameters)
     {
         this.parameters = parameters;
     }
