@@ -1,11 +1,8 @@
 ﻿using Npgsql;
+using PIM.Data.Queries;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
-using Tmds.DBus.Protocol;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace PIM.Data;
 public class DatabaseConnection
@@ -54,15 +51,31 @@ public class DatabaseConnection
         return connection is not null;
     }
 
-    public async Task ExecuteQueryAsync(string query, Dictionary<string, object> parameters)
+    public async Task<List<T>> ExecuteQueryAsync<T>(QueryBase query)
     {
-        using NpgsqlCommand command = new NpgsqlCommand(query, connection);
+        using NpgsqlCommand command = new NpgsqlCommand(query.GetQuery(), connection);
 
-        foreach (var param in parameters)
+        foreach (var param in query.GetParamaters())
         {
             command.Parameters.AddWithValue(param.Key, param.Value);
         }
 
-        await command.ExecuteNonQueryAsync();
+
+        List<T> resultSet = new List<T>();
+        
+        using NpgsqlDataReader reader = await command.ExecuteReaderAsync();
+
+        try
+        {
+            while (await reader.ReadAsync())
+            {
+                T record = (T)query.MapFromReader(reader);
+                resultSet.Add(record);
+            }
+        } catch (InvalidCastException e)
+        {
+            throw new Exception($"Type; {typeof(T)} cannot be mapped to by {query.GetType()}");
+        }
+        return resultSet;
     }
 }
