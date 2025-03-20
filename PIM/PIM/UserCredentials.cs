@@ -6,6 +6,12 @@ using PIM;
 
 public class UserCredentials
 {
+    public static string filePath = @"C:\Users\ramin\Documents\OneDrive\2.semester\Semester Projekt\2.semPIM\PIM\PIM\credentials.csv"; 
+        
+    public static UserCredentials credentials; // Declaring variable of type UserCredential class, without initialization
+    public static string username = "postgres";
+    public static string ConnectionString; // Declare without initialization
+    
     private Dictionary<string, string> _credentials; // Dictionairy der skal indeholde username og passowrd som strings
 
 
@@ -65,10 +71,6 @@ public class UserCredentials
                return "";
            }
        }
-       public static string filePath = @"C:\Users\ramin\Documents\OneDrive\2.semester\Semester Projekt\2.semPIM\PIM\PIM\credentials.csv"; 
-        
-       public static UserCredentials credentials; // Declaring variable of type UserCredential class, without initialization
-       public static string username = "postgres";
-       public static string ConnectionString; // Declare without initialization
+      
    
 }
