@@ -11,6 +11,11 @@
             <Label>Search</Label> 
             <TextBox Name="Search" Width="150">World</TextBox>
         </StackPanel>
+      <StackPanel Margin="10">
+        <TextBox x:Name="SearchBox" Width="300" Watermark="Type to search..." />
+        <Button Content="Search" Click="OnSearchClicked" Width="100" Margin="5"/>
+        <ListBox x:Name="ResultsList" Width="300" Height="200"/>
+      </StackPanel>
         <StackPanel Margin="50,2,3,4">
             <Label Width="150">Replace</Label> 
             <TextBox Name="Replace">Moon</TextBox> 

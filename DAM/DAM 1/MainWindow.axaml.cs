@@ -1,5 +1,7 @@
 using System;
+using System.Collection.Generic;
 using System.IO;
+using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
@@ -8,11 +10,42 @@ namespace Search_and_Replace.Search_and_Replace;
 
 public partial class MainWindow : Window
 {
+    private Listbox ResultsList;
+    private TextBox SearchBox;
+    
+    private List<string> items = new List<string> {"Computer","Screen","Mobile","Keyboard","Mouse","PC","GPU","CPU"}
+    
     public MainWindow()
     {
         InitializeComponent();
+        ResultsList = this.FindControl<ListBox>("ResultsList");
+        SearchBox = this.FindControl<TextBox>("SearchBox");
+        
+        // Loads all items
+        ResultsList.Items = items;
     }
 
+    private void OnSearchClicked(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        // If the search box is empty we use ? to throw a null, so the code wont crash
+        // Trim is to remove any extra spaces in the string
+        // To.Lower is to ensure the search box will be case-insensetiv
+        // ?? ensures if the whole expression if null we use ""(empty string) instead
+        string query = SearchBox.Text?.Trim().ToLower() ?? "";
+        if (string.IsNullOrWhiteSpace(query))
+        {
+            ResultsList.Items = items; // shows all items if search box is empty
+        }
+        else 
+        {
+            ResultsList.Items = items.Where(i => i.ToLower().Contains(query)).ToList(); 
+        }
+        // Filerts items to keep those only inside query
+        // uses .ToLower() to ensure the search box is case-insensitive.
+        // Converts the result to a list before assigning it to ResultsItem.Items.
+        // i => i.ToLower().Contains(query)) is an lambda expression that defines the condition
+    }
+    
     private void Control_OnSizeChanged(object? sender, SizeChangedEventArgs e)
     {
         throw new System.NotImplementedException();
