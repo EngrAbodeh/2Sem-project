@@ -17,7 +17,7 @@ RETURNS TABLE (
     depth INT,
     weight DECIMAL,
     color VARCHAR,
-    short_descr TEXT,
+    short_descr TEXT
 ) 
 AS $$
 	BEGIN
