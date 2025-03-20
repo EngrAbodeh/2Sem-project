@@ -19,32 +19,42 @@
             <TextBox x:Name="SearchTextBox" IsVisible="False" Width="400" Margin="10"/>
             <Button Content="🔍" Width="50" Click="ToggleSearchVisibility"/>
         </DockPanel>
-        <!-- Main Content -->
-        <Grid Grid.Row="1">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="250" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
-            
-           
-            
-            <!-- Product Grid -->
-            <WrapPanel Grid.Column="1" Margin="10">
-                <Border Background="White" Width="200" Height="250" Padding="10" Margin="10">
-                    <StackPanel>
-                        <TextBlock Text="MSI MAG 27" FontWeight="Bold" />
-                        <TextBlock Text="$499" Foreground="Green" />
-                    </StackPanel>
-                </Border>
-                <Border Background="White" Width="200" Height="250" Padding="10" Margin="10">
-                    <StackPanel>
-                        <TextBlock Text="Samsung Odyssey G3" FontWeight="Bold" />
-                        <TextBlock Text="$399" Foreground="Green" />
-                    </StackPanel>
-                </Border>
-            </WrapPanel>
-        </Grid>
         
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            
+            <!-- Basket Items List -->
+            <ListBox x:Name="BasketListBox" Items="{BindingBasketItems}" Grid.Row="0" BorderThickness="1" BorderBrush="Gray" Margin="5">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Margin="5">
+                            <TextBlock Text="{BindingProductName }" FontWeight="Bold" Width="200"/>
+                            <TextBlock Text="{Binding }" Foreground="Green" Width="80"/>
+                            <TextBlock Text="Qty:" Width="40"/>
+                            <TextBox Text="{Binding}" Width="40"/>
+                            <Button Content="❌" Click="RemoveItem" Width="30" Background="Red" Foreground="White"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            
+            <!-- Basket Summary & Checkout -->
+            <StackPanel Grid.Row="1" Orientation="Vertical" Margin="5">
+                <Separator Background="Gray" Height="2"/>
+                <TextBlock Text="Total: $0.00" x:Name="TotalPriceText" FontSize="18" FontWeight="Bold" HorizontalAlignment="Right" Margin="5"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="5">
+                    <Button Content="Continue Shopping" Click="ContinueShopping" Margin="5"/>
+                    <Button Content="Checkout" Background="Green" Foreground="White" Click="Checkout" Margin="5"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+        <!-- Footer -->
+        <DockPanel Grid.Row="2" Background="DarkGray" Height="40">
+            <TextBlock Text="© 2025 ARNE Webshop. All Rights Reserved." Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </DockPanel>
     </Grid>
-   
 </Window>
