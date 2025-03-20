@@ -9,20 +9,16 @@ using PIM;
 
 public partial class MainWindow : Window
 {
-    
+    private const string ConnectionString = "Host=localhost;Port=5432;Username=postgres;Password=Password;Database=postgres";
 
     public MainWindow()
     {
         InitializeComponent();
-        UserCredentials.credentials = new UserCredentials(UserCredentials.filePath); // Initialize credentials in constructor
-        UserCredentials.ConnectionString =
-            $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.credentials.GetPassword(UserCredentials.username)};Database=postgres"; // Initialize credentials in constructor
         
-
     }
     public static async Task<NpgsqlConnection> GetConnectionAsync()
     {
-        var connection = new NpgsqlConnection(UserCredentials.ConnectionString);
+        var connection = new NpgsqlConnection(ConnectionString);
         await connection.OpenAsync();
         return connection;
     }
