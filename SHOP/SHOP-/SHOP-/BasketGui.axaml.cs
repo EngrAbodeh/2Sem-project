@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Tmds.DBus.Protocol;
 
 namespace SHOP;
@@ -8,6 +9,8 @@ using Avalonia.Interactivity;
 using System.Collections.ObjectModel;
 using System.Linq; // for LINQ method (Sum-method)
 using System.Windows.Input;
+using System;
+
 
 public class Product
 {
@@ -16,14 +19,17 @@ public class Product
     public int Quantity { get; set; }
 }
 
-public partial class BasketGUI : Window
+public partial class BasketGUI : Window,  INotifyPropertyChanged
 {
     private bool _searchVisible = false;
-    public ObservableCollection<Product> BasketItems { get; set; } // dec. basketItem and TotalPrice
+    
     public decimal TotalPrice => BasketItems.Sum(item => item.Price * item.Quantity); // total price with getter
+    
     public ICommand CheckoutCommand { get; }
     public ICommand RemoveItemCommand { get; }
     public ICommand ClearBasketCommand { get; }
+    
+    public event PropertyChangedEventHandler? PropertyChanged;
    
     public BasketGUI()
     {
@@ -38,8 +44,8 @@ public partial class BasketGUI : Window
         };
         
         // commands:
-        RemoveItemCommand = new RelayCommand<Product>(RemoveItem);
-        ClearBasketCommand = new RelayCommand(ClearBasket);
+        RemoveItemCommand = new RelayCommand<Product>(item=>RemoveItem(item));  // requires a generic class.
+        ClearBasketCommand = new RelayCommand<object>(_=>ClearBasket());
     }
 
 
@@ -63,11 +69,11 @@ public partial class BasketGUI : Window
         
     }
 
-    private void RemoveItem(object? sender, RoutedEventArgs e)
+   /* private void RemoveItem(object? sender, RoutedEventArgs e)
     {
         //  button logic implementation
     }
-
+*/
     private void ContinueShopping(object? sender, RoutedEventArgs e)
     {
         // logic implementation
@@ -80,7 +86,8 @@ public partial class BasketGUI : Window
         // logic implementation
         if (BasketItems.Count == 0)
         {
-            MessageBox.Show("Your Basket is empty!");
+            var dialog = new CustomDialog("Your Basket is empty!");
+            dialog.ShowDialog(this);
             return;
         }
         
@@ -88,16 +95,88 @@ public partial class BasketGUI : Window
         basketWindow.Show();
         this.Close();
     }
+    
 
-    private void RemoveItem(Product item)
+    private void OnPropertyChanged(string propertyName)
     {
-        BasketItems.Remove(item);
-        OnPropertyChanged(nameof(TotalPrice)); // updates the total price
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+    private ObservableCollection<Product> _basketItems = new ObservableCollection<Product>(); // the right-side ensures BasketItems is never null.
+    public ObservableCollection<Product> BasketItems
+    {
+        get => _basketItems;
+        set
+        {
+            _basketItems = value;
+            OnPropertyChanged(nameof(BasketItems));
+            OnPropertyChanged(nameof(TotalPrice)); //ensure UI updates TotalPrice when BasketItems changes.
+        }
+    }
+    private void RemoveItem(object? parameter)
+    {
+        if (parameter is Product item)
+        {
+            if (BasketItems.Contains(item))
+            {
+                BasketItems.Remove(item);
+               
+                OnPropertyChanged(nameof(TotalPrice)); // updates the UI (TotalPrice) , when an item is removed    
+            }
+                
+        }
+        
     }
 
     private void ClearBasket()
     {
         BasketItems.Clear();
-        OnPropertyChanged(nameof(TotalPrice));
+        OnPropertyChanged(nameof(TotalPrice)); // Ensures UI update TotalPrice whn basket is cleared.
+    }
+}
+
+// for using the MVVM (Model-View-ViewModel) for handling command logic --- Helpful when doing Unit-Testing
+public class RelayCommand<T> : ICommand
+{
+    
+    private readonly Action<object?> _execute;
+    private readonly Predicate<object?>? _canExecute; 
+    public event EventHandler? CanExecuteChanged;
+    
+    // constructor:
+
+    public RelayCommand(Action<object?> execute, Predicate<object?>? canExecute = null)
+    {
+        _execute = execute?? throw new ArgumentException(nameof(execute));
+        _canExecute = canExecute;
+    }
+    
+    public bool CanExecute(object? parameter) => _canExecute?.Invoke(parameter) ?? true;
+    
+    // Execute Method:
+    
+    public void Execute(object? parameter) => _execute(parameter); // execures the command by invoking the _execute action with provided parameter.
+    
+    public void RaiseCanExecuteChanged() => CanExecuteChanged?.Invoke(this, EventArgs.Empty);
+
+}
+
+public class MyViewModel
+{
+    public RelayCommand<object> MyCommand { get; }
+    public ICommand MyCommand2 { get; }
+
+    public MyViewModel()
+    {
+        MyCommand = new RelayCommand<object>(ExecuteCommand, CanExecuteCommand);
+    }
+
+    private void ExecuteCommand(object? parameter)
+    {
+        Console.WriteLine("The command is executed");
+    }
+
+    private bool CanExecuteCommand(object? parameter)
+    {
+        return true;
     }
 }
