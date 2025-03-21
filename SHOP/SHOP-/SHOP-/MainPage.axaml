@@ -31,7 +31,7 @@
             </Grid.ColumnDefinitions>
             
             <!-- Sidebar Filters -->
-            <StackPanel Background="#EEE">
+            <StackPanel Background="#EEE" >
                 <TextBlock Text="Filters" FontSize="16" FontWeight="Bold" />
                 <TextBlock Text="Price" FontSize="14" Margin="5,10,0,0" />
                 <Slider Minimum="699" Maximum="19049" />

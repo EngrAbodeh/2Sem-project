@@ -10,7 +10,7 @@ public partial class CustomDialog : Window
 {
     public CustomDialog(string message)
     {
-        InitializeComponent();
+         InitializeComponent();
         this.FindControl<TextBlock>("MessageText").Text = message;
     }
     
