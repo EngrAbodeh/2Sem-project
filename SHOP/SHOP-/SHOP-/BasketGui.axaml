@@ -3,7 +3,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="SHOP.BasketGUI">
+             x:Class="SHOP.BasketGUI"
+             x:DataType="">
     
     <Grid>
         <Grid.RowDefinitions>
@@ -28,15 +29,15 @@
             </Grid.RowDefinitions>
             
             <!-- Basket Items List -->
-            <ListBox x:Name="BasketListBox" Items="{BindingBasketItems}" Grid.Row="0" BorderThickness="1" BorderBrush="Gray" Margin="5">
+            <ListBox x:Name="BasketListBox" Items="{Binding ProductName }" Grid.Row="0" BorderThickness="1" BorderBrush="Gray" Margin="5">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <StackPanel Orientation="Horizontal" Margin="5">
-                            <TextBlock Text="{BindingProductName }" FontWeight="Bold" Width="200"/>
+                            <TextBlock Text="{Binding  }" FontWeight="Bold" Width="200"/>
                             <TextBlock Text="{Binding }" Foreground="Green" Width="80"/>
                             <TextBlock Text="Qty:" Width="40"/>
                             <TextBox Text="{Binding}" Width="40"/>
-                            <Button Content="❌" Click="RemoveItem" Width="30" Background="Red" Foreground="White"/>
+                            <Button Content="❌"  Width="30" Background="Red" Foreground="White"/>
                         </StackPanel>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
