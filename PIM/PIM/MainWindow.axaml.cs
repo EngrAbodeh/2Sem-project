@@ -22,7 +22,7 @@ public partial class MainWindow : Window
     }
     public static async Task<NpgsqlConnection> GetConnectionAsync()
     {
-        var connection = new NpgsqlConnection(ConnectionString);
+        var connection = new NpgsqlConnection(UserCredentials.ConnectionString);
         await connection.OpenAsync();
         return connection;
     }
