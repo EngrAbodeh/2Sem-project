@@ -8,6 +8,6 @@
     
         <Grid>
                 <TextBlock x:Name="MessageBox" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Message here"></TextBlock>
-                <Button Content="OK" HorizontalAlignment="Center" VerticalAlignment="Bottom" Click="CloseDialog"></Button>
+                <Button Content="OK" HorizontalAlignment="Center" VerticalAlignment="Bottom" Click="CloseDialog" ></Button>
         </Grid>
 </Window>
