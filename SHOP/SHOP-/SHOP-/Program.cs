@@ -1,6 +1,7 @@
 ﻿using Avalonia;
 using System;
 
+
 namespace SHOP_;
 
 class Program
@@ -18,4 +19,6 @@ class Program
             .UsePlatformDetect()
             .WithInterFont()
             .LogToTrace();
+    
+        
 }

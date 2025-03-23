@@ -1,11 +1,12 @@
 <Window xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="SHOP.BasketGUI"
-             x:DataType="">
-    
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:SHOP.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="SHOP.BasketGUI"
+        x:DataType="viewModels:BasketViewModel">
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>   <!-- Navigation Bar -->
@@ -15,10 +16,10 @@
         
         <!-- Navigation Bar -->
         <DockPanel Background="LightGray" Height="50" Grid.Row="0">
-            <Button Content="🛒" Width="50" DockPanel.Dock="Right" Click="BasketButtonRedirect"/>
+            <Button Content="🛒" Width="50" DockPanel.Dock="Right" Command="{Binding BasketButtonRedirectCommand }"/>
             <TextBlock Text="ARNE" FontSize="20" Margin="10"/>
-            <TextBox x:Name="SearchTextBox" IsVisible="False" Width="400" Margin="10"/>
-            <Button Content="🔍" Width="50" Click="ToggleSearchVisibility"/>
+            <TextBox x:Name="SearchTextBox" Width="400" Margin="10" IsVisible="{Binding SearchVisible}"/>
+            <Button Content="🔍" Width="50" Command="{Binding ToggleSearchVisibilityCommand}"/>
         </DockPanel>
         
         <!-- Main Content -->
@@ -29,15 +30,18 @@
             </Grid.RowDefinitions>
             
             <!-- Basket Items List -->
-            <ListBox x:Name="BasketListBox" Items="{Binding ProductName }" Grid.Row="0" BorderThickness="1" BorderBrush="Gray" Margin="5">
+            <ListBox Items="{Binding BasketItems }" Grid.Row="0" BorderThickness="1" BorderBrush="Gray" Margin="5">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <StackPanel Orientation="Horizontal" Margin="5">
-                            <TextBlock Text="{Binding  }" FontWeight="Bold" Width="200"/>
-                            <TextBlock Text="{Binding }" Foreground="Green" Width="80"/>
+                            <TextBlock Text="{Binding ProductName}" FontWeight="Bold" Width="200"/>
+                            <TextBlock Text="{Binding Price, StringFormat='C'}" Foreground="Green" Width="80"/>
                             <TextBlock Text="Qty:" Width="40"/>
-                            <TextBox Text="{Binding}" Width="40"/>
-                            <Button Content="❌"  Width="30" Background="Red" Foreground="White"/>
+                            <TextBox Text="{Binding Quantity, Mode=TwoWay}" Width="40"/>
+                            <Button Content="❌" Width="30" Background="Red" Foreground="White"
+                                    Command="{Binding RemoveItemCommand, RelativeSource={RelativeSource AncestorType=viewModels:BasketViewModel}}"
+                                    CommandParameter="{Binding}"/>
+
                         </StackPanel>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
@@ -46,13 +50,14 @@
             <!-- Basket Summary & Checkout -->
             <StackPanel Grid.Row="1" Orientation="Vertical" Margin="5">
                 <Separator Background="Gray" Height="2"/>
-                <TextBlock Text="Total: $0.00" x:Name="TotalPriceText" FontSize="18" FontWeight="Bold" HorizontalAlignment="Right" Margin="5"/>
+                <TextBlock Text="{Binding TotalPrice, StringFormat='Total: {0:C}'}" FontSize="18" FontWeight="Bold" HorizontalAlignment="Right" Margin="5"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="5">
-                    <Button Content="Continue Shopping" Click="ContinueShopping" Margin="5"/>
-                    <Button Content="Checkout" Background="Green" Foreground="White" Click="Checkout" Margin="5"/>
+                    <Button Content="Continue Shopping" Command="{Binding ContinueShoppingCommand}" Margin="5"/>
+                    <Button Content="Checkout" Background="Green" Foreground="White" Command="{Binding CheckoutCommand}" Margin="5"/>
                 </StackPanel>
             </StackPanel>
         </Grid>
+        
         <!-- Footer -->
         <DockPanel Grid.Row="2" Background="DarkGray" Height="40">
             <TextBlock Text="© 2025 ARNE Webshop. All Rights Reserved." Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
