@@ -29,7 +29,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             
-            <!-- Basket Items List -->
+            <!-- Basket Items List
             <ListBox Items="{Binding BasketItems }" Grid.Row="0" BorderThickness="1" BorderBrush="Gray" Margin="5">
                 <ListBox.ItemTemplate>
                     <DataTemplate>
@@ -45,7 +45,7 @@
                         </StackPanel>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
-            </ListBox>
+            </ListBox>  -->
             
             <!-- Basket Summary & Checkout -->
             <StackPanel Grid.Row="1" Orientation="Vertical" Margin="5">

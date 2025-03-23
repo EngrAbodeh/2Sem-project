@@ -18,6 +18,8 @@ namespace SHOP.ViewModels
         public IRelayCommand ContinueShoppingCommand { get; }
         public IRelayCommand<BasketItem> RemoveItemCommand { get; }
         public IRelayCommand BasketButtonRedirectCommand { get; }
+        public IRelayCommand ClearBasketCommand { get; set; }
+        
      
 
         public BasketViewModel()
@@ -27,13 +29,18 @@ namespace SHOP.ViewModels
             ContinueShoppingCommand = new RelayCommand(ContinueShopping);
             RemoveItemCommand = new RelayCommand<BasketItem>(RemoveItem);
             BasketButtonRedirectCommand = new RelayCommand(BasketButtonRedirect);
+            ClearBasketCommand = new RelayCommand(ClearBasket);
             BasketItems = new ObservableCollection<BasketItem>
             {
                 new BasketItem { ProductName = "Laptop", Price = 1200.99m, Quantity = 1 },
                 new BasketItem { ProductName = "Mouse", Price = 25.50m, Quantity = 2 }
             };
+            
         }
 
+        
+        // methodes for the commands:::
+        
         private void ToggleSearchVisibility() => SearchVisible = !SearchVisible;
 
         private void Checkout() { /* Implement Checkout Logic for future developing of the system to be able to check out */ }
@@ -42,7 +49,11 @@ namespace SHOP.ViewModels
 
         private void RemoveItem(BasketItem item)
         {
-            if (item != null) BasketItems.Remove(item);
+            if (item != null)
+            {
+                BasketItems.Remove(item);
+                OnPropertyChanged(nameof(TotalPrice));
+            }
             
         }
 
@@ -62,6 +73,12 @@ namespace SHOP.ViewModels
             
         
         }
+       
+        private void ClearBasket()
+        {
+            BasketItems.Clear();
+            OnPropertyChanged(nameof(TotalPrice));
+        }
     }
 
     public class BasketItem : ObservableObject
@@ -75,5 +92,11 @@ namespace SHOP.ViewModels
             get => quantity;
             set => SetProperty(ref quantity, value);
         }
+    }
+    public class Product
+    {
+        public string ProductName { get; set; }
+        public decimal Price { get; set; }
+        public int Quantity { get; set; }
     }
 }
