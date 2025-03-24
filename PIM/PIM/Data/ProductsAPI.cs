@@ -62,7 +62,7 @@ public static class ProductsAPI
         }
 
         Dictionary<string, object?> param = new Dictionary<string, object?>();
-            param.Add("@sku", sku);
+            param.Add("@id", sku);
 
         DeleteSingleQuery query = new DeleteSingleQuery(param);
         

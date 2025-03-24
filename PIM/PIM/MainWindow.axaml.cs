@@ -104,9 +104,14 @@ public partial class MainWindow : Window
 
     private async void ConfirmDelete(object? sender, RoutedEventArgs e)
     {
-        using var connection = await GetConnectionAsync();
+        DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
+        await connection.StartAsync();
+        ProductsAPI.SetConnection(connection);
+        
             Console.WriteLine(Delid.Text);
             await ProductsAPI.DeleteProductById(Int32.Parse(Delid.Text));
+            
+        connection.StopAsync();
         
         Delid.IsVisible = true;
         DelPicker.IsVisible = true;
