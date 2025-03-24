@@ -84,7 +84,6 @@ public partial class MainWindow : Window
 
         int id;
         
-            Console.WriteLine(Delid.Text);
             id = Int32.Parse(Delid.Text);
         
             //Finds the chosen product
@@ -97,14 +96,17 @@ public partial class MainWindow : Window
               DelCancel.IsVisible = true;
 
               //Display information to user
-              string? productName = DelProductDisplay.Text = product[id];
+              string? productName = product[id];
               DelProductDisplay.Text = productName; 
     }
 
-    private void ConfirmDelete(object? sender, RoutedEventArgs e)
+    private async void ConfirmDelete(object? sender, RoutedEventArgs e)
     {
-        ProductsAPI.DeleteProductById(Int32.Parse(Delid.Text));
+        using var connection = await GetConnectionAsync();
+            Console.WriteLine(Delid.Text);
+            await ProductsAPI.DeleteProductById(Int32.Parse(Delid.Text));
         
+
         DelPicker.IsVisible = true;
         DelProductDisplay.IsVisible = false;
         DelConfirm.IsVisible = false;

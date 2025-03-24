@@ -49,7 +49,7 @@ public static class ProductsAPI
 
     }
 
-    public static async Task<List<ProductDisplay>> DeleteProductById(int productId)
+    public static async Task<List<ProductDisplay>> DeleteProductById(int sku)
     {
 
         if (connection == null) 
@@ -60,10 +60,9 @@ public static class ProductsAPI
         {
             throw new Exception("Cannot access method \"DeleteProductById\" without starting DatabaseConnection first \n(Use method StartAsync)");
         }
-        
-        Dictionary<string, object?> param = new Dictionary<string, object?>(){
-            {"@id", productId}
-        };
+
+        Dictionary<string, object?> param = new Dictionary<string, object?>();
+            param.Add("@sku", sku);
 
         DeleteSingleQuery query = new DeleteSingleQuery(param);
         
