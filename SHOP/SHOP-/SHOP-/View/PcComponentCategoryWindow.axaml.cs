@@ -6,7 +6,7 @@ using SHOP;
 
 namespace SHOP;
 
-public partial class PcCompWindow : Window
+public partial class PcComponentCategoryWindow : Window
 {
     private bool _searchVisible = false;
     

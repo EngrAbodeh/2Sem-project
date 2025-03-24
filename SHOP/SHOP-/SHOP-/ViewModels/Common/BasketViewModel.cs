@@ -39,11 +39,15 @@ namespace SHOP.ViewModels
         }
 
         
-        // methodes for the commands:::
+        // methods for the commands:::
         
         private void ToggleSearchVisibility() => SearchVisible = !SearchVisible;
 
-        private void Checkout() { /* Implement Checkout Logic for future developing of the system to be able to check out */ }
+        private void Checkout() 
+        { /* Implement Checkout Logic for future developing of the system to be able to check out. 
+        This method should either move you back to the final-product window or back to the */
+            
+        }
 
         private void ContinueShopping() { /* Implement Continue Shopping Logic */ }
 
