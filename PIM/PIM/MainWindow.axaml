@@ -24,6 +24,22 @@
       </TabItem>
       
       <TabItem>
+          <TabItem.Header>
+            <TextBlock>Delete</TextBlock>
+          </TabItem.Header>
+          <StackPanel>
+            <TextBlock HorizontalAlignment="Center" FontSize="30" Margin="5">
+              Insert SKU to choose product
+            </TextBlock>
+            <TextBox Watermark="e.g: 8" Name="Delid" Margin="5" FontSize="20" Width="100"></TextBox>
+            <TextBlock Name="DelProductDisplay" IsVisible="False" HorizontalAlignment="Center"></TextBlock>
+            <Button Click="DelPickerClickHandler" Name="DelPicker" HorizontalAlignment="Right">Confirm</Button>
+            <Button Click="ConfirmDelete" Name="DelConfirm" IsVisible="False" HorizontalAlignment="Right">Confirm</Button>
+            <Button Click="CancelDelete" Name="DelCancel" IsVisible="False" HorizontalAlignment="Right">Cancel</Button>
+          </StackPanel>
+      </TabItem>
+      
+      <TabItem>
         <StackPanel HorizontalAlignment="Center" Margin="75">
           <TextBlock FontSize="20" Margin="25">Avalonia -> Postgress DB Example</TextBlock>
           <Label>Add number</Label>

@@ -3,6 +3,9 @@ using Npgsql;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Avalonia.Interactivity;
+using PIM.Data;
+
 namespace PIM;
 using PIM;  
 
@@ -59,4 +62,62 @@ public partial class MainWindow : Window
     }
 
 
+    private async Task<Dictionary<int, string>> FindProductById(int id) //Uses SKU to find product
+    {
+        Dictionary<int, string> product = new Dictionary<int, string>();
+        
+        using var connection = await GetConnectionAsync();
+        using var command = new NpgsqlCommand("SELECT * FROM products WHERE sku = (@id)", connection);
+        command.Parameters.AddWithValue("@id", id);
+        
+        using var reader = await command.ExecuteReaderAsync();
+        while (await reader.ReadAsync())
+        {
+            product.Add(reader.GetInt32(0), reader.GetString(1));
+        }
+
+        return product;
+    }
+    
+    private async void DelPickerClickHandler(object? sender, RoutedEventArgs e)
+    {
+
+        int id;
+        
+            Console.WriteLine(Delid.Text);
+            id = Int32.Parse(Delid.Text);
+        
+            //Finds the chosen product
+            Dictionary<int, string> product = await FindProductById(id);
+
+              //Changes GUI visibilities
+              DelPicker.IsVisible = false;
+              DelProductDisplay.IsVisible = true;
+              DelConfirm.IsVisible = true;
+              DelCancel.IsVisible = true;
+
+              //Display information to user
+              string? productName = DelProductDisplay.Text = product[id];
+              DelProductDisplay.Text = productName; 
+    }
+
+    private void ConfirmDelete(object? sender, RoutedEventArgs e)
+    {
+        ProductsAPI.DeleteProductById(Int32.Parse(Delid.Text));
+        
+        DelPicker.IsVisible = true;
+        DelProductDisplay.IsVisible = false;
+        DelConfirm.IsVisible = false;
+        DelCancel.IsVisible = false;
+    }
+
+    private void CancelDelete(object? sender, RoutedEventArgs e)
+    {
+        Delid.Text = "";
+        
+        DelPicker.IsVisible = true;
+        DelProductDisplay.IsVisible = false;
+        DelConfirm.IsVisible = false;
+        DelCancel.IsVisible = false;
+    }
 }

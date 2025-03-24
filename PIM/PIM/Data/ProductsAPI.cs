@@ -48,5 +48,28 @@ public static class ProductsAPI
         return results;
 
     }
-       
+
+    public static async Task<List<ProductDisplay>> DeleteProductById(int productId)
+    {
+
+        if (connection == null) 
+        {
+            throw new Exception("Cannot access method \"DeleteProductById\" without supplying DatabaseConnection first");
+        }
+        if (!connection.isConnected())
+        {
+            throw new Exception("Cannot access method \"DeleteProductById\" without starting DatabaseConnection first \n(Use method StartAsync)");
+        }
+        
+        Dictionary<string, object?> param = new Dictionary<string, object?>(){
+            {"@id", productId}
+        };
+
+        DeleteSingleQuery query = new DeleteSingleQuery(param);
+        
+        List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query);
+        
+        return results;
+    }
+    
 }

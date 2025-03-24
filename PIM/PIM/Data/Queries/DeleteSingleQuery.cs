@@ -3,11 +3,11 @@ using Npgsql;
 
 namespace PIM.Data.Queries;
 
-public class RemoveSingleQuery : QueryBase
+public class DeleteSingleQuery : QueryBase
 {
-    public RemoveSingleQuery(Dictionary<string, object?> parameters) : base(parameters)
+    public DeleteSingleQuery(Dictionary<string, object?> parameters) : base(parameters)
     {
-        base.query = "SELECT * FROM FindProducts(@filterTerm, @searchTerm, @sortBy, @sortOrder);";
+        base.query = "DELETE FROM types WHERE product = (@id);\nDELETE FROM products WHERE sku = (@id);";
     }
 
     public override object MapFromReader(NpgsqlDataReader reader)
