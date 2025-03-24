@@ -27,10 +27,10 @@
    
         <Grid>
                 <Grid RowDefinitions="Auto" ColumnDefinitions="*,*,*,*" Margin= "4" Width = "800" Background="Black" > 
-                <Button Name="PC_COMP" FontSize="26" Content="PC COMP." Grid.Row="0" Grid.Column="0" Height="60" Width="190" Margin= "3" Background="DarkRed" Command="{Binding PcComponentRedirectCommand}"></Button>
+                <Button Name="PcComp" FontSize="26" Content="PC COMP." Grid.Row="0" Grid.Column="0" Height="60" Width="190" Margin= "3" Background="DarkRed" Command="{Binding PcComponentRedirectCommand}"></Button>
                 <Button Name="Monitors" FontSize="26" Content="Monitors" Grid.Row="0" Grid.Column="1" Height="60" Width="190" Margin= "3" Background="DarkRed" Command="{Binding MonitorCategoryRedirectCommand}"></Button>
                 <Button Name="Laptops" FontSize="26" Content="Laptops" Grid.Row="0" Grid.Column="2" Height="60" Width="190" Margin= "3" Background="DarkRed" Command="{Binding LaptopCategoryRedirectCommand}"></Button>
-                <Button Name="Desktop_PC" FontSize="26" Content="DESKTOP PC" Grid.Row="0" Grid.Column="3" Height="60" Width="190" Margin= "3" Background="DarkRed" Command="{Binding DesktopPcCategoryRedirectCommand}" ></Button>
+                <Button Name="DesktopPc" FontSize="26" Content="DESKTOP PC" Grid.Row="0" Grid.Column="3" Height="60" Width="190" Margin= "3" Background="DarkRed" Command="{Binding DesktopPcCategoryRedirectCommand}" ></Button>
                 </Grid>
         </Grid>
     </StackPanel>

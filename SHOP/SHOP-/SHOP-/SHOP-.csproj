@@ -22,8 +22,16 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Compile Update="View\PcComponentCategoryWindow.axaml.cs">
-        <DependentUpon>PcCompWindow.axaml</DependentUpon>
+      <Compile Update="View\MainCategoriesView\DesktopPCCategoryWindow.axaml.cs">
+        <DependentUpon>DesktopPCCategoryWindow.axaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
+      <Compile Update="View\MainCategoriesView\LaptopCategoryWindow.axaml.cs">
+        <DependentUpon>LaptopCategoryWindow.axaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
+      <Compile Update="View\MainCategoriesView\MonitorCategoryWindow.axaml.cs">
+        <DependentUpon>MonitorCategoryWindow.axaml</DependentUpon>
         <SubType>Code</SubType>
       </Compile>
     </ItemGroup>

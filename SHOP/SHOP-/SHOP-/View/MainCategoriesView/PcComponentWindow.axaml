@@ -1,27 +1,25 @@
-<Window xmlns="https://github.com/avaloniaui"
+﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewmodels="clr-namespace:SHOP.ViewModels.MainCategories"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        x:Class="SHOP.PcComponentCategoryWindow"
-        Title="PcCompWindow">
-        
-           
-  <Grid>
+        x:Class="SHOP.View.MainCategoriesView.PcComponentWindow"
+        x:DataType="viewmodels:PCComponentViewModel"
+        Title="PcComponentWindow">
+     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" /> <!-- Footer row-->
-            
         </Grid.RowDefinitions>
         
         <!-- Navigation Bar -->
         <DockPanel Background="LightGray" Height="50">
-           
             <Button Content="🛒" Width="50" DockPanel.Dock="Right" />
             <TextBlock Text="ARNE" FontSize="20" Margin="10" />
             <TextBox x:Name="SearchTextBox" Width="400" Margin="10" IsVisible="False"/>
-            <Button Content="🔍" Width="50" DockPanel.Dock="Left" />
+            <Button Content="🔍" Width="50" DockPanel.Dock="Left" Command="{Binding }" />
         </DockPanel>
         
         <!-- Main Content -->
@@ -29,8 +27,8 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="1*"></ColumnDefinition>
                 <ColumnDefinition Width="4*"></ColumnDefinition>
-               
             </Grid.ColumnDefinitions>
+            
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"></RowDefinition>
                 <RowDefinition Height="Auto"></RowDefinition>
@@ -49,12 +47,12 @@
             
             <!-- Product Grid -->
             <WrapPanel Grid.Column="1" Margin="10">
-                <Button Click="GraphicsCard_OnClick" Name="GraphicsCard" Content="Graphics card" Grid.Row="0" Grid.Column="0" Height="120" Width="120" Margin="5" ></Button>
-                <Button Click="Processors_OnClick" Name="Processors" Content="Processors" Height="120" Width="120" Margin="5"></Button>
-                <Button Click="RAM_OnClick" Name="RAM" Content="RAM" Height="120" Width="120" Margin="5"></Button>
-                <Button Click="Motherboard_OnClick" Name="Motherboard" Content="Motherboard" Height="120" Width="120" Margin="5"></Button>
-                <Button Click="Cases_OnClick" Name="Cases" Content="Cases" Height="120" Width="120" Margin="5"></Button>
-                <Button Click="Accessories_OnClick" Name="Accessories" Content="Accessories" Height="120" Width="120" Margin="5"></Button>
+                <Button  Command="{Binding}" Name="GraphicsCard" Content="Graphics card" Grid.Row="0" Grid.Column="0" Height="120" Width="120" Margin="5" ></Button>
+                <Button  Command="{Binding}" Name="Processors" Content="Processors" Height="120" Width="120" Margin="5"></Button>
+                <Button  Command="{Binding}" Name="RAM" Content="RAM" Height="120" Width="120" Margin="5"></Button>
+                <Button Command="{Binding}" Name="Motherboard" Content="Motherboard" Height="120" Width="120" Margin="5"></Button>
+                <Button  Command="{Binding}" Name="Cases" Content="Cases" Height="120" Width="120" Margin="5"></Button>
+                <Button Command="{Binding}"  Name="Accessories" Content="Accessories" Height="120" Width="120" Margin="5"></Button>
             </WrapPanel>
         </Grid>
         <!-- Footer -->
@@ -82,6 +80,4 @@
             </StackPanel>
         </DockPanel>
     </Grid>
-        
-        
 </Window>

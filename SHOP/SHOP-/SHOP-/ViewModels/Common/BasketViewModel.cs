@@ -74,8 +74,6 @@ namespace SHOP.ViewModels
         {
             var basketWindow = new BasketGUI();
             basketWindow.Show();
-            
-        
         }
        
         private void ClearBasket()

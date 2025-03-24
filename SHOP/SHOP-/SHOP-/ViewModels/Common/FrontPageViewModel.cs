@@ -1,6 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
+using SHOP.View;
+using SHOP.View.MainCategoriesView;
 
 namespace SHOP.ViewModels;
 
@@ -50,21 +52,25 @@ public partial class FrontPageViewModel : ObservableObject
 
     private void DesktopPcCategoryRedirect()
     {
-       
+        var desktopPcCategoryWindow = new PcComponentWindow();
+        desktopPcCategoryWindow.Show();
     }
 
     private void LaptopCategoryRedirect()
     {
-        
+        var laptopCategoryWindow = new LaptopCategoryWindow();
+        laptopCategoryWindow.Show();
     }
 
     private void MonitorCategoryRedirect()
     {
-        
+        var monitorCategoryWindow = new MonitorCategoryWindow();
+        monitorCategoryWindow.Show();
     }
 
     private void PcComponentRedirect()
     {
-        
+        var pcComponentWindow = new PcComponentWindow();
+        pcComponentWindow.Show();
     }
 }
