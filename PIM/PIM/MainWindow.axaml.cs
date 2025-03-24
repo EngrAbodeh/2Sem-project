@@ -90,7 +90,9 @@ public partial class MainWindow : Window
             Dictionary<int, string> product = await FindProductById(id);
 
               //Changes GUI visibilities
+              Delid.IsVisible = false;
               DelPicker.IsVisible = false;
+              DelDesc.IsVisible = true;
               DelProductDisplay.IsVisible = true;
               DelConfirm.IsVisible = true;
               DelCancel.IsVisible = true;
@@ -106,8 +108,9 @@ public partial class MainWindow : Window
             Console.WriteLine(Delid.Text);
             await ProductsAPI.DeleteProductById(Int32.Parse(Delid.Text));
         
-
+        Delid.IsVisible = true;
         DelPicker.IsVisible = true;
+        DelDesc.IsVisible = false;
         DelProductDisplay.IsVisible = false;
         DelConfirm.IsVisible = false;
         DelCancel.IsVisible = false;
@@ -117,7 +120,9 @@ public partial class MainWindow : Window
     {
         Delid.Text = "";
         
+        Delid.IsVisible = true;
         DelPicker.IsVisible = true;
+        DelDesc.IsVisible = false;
         DelProductDisplay.IsVisible = false;
         DelConfirm.IsVisible = false;
         DelCancel.IsVisible = false;
