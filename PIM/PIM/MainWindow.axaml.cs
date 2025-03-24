@@ -97,6 +97,11 @@ public partial class MainWindow : Window
               DelConfirm.IsVisible = true;
               DelCancel.IsVisible = true;
 
+              foreach (KeyValuePair<int, string> p in product)
+              {
+                  Console.WriteLine("" + p.Value + ", " + p.Key);
+              }
+              
               //Display information to user
               string? productName = product[id];
               DelProductDisplay.Text = productName; 
