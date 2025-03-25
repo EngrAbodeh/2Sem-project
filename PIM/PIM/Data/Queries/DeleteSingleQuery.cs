@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Npgsql;
+using PIM.Models;
 
 namespace PIM.Data.Queries;
 
@@ -12,6 +13,13 @@ public class DeleteSingleQuery : QueryBase
 
     public override object MapFromReader(NpgsqlDataReader reader)
     {
-        throw new System.NotImplementedException();
+        int sku = reader.GetInt32(0);
+        string name = reader.GetString(1);
+        float priceInclVAT = reader.GetFloat(2);
+
+        return new ProductMinimal(sku,
+            name,
+            priceInclVAT
+        );
     }
 }
