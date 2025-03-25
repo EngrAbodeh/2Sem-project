@@ -1,7 +1,8 @@
 ﻿using Avalonia;
+using Search_and_Replace;
 using System;
 
-namespace Search_and_Replace;
+namespace DAM_1;
 
 class Program
 {

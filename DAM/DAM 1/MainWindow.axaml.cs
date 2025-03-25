@@ -1,19 +1,19 @@
 using System;
-using System.Collection.Generic;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 
-namespace Search_and_Replace.Search_and_Replace;
+namespace DAM_1;
 
 public partial class MainWindow : Window
 {
-    private Listbox ResultsList;
+    private ListBox ResultsList;
     private TextBox SearchBox;
     
-    private List<string> items = new List<string> {"Computer","Screen","Mobile","Keyboard","Mouse","PC","GPU","CPU"}
+    private List<string> items = new List<string> {"Computer","Screen","Mobile","Keyboard","Mouse","PC","GPU","CPU"};
     
     public MainWindow()
     {
@@ -23,6 +23,11 @@ public partial class MainWindow : Window
         
         // Loads all items
         ResultsList.Items = items;
+    }
+
+    private void InitializeComponent()
+    {
+        throw new NotImplementedException();
     }
 
     private void OnSearchClicked(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
