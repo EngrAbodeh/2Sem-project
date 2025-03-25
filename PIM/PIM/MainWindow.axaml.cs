@@ -83,28 +83,56 @@ public partial class MainWindow : Window
     {
 
         int id;
-        
+
+        try
+        {
             id = Int32.Parse(Delid.Text);
-        
+
             //Finds the chosen product
             Dictionary<int, string> product = await FindProductById(id);
 
-              //Changes GUI visibilities
-              Delid.IsVisible = false;
-              DelPicker.IsVisible = false;
-              DelDesc.IsVisible = true;
-              DelProductDisplay.IsVisible = true;
-              DelConfirm.IsVisible = true;
-              DelCancel.IsVisible = true;
+            //Changes GUI visibilities
+            Delid.IsVisible = false;
+            DelPicker.IsVisible = false;
+            DelDesc.IsVisible = true;
+            DelProductDisplay.IsVisible = true;
+            DelConfirm.IsVisible = true;
+            DelCancel.IsVisible = true;
 
-              foreach (KeyValuePair<int, string> p in product)
-              {
-                  Console.WriteLine("" + p.Value + ", " + p.Key);
-              }
-              
-              //Display information to user
-              string? productName = product[id];
-              DelProductDisplay.Text = productName; 
+            //Display information to user
+            string? productName = product[id];
+            DelProductDisplay.Text = productName;
+            DelExceptionTextBlock.Text = "";
+        }
+        catch (FormatException)
+        {
+            //Choose valid SKU
+            DelExceptionTextBlock.Text = "Please enter a valid number";
+            DelGUIReset();
+        }
+        catch (KeyNotFoundException)
+        {
+            //Product does not exist
+            DelExceptionTextBlock.Text = "Unable to find product";
+            DelGUIReset();
+        }
+        catch (Exception)
+        {
+            //Unknown error
+            DelExceptionTextBlock.Text = "Deletion request failed";
+            DelGUIReset();
+        } 
+    }
+
+    private void DelGUIReset()
+    {
+        Delid.IsVisible = true;
+        DelPicker.IsVisible = true;
+        DelDesc.IsVisible = false;
+        DelProductDisplay.IsVisible = false;
+        DelConfirm.IsVisible = false;
+        DelCancel.IsVisible = false;
+        Delid.Text = "";
     }
 
     private async void ConfirmDelete(object? sender, RoutedEventArgs e)
@@ -118,23 +146,11 @@ public partial class MainWindow : Window
             
         connection.StopAsync();
         
-        Delid.IsVisible = true;
-        DelPicker.IsVisible = true;
-        DelDesc.IsVisible = false;
-        DelProductDisplay.IsVisible = false;
-        DelConfirm.IsVisible = false;
-        DelCancel.IsVisible = false;
+        DelGUIReset();
     }
 
     private void CancelDelete(object? sender, RoutedEventArgs e)
     {
-        Delid.Text = "";
-        
-        Delid.IsVisible = true;
-        DelPicker.IsVisible = true;
-        DelDesc.IsVisible = false;
-        DelProductDisplay.IsVisible = false;
-        DelConfirm.IsVisible = false;
-        DelCancel.IsVisible = false;
+        DelGUIReset();
     }
 }
