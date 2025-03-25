@@ -1,106 +1,138 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using Avalonia.Controls;
-using Avalonia.Interactivity;
-using Avalonia.Platform.Storage;
+// Importing necessary system libraries
 
-namespace DAM_1;
+using System; 
+using System.Collections.Generic; // Allows us to work with lists and collections.
+using System.IO; 
+using System.Linq; 
+using Avalonia; 
+using Avalonia.Controls; // Gives us access to user interface (UI) components such as buttons, text boxes, and lists.
+using Avalonia.Interactivity; 
+using Avalonia.Platform.Storage; 
 
-public partial class MainWindow : Window
+namespace Search_and_Replace 
 {
-    private ListBox ResultsList;
-    private TextBox SearchBox;
-    
-    private List<string> items = new List<string> {"Computer","Screen","Mobile","Keyboard","Mouse","PC","GPU","CPU"};
-    
-    public MainWindow()
+    public partial class MainWindow : Window
     {
-        InitializeComponent();
-        ResultsList = this.FindControl<ListBox>("ResultsList");
-        SearchBox = this.FindControl<TextBox>("SearchBox");
-        
-        // Loads all items
-        ResultsList.Items = items;
-    }
+        // Declaring the UI elements
+        private ListBox ResultsList; // This will be used to display the search results.
+        private TextBox SearchBox; // This will allow the user to enter the word they want to search for.
+        private TextBox ReplaceBox; // This will allow the user to enter the word they want to replace the searched word with.
+        private TextBox ContentBox; // This will be used to display and edit the text from a file.
 
-    private void InitializeComponent()
-    {
-        throw new NotImplementedException();
-    }
-
-    private void OnSearchClicked(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
-    {
-        // If the search box is empty we use ? to throw a null, so the code wont crash
-        // Trim is to remove any extra spaces in the string
-        // To.Lower is to ensure the search box will be case-insensetiv
-        // ?? ensures if the whole expression if null we use ""(empty string) instead
-        string query = SearchBox.Text?.Trim().ToLower() ?? "";
-        if (string.IsNullOrWhiteSpace(query))
+        // A list of words that will be used for searching
+        private List<string> items = new List<string>
         {
-            ResultsList.Items = items; // shows all items if search box is empty
+            "Computer", "Screen", "Mobile", "Keyboard", "Mouse", "PC", "GPU", "CPU"
+        };
+
+        // Constructor: This function is called when the application starts.
+        public MainWindow()
+        {
+            InitializeComponent(); // This sets up the user interface (UI) using the XAML file.
+
+            // Finding and linking UI elements from the XAML file
+            ResultsList = this.FindControl<ListBox>("ResultsList"); // Gets the list box from the UI.
+            SearchBox = this.FindControl<TextBox>("SearchBox"); // Gets the search box from the UI.
+            ReplaceBox = this.FindControl<TextBox>("ReplaceBox"); // Gets the replace box from the UI.
+            ContentBox = this.FindControl<TextBox>("ContentBox"); // Gets the content box from the UI.
+
+            // Populating the list box with initial items
+            ResultsList.Items = items;
         }
-        else 
+
+        // This function is triggered when the search button is clicked.
+        private void OnSearchClicked(object? sender, RoutedEventArgs e)
         {
-            ResultsList.Items = items.Where(i => i.ToLower().Contains(query)).ToList(); 
+            // Getting the text the user entered in the search box.
+            // The ?. ensures that if the search box is empty, it won't cause an error.
+            // Trim() removes any extra spaces before or after the text.
+            // ToLower() converts everything to lowercase so the search is not case-sensitive.
+            // ?? "" makes sure that if the search box is empty or null, it becomes an empty string ("").
+            string query = SearchBox.Text?.Trim().ToLower() ?? "";
+
+            // If the user didn't enter anything in the search box:
+            if (string.IsNullOrWhiteSpace(query))
+            {
+                // Show all the original items in the list box.
+                ResultsList.Items = items;
+            }
+            else
+            {
+                // Filter the items and only keep those that contain the search text.
+                // The Where() function checks each item in the list.
+                // The i.ToLower().Contains(query) part ensures that the search is case-insensitive.
+                ResultsList.Items = items.Where(i => i.ToLower().Contains(query)).ToList();
+            }
         }
-        // Filerts items to keep those only inside query
-        // uses .ToLower() to ensure the search box is case-insensitive.
-        // Converts the result to a list before assigning it to ResultsItem.Items.
-        // i => i.ToLower().Contains(query)) is an lambda expression that defines the condition
-    }
-    
-    private void Control_OnSizeChanged(object? sender, SizeChangedEventArgs e)
-    {
-        throw new System.NotImplementedException();
-    }
 
-    private void ReplaceAll(object? sender, RoutedEventArgs e)
-    {
-        TextBox.Text = TextBox.Text.Replace(Search.Text, Replace.Text);
-    }
-
-    private async void OpenFile (object? sender, RoutedEventArgs e)
-    {
-        var topLevel = TopLevel.GetTopLevel(this);
-
-        // Start async operation to open the dialog.
-        var files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        // This function is triggered when the replace button is clicked.
+        private void ReplaceAll(object? sender, RoutedEventArgs e)
         {
-            Title = "Open Text File",
-            AllowMultiple = false
-        });
-
-        if (files.Count >= 1)
-        {
-            // Open reading stream from the first file.
-            await using var stream = await files[0].OpenReadAsync();
-            using var streamReader = new StreamReader(stream);
-            // Reads all the content of file as a text.
-            var fileContent = await streamReader.ReadToEndAsync();
-            TextBox.Text = fileContent; 
+            // Check that all text boxes exist before trying to replace text.
+            if (ContentBox != null && SearchBox != null && ReplaceBox != null)
+            {
+                // Replaces all occurrences of the searched word with the replacement word in the text box.
+                // If the searched word exists multiple times, they all will be replaced.
+                ContentBox.Text = ContentBox.Text.Replace(SearchBox.Text, ReplaceBox.Text);
+            }
         }
-    }
 
-    private async void SaveFile(object? sender, RoutedEventArgs e)
-    {
-        // Get top level from the current control. Alternatively, you can use Window reference instead.
-        var topLevel = TopLevel.GetTopLevel(this);
-
-        // Start async operation to open the dialog.
-        var file = await topLevel.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        // This function is triggered when the "Open File" button is clicked.
+        private async void OpenFile(object? sender, RoutedEventArgs e)
         {
-            Title = "Save Text File"
-        });
+            // Get the top-level window to display the file picker dialog.
+            var topLevel = TopLevel.GetTopLevel(this);
 
-        if (file is not null)
+            // Open the file picker dialog for the user to choose a file.
+            var files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+            {
+                Title = "Open Text File", // The title of the dialog window.
+                AllowMultiple = false // The user can only select one file at a time.
+            });
+
+            // If at least one file was selected:
+            if (files.Count >= 1)
+            {
+                // Open the first selected file for reading.
+                await using var stream = await files[0].OpenReadAsync();
+                using var streamReader = new StreamReader(stream);
+
+                // Read the content of the file into a string.
+                var fileContent = await streamReader.ReadToEndAsync();
+
+                // Display the file content in the text box.
+                if (ContentBox != null)
+                {
+                    ContentBox.Text = fileContent;
+                }
+            }
+        }
+
+        // This function is triggered when the "Save File" button is clicked.
+        private async void SaveFile(object? sender, RoutedEventArgs e)
         {
-            // Open writing stream from the file.
-            await using var stream = await file.OpenWriteAsync();
-            using var streamWriter = new StreamWriter(stream);
-            // Write some content to the file.
-            await streamWriter.WriteLineAsync(TextBox.Text);
+            // Get the top-level window to display the save file dialog.
+            var topLevel = TopLevel.GetTopLevel(this);
+
+            // Open the save file dialog for the user to choose a location.
+            var file = await topLevel.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+            {
+                Title = "Save Text File" // The title of the dialog window.
+            });
+
+            // If the user selected a file location:
+            if (file is not null)
+            {
+                // Open the file for writing.
+                await using var stream = await file.OpenWriteAsync();
+                using var streamWriter = new StreamWriter(stream);
+
+                // Write the content of the text box into the file.
+                if (ContentBox != null)
+                {
+                    await streamWriter.WriteLineAsync(ContentBox.Text);
+                }
+            }
         }
     }
 }
