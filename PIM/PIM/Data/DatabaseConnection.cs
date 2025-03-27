@@ -78,4 +78,18 @@ public class DatabaseConnection
         }
         return resultSet;
     }
+
+    public async Task<bool> ExecuteQueryAsync(QueryBase query)
+    {
+        using NpgsqlCommand command = new NpgsqlCommand(query.GetQuery(), connection);
+
+        foreach (var param in query.GetParamaters())
+        {
+            command.Parameters.AddWithValue(param.Key, param.Value);
+        }
+
+
+        int changedRows = await command.ExecuteNonQueryAsync();
+        return changedRows > 0;
+    }
 }
