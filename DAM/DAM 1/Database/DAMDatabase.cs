@@ -16,7 +16,9 @@ namespace DAM_1
 
                 // Create media table if it doesn't exist
                 string createTableQuery = @"
-                    CREATE TABLE IF NOT EXISTS media (
+                    DROP TABLE IF EXISTS media;
+
+                    CREATE TABLE media (
                         id SERIAL PRIMARY KEY,
                         filename TEXT NOT NULL,
                         size BIGINT NOT NULL,
@@ -31,13 +33,20 @@ namespace DAM_1
                 using (var cmd = new NpgsqlCommand(createTableQuery, conn))
                 {
                     cmd.ExecuteNonQuery();
-                    Console.WriteLine("Table 'media' is ready.");
+                }
+
+                // inserting data in table
+                string insertDataInTableQuery = @"
+                    INSERT INTO media (filename, size, type, path, tags, metadata)
+                    VALUES
+                        ('example1.mp4', 102400, 'video/mp4', '/media/example1.mp4', ARRAY['video', 'tutorial'], '{}'),
+                        ('example2.png', 51200, 'image/png', '/media/example2.png', ARRAY['image', 'screenshot'], '{}');";
+                using (var cmd = new NpgsqlCommand(insertDataInTableQuery, conn))
+                {
+                    cmd.ExecuteNonQuery();
                 }
                 conn.Close();
             }
-
-            // Insert files from directory
-            InsertFilesFromDirectory(@"..\2nd_sem-2\DAM\DAM 1\Database\Media");
         }
 
         public void InsertFilesFromDirectory(string relativePath)
