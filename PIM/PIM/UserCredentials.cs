@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading.Channels;
 using PIM;
+using PIM.Data;
 
 public class UserCredentials
 {
-    public static string filePath = @"C:\Users\ramin\Documents\OneDrive\2.semester\Semester Projekt\2.semPIM\PIM\PIM\credentials.csv"; 
+    public static string filePath = new FindPath("credentials.csv").GetPath(); 
         
     public static UserCredentials credentials; // Declaring variable of type UserCredential class, without initialization
     public static string username = "postgres";
