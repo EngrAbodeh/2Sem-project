@@ -34,6 +34,147 @@
         </StackPanel>
       </TabItem>
       
+      <!--  UPDATE TING -->
+      <TabItem>
+        <TabItem.Header>
+          <TextBlock> Update </TextBlock>
+        </TabItem.Header>
+        <!-- Header / Title -->
+        
+        <StackPanel>
+        <TextBlock  HorizontalAlignment="Center" FontSize="35"  Text="Update Product Information" ></TextBlock>  
+        
+          <Grid RowDefinitions="Auto" ColumnDefinitions="2*,4*">
+            
+            <!-- Venstre side, productId input og buttons. Coloumn 0 -->
+              <Grid Grid.Column="0" Grid.Row="0"  ColumnDefinitions="*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+              <TextBlock Grid.Row="0" Grid.Column="0" Text="Write ProductID" Width="200" FontSize="20" Margin="5" ></TextBlock>
+              <TextBox Grid.Row="1" Grid.Column="0" Height="20" Name="WriteProductIdTextBox" ></TextBox>
+              <Button Grid.Row="2" Grid.Column="0" FontSize="22" Content="Show Information"  Name="ButtonShowcaseInformation" Click="OnShowcaseInformationClick" Margin="15" ></Button>
+              <Button Grid.Row="3" Grid.Column="0" FontSize="22" Content="Update Product"  Name="ButtonUpdateProduct" Click="OnUpdateProductClick" Margin="15" ></Button>
+              <Button Grid.Row="4" Grid.Column="0" FontSize="22" Content="Save Product Information" Click="OnSaveProductInformationClick" Margin="15"></Button>
+              <TextBlock Grid.Row="5" Text="MessageDisplayer" ></TextBlock>
+                <TextBox Grid.Row="6" IsReadOnly="True" FontSize="22" Name="TextBoxMessageDisplayer" ></TextBox>
+              
+            </Grid>
+            
+            <!-- Højre side, tekstblock med product information Emne. Coloumn 1.0 -->
+           <Grid Grid.Row="0"  Grid.Column="1" ColumnDefinitions="*,2*" RowDefinitions="*,*,*,*,*,*,*,*,*,*,*" >
+             <Border Background="Gray"
+                     BorderBrush="White"
+                     BorderThickness="2"
+                     CornerRadius="3"
+                     Padding="10" Margin="10">
+               <TextBlock Text="Name"></TextBlock>
+             </Border>
+             <Border Grid.Row="1" Background="Gray"
+                     BorderBrush="White"
+                     BorderThickness="2"
+                     CornerRadius="3"
+                     Padding="10" Margin="10">
+               <TextBlock Text="Manufacturer"></TextBlock>
+             </Border>
+             <Border Grid.Row="2" Background="Gray"
+                     BorderBrush="White"
+                     BorderThickness="2"
+                     CornerRadius="3"
+                     Padding="10" Margin="10">
+               <TextBlock Text="Retail Price"></TextBlock>
+             </Border>
+             <Border Grid.Row="3"  Background="Gray"
+                     BorderBrush="White"
+                     BorderThickness="2"
+                     CornerRadius="3"
+                     Padding="10" Margin="10">
+               <TextBlock Text="Sales Price VAT"></TextBlock>
+             </Border>
+             <Border Grid.Row="4" Background="Gray"
+                     BorderBrush="White"
+                     BorderThickness="2"
+                     CornerRadius="3"
+                     Padding="10" Margin="10">
+               <TextBlock Text="Sales Price"></TextBlock>
+             </Border>
+             <Border Grid.Row="5" Background="Gray"
+                     BorderBrush="White"
+                     BorderThickness="2"
+                     CornerRadius="3"
+                     Padding="10" Margin="10">
+               <TextBlock Text="Height"></TextBlock>
+             </Border>
+             <Border Grid.Row="6" Background="Gray"
+                     BorderBrush="White"
+                     BorderThickness="2"
+                     CornerRadius="3"
+                     Padding="10" Margin="10">
+               <TextBlock Text="Width"></TextBlock>
+             </Border>
+             <Border Grid.Row="7" Background="Gray"
+                     BorderBrush="White"
+                     BorderThickness="2"
+                     CornerRadius="3"
+                     Padding="10" Margin="10">
+               <TextBlock Text="Depth"></TextBlock>
+             </Border>
+             <Border Grid.Row="8" Background="Gray"
+                     BorderBrush="White"
+                     BorderThickness="2"
+                     CornerRadius="3"
+                     Padding="10" Margin="10">
+               <TextBlock Text="Weight"></TextBlock>
+             </Border>
+             <Border Grid.Row="9" Background="Gray"
+                     BorderBrush="White"
+                     BorderThickness="2"
+                     CornerRadius="3"
+                     Padding="10" Margin="10">
+               <TextBlock Text="Color"></TextBlock>
+             </Border>
+             <Border Grid.Row="10" Background="Gray"
+                     BorderBrush="White"
+                     BorderThickness="2"
+                     CornerRadius="3"
+                     Padding="10" Margin="10">
+               <TextBlock Text="Long Description"></TextBlock>
+             </Border>
+             
+             <!-- TextBoxe med information. Coloumn 1.1  -->
+             <TextBox Grid.Row="0" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowName" ></TextBox>
+             <TextBox Grid.Row="1" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowManufacturer"  ></TextBox>
+             <TextBox Grid.Row="2" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowRetailPrice"  ></TextBox>
+             <TextBox Grid.Row="3" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowSalesPricVAT"  ></TextBox>
+             <TextBox Grid.Row="4" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowSalesPrice"  ></TextBox>
+             <TextBox Grid.Row="5" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowHeight"  ></TextBox>
+             <TextBox Grid.Row="6" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowWidth"  ></TextBox>
+             <TextBox Grid.Row="7" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowDepth"  ></TextBox>
+             <TextBox Grid.Row="8" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowWeight"  ></TextBox>
+             <TextBox Grid.Row="9" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowColor"  ></TextBox>
+             <TextBox Grid.Row="10" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowLongDescription" ></TextBox>
+             
+           </Grid>
+            
+          </Grid>
+        </StackPanel>
+      </TabItem>
+      
+      <TabItem>
+        <TabItem.Header>
+          <TextBlock>Test</TextBlock>
+        </TabItem.Header>
+        <StackPanel HorizontalAlignment="Center" Margin="75">
+          <TextBlock FontSize="20" Margin="25">Avalonia -> Postgress DB Example</TextBlock>
+          <Label>Add number</Label>
+          <TextBox Name="input"></TextBox>
+          <Button Click="Button_Click">Apply</Button>
+
+          <Label Margin="0,10,0,0">Result:</Label>
+          <TextBox Name="output" Height="150"></TextBox>
+        </StackPanel>
+        
+        </TabItem>
+      
+      <!-- Slutter update ting -->
+      
     </TabControl>
   </Grid>
 </Window>
