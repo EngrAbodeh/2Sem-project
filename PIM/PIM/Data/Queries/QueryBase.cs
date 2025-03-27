@@ -15,7 +15,9 @@ public abstract class QueryBase
         this.parameters = parameters;
     }
 
-    public abstract object MapFromReader(NpgsqlDataReader reader);
+    public virtual object MapFromReader(NpgsqlDataReader reader) {
+        throw new NotImplementedException();
+    }
     public virtual string GetQuery()
     {
         return query;
