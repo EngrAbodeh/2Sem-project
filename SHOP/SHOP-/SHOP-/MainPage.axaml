@@ -6,8 +6,8 @@
         x:Class="SHOP.MainPage" 
 
         Title="SHOP">
-    
-  <Grid>
+    <ContentControl>
+    <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -80,4 +80,5 @@
             </StackPanel>
         </DockPanel>
     </Grid>
+    </ContentControl>
 </Window>

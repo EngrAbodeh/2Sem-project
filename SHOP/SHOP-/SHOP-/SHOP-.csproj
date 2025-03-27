@@ -20,19 +20,4 @@
         </PackageReference>
         <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
     </ItemGroup>
-
-    <ItemGroup>
-      <Compile Update="View\MainCategoriesView\DesktopPCCategoryWindow.axaml.cs">
-        <DependentUpon>DesktopPCCategoryWindow.axaml</DependentUpon>
-        <SubType>Code</SubType>
-      </Compile>
-      <Compile Update="View\MainCategoriesView\LaptopCategoryWindow.axaml.cs">
-        <DependentUpon>LaptopCategoryWindow.axaml</DependentUpon>
-        <SubType>Code</SubType>
-      </Compile>
-      <Compile Update="View\MainCategoriesView\MonitorCategoryWindow.axaml.cs">
-        <DependentUpon>MonitorCategoryWindow.axaml</DependentUpon>
-        <SubType>Code</SubType>
-      </Compile>
-    </ItemGroup>
 </Project>

@@ -21,6 +21,9 @@ public partial class FrontPageViewModel : ObservableObject
     public IRelayCommand MonitorCategoryRedirectCommand { get; }
     public IRelayCommand PcComponentRedirectCommand { get; }
 
+    [ObservableProperty] 
+    private object currentView; //  holds the currently displayed UserControl
+
 
     public FrontPageViewModel()
     {
@@ -52,25 +55,25 @@ public partial class FrontPageViewModel : ObservableObject
 
     private void DesktopPcCategoryRedirect()
     {
-        var desktopPcCategoryWindow = new PcComponentWindow();
-        desktopPcCategoryWindow.Show();
+       // var desktopPcCategoryWindow = new ;
+        // desktopPcCategoryWindow.Show();
     }
 
     private void LaptopCategoryRedirect()
     {
-        var laptopCategoryWindow = new LaptopCategoryWindow();
-        laptopCategoryWindow.Show();
+        var laptopCategoryWindow = new LaptopCatView();
+        //laptopCategoryWindow.Show();
     }
 
     private void MonitorCategoryRedirect()
     {
-        var monitorCategoryWindow = new MonitorCategoryWindow();
-        monitorCategoryWindow.Show();
+        var monitorCategoryWindow = new MonitorCatView();
+       // monitorCategoryWindow.Show();
     }
 
     private void PcComponentRedirect()
     {
-        var pcComponentWindow = new PcComponentWindow();
-        pcComponentWindow.Show();
+       // var pcComponentWindow = new PcComponentWindow();
+       // pcComponentWindow.Show();
     }
 }
