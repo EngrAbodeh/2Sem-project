@@ -12,13 +12,10 @@ using Path = System.IO.Path;
 
 namespace PIM
 {
-
-
-   
     
     public partial class MainWindow : Window, INotifyPropertyChanged // INotifyPropertyChanged interfacet gør at UI kan detecte ændringer og opdatere sig følgene
     {
-       
+        
 
         public MainWindow()
         {
@@ -45,7 +42,7 @@ private async void OnShowcaseInformationClick(object sender, RoutedEventArgs e)
     this.FindControl<TextBox>("TextBoxShowName").IsReadOnly = true;
     this.FindControl<TextBox>("TextBoxShowManufacturer").IsReadOnly = true;
     this.FindControl<TextBox>("TextBoxShowRetailPrice").IsReadOnly = true;
-    this.FindControl<TextBox>("TextBoxShowSalesPricVAT").IsReadOnly = true;
+    this.FindControl<TextBox>("TextBoxShowSalesPriceVAT").IsReadOnly = true;
     this.FindControl<TextBox>("TextBoxShowSalesPrice").IsReadOnly = true;
     this.FindControl<TextBox>("TextBoxShowHeight").IsReadOnly = true;
     this.FindControl<TextBox>("TextBoxShowWidth").IsReadOnly = true;
@@ -58,6 +55,7 @@ private async void OnShowcaseInformationClick(object sender, RoutedEventArgs e)
     var sku = writeProductIdTextBox?.Text?.Trim(); // Vi laver textbox input om til variabel kaldt sku, ser bedre ud sådan i command, siden den hele code ville se lang ud inde i SQL Commanden vi laver. 
     var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer"); // defining TextBoxMessageDisplayer
     
+   
     
     using var connection = await GetConnectionAsync(); // connection
     
@@ -72,32 +70,27 @@ private async void OnShowcaseInformationClick(object sender, RoutedEventArgs e)
         
         // Query som fetcher alle product information
    
-        using var command = new NpgsqlCommand("SELECT name, manufacturer, retail_price, sales_price_vat, sales_price, height, width, depth, weight, color, long_descr FROM productss WHERE sku = @sku", connection);
+        using var command = new NpgsqlCommand("SELECT name, manufacturer, retail_price, sales_price_vat, sales_price, height, width, depth, weight, color, long_descr FROM products WHERE sku = @sku", connection);
     
         command.Parameters.AddWithValue("@sku", productId);
 
-        using var reader = await command.ExecuteReaderAsync();
+        using var reader = await command.ExecuteReaderAsync(); // kører commanden kun read operation
 
         if (await reader.ReadAsync())
         {
             var a = reader.GetColumnSchema();
-            this.FindControl<TextBox>("TextBoxShowName").Text = reader.GetString(0);
+            
+                this.FindControl<TextBox>("TextBoxShowName").Text = reader.GetString(0);
                 this.FindControl<TextBox>("TextBoxShowManufacturer").Text = reader.GetString(1);
-                var thisTextBoxShowRetailsPrice = this.FindControl<TextBox>("TextBoxShowRetailPrice").Text = reader.GetDecimal(2).ToString();
+                this.FindControl<TextBox>("TextBoxShowRetailPrice").Text = reader.GetDecimal(2).ToString();
                 this.FindControl<TextBox>("TextBoxShowSalesPriceVAT").Text = reader.GetDecimal(3).ToString();
-                var thisTextBoxShowSalesPrice = this.FindControl<TextBox>("TextBoxShowSalesPrice").Text =
-                    reader.GetDecimal(3).ToString(); // husk den skal være generet, VAT * 0.8
-                var thisTextBoxShowHeight = this.FindControl<TextBox>("TextBoxShowHeight").Text =
-                    reader.GetDecimal(5).ToString();
-                var thisTextBoxShowWidth =
-                    this.FindControl<TextBox>("TextBoxShowWidth").Text = reader.GetDecimal(6).ToString();
-                var thisTextBoxShowDepth =
-                    this.FindControl<TextBox>("TextBoxShowDepth").Text = reader.GetDecimal(7).ToString();
-                var thisTextBoxShowWeight = this.FindControl<TextBox>("TextBoxShowWeight").Text =
-                    reader.GetDecimal(8).ToString();
-                var thisTextBoxShowColor = this.FindControl<TextBox>("TextBoxShowColor").Text = reader.GetString(9);
-                var thisTextBoxShowLongDesription =
-                    this.FindControl<TextBox>("TextBoxShowLongDescription").Text = reader.GetString(10);
+                this.FindControl<TextBox>("TextBoxShowSalesPrice").Text = reader.GetDecimal(3).ToString(); // husk den skal være generet, VAT * 0.8
+                this.FindControl<TextBox>("TextBoxShowHeight").Text = reader.GetDecimal(5).ToString();
+                this.FindControl<TextBox>("TextBoxShowWidth").Text = reader.GetDecimal(6).ToString();
+                this.FindControl<TextBox>("TextBoxShowDepth").Text = reader.GetDecimal(7).ToString();
+                this.FindControl<TextBox>("TextBoxShowWeight").Text = reader.GetDecimal(8).ToString();
+                this.FindControl<TextBox>("TextBoxShowColor").Text = reader.GetString(9);
+                this.FindControl<TextBox>("TextBoxShowLongDescription").Text = reader.GetString(10);
             
         }
       
@@ -125,11 +118,10 @@ public async void OnUpdateProductClick(object sender, RoutedEventArgs e)
     }
     else // hvis der er "Shown Information"
     {
-        this.FindControl<TextBox>("TextBoxShowShowName").IsReadOnly = false;
+        textBoxShowName.IsReadOnly = false;
         this.FindControl<TextBox>("TextBoxShowManufacturer").IsReadOnly = false;
         this.FindControl<TextBox>("TextBoxShowRetailPrice").IsReadOnly = false;
         this.FindControl<TextBox>("TextBoxShowSalesPriceVAT").IsReadOnly = false;
-        this.FindControl<TextBox>("TextBoxShowSalesPrice").IsReadOnly = false;
         this.FindControl<TextBox>("TextBoxShowHeight").IsReadOnly = false;
         this.FindControl<TextBox>("TextBoxShowWidth").IsReadOnly = false;
         this.FindControl<TextBox>("TextBoxShowDepth").IsReadOnly = false;
@@ -142,24 +134,12 @@ public async void OnUpdateProductClick(object sender, RoutedEventArgs e)
 }
 
 
-
-
 public async void OnSaveProductInformationClick(object sender, RoutedEventArgs e)
 {
     using var connection = await GetConnectionAsync(); // connection
     
     string textBoxShowName = this.FindControl<TextBox>("TextBoxShowName").Text;
-    string textBoxShowManufacturer = this.FindControl<TextBox>("TextBoxShowManufacturer").Text;
-    var textBoxShowRetailPrice = this.FindControl<TextBox>("TextBoxShowRetailPrice").Text; // decimal
-    var textBoxShowSalesPriceVat = this.FindControl<TextBox>("TextBoxShowSalesPriceVAT").Text; // decimal
-    var textBoxShowSalesPrice = this.FindControl<TextBox>("TextBoxShowSalesPrice").Text; // decimal
-    var textBoxShowDepth = this.FindControl<TextBox>("TextBoxShowDepth").Text; // int
-    var textBoxShowHeight = this.FindControl<TextBox>("TextBoxShowHeight").Text; // int
-    var textBoxShowWidth = this.FindControl<TextBox>("TextBoxShowWidth").Text; // int
-    var textBoxShowWeight = this.FindControl<TextBox>("TextBoxShowWeight").Text; // decimal
-    string textBoxShowColor = this.FindControl<TextBox>("TextBoxShowColor").Text;
-    string textBoxShowLongDescription = this.FindControl<TextBox>("TextBoxShowLongDescription").Text;
-    
+   
     var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer");
     
     
@@ -169,37 +149,73 @@ public async void OnSaveProductInformationClick(object sender, RoutedEventArgs e
     }
     else
     {
-
+        var productId = this.FindControl<TextBox>("WriteProductIdTextBox").Text;
+        
+        
+        
         //Gør dem read only
         this.FindControl<TextBox>("TextBoxShowName").IsReadOnly = true;
         this.FindControl<TextBox>("TextBoxShowManufacturer").IsReadOnly = true;
-        this.FindControl<TextBox>("TextBoxShowRetailPrice").IsReadOnly = true;
-        this.FindControl<TextBox>("TextBoxShowSalesPriceVAT").IsReadOnly = true;
-        this.FindControl<TextBox>("TextBoxShowSalesPrice").IsReadOnly = true;
-        this.FindControl<TextBox>("TextBoxShowHeight").IsReadOnly = true;
-        this.FindControl<TextBox>("TextBoxShowWidth").IsReadOnly = true;
-        this.FindControl<TextBox>("TextBoxShowDepth").IsReadOnly = true;
-        this.FindControl<TextBox>("TextBoxShowWeight").IsReadOnly = true;
-        this.FindControl<TextBox>("TextBoxShowColor").IsReadOnly = true;
+        this.FindControl<TextBox>("TextBoxShowRetailPrice").IsReadOnly = true; // decimal
+        this.FindControl<TextBox>("TextBoxShowSalesPriceVAT").IsReadOnly = true; // decimal
+        this.FindControl<TextBox>("TextBoxShowHeight").IsReadOnly = true; // integer
+        this.FindControl<TextBox>("TextBoxShowWidth").IsReadOnly = true; // integer
+        this.FindControl<TextBox>("TextBoxShowDepth").IsReadOnly = true; // integer
+        this.FindControl<TextBox>("TextBoxShowWeight").IsReadOnly = true; // decimal
+        this.FindControl<TextBox>("TextBoxShowColor").IsReadOnly = true; 
         this.FindControl<TextBox>("TextBoxShowLongDescription").IsReadOnly = true;
-
-        int productId;
+        
+        
+        
+        
+        
+        var name = this.FindControl<TextBox>("TextBoxShowName").Text;
+        var manufacturer = this.FindControl<TextBox>("TextBoxShowManufacturer").Text;
+        var retailPriceTextBox = this.FindControl<TextBox>("TextBoxShowRetailPrice").Text; // decimal
+        var salesPriceVATTextBox = this.FindControl<TextBox>("TextBoxShowSalesPriceVAT").Text; // decimal
+        var heightTextBox = this.FindControl<TextBox>("TextBoxShowHeight").Text; // integer
+        var widthTexbox = this.FindControl<TextBox>("TextBoxShowWidth").Text; // integer
+        var depthTextBox = this.FindControl<TextBox>("TextBoxShowDepth").Text; // integer
+        var weightTextBox = this.FindControl<TextBox>("TextBoxShowWeight").Text; // decimal
+        var color = this.FindControl<TextBox>("TextBoxShowColor").Text;
+        var longDescription = this.FindControl<TextBox>("TextBoxShowLongDescription").Text;
+        
+        //productId / sku af produktet
+        int.TryParse(productId, out int sku);
+        // converter datatyper som er non-string
+        decimal.TryParse(retailPriceTextBox, out decimal retailPrice);
+        decimal.TryParse(salesPriceVATTextBox, out decimal salesPriceVAT);
+        int.TryParse(heightTextBox, out int height);
+        int.TryParse(widthTexbox, out int width);
+        int.TryParse(depthTextBox, out int depth);
+        decimal.TryParse(weightTextBox, out decimal weight);
         
          using var command = new NpgsqlCommand(@"UPDATE products 
-                 SET name = aasd,
-                     manufacturer = aasd,
-                     retail_price = aasd,
-                     sales_price_vat = aasd,
-                     sales_price = aasd,
-                     height = aasd,
-                     width = aasd,
-                     depth = aasd,
-                     weight = aasd,
-                     color = aasd,
-                     long_descr = aasd,
-                 WHERE sku= @productId", connection); 
-        
+                 SET name = @name,
+                     manufacturer = @manufacturer,
+                     retail_price = @retailPrice,
+                     sales_price_vat = @salesPriceVAT,
+                     height = @height,
+                     width = @width,
+                     depth = @depth,
+                     weight = @weight,
+                     color = @color,
+                     long_descr = @longDescription
+                 WHERE sku= @sku", connection);
          
+         command.Parameters.AddWithValue("@sku", sku);
+         command.Parameters.AddWithValue("@name", name);
+         command.Parameters.AddWithValue("@manufacturer", manufacturer);
+         command.Parameters.AddWithValue("@retailPrice", retailPrice);
+         command.Parameters.AddWithValue("@salesPriceVAT", salesPriceVAT);
+         command.Parameters.AddWithValue("@height", height);
+         command.Parameters.AddWithValue("@width", width);
+         command.Parameters.AddWithValue("@depth", depth);
+         command.Parameters.AddWithValue("@weight", weight);
+         command.Parameters.AddWithValue("@color", color);
+         command.Parameters.AddWithValue("@longDescription", longDescription);
+         
+         await command.ExecuteNonQueryAsync(); // executer commanden, den her command bruges til commands som create, update, delete.
          
         //Gør dem empty
         this.FindControl<TextBox>("TextBoxShowName").Text = null;
@@ -215,8 +231,10 @@ public async void OnSaveProductInformationClick(object sender, RoutedEventArgs e
         this.FindControl<TextBox>("TextBoxShowLongDescription").Text = null;
 
         
-        textBoxMessageDisplayer.Text = $"Product is updated. \n Friday more like FriYAYY :D";
+        textBoxMessageDisplayer.Text = $"Product:{productId} is updated. \nFriday? more like FriYAYY :D";
     }
+    
+    
 
 }
 
@@ -257,6 +275,7 @@ public async void OnSaveProductInformationClick(object sender, RoutedEventArgs e
 
      
     }
-
+    
 
 }
+

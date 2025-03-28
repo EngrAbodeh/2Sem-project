@@ -142,7 +142,7 @@
              <TextBox Grid.Row="0" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowName" ></TextBox>
              <TextBox Grid.Row="1" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowManufacturer"  ></TextBox>
              <TextBox Grid.Row="2" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowRetailPrice"  ></TextBox>
-             <TextBox Grid.Row="3" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowSalesPricVAT"  ></TextBox>
+             <TextBox Grid.Row="3" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowSalesPriceVAT"  ></TextBox>
              <TextBox Grid.Row="4" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowSalesPrice"  ></TextBox>
              <TextBox Grid.Row="5" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowHeight"  ></TextBox>
              <TextBox Grid.Row="6" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowWidth"  ></TextBox>
