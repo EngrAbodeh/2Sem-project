@@ -10,7 +10,8 @@ using Avalonia.Interactivity;
 using Avalonia.Controls.Shapes;
 using Path = System.IO.Path;
 
-namespace PIM
+
+public partial class MainWindow : Window
 {
     
     public partial class MainWindow : Window, INotifyPropertyChanged // INotifyPropertyChanged interfacet gør at UI kan detecte ændringer og opdatere sig følgene
