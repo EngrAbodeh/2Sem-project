@@ -24,12 +24,6 @@ namespace Search_and_Replace;
         {
             InitializeComponent(); // This sets up the user interface (UI) using the XAML file.
 
-        //    // Finding and linking UI elements from the XAML file
-        ResultsList = this.FindControl<ListBox>("ResultsList"); // Gets the list box from the UI.
-        SearchBox = this.FindControl<TextBox>("SearchBox"); // Gets the search box from the UI.
-        ReplaceBox = this.FindControl<TextBox>("ReplaceBox"); // Gets the replace box from the UI.
-        ContentBox = this.FindControl<TextBox>("ContentBox"); // Gets the content box from the UI.
-
         // Populating the list box with initial items
         ResultsList.ItemsSource = items;
     }
