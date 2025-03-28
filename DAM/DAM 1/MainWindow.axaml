@@ -3,8 +3,8 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        x:Class="Search_and_Replace.Search_and_Replace.MainWindow"
-        Title="UI">
+        x:Class="Search_and_Replace.MainWindow"
+        Title="Search_and_Replace">
         <StackPanel Margin="1,20">
     <StackPanel Orientation="Horizontal">
         <StackPanel Margin="20,2,3,4">
@@ -17,17 +17,16 @@
         <ListBox x:Name="ResultsList" Width="300" Height="200"/>
        </StackPanel>
         <StackPanel Margin="50,2,3,4">
-            <Label Width="150">Replace</Label> 
-            <TextBox Name="Replace">Moon</TextBox> 
-        </StackPanel>
+            <Label Width="150">Replace</Label>
+			<TextBox x:Name="ReplaceBox" Text="Moon"/>
+		</StackPanel>
         <Button Click="ReplaceAll" Height="35" Margin="100,20">Replace All</Button>
     </StackPanel>
                 
     <StackPanel Margin="10">
     </StackPanel>
     <StackPanel Orientation="Vertical">
-        <TextBox Name="TextBox" Height="200" Width="600">
-        </TextBox>
+		<TextBox x:Name="ContentBox" Height="200" Width="600"/>
     </StackPanel>
     <StackPanel Orientation="Horizontal">
         <Button Click="OpenFile" Margin="230,20,20,20">Open file</Button> <Button Click="SaveFile" Margin="0">Save file</Button>

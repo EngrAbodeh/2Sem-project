@@ -7,18 +7,12 @@ using System.Linq;
 using Avalonia; 
 using Avalonia.Controls; // Gives us access to user interface (UI) components such as buttons, text boxes, and lists.
 using Avalonia.Interactivity; 
-using Avalonia.Platform.Storage; 
+using Avalonia.Platform.Storage;
 
-namespace Search_and_Replace 
-{
+namespace Search_and_Replace;
+
     public partial class MainWindow : Window
     {
-        // Declaring the UI elements
-        private ListBox ResultsList; // This will be used to display the search results.
-        private TextBox SearchBox; // This will allow the user to enter the word they want to search for.
-        private TextBox ReplaceBox; // This will allow the user to enter the word they want to replace the searched word with.
-        private TextBox ContentBox; // This will be used to display and edit the text from a file.
-
         // A list of words that will be used for searching
         private List<string> items = new List<string>
         {
@@ -30,15 +24,15 @@ namespace Search_and_Replace
         {
             InitializeComponent(); // This sets up the user interface (UI) using the XAML file.
 
-            // Finding and linking UI elements from the XAML file
-            ResultsList = this.FindControl<ListBox>("ResultsList"); // Gets the list box from the UI.
-            SearchBox = this.FindControl<TextBox>("SearchBox"); // Gets the search box from the UI.
-            ReplaceBox = this.FindControl<TextBox>("ReplaceBox"); // Gets the replace box from the UI.
-            ContentBox = this.FindControl<TextBox>("ContentBox"); // Gets the content box from the UI.
+        //    // Finding and linking UI elements from the XAML file
+        ResultsList = this.FindControl<ListBox>("ResultsList"); // Gets the list box from the UI.
+        SearchBox = this.FindControl<TextBox>("SearchBox"); // Gets the search box from the UI.
+        ReplaceBox = this.FindControl<TextBox>("ReplaceBox"); // Gets the replace box from the UI.
+        ContentBox = this.FindControl<TextBox>("ContentBox"); // Gets the content box from the UI.
 
-            // Populating the list box with initial items
-            ResultsList.ItemsSource = items;
-        }
+        // Populating the list box with initial items
+        ResultsList.ItemsSource = items;
+    }
 
         // This function is triggered when the search button is clicked.
         private void OnSearchClicked(object? sender, RoutedEventArgs e)
@@ -111,11 +105,11 @@ namespace Search_and_Replace
         // This function is triggered when the "Save File" button is clicked.
         private async void SaveFile(object? sender, RoutedEventArgs e)
         {
-            // Get the top-level window to display the save file dialog.
-            var topLevel = TopLevel.GetTopLevel(this);
+        // Get the top-level window to display the save file dialog.
+        var topLevel = this.VisualRoot as TopLevel;
 
-            // Open the save file dialog for the user to choose a location.
-            var file = await topLevel.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        // Open the save file dialog for the user to choose a location.
+        var file = await topLevel.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
             {
                 Title = "Save Text File" // The title of the dialog window.
             });
@@ -135,4 +129,4 @@ namespace Search_and_Replace
             }
         }
     }
-}
+
