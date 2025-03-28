@@ -37,7 +37,7 @@ namespace Search_and_Replace
             ContentBox = this.FindControl<TextBox>("ContentBox"); // Gets the content box from the UI.
 
             // Populating the list box with initial items
-            ResultsList.Items = items;
+            ResultsList.ItemsSource = items;
         }
 
         // This function is triggered when the search button is clicked.
@@ -54,14 +54,14 @@ namespace Search_and_Replace
             if (string.IsNullOrWhiteSpace(query))
             {
                 // Show all the original items in the list box.
-                ResultsList.Items = items;
+                ResultsList.ItemsSource = items;
             }
             else
             {
                 // Filter the items and only keep those that contain the search text.
                 // The Where() function checks each item in the list.
                 // The i.ToLower().Contains(query) part ensures that the search is case-insensitive.
-                ResultsList.Items = items.Where(i => i.ToLower().Contains(query)).ToList();
+                ResultsList.ItemsSource = items.Where(i => i.ToLower().Contains(query)).ToList();
             }
         }
 
