@@ -21,15 +21,25 @@
 			<TextBox x:Name="ReplaceBox" Text="Moon"/>
 		</StackPanel>
         <Button Click="ReplaceAll" Height="35" Margin="100,20">Replace All</Button>
-    </StackPanel>
+        </StackPanel>
                 
-    <StackPanel Margin="10">
-    </StackPanel>
     <StackPanel Orientation="Vertical">
 		<TextBox x:Name="ContentBox" Height="200" Width="600"/>
     </StackPanel>
-    <StackPanel Orientation="Horizontal">
+    
+	<StackPanel Orientation="Horizontal">
         <Button Click="OpenFile" Margin="230,20,20,20">Open file</Button> <Button Click="SaveFile" Margin="0">Save file</Button>
     </StackPanel>
-</StackPanel>
+
+	<StackPanel Margin="10">
+		<TextBlock Text="Select Media File:"/>
+		<ComboBox Name="FileDropdown"/>
+
+		<TextBlock Text="Enter Tags (comma-separated):" Margin="0,10,0,0"/>
+		<TextBox Name="TagInput"/>
+
+		<Button Name="SaveTagsButton" Content="Save Tags" Margin="0,10,0,0" Click="SaveTags"/>
+	</StackPanel>
+    </StackPanel>
+	
 </Window>
