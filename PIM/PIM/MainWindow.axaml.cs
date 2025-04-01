@@ -1,62 +1,325 @@
-using Avalonia.Controls;
-using Npgsql;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Controls.Shapes;
+using Avalonia.Threading;
+using Npgsql;
 using System.Threading.Tasks;
+using System.Xml;
+using Path = System.IO.Path;
+
 namespace PIM;
-using PIM;  
 
-
-public partial class MainWindow : Window
+public partial class MainWindow : Window, INotifyPropertyChanged
 {
-    
-
     public MainWindow()
     {
         InitializeComponent();
         UserCredentials.credentials = new UserCredentials(UserCredentials.filePath); // Initialize credentials in constructor
         UserCredentials.ConnectionString =
-            $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.credentials.GetPassword(UserCredentials.username)};Database=postgres"; // Initialize credentials in constructor
-        
-
+            $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.credentials.GetPassword(UserCredentials.username)};Database=postgres";
     }
-    public static async Task<NpgsqlConnection> GetConnectionAsync()
+
+    public async Task<NpgsqlConnection> GetConnectionAsync()
     {
         var connection = new NpgsqlConnection(UserCredentials.ConnectionString);
         await connection.OpenAsync();
         return connection;
     }
-    public static async Task InsertNumberAsync(int number)
-    {
-        using var connection = await GetConnectionAsync();
-        using var command = new NpgsqlCommand("INSERT INTO numbers (number) VALUES (@num)", connection);
-        command.Parameters.AddWithValue("@num", number);
-        await command.ExecuteNonQueryAsync();
-    }
-    //private async void Button_Click(object sender, EventArgs e)
-    private async void Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
-    {
-        int numberToInsert = Int32.Parse(input.Text);
-        await InsertNumberAsync(numberToInsert);
-        Console.WriteLine($"Inserted: {numberToInsert}");
-        var numbers = await GetAllNumbersAsync();
-        output.Text = ("Retrieved numbers: \n" + string.Join(",\n", numbers));
-    }
-    public static async Task<List<int>> GetAllNumbersAsync()
-    {
-        var numbers = new List<int>();
 
-        using var connection = await GetConnectionAsync();
-        using var command = new NpgsqlCommand("SELECT number FROM numbers", connection);
-        using var reader = await command.ExecuteReaderAsync();
+    // Tilføj bruger knap
+    private async void Button_Add_User(object? sender, RoutedEventArgs e)
+    {
+        string username = Username_Add.Text;
+        string password = Password_Add.Text;
 
-        while (await reader.ReadAsync())
+        // Tjek om felterne er tomme eller ugyldige
+        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password) || password.Length < 8)
         {
-            numbers.Add(reader.GetInt32(0));
+            outputAdd.Text = "-Username or password can't be\n empty or have whitespaces  \n-Password must be at least 8\n characters long.";
+            return;
         }
 
-        return numbers;
+        string secretCode = SupervisorCode.Text;
+
+        if (secretCode == "Arnes_Store")
+        {
+            await Authentication.InsertUserAsync(username, password); // Tilføj brugeren i databasen
+            outputAdd.Text = "User added to database: \n" + username;
+            Username_Add.Text = "";
+            Password_Add.Text = "";
+            SupervisorCode.Text = "";
+        }
+        else
+        {
+            outputAdd.Text = "WRONG Secret Code";
+            SupervisorCode.Text = "";
+        }
     }
 
+    // Slet bruger
+    private async void Button_Delete_User(object? sender, RoutedEventArgs e)
+    {
+        var users = await Authentication.GetAllUsersAsync(); // Hent alle brugere
+        string username = Username_Delete.Text;
 
+        // Tjek om brugeren findes i databasen
+        if (users.Contains(username))
+        {
+            string secretCode = SupervisorCode_Delete.Text;
+            if (secretCode == "Arnes_Store")
+            {
+                await Authentication.DeleteUserAsync(username); // Slet bruger
+                outputAdd_Delete.Text = "User Removed From Database: \n" + username;
+                Username_Delete.Text = "";
+                SupervisorCode_Delete.Text = "";
+            }
+            else
+            {
+                outputAdd_Delete.Text = "WRONG Secret Code";
+                SupervisorCode_Delete.Text = "";
+            }
+        }
+        else
+        {
+            outputAdd_Delete.Text = "User does not exist!";
+        }
+    }
+
+    // Log ind
+    private int _timesWrong = 0;
+    private async void LoginButton_Click(object? sender, RoutedEventArgs e)
+    {
+        var users = await Authentication.GetAllUsersAsync();
+        var passwords = await Authentication.GetAllPasswordsAsync();
+
+        string username = Username_LogIn.Text;
+        string password = Password_LogIn.Text;
+
+        // Hvis brugernavn og kodeord matcher, log ind
+        if (users.Contains(username) && passwords.Contains(password))
+        {
+            _timesWrong = 0;
+
+            await Dispatcher.UIThread.InvokeAsync(() =>
+            {
+                outputLogIn.Text = "Logged In Successfully";
+                Username_LogIn.Text = "";
+                Password_LogIn.Text = "";
+                Button_LogIn.IsEnabled = false;
+                Button_LogOut.IsEnabled = true;
+                UserManagement.IsVisible = true;
+            });
+        }
+        else
+        {
+            _timesWrong++;
+
+            outputLogIn.Text = _timesWrong switch
+            {
+                1 => "Wrong username or password!\n3 TRIES LEFT!",
+                2 => "Wrong username or password!\n2 TRIES LEFT!",
+                3 => "Wrong username or password!\n1 TRY LEFT!",
+                _ => "You can't log in now,\n contact your supervisor!"
+            };
+
+            if (_timesWrong >= 4)
+            {
+                Button_LogIn.IsEnabled = false;
+                Password_LogIn.IsEnabled = false;
+                Username_LogIn.IsEnabled = false;
+                Supervisor_Code.IsEnabled = true;
+                SecretCodeApply.IsEnabled = true;
+            }
+        }
+    }
+
+    // Hvis man har skrevet forkert 3+ gange, kan Arne låse op med en kode
+    private void SecretCode_Click(object? sender, RoutedEventArgs e)
+    {
+        if (Supervisor_Code.Text == "Arnes_Store")
+        {
+            // Giver adgang igen
+            Button_LogIn.IsEnabled = true;
+            Password_LogIn.IsEnabled = true;
+            Button_LogOut.IsEnabled = false;
+            Username_LogIn.IsEnabled = true;
+            Supervisor_Code.IsEnabled = false;
+            SecretCodeApply.IsEnabled = false;
+
+            Supervisor_Code.Text = "";
+            Username_LogIn.Text = "";
+            Password_LogIn.Text = "";
+            outputLogIn.Text = "";
+            _timesWrong = 0;
+        }
+        else
+        {
+            Supervisor_Code.Text = "";
+            outputLogIn.Text = "WRONG Secret Code";
+        }
+    }
+
+    // Log ud
+    private void LogOutButton_Click(object? sender, RoutedEventArgs e)
+    {
+        outputLogIn.Text = "Logged Out Successfully";
+        Supervisor_Code.Text = "";
+        Username_LogIn.Text = "";
+        Password_LogIn.Text = "";
+        outputAdd.Text = "";
+
+        UserManagement.IsVisible = false;
+        Button_LogOut.IsEnabled = false;
+        Button_LogIn.IsEnabled = true;
+    }
+
+    // Vis produktinformation - Ramin
+    public async void OnShowcaseInformationClick(object sender, RoutedEventArgs e)
+    {
+        //Gør dem read only
+        this.FindControl<TextBox>("TextBoxShowName").IsReadOnly = true;
+        this.FindControl<TextBox>("TextBoxShowManufacturer").IsReadOnly = true;
+        this.FindControl<TextBox>("TextBoxShowRetailPrice").IsReadOnly = true;
+        this.FindControl<TextBox>("TextBoxShowSalesPriceVAT").IsReadOnly = true;
+        this.FindControl<TextBox>("TextBoxShowSalesPrice").IsReadOnly = true;
+        this.FindControl<TextBox>("TextBoxShowHeight").IsReadOnly = true;
+        this.FindControl<TextBox>("TextBoxShowWidth").IsReadOnly = true;
+        this.FindControl<TextBox>("TextBoxShowDepth").IsReadOnly = true;
+        this.FindControl<TextBox>("TextBoxShowWeight").IsReadOnly = true;
+        this.FindControl<TextBox>("TextBoxShowColor").IsReadOnly = true;
+        this.FindControl<TextBox>("TextBoxShowLongDescription").IsReadOnly = true;
+
+        var writeProductIdTextBox = this.FindControl<TextBox>("WriteProductIdTextBox");
+        var sku = writeProductIdTextBox?.Text?.Trim();
+        var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer");
+
+        using var connection = await GetConnectionAsync();
+
+        if (string.IsNullOrWhiteSpace(sku))
+        {
+            textBoxMessageDisplayer.Text = "ProductId is required";
+            return;
+        }
+
+        if (int.TryParse(sku, out int productId))
+        {
+            using var command = new NpgsqlCommand(@"SELECT name, manufacturer, retail_price, sales_price_vat, sales_price,
+                        height, width, depth, weight, color, long_descr FROM products WHERE sku = @sku", connection);
+            command.Parameters.AddWithValue("@sku", productId);
+
+            using var reader = await command.ExecuteReaderAsync();
+            if (await reader.ReadAsync())
+            {
+                this.FindControl<TextBox>("TextBoxShowName").Text = reader.GetString(0);
+                this.FindControl<TextBox>("TextBoxShowManufacturer").Text = reader.GetString(1);
+                this.FindControl<TextBox>("TextBoxShowRetailPrice").Text = reader.GetDecimal(2).ToString();
+                this.FindControl<TextBox>("TextBoxShowSalesPriceVAT").Text = reader.GetDecimal(3).ToString();
+                this.FindControl<TextBox>("TextBoxShowSalesPrice").Text = reader.GetDecimal(4).ToString();
+                this.FindControl<TextBox>("TextBoxShowHeight").Text = reader.GetDecimal(5).ToString();
+                this.FindControl<TextBox>("TextBoxShowWidth").Text = reader.GetDecimal(6).ToString();
+                this.FindControl<TextBox>("TextBoxShowDepth").Text = reader.GetDecimal(7).ToString();
+                this.FindControl<TextBox>("TextBoxShowWeight").Text = reader.GetDecimal(8).ToString();
+                this.FindControl<TextBox>("TextBoxShowColor").Text = reader.GetString(9);
+                this.FindControl<TextBox>("TextBoxShowLongDescription").Text = reader.GetString(10);
+            }
+
+            textBoxMessageDisplayer.Text = "Information shown";
+        }
+        else
+        {
+            textBoxMessageDisplayer.Text = $"Incorrect input format,\nProductId is a number.";
+        }
+    }
+
+    // Rediger produktinformation - Ramin
+    public async void OnUpdateProductClick(object sender, RoutedEventArgs e)
+    {
+        var textBoxShowName = this.FindControl<TextBox>("TextBoxShowName");
+        var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer");
+
+        if (textBoxShowName.Text == null)
+        {
+            textBoxMessageDisplayer.Text = $"No information shown yet, \n cannot update product until there is information!";
+        }
+        else
+        {
+            textBoxShowName.IsReadOnly = false;
+            this.FindControl<TextBox>("TextBoxShowManufacturer").IsReadOnly = false;
+            this.FindControl<TextBox>("TextBoxShowRetailPrice").IsReadOnly = false;
+            this.FindControl<TextBox>("TextBoxShowSalesPriceVAT").IsReadOnly = false;
+            this.FindControl<TextBox>("TextBoxShowHeight").IsReadOnly = false;
+            this.FindControl<TextBox>("TextBoxShowWidth").IsReadOnly = false;
+            this.FindControl<TextBox>("TextBoxShowDepth").IsReadOnly = false;
+            this.FindControl<TextBox>("TextBoxShowWeight").IsReadOnly = false;
+            this.FindControl<TextBox>("TextBoxShowColor").IsReadOnly = false;
+            this.FindControl<TextBox>("TextBoxShowLongDescription").IsReadOnly = false;
+
+            textBoxMessageDisplayer.Text = "Product Info is editable";
+        }
+    }
+
+    // Gem redigeret produktinformation - Ramin
+    public async void OnSaveProductInformationClick(object sender, RoutedEventArgs e)
+    {
+        using var connection = await GetConnectionAsync();
+
+        var productId = this.FindControl<TextBox>("WriteProductIdTextBox").Text;
+        var name = this.FindControl<TextBox>("TextBoxShowName").Text;
+        var manufacturer = this.FindControl<TextBox>("TextBoxShowManufacturer").Text;
+        var retailPriceTextBox = this.FindControl<TextBox>("TextBoxShowRetailPrice").Text;
+        var salesPriceVATTextBox = this.FindControl<TextBox>("TextBoxShowSalesPriceVAT").Text;
+        var heightTextBox = this.FindControl<TextBox>("TextBoxShowHeight").Text;
+        var widthTexbox = this.FindControl<TextBox>("TextBoxShowWidth").Text;
+        var depthTextBox = this.FindControl<TextBox>("TextBoxShowDepth").Text;
+        var weightTextBox = this.FindControl<TextBox>("TextBoxShowWeight").Text;
+        var color = this.FindControl<TextBox>("TextBoxShowColor").Text;
+        var longDescription = this.FindControl<TextBox>("TextBoxShowLongDescription").Text;
+
+        int.TryParse(productId, out int sku);
+        decimal.TryParse(retailPriceTextBox, out decimal retailPrice);
+        decimal.TryParse(salesPriceVATTextBox, out decimal salesPriceVAT);
+        int.TryParse(heightTextBox, out int height);
+        int.TryParse(widthTexbox, out int width);
+        int.TryParse(depthTextBox, out int depth);
+        decimal.TryParse(weightTextBox, out decimal weight);
+
+        using var command = new NpgsqlCommand(@"UPDATE products 
+            SET name = @name, manufacturer = @manufacturer, retail_price = @retailPrice,
+                sales_price_vat = @salesPriceVAT, height = @height, width = @width, depth = @depth,
+                weight = @weight, color = @color, long_descr = @longDescription
+            WHERE sku = @sku", connection);
+
+        command.Parameters.AddWithValue("@sku", sku);
+        command.Parameters.AddWithValue("@name", name);
+        command.Parameters.AddWithValue("@manufacturer", manufacturer);
+        command.Parameters.AddWithValue("@retailPrice", retailPrice);
+        command.Parameters.AddWithValue("@salesPriceVAT", salesPriceVAT);
+        command.Parameters.AddWithValue("@height", height);
+        command.Parameters.AddWithValue("@width", width);
+        command.Parameters.AddWithValue("@depth", depth);
+        command.Parameters.AddWithValue("@weight", weight);
+        command.Parameters.AddWithValue("@color", color);
+        command.Parameters.AddWithValue("@longDescription", longDescription);
+
+        await command.ExecuteNonQueryAsync();
+
+        this.FindControl<TextBox>("TextBoxShowName").Text = null;
+        this.FindControl<TextBox>("TextBoxShowManufacturer").Text = null;
+        this.FindControl<TextBox>("TextBoxShowRetailPrice").Text = null;
+        this.FindControl<TextBox>("TextBoxShowSalesPriceVAT").Text = null;
+        this.FindControl<TextBox>("TextBoxShowSalesPrice").Text = null;
+        this.FindControl<TextBox>("TextBoxShowHeight").Text = null;
+        this.FindControl<TextBox>("TextBoxShowWidth").Text = null;
+        this.FindControl<TextBox>("TextBoxShowDepth").Text = null;
+        this.FindControl<TextBox>("TextBoxShowWeight").Text = null;
+        this.FindControl<TextBox>("TextBoxShowColor").Text = null;
+        this.FindControl<TextBox>("TextBoxShowLongDescription").Text = null;
+
+        var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer");
+        textBoxMessageDisplayer.Text = $"Product:{productId} is updated.";
+    }
 }
