@@ -19,7 +19,21 @@ public partial class MainWindow : Window
     // A list of words that will be used for searching
     private List<string> items = new List<string>
         {
-            "Computer", "Screen", "Mobile", "Keyboard", "Mouse", "PC", "GPU", "CPU"
+        "Desktop",
+        "Mouse",
+        "Keyboard",
+        "Laptop",
+        "Gaming",
+        "School",
+        "Monitor",
+        "Component",
+        "Graphics card",
+        "Processor",
+        "RAM",
+        "Motherboard",
+        "Cases",
+        "White",
+        "Black"
         };
 
     // Constructor: This function is called when the application starts.
@@ -57,7 +71,7 @@ public partial class MainWindow : Window
         }
     }
 
-   
+
 
     // This function is triggered when the "Open File" button is clicked.
     private async void OpenFile(object? sender, RoutedEventArgs e)
@@ -118,7 +132,8 @@ public partial class MainWindow : Window
         using (var conn = new NpgsqlConnection(connString))
         {
             conn.Open();
-            var cmd = new NpgsqlCommand("SELECT filename FROM media;", conn);
+            var cmd = new NpgsqlCommand("SELECT tagname FROM Tags;", conn);
+
             var reader = cmd.ExecuteReader();
 
             List<string> files = new List<string>();
@@ -148,11 +163,10 @@ public partial class MainWindow : Window
         {
             conn.Open();
             string query = @"
-                    UPDATE media
-                    SET tags = ARRAY(
-                        SELECT DISTINCT unnest(tags || @newTags)
-                    )
-                    WHERE filename = @filename;";
+                    INSERT INTO productTag (product, tag)
+                    SELECT p.id, t.id
+                    FROM products p, tags t
+                    WHERE p.filename = @filename AND t.tagname = ANY(@newTags);";
 
             using (var cmd = new NpgsqlCommand(query, conn))
             {
@@ -160,7 +174,6 @@ public partial class MainWindow : Window
                 cmd.Parameters.AddWithValue("@newTags", newTags);
                 cmd.ExecuteNonQuery();
             }
-            conn.Close();
         }
     }
 }
