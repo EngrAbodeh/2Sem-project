@@ -57,17 +57,7 @@ public partial class MainWindow : Window
         }
     }
 
-    // This function is triggered when the replace button is clicked.
-    private void ReplaceAll(object? sender, RoutedEventArgs e)
-    {
-        // Check that all text boxes exist before trying to replace text.
-        if (ContentBox != null && SearchBox != null && ReplaceBox != null)
-        {
-            // Replaces all occurrences of the searched word with the replacement word in the text box.
-            // If the searched word exists multiple times, they all will be replaced.
-            ContentBox.Text = ContentBox.Text.Replace(SearchBox.Text, ReplaceBox.Text);
-        }
-    }
+   
 
     // This function is triggered when the "Open File" button is clicked.
     private async void OpenFile(object? sender, RoutedEventArgs e)
