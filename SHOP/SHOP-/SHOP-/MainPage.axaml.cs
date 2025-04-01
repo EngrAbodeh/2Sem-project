@@ -12,14 +12,8 @@ public partial class MainPage : Window
         InitializeComponent();
     }
 
-    // Basket Button logic
-    private void BasketButtonRedirect(object? sender, RoutedEventArgs routedEventArgs)
-    {
-        // creating an instance of the new window (BasketGUI)
-        var basketWindow = new BasketGUI();
-        basketWindow.Show();
-        this.Close();
-    }
+    // Basket Button logic: (implement)
+   
     
     // Toggle Search Button logic
     private void ToggleSearchVisibility(object? sender, RoutedEventArgs e)
