@@ -8,10 +8,13 @@ using Avalonia.Controls.Shapes;
 using Avalonia.Threading;
 using Npgsql;
 using System.Threading.Tasks;
+using Avalonia.Interactivity;
+using PIM.Data;
 using System.Xml;
 using Path = System.IO.Path;
 
 namespace PIM;
+using PIM;  
 
 public partial class MainWindow : Window, INotifyPropertyChanged
 {
@@ -30,7 +33,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         return connection;
     }
 
-    // Tilføj bruger knap
+    // Tilf�j bruger knap
     private async void Button_Add_User(object? sender, RoutedEventArgs e)
     {
         string username = Username_Add.Text;
@@ -47,7 +50,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
         if (secretCode == "Arnes_Store")
         {
-            await Authentication.InsertUserAsync(username, password); // Tilføj brugeren i databasen
+            await Authentication.InsertUserAsync(username, password); // Tilf�j brugeren i databasen
             outputAdd.Text = "User added to database: \n" + username;
             Username_Add.Text = "";
             Password_Add.Text = "";
@@ -137,7 +140,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
     }
 
-    // Hvis man har skrevet forkert 3+ gange, kan Arne låse op med en kode
+    // Hvis man har skrevet forkert 3+ gange, kan Arne l�se op med en kode
     private void SecretCode_Click(object? sender, RoutedEventArgs e)
     {
         if (Supervisor_Code.Text == "Arnes_Store")
@@ -180,7 +183,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     // Vis produktinformation - Ramin
     public async void OnShowcaseInformationClick(object sender, RoutedEventArgs e)
     {
-        //Gør dem read only
+        //G�r dem read only
         this.FindControl<TextBox>("TextBoxShowName").IsReadOnly = true;
         this.FindControl<TextBox>("TextBoxShowManufacturer").IsReadOnly = true;
         this.FindControl<TextBox>("TextBoxShowRetailPrice").IsReadOnly = true;
@@ -260,6 +263,99 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
             textBoxMessageDisplayer.Text = "Product Info is editable";
         }
+    }
+
+
+    private async Task<Dictionary<int, string>> FindProductById(int id) //Uses SKU to find product
+    {
+        Dictionary<int, string> product = new Dictionary<int, string>();
+        
+        using var connection = await GetConnectionAsync();
+        using var command = new NpgsqlCommand("SELECT * FROM products WHERE sku = (@id)", connection);
+        command.Parameters.AddWithValue("@id", id);
+        
+        using var reader = await command.ExecuteReaderAsync();
+        while (await reader.ReadAsync())
+        {
+            product.Add(reader.GetInt32(0), reader.GetString(1));
+        }
+
+        return product;
+    }
+    
+    private async void DelPickerClickHandler(object? sender, RoutedEventArgs e)
+    {
+
+        int id;
+
+        try
+        {
+            id = Int32.Parse(Delid.Text);
+
+            //Finds the chosen product
+            Dictionary<int, string> product = await FindProductById(id);
+
+            //Changes GUI visibilities
+            Delid.IsVisible = false;
+            DelPicker.IsVisible = false;
+            DelDesc.IsVisible = true;
+            DelProductDisplay.IsVisible = true;
+            DelConfirm.IsVisible = true;
+            DelCancel.IsVisible = true;
+
+            //Display information to user
+            string? productName = product[id];
+            DelProductDisplay.Text = productName;
+            DelExceptionTextBlock.Text = "";
+        }
+        catch (FormatException)
+        {
+            //Choose valid SKU
+            DelExceptionTextBlock.Text = "Please enter a valid number";
+            DelGUIReset();
+        }
+        catch (KeyNotFoundException)
+        {
+            //Product does not exist
+            DelExceptionTextBlock.Text = "Unable to find product";
+            DelGUIReset();
+        }
+        catch (Exception)
+        {
+            //Unknown error
+            DelExceptionTextBlock.Text = "Deletion request failed";
+            DelGUIReset();
+        } 
+    }
+
+    private void DelGUIReset()
+    {
+        Delid.IsVisible = true;
+        DelPicker.IsVisible = true;
+        DelDesc.IsVisible = false;
+        DelProductDisplay.IsVisible = false;
+        DelConfirm.IsVisible = false;
+        DelCancel.IsVisible = false;
+        Delid.Text = "";
+    }
+
+    private async void ConfirmDelete(object? sender, RoutedEventArgs e)
+    {
+        DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
+        await connection.StartAsync();
+        ProductsAPI.SetConnection(connection);
+        
+            Console.WriteLine(Delid.Text);
+            await ProductsAPI.DeleteProductById(Int32.Parse(Delid.Text));
+            
+        connection.StopAsync();
+        
+        DelGUIReset();
+    }
+
+    private void CancelDelete(object? sender, RoutedEventArgs e)
+    {
+        DelGUIReset();
     }
 
     // Gem redigeret produktinformation - Ramin

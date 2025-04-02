@@ -106,7 +106,26 @@
           </Border>
         </Grid>
       </TabItem>
-
+      
+      <TabItem>
+          <TabItem.Header>
+            <TextBlock>Delete</TextBlock>
+          </TabItem.Header>
+          <StackPanel>
+            <TextBlock HorizontalAlignment="Center" FontSize="30" Margin="5">
+              Insert SKU to choose product
+            </TextBlock>
+            <TextBox Watermark="e.g: 8" Name="Delid" Margin="5" FontSize="20" Width="100"></TextBox>
+            <TextBlock Name="DelProductDisplay" FontSize="20" IsVisible="False" HorizontalAlignment="Center" Margin="5, 15, 5, 5"></TextBlock>
+            <TextBlock Name="DelDesc" IsVisible="False" HorizontalAlignment="Center" Margin="5">Is this what you want to delete?</TextBlock>
+            <Button Click="DelPickerClickHandler" Name="DelPicker" HorizontalAlignment="Center">Confirm</Button>
+            <Grid HorizontalAlignment="Center" ColumnDefinitions="Auto, Auto" RowDefinitions="Auto">
+            <Button Grid.Column="0" Click="ConfirmDelete" Name="DelConfirm" IsVisible="False" HorizontalAlignment="Right">Yes</Button>
+            <Button Grid.Column="1" Click="CancelDelete" Name="DelCancel" IsVisible="False" HorizontalAlignment="Left">No</Button>
+            </Grid>
+            <TextBlock HorizontalAlignment="Center" FontSize="15" Name = "DelExceptionTextBlock"></TextBlock>
+          </StackPanel>
+      </TabItem>
 
 <!--  UPDATE TING -->
 <TabItem>
