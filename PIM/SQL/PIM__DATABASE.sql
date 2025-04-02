@@ -8,19 +8,19 @@ CREATE TABLE categories(
     category varchar (30) NOT NULL
 );
 INSERT INTO categories (id, category) VALUES
-(1, 'Desktop'),
-(2, 'Mouse'),
-(3, 'Keyboard'),
-(4, 'Laptop'),
-(5, 'Gaming'),
-(6, 'School'),
-(7, 'Monitor'),
-(8, 'Component'),
-(9, 'Graphics card'),
-(10, 'Processor'),
-(11, 'RAM'),
-(12, 'Motherboard'),
-(13, 'Cases');
+('Desktop'),
+('Mouse'),
+('Keyboard'),
+('Laptop'),
+('Gaming'),
+('School'),
+('Monitor'),
+('Component'),
+('Graphics card'),
+('Processor'),
+('RAM'),
+('Motherboard'),
+('Cases');
 
 CREATE TABLE products(
     sku serial PRIMARY KEY,
