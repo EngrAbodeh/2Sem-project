@@ -133,13 +133,14 @@ public partial class MainWindow : Window
         {
             conn.Open();
             var cmd = new NpgsqlCommand("SELECT tagname FROM Tags;", conn);
-
             var reader = cmd.ExecuteReader();
 
             List<string> files = new List<string>();
             while (reader.Read())
             {
-                files.Add(reader.GetString(0));
+                string tag = reader.GetString(0);
+                Console.WriteLine($"Loaded tag: {tag}");
+                files.Add(tag);
             }
 
             fileDropdown.ItemsSource = files;
@@ -162,17 +163,37 @@ public partial class MainWindow : Window
         using (var conn = new NpgsqlConnection(connString))
         {
             conn.Open();
+            Console.WriteLine($"Adding tags for file: {filename}");
+            Console.WriteLine($"Tags: {string.Join(", ", newTags)}");
+
+            // Check if filename exists in 'products'
+            string checkProductQuery = "SELECT id FROM products WHERE filename = @filename;";
+            using (var checkCmd = new NpgsqlCommand(checkProductQuery, conn))
+            {
+                checkCmd.Parameters.AddWithValue("@filename", filename);
+                var productId = checkCmd.ExecuteScalar();
+
+                if (productId == null)
+                {
+                    Console.WriteLine($"Error: No product found with filename '{filename}'");
+                    return; // Stop execution if the product doesn't exist
+                }
+            }
+
             string query = @"
-                    INSERT INTO productTag (product, tag)
-                    SELECT p.id, t.id
-                    FROM products p, tags t
-                    WHERE p.filename = @filename AND t.tagname = ANY(@newTags);";
+            INSERT INTO productTag (product_id, tag_id)
+            SELECT p.id, t.id
+            FROM products p
+            JOIN tags t ON t.tagname = ANY(@newTags)
+            WHERE p.filename = @filename;";
 
             using (var cmd = new NpgsqlCommand(query, conn))
             {
                 cmd.Parameters.AddWithValue("@filename", filename);
                 cmd.Parameters.AddWithValue("@newTags", newTags);
-                cmd.ExecuteNonQuery();
+
+                int rowsAffected = cmd.ExecuteNonQuery();
+                Console.WriteLine($"Rows inserted: {rowsAffected}");
             }
         }
     }
