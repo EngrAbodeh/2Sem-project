@@ -22,6 +22,25 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="View\FrontPageViews\" />
+      <Compile Update="View\FrontPageViews\DesktopPCCatView.axaml.cs">
+        <DependentUpon>DesktopPCCatView.axaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
+      <Compile Update="View\FrontPageViews\LaptopCatView.axaml.cs">
+        <DependentUpon>LaptopCatView.axaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
+      <Compile Update="View\FrontPageViews\MonitorCatView.axaml.cs">
+        <DependentUpon>MonitorCatView.axaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
+      <Compile Update="View\FrontPageViews\PCCompCatView.axaml.cs">
+        <DependentUpon>PCCompCatView.axaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="View\MainCategoriesView\" />
     </ItemGroup>
 </Project>

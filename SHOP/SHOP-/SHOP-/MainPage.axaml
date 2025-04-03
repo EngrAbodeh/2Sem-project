@@ -2,11 +2,16 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:SHOP.ViewModels"
+        xmlns:view="clr-namespace:SHOP.View"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="SHOP.MainPage" 
-
         Title="SHOP">
-    <ContentControl>
+    
+    <Design.DataContext>
+        <vm:MainViewModel/>
+    </Design.DataContext>
+    
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -80,5 +85,4 @@
             </StackPanel>
         </DockPanel>
     </Grid>
-    </ContentControl>
 </Window>

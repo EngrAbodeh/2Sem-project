@@ -4,19 +4,20 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace SHOP.ViewModels.MainCategories;
 
-public partial class PCComponentViewModel : ObservableObject
+public partial class PCComponentViewModel : ViewModelBase
 {
-    [ObservableProperty]
-    private bool searchVisible;
     
-    public IRelayCommand ToggleSearchVisibilityCommand { get; }
+    
+    
 
     public PCComponentViewModel()
     {
-        ToggleSearchVisibilityCommand = new RelayCommand(ToggleSearchVisibility);
+
     }
     
-    private void ToggleSearchVisibility() => SearchVisible = !SearchVisible;
+   
+    
+    //command for search button
     
     
     // command for Graphics card
