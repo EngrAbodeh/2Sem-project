@@ -128,73 +128,111 @@ public partial class MainWindow : Window
     private void LoadFiles()
     {
         var fileDropdown = this.FindControl<ComboBox>("FileDropdown");
+        var products = new List<ProductItem>();
 
         using (var conn = new NpgsqlConnection(connString))
         {
             conn.Open();
-            var cmd = new NpgsqlCommand("SELECT tagname FROM Tags;", conn);
-            var reader = cmd.ExecuteReader();
+            string query = "SELECT id, filename FROM products;";
+            using var cmd = new NpgsqlCommand(query, conn);
+            using var reader = cmd.ExecuteReader();
 
-            List<string> files = new List<string>();
             while (reader.Read())
             {
-                string tag = reader.GetString(0);
-                Console.WriteLine($"Loaded tag: {tag}");
-                files.Add(tag);
+                products.Add(new ProductItem
+                {
+                    Id = reader.GetInt32(0),
+                    Filename = reader.GetString(1)
+                });
             }
-
-            fileDropdown.ItemsSource = files;
         }
+
+        fileDropdown.ItemsSource = products;
     }
+
     private void SaveTags(object? sender, RoutedEventArgs e)
     {
         var fileDropdown = this.FindControl<ComboBox>("FileDropdown");
         var tagInput = this.FindControl<TextBox>("TagInput");
 
-        if (fileDropdown.SelectedItem is string filename && !string.IsNullOrWhiteSpace(tagInput.Text))
+        if (fileDropdown.SelectedItem is ProductItem selectedProduct && !string.IsNullOrWhiteSpace(tagInput.Text))
         {
             string[] tags = tagInput.Text.Split(',', StringSplitOptions.TrimEntries);
-            AddTagsToMedia(filename, tags);
+            AddTagsToMedia(selectedProduct.Filename, tags);
         }
+
     }
 
     private void AddTagsToMedia(string filename, string[] newTags)
     {
-        using (var conn = new NpgsqlConnection(connString))
+        using var conn = new NpgsqlConnection(connString);
+        conn.Open();
+
+        Console.WriteLine($"Adding tags for file: {filename}");
+        Console.WriteLine($"Tags: {string.Join(", ", newTags)}");
+
+        // Get the product ID
+        int? productId = null;
+        string getProductIdQuery = "SELECT id FROM products WHERE filename = @filename;";
+        using (var getProductCmd = new NpgsqlCommand(getProductIdQuery, conn))
         {
-            conn.Open();
-            Console.WriteLine($"Adding tags for file: {filename}");
-            Console.WriteLine($"Tags: {string.Join(", ", newTags)}");
+            getProductCmd.Parameters.AddWithValue("@filename", filename);
+            productId = getProductCmd.ExecuteScalar() as int?;
 
-            // Check if filename exists in 'products'
-            string checkProductQuery = "SELECT id FROM products WHERE filename = @filename;";
-            using (var checkCmd = new NpgsqlCommand(checkProductQuery, conn))
+            if (productId == null)
             {
-                checkCmd.Parameters.AddWithValue("@filename", filename);
-                var productId = checkCmd.ExecuteScalar();
+                Console.WriteLine($"Error: No product found with filename '{filename}'");
+                return;
+            }
+        }
 
-                if (productId == null)
+        foreach (var tag in newTags)
+        {
+            int tagId;
+
+            // Check if tag already exists
+            string checkTagQuery = "SELECT id FROM tags WHERE tagname = @tagname;";
+            using (var checkTagCmd = new NpgsqlCommand(checkTagQuery, conn))
+            {
+                checkTagCmd.Parameters.AddWithValue("@tagname", tag);
+                var result = checkTagCmd.ExecuteScalar();
+
+                if (result == null)
                 {
-                    Console.WriteLine($"Error: No product found with filename '{filename}'");
-                    return; // Stop execution if the product doesn't exist
+                    // Tag does not exist, insert it
+                    string insertTagQuery = "INSERT INTO tags (tagname) VALUES (@tagname) RETURNING id;";
+                    using var insertTagCmd = new NpgsqlCommand(insertTagQuery, conn);
+                    insertTagCmd.Parameters.AddWithValue("@tagname", tag);
+                    tagId = (int)insertTagCmd.ExecuteScalar();
+                }
+                else
+                {
+                    tagId = (int)result;
                 }
             }
 
-            string query = @"
+            // Now insert into productTag (if not exists)
+            string insertProductTagQuery = @"
             INSERT INTO productTag (product_id, tag_id)
-            SELECT p.id, t.id
-            FROM products p
-            JOIN tags t ON t.tagname = ANY(@newTags)
-            WHERE p.filename = @filename;";
+            VALUES (@productId, @tagId)
+            ON CONFLICT DO NOTHING;";
 
-            using (var cmd = new NpgsqlCommand(query, conn))
+            using (var insertProductTagCmd = new NpgsqlCommand(insertProductTagQuery, conn))
             {
-                cmd.Parameters.AddWithValue("@filename", filename);
-                cmd.Parameters.AddWithValue("@newTags", newTags);
-
-                int rowsAffected = cmd.ExecuteNonQuery();
-                Console.WriteLine($"Rows inserted: {rowsAffected}");
+                insertProductTagCmd.Parameters.AddWithValue("@productId", productId);
+                insertProductTagCmd.Parameters.AddWithValue("@tagId", tagId);
+                insertProductTagCmd.ExecuteNonQuery();
             }
         }
+
+        Console.WriteLine("Tags successfully linked to the product.");
     }
+    public class ProductItem
+    {
+        public int Id { get; set; }
+        public string Filename { get; set; }
+
+        public override string ToString() => Filename; // Or customize this to display a nicer label
+    }
+
 }
