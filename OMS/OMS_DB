@@ -1,5 +1,13 @@
 CREATE DATABASE OMS;
-\c OMS;  -- Switch to the newly created database
+\c OMS; -- Switch to the newly created database
+
+
+-- ZIP Table
+CREATE TABLE zip (
+    zip_code SERIAL PRIMARY KEY,
+    country VARCHAR(59) NOT NULL,
+    city VARCHAR(50) NOT NULL
+);
 
 -- Customer Table
 CREATE TABLE customer (
@@ -13,11 +21,11 @@ CREATE TABLE customer (
     FOREIGN KEY (zip_code) REFERENCES zip(zip_code) ON DELETE CASCADE
 );
 
--- ZIP Table
-CREATE TABLE zip (
-    zip_code SERIAL PRIMARY KEY,
-    country VARCHAR(59) NOT NULL,
-    city VARCHAR(50) NOT NULL
+-- Shipping Options Table
+CREATE TABLE shipping_options (
+    id SERIAL PRIMARY KEY,
+    delivery_option VARCHAR(50) CHECK (delivery_option IN ('Nearest postbox', 'At home')) NOT NULL,
+    price DECIMAL(10,2) NOT NULL CHECK (price >= 0)
 );
 
 -- Orders Table
@@ -34,11 +42,22 @@ CREATE TABLE orders (
     FOREIGN KEY (shipping_option_id) REFERENCES shipping_options(id) ON DELETE CASCADE
 );
 
--- Shipping Options Table
-CREATE TABLE shipping_options (
-    id SERIAL PRIMARY KEY,
-    delivery_option VARCHAR(50) CHECK (delivery_option IN ('Nearest postbox', 'At home')) NOT NULL,
-    price DECIMAL(10,2) NOT NULL CHECK (price >= 0)
+-- Supplier Table
+CREATE TABLE supplier (
+    supplier_id SERIAL PRIMARY KEY,
+    name VARCHAR(100) UNIQUE NOT NULL
+);
+
+-- Products Table
+CREATE TABLE product (
+    product_id SERIAL PRIMARY KEY,
+    supplier_id INT NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    category TEXT,
+    description TEXT,
+    price DECIMAL(10,2) NOT NULL CHECK (price > 0),
+    stock_quantity INT NOT NULL CHECK (stock_quantity >= 0),
+    FOREIGN KEY (supplier_id) REFERENCES supplier(supplier_id) ON DELETE CASCADE
 );
 
 -- Item List Table (Products in an order)
@@ -76,22 +95,4 @@ CREATE TABLE returned_item_list (
     quantity_returned INT NOT NULL CHECK (quantity_returned > 0),
     FOREIGN KEY (order_id) REFERENCES orders(order_id) ON DELETE CASCADE,
     FOREIGN KEY (item_id) REFERENCES item_list(item_id) ON DELETE CASCADE
-);
-
--- Products Table
-CREATE TABLE product (
-    product_id SERIAL PRIMARY KEY,
-    supplier_id INT NOT NULL,
-    name VARCHAR(255) NOT NULL,
-    category TEXT,
-    description TEXT,
-    price DECIMAL(10,2) NOT NULL CHECK (price > 0),
-    stock_quantity INT NOT NULL CHECK (stock_quantity >= 0),
-    FOREIGN KEY (supplier_id) REFERENCES supplier(supplier_id) ON DELETE CASCADE
-);
-
--- Supplier Table
-CREATE TABLE supplier (
-    supplier_id SERIAL PRIMARY KEY,
-    name VARCHAR(100) UNIQUE NOT NULL
 );
