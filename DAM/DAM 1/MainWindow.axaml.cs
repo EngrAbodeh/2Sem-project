@@ -8,13 +8,14 @@ using Avalonia;
 using Avalonia.Controls; // Gives us access to user interface (UI) components such as buttons, text boxes, and lists.
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
-using Npgsql;
+using Npgsql; // Allows us to work with the database
 
 namespace Search_and_Replace;
 
 public partial class MainWindow : Window
 {
-    private readonly string connString = "Host=localhost;Port=5432;Database=2nd_sem-2-DAM;Username=2nd_sem_user;Password=Password";
+    // The connection to the database
+    private readonly string connString = "Host=localhost; Port=5432; Database=2nd_sem-2-DAM; Username=2nd_sem_user; Password=Password";
 
     // A list of words that will be used for searching
     private List<string> items = new List<string>
@@ -125,6 +126,8 @@ public partial class MainWindow : Window
             await streamWriter.WriteLineAsync(ContentBox.Text);
         }
     }
+
+    // for the Tags
     private void LoadFiles()
     {
         var fileDropdown = this.FindControl<ComboBox>("FileDropdown");
@@ -227,12 +230,14 @@ public partial class MainWindow : Window
 
         Console.WriteLine("Tags successfully linked to the product.");
     }
+
+    // Helping with the filename dropdown
     public class ProductItem
     {
         public int Id { get; set; }
         public string Filename { get; set; }
 
-        public override string ToString() => Filename; // Or customize this to display a nicer label
+        public override string ToString() => Filename; 
     }
 
 }
