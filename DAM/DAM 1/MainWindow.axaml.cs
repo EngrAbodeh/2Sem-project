@@ -18,7 +18,7 @@ public partial class MainWindow : Window
     private readonly string connString = "Host=localhost; Port=5432; Database=2nd_sem-2-DAM; Username=2nd_sem_user; Password=Password";
 
     // A list of words that will be used for searching
-    private List<string> items = new List<string>
+    private List<string> items = new List<string> // skal laves om til at hente Product_ID, Tag og Productname
         {
         "Desktop",
         "Mouse",
