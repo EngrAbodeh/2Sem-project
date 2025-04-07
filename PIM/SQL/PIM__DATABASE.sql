@@ -7,7 +7,7 @@ CREATE TABLE categories(
     id serial PRIMARY KEY,
     category varchar (30) NOT NULL
 );
-INSERT INTO categories (id, category) VALUES
+INSERT INTO categories (category) VALUES
 ('Desktop'),
 ('Mouse'),
 ('Keyboard'),
