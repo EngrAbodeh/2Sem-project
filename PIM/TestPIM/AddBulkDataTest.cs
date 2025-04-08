@@ -7,5 +7,7 @@ public sealed class AddBulkDataTest {
         AddBulkData test = new AddBulkData();
 
         test.ReadFile("TestNewProducts.csv");
+
+
     }
 }
