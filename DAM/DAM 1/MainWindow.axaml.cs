@@ -41,36 +41,79 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent(); // This sets up the user interface (UI) using the XAML file.
-        LoadFiles();
+        //LoadFiles();//  Commented this out since I had problem with database. This needs to be fixed.
 
         // Populating the list box with initial items
         ResultsList.ItemsSource = items;
     }
 
     // This function is triggered when the search button is clicked.
+    // This function is triggered when the search button is clicked.
     private void OnSearchClicked(object? sender, RoutedEventArgs e)
     {
-        // Getting the text the user entered in the search box.
-        // The ?. ensures that if the search box is empty, it won't cause an error.
-        // Trim() removes any extra spaces before or after the text.
-        // ToLower() converts everything to lowercase so the search is not case-sensitive.
-        // ?? "" makes sure that if the search box is empty or null, it becomes an empty string ("").
-        string query = SearchBox.Text?.Trim().ToLower() ?? "";
+        // Get the user input from the search box.
+        string query = SearchBox.Text?.Trim() ?? "";
 
-        // If the user didn't enter anything in the search box:
+        // If the input is empty, show the original hardcoded items.
         if (string.IsNullOrWhiteSpace(query))
         {
-            // Show all the original items in the list box.
             ResultsList.ItemsSource = items;
+            return;
+        }
+
+        // Check if the input is a number. If it is, treat it as a product ID.
+        if (int.TryParse(query, out int productId))
+        {
+            try
+            {
+                using var conn = new NpgsqlConnection(connString);
+                conn.Open();
+
+                // SQL query to get product details and tags by product ID
+                string sql = @"
+                SELECT p.id, p.filename, string_agg(t.tagname, ', ') AS tags
+                FROM products p
+                LEFT JOIN productTag pt ON p.id = pt.product_id
+                LEFT JOIN tags t ON pt.tag_id = t.id
+                WHERE p.id = @id
+                GROUP BY p.id, p.filename;";
+
+                using var cmd = new NpgsqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@id", productId);
+
+                using var reader = cmd.ExecuteReader();
+                var results = new List<string>();
+
+                // Read the result and format the output string
+                while (reader.Read())
+                {
+                    int id = reader.GetInt32(0);
+                    string filename = reader.GetString(1);
+                    string tags = reader.IsDBNull(2) ? "No tags" : reader.GetString(2);
+                    results.Add($"ID: {id}, Filename: {filename}, Tags: {tags}");
+                }
+
+                // If nothing was found, show a message
+                if (results.Count == 0)
+                {
+                    results.Add("No product found with that ID.");
+                }
+
+                // Show the result in the list box
+                ResultsList.ItemsSource = results;
+            }
+            catch (Exception ex)
+            {
+                ResultsList.ItemsSource = new List<string> { $"Error connecting to DB: {ex.Message}" };
+            }
         }
         else
         {
-            // Filter the items and only keep those that contain the search text.
-            // The Where() function checks each item in the list.
-            // The i.ToLower().Contains(query) part ensures that the search is case-insensitive.
-            ResultsList.ItemsSource = items.Where(i => i.ToLower().Contains(query)).ToList();
+            // If the input is not a number, use the original tag search in the hardcoded list
+            ResultsList.ItemsSource = items.Where(i => i.ToLower().Contains(query.ToLower())).ToList();
         }
     }
+
 
 
 
