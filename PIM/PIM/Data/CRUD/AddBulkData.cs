@@ -7,17 +7,21 @@ using System.IO;
 
 namespace PIM.Data {
     public class AddBulkData {
-        //Attributes
+        //Attributes-------------------------------------------------------------------------------
         List<Dictionary<string, object>> data = new List<Dictionary<string, object>>();
         List<Dictionary<string, object>> categoryData = new List<Dictionary<string, object>>();
+        bool AllInformationAvalible = true;
 
-        //Constructor
+        //Constructor------------------------------------------------------------------------------
         public AddBulkData(string filename) {
             //Adds File to the path, because the files are going to that folder
             ReadFile($"File\\{filename}");
+            if (AllInformationAvalible == true) { //The products will only be added to the data base, if all the information is there
+                AddProductsToDatabase(); 
+            }
         }
 
-        //Methodes
+        //Methodes---------------------------------------------------------------------------------
         private void ReadFile(string filename) {
             //Find and open readable file
             string file = new FindPath(filename).GetPath();
@@ -49,8 +53,13 @@ namespace PIM.Data {
                     parametersProduct.Add("@weight", lineSplit[7]);
                     parametersProduct.Add("@color", lineSplit[8]);
                     parametersProduct.Add("@long_descr", lineSplit[9]);
-
+                    
                     data.Add(parametersProduct);
+
+                    //I make sure that height, width and depth is integers, if they aren't there is a mistake in the product information
+                    for (int i = 4; i <= 6; i++) {
+                        Int32.Parse(lineSplit[i]);
+                    }
 
                     string categoryLine = lineSplit[10];
 
@@ -62,14 +71,27 @@ namespace PIM.Data {
                         parametersCategory.Add("@category", category);
                         categoryData.Add(parametersCategory);
                     }
+                    
                 }
-                catch { Console.WriteLine($"Product on line {produktNumber} is missing information"); }
+                catch (FormatException) {
+                    Console.WriteLine($"Product on line {produktNumber} has incorrect information");
+                    AllInformationAvalible = false;
+                }
+                catch { 
+                    Console.WriteLine($"Product on line {produktNumber} is missing information"); 
+                    AllInformationAvalible = false;
+                }
             }
             reader.Close();
         }
+        private void AddProductsToDatabase() {
+            foreach(var dictionary in data) {
+                AddBulkProductsQuery product = new AddBulkProductsQuery(dictionary);
+            }
+        }
 
         public List<Dictionary<string, object>> GetData() => data;
-
         public List<Dictionary<string, object>> GetCategoryData() => categoryData;
+        public bool GetAllInformationAvalible() => AllInformationAvalible;
     }
 }

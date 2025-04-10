@@ -11,7 +11,7 @@ namespace PIMtest {
     [TestFixture]
     internal class AddBulkDataTest {
         [Test]
-        public void ReadFile() {
+        public void ReadFileTest() {
             AddBulkData addBulkData = new AddBulkData("TestNewProducts.csv");
             List <Dictionary<string, object>> data = addBulkData.GetData();
             List<Dictionary<string, object>> categoryData = addBulkData.GetCategoryData();
@@ -21,6 +21,15 @@ namespace PIMtest {
             Assert.That(data[4]["@color"], Is.EqualTo("Black"));
 
             Assert.That(categoryData[0]["@category"], Is.EqualTo("Headset"));
+        }
+
+        [Test]
+        public void AllInformationAvalibleTest() {
+            AddBulkData addBulkData = new AddBulkData("TestNewProducts.csv");
+
+            Assert.That(addBulkData.GetAllInformationAvalible, Is.EqualTo(false));
+
+            //Line 6 is missing information (color), the products will not be added to the database
         }
     }
 }
