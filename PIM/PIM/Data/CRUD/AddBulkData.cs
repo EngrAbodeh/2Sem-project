@@ -8,50 +8,57 @@ using System.IO;
 namespace PIM.Data {
     public class AddBulkData {
         string file;
-        Dictionary<string, object?> parameters;
+
+        List<Dictionary<string, object>> data = new List<Dictionary<string, object>>();
+        List<string> parametersCategory = new List<string>();
+
+
         public AddBulkData() {
-            
+
         }
 
-        public List<string> ReadFile(string filename) {
+        public void ReadFile(string filename) {
             file = new FindPath(filename).GetPath();
             using StreamReader reader = new StreamReader(file);
 
-            Dictionary<string, object> parametersProduct = new Dictionary<string, object>();
-            List<string> parametersCategory = new List<string>();
+            Dictionary<string, object> parametersProduct;
 
             while (reader.EndOfStream == false) {
+
+                parametersProduct = new Dictionary<string, object>();
 
                 string line = reader.ReadLine();
 
                 string[] lineSplit = new string[11];
 
                 lineSplit = line.Split(";");
-                
-                parameters.Add("@name", lineSplit[0]);
-                parameters.Add("@manufacturer", lineSplit[1]);
-                parameters.Add("@retail_price", lineSplit[2]);
-                parameters.Add("@sales_price_vat", lineSplit[3]);
-                parameters.Add("@name", lineSplit[4]);
-                parameters.Add("@height", lineSplit[5]);
-                parameters.Add("@width", lineSplit[6]);
-                parameters.Add("@depth", lineSplit[7]);
-                parameters.Add("@weight", lineSplit[8]);
-                parameters.Add("@color", lineSplit[9]);
-                parameters.Add("@long_descr", lineSplit[10]);
 
-                string categoryLine = lineSplit[11];
+                parametersProduct.Add("@name", lineSplit[0]);
+                parametersProduct.Add("@manufacturer", lineSplit[1]);
+                parametersProduct.Add("@retail_price", lineSplit[2]);
+                parametersProduct.Add("@sales_price_vat", lineSplit[3]); ;
+                parametersProduct.Add("@height", lineSplit[4]);
+                parametersProduct.Add("@width", lineSplit[5]);
+                parametersProduct.Add("@depth", lineSplit[6]);
+                parametersProduct.Add("@weight", lineSplit[7]);
+                parametersProduct.Add("@color", lineSplit[8]);
+                parametersProduct.Add("@long_descr", lineSplit[9]);
 
-                lineSplit = categoryLine.Split(",");
+                data.Add(parametersProduct);
 
-                foreach(string category in lineSplit) {
-                    parametersCategory.Add(lineSplit[category]);
-                }
-                
+                //string categoryLine = lineSplit[10];
+
+                //lineSplit = categoryLine.Split(",");
+
+                //foreach (string category in lineSplit) {
+                //    parametersCategory.Add(category);
+                //}
+
 
             }
             reader.Close();
-            return products;
         }
+
+        public List<Dictionary<string, object>> GetData() => data;
     }
 }

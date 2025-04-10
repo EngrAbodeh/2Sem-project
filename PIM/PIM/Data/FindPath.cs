@@ -18,7 +18,6 @@ namespace PIM.Data {
         public string GetPath() => FindLocalPath() + filename;
         public string FindLocalPath() {
             string localDir = Directory.GetParent(Environment.CurrentDirectory).Parent.Parent.FullName;
-            localDir = localDir + "\\Files";
             return localDir;
         }
     }
