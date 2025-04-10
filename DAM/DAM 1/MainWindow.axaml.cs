@@ -41,7 +41,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent(); // This sets up the user interface (UI) using the XAML file.
-        //LoadFiles();//  Commented this out since I had problem with database. This needs to be fixed.
+        LoadFiles();//  Commented this out since I had problem with database. This needs to be fixed.
 
         // Populating the list box with initial items
         ResultsList.ItemsSource = items;
@@ -173,27 +173,34 @@ public partial class MainWindow : Window
     // for the Tags
     private void LoadFiles()
     {
-        var fileDropdown = this.FindControl<ComboBox>("FileDropdown");
-        var products = new List<ProductItem>();
-
-        using (var conn = new NpgsqlConnection(connString))
+        try
         {
-            conn.Open();
-            string query = "SELECT id, filename FROM products;";
-            using var cmd = new NpgsqlCommand(query, conn);
-            using var reader = cmd.ExecuteReader();
+            var fileDropdown = this.FindControl<ComboBox>("FileDropdown");
+            var products = new List<ProductItem>();
 
-            while (reader.Read())
+            using (var conn = new NpgsqlConnection(connString))
             {
-                products.Add(new ProductItem
-                {
-                    Id = reader.GetInt32(0),
-                    Filename = reader.GetString(1)
-                });
-            }
-        }
+                conn.Open();
+                string query = "SELECT id, filename FROM products;";
+                using var cmd = new NpgsqlCommand(query, conn);
+                using var reader = cmd.ExecuteReader();
 
-        fileDropdown.ItemsSource = products;
+                while (reader.Read())
+                {
+                    products.Add(new ProductItem
+                    {
+                        Id = reader.GetInt32(0),
+                        Filename = reader.GetString(1)
+                    });
+                }
+            }
+
+            fileDropdown.ItemsSource = products;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"[ERROR] Failed to load products: {ex.Message}");
+        }
     }
 
     private void SaveTags(object? sender, RoutedEventArgs e)
