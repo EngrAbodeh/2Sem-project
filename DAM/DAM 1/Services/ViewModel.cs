@@ -5,6 +5,8 @@ using ReactiveUI;
 using System.Reactive;
 using System.Threading.Tasks;
 
+namespace DAM_1;
+
 public class FileViewModel : ReactiveObject
 {
     private readonly FileStorageService _fileService = new();

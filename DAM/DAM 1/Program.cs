@@ -28,8 +28,7 @@ class Program
     {
         try
         {
-            DAMDatabase db = new DAMDatabase();
-            db.StartDatabase(); // Calls the method to set up the database
+            FileDatabaseService dbService = new FileDatabaseService(); // Fully PostgreSQL-backed
             Console.WriteLine("Database initialized successfully.");
         }
         catch (Exception ex)
