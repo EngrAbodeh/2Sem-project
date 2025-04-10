@@ -4,10 +4,13 @@ using System;
 using System.Collections.Generic; // Allows us to work with lists and collections.
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Avalonia;
 using Avalonia.Controls; // Gives us access to user interface (UI) components such as buttons, text boxes, and lists.
+using Avalonia.Controls.Shapes;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
+using HarfBuzzSharp;
 using Npgsql; // Allows us to work with the database
 
 namespace Search_and_Replace;
@@ -17,37 +20,14 @@ public partial class MainWindow : Window
     // The connection to the database
     private readonly string connString = "Host=localhost; Port=5432; Database=2nd_sem-2-DAM; Username=2nd_sem_user; Password=Password";
 
-    // A list of words that will be used for searching
-    private List<string> items = new List<string> // must be made to get Product_Id, Tags, Productname and print the result.
-        {
-        "Desktop",
-        "Mouse",
-        "Keyboard",
-        "Laptop",
-        "Gaming",
-        "School",
-        "Monitor",
-        "Component",
-        "Graphics card",
-        "Processor",
-        "RAM",
-        "Motherboard",
-        "Cases",
-        "White",
-        "Black"
-        };
-
     // Constructor: This function is called when the application starts.
     public MainWindow()
     {
         InitializeComponent(); // This sets up the user interface (UI) using the XAML file.
         LoadFiles();//  Commented this out since I had problem with database. This needs to be fixed.
 
-        // Populating the list box with initial items
-        ResultsList.ItemsSource = items;
     }
 
-    // This function is triggered when the search button is clicked.
     // This function is triggered when the search button is clicked.
     private void OnSearchClicked(object? sender, RoutedEventArgs e)
     {
@@ -57,21 +37,23 @@ public partial class MainWindow : Window
         // If the input is empty, show the original hardcoded items.
         if (string.IsNullOrWhiteSpace(query))
         {
-            ResultsList.ItemsSource = items;
+            ResultsList.ItemsSource = new List<string> { "Please enter your search." };
             return;
         }
 
-        // Check if the input is a number. If it is, treat it as a product ID.
-        if (int.TryParse(query, out int productId))
+        try
         {
-            try
-            {
-                using var conn = new NpgsqlConnection(connString);
-                conn.Open();
+            using var conn = new NpgsqlConnection(connString);
+            conn.Open();
 
+            var results = new List<string>();
+
+            // Check if the input is a number. If it is, treat it as a product ID.
+            if (int.TryParse(query, out int productId))
+            {
                 // SQL query to get product details and tags by product ID
                 string sql = @"
-                SELECT p.id, p.filename, string_agg(t.tagname, ', ') AS tags
+                SELECT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags
                 FROM products p
                 LEFT JOIN productTag pt ON p.id = pt.product_id
                 LEFT JOIN tags t ON pt.tag_id = t.id
@@ -81,40 +63,62 @@ public partial class MainWindow : Window
                 using var cmd = new NpgsqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@id", productId);
 
-                using var reader = cmd.ExecuteReader();
-                var results = new List<string>();
+                using var idReader = cmd.ExecuteReader();
 
                 // Read the result and format the output string
-                while (reader.Read())
+                while (idReader.Read())
                 {
-                    int id = reader.GetInt32(0);
-                    string filename = reader.GetString(1);
-                    string tags = reader.IsDBNull(2) ? "No tags" : reader.GetString(2);
+                    int id = idReader.GetInt32(0);
+                    string filename = idReader.GetString(1);
+                    string tags = idReader.IsDBNull(2) ? "No tags" : idReader.GetString(2);
+                    results.Add($"ID: {id}, Filename: {filename}, Tags: {tags}");
+                }
+            }
+
+            else
+            {
+                //Check if input is a Tag.
+
+                // SQL query to get product details and tags by product Tag
+                string tagQuery = @"
+                SELECT DISTINCT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags
+                FROM products p
+                LEFT JOIN productTag pt ON p.id = pt.product_id
+                LEFT JOIN tags t ON pt.tag_id = t.id
+                WHERE LOWER(t.tagname) LIKE LOWER(@tag)
+                GROUP BY p.id, p.filename; ";
+
+                using var tagCmd = new NpgsqlCommand(tagQuery, conn);
+                tagCmd.Parameters.AddWithValue("@tag", $"%{query}%");
+                using var tagReader = tagCmd.ExecuteReader();
+
+                while (tagReader.Read())
+                {
+                    int id = tagReader.GetInt32(0);
+                    string filename = tagReader.GetString(1);
+                    string tags = tagReader.IsDBNull(2) ? "No tags" : tagReader.GetString(2);
                     results.Add($"ID: {id}, Filename: {filename}, Tags: {tags}");
                 }
 
-                // If nothing was found, show a message
-                if (results.Count == 0)
-                {
-                    results.Add("No product found with that ID.");
-                }
+                //Check if input is Filename.
 
-                // Show the result in the list box
-                ResultsList.ItemsSource = results;
+                // SQL query to get product details and tags by product filename
+
+
             }
-            catch (Exception ex)
+
+            if (results.Count == 0)
             {
-                ResultsList.ItemsSource = new List<string> { $"Error connecting to DB: {ex.Message}" };
+                results.Add("No results found.");
             }
+
+            ResultsList.ItemsSource = results;
         }
-        else
+        catch (Exception ex)
         {
-            // If the input is not a number, use the original tag search in the hardcoded list
-            ResultsList.ItemsSource = items.Where(i => i.ToLower().Contains(query.ToLower())).ToList();
+            ResultsList.ItemsSource = new List<string> { $"Error: {ex.Message}" };
         }
     }
-
-
 
 
     // This function is triggered when the "Open File" button is clicked.
@@ -281,13 +285,13 @@ public partial class MainWindow : Window
         Console.WriteLine("Tags successfully linked to the product.");
     }
 
-    // Helping with the filename dropdown
-    public class ProductItem
-    {
-        public int Id { get; set; }
-        public string Filename { get; set; }
+// Helping with the filename dropdown
+public class ProductItem
+{
+    public int Id { get; set; }
+    public string Filename { get; set; }
 
-        public override string ToString() => Filename; 
-    }
+    public override string ToString() => Filename;
+}
 
 }
