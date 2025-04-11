@@ -7,7 +7,7 @@
         Title="Search_and_Replace">
 
 	<TabControl>
-		<TabItem Header="Serach">
+		<TabItem Header="Search">
 			<StackPanel Margin="1,20">
 				<StackPanel Orientation="Horizontal">
 					<StackPanel Margin="10">
