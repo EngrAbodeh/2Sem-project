@@ -77,6 +77,31 @@ public partial class MainWindow : Window
 
             else
             {
+                //Check if input is Filename.
+
+                // SQL query to get product details and tags by product filename
+                string nameQuery = @"
+                SELECT DISTINCT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags
+                FROM products p
+                LEFT JOIN productTag pt ON p.id = pt.product_id
+                LEFT JOIN tags t ON pt.tag_id = t.id
+                WHERE LOWER(p.filename) LIKE LOWER(@filename)
+                GROUP BY p.id, p.filename; ";
+
+                using var nameCmd = new NpgsqlCommand(nameQuery, conn);
+                nameCmd.Parameters.AddWithValue("@filename", $"%{query}%");
+                using var nameReader = nameCmd.ExecuteReader();
+
+                while (nameReader.Read())
+                {
+                    int id = nameReader.GetInt32(0);
+                    string filename = nameReader.GetString(1);
+                    string tags = nameReader.IsDBNull(2) ? "No tags" : nameReader.GetString(2);
+                    results.Add($"ID: {id}, Filename: {filename}, Tags: {tags}");
+                }
+
+                nameReader.Close();
+
                 //Check if input is a Tag.
 
                 // SQL query to get product details and tags by product Tag
@@ -99,12 +124,6 @@ public partial class MainWindow : Window
                     string tags = tagReader.IsDBNull(2) ? "No tags" : tagReader.GetString(2);
                     results.Add($"ID: {id}, Filename: {filename}, Tags: {tags}");
                 }
-
-                //Check if input is Filename.
-
-                // SQL query to get product details and tags by product filename
-
-
             }
 
             if (results.Count == 0)
@@ -113,11 +132,14 @@ public partial class MainWindow : Window
             }
 
             ResultsList.ItemsSource = results;
+
+            conn.Close();
         }
         catch (Exception ex)
         {
             ResultsList.ItemsSource = new List<string> { $"Error: {ex.Message}" };
         }
+        
     }
 
 
