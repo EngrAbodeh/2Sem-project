@@ -76,61 +76,49 @@ public partial class MainWindow : Window
             }
 
             else
-{
-    var tagOrFileResults = new List<string>();
-
-    // SQL for matching tags
-    string tagQuery = @"
-    SELECT DISTINCT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags
-    FROM products p
-    LEFT JOIN productTag pt ON p.id = pt.product_id
-    LEFT JOIN tags t ON pt.tag_id = t.id
-    WHERE LOWER(t.tagname) LIKE LOWER(@query)
-    GROUP BY p.id, p.filename;";
-
-    using (var tagCmd = new NpgsqlCommand(tagQuery, conn))
-    {
-        tagCmd.Parameters.AddWithValue("@query", $"%{query}%");
-        using var tagReader = tagCmd.ExecuteReader();
-        while (tagReader.Read())
-        {
-            int id = tagReader.GetInt32(0);
-            string filename = tagReader.GetString(1);
-            string tags = tagReader.IsDBNull(2) ? "No tags" : tagReader.GetString(2);
-            tagOrFileResults.Add($"ID: {id}, Filename: {filename}, Tags: {tags}");
-        }
-    }
-
-    // SQL for matching filenames
-    string fileQuery = @"
-    SELECT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags
-    FROM products p
-    LEFT JOIN productTag pt ON p.id = pt.product_id
-    LEFT JOIN tags t ON pt.tag_id = t.id
-    WHERE LOWER(p.filename) LIKE LOWER(@query)
-    GROUP BY p.id, p.filename;";
-
-    using (var fileCmd = new NpgsqlCommand(fileQuery, conn))
-    {
-        fileCmd.Parameters.AddWithValue("@query", $"%{query}%");
-        using var fileReader = fileCmd.ExecuteReader();
-        while (fileReader.Read())
-        {
-            int id = fileReader.GetInt32(0);
-            string filename = fileReader.GetString(1);
-            string tags = fileReader.IsDBNull(2) ? "No tags" : fileReader.GetString(2);
-
-            // To avoid duplicate entries
-            string resultString = $"ID: {id}, Filename: {filename}, Tags: {tags}";
-            if (!tagOrFileResults.Contains(resultString))
             {
-                tagOrFileResults.Add(resultString);
+                //Check if input is a Tag.
+
+                // SQL query to get product details and tags by product Tag
+                string tagQuery = @"
+                SELECT DISTINCT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags
+                FROM products p
+                LEFT JOIN productTag pt ON p.id = pt.product_id
+                LEFT JOIN tags t ON pt.tag_id = t.id
+                WHERE LOWER(t.tagname) LIKE LOWER(@tag)
+                GROUP BY p.id, p.filename; ";
+
+                using var tagCmd = new NpgsqlCommand(tagQuery, conn);
+                tagCmd.Parameters.AddWithValue("@tag", $"%{query}%");
+                using var tagReader = tagCmd.ExecuteReader();
+
+                while (tagReader.Read())
+                {
+                    int id = tagReader.GetInt32(0);
+                    string filename = tagReader.GetString(1);
+                    string tags = tagReader.IsDBNull(2) ? "No tags" : tagReader.GetString(2);
+                    results.Add($"ID: {id}, Filename: {filename}, Tags: {tags}");
+                }
+
+                //Check if input is Filename.
+
+                // SQL query to get product details and tags by product filename
+
+
             }
+
+            if (results.Count == 0)
+            {
+                results.Add("No results found.");
+            }
+
+            ResultsList.ItemsSource = results;
+        }
+        catch (Exception ex)
+        {
+            ResultsList.ItemsSource = new List<string> { $"Error: {ex.Message}" };
         }
     }
-    results.AddRange(tagOrFileResults);
-}
-
 
 
     // This function is triggered when the "Open File" button is clicked.
