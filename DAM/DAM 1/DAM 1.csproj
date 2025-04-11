@@ -33,11 +33,11 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Compile Update="App.axaml.cs">
-        <DependentUpon>DAMApp.axaml</DependentUpon>
-      </Compile>
-      <Compile Update="MainWindow.axaml.cs">
-        <DependentUpon>DAM_MainWindow.axaml</DependentUpon>
-      </Compile>
+        <Compile Update="App.axaml.cs">
+            <DependentUpon>App.axaml</DependentUpon>
+        </Compile>
+        <Compile Update="MainWindow.axaml.cs">
+            <DependentUpon>MainWindow.axaml</DependentUpon>
+        </Compile>
     </ItemGroup>
 </Project>
