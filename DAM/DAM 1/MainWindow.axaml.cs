@@ -4,70 +4,144 @@ using System;
 using System.Collections.Generic; // Allows us to work with lists and collections.
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Avalonia;
 using Avalonia.Controls; // Gives us access to user interface (UI) components such as buttons, text boxes, and lists.
+using Avalonia.Controls.Shapes;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
-using Npgsql;
+using HarfBuzzSharp;
+using Npgsql; // Allows us to work with the database
 
 namespace Search_and_Replace;
 
 public partial class MainWindow : Window
 {
-    private readonly string connString = "Host=localhost;Port=5432;Database=2nd_sem-2-DAM;Username=2nd_sem_user;Password=Password";
-
-    // A list of words that will be used for searching
-    private List<string> items = new List<string>
-        {
-            "Computer", "Screen", "Mobile", "Keyboard", "Mouse", "PC", "GPU", "CPU"
-        };
+    // The connection to the database
+    private readonly string connString = "Host=localhost; Port=5432; Database=2nd_sem-2-DAM; Username=2nd_sem_user; Password=Password";
 
     // Constructor: This function is called when the application starts.
     public MainWindow()
     {
         InitializeComponent(); // This sets up the user interface (UI) using the XAML file.
-        LoadFiles();
+        LoadFiles();//  Commented this out since I had problem with database. This needs to be fixed.
 
-        // Populating the list box with initial items
-        ResultsList.ItemsSource = items;
     }
 
     // This function is triggered when the search button is clicked.
     private void OnSearchClicked(object? sender, RoutedEventArgs e)
     {
-        // Getting the text the user entered in the search box.
-        // The ?. ensures that if the search box is empty, it won't cause an error.
-        // Trim() removes any extra spaces before or after the text.
-        // ToLower() converts everything to lowercase so the search is not case-sensitive.
-        // ?? "" makes sure that if the search box is empty or null, it becomes an empty string ("").
-        string query = SearchBox.Text?.Trim().ToLower() ?? "";
+        // Get the user input from the search box.
+        string query = SearchBox.Text?.Trim() ?? "";
 
-        // If the user didn't enter anything in the search box:
+        // If the input is empty, show the original hardcoded items.
         if (string.IsNullOrWhiteSpace(query))
         {
-            // Show all the original items in the list box.
-            ResultsList.ItemsSource = items;
+            ResultsList.ItemsSource = new List<string> { "Please enter your search." };
+            return;
         }
-        else
+
+        try
         {
-            // Filter the items and only keep those that contain the search text.
-            // The Where() function checks each item in the list.
-            // The i.ToLower().Contains(query) part ensures that the search is case-insensitive.
-            ResultsList.ItemsSource = items.Where(i => i.ToLower().Contains(query)).ToList();
+            using var conn = new NpgsqlConnection(connString);
+            conn.Open();
+
+            var results = new List<string>();
+
+            // Check if the input is a number. If it is, treat it as a product ID.
+            if (int.TryParse(query, out int productId))
+            {
+                // SQL query to get product details and tags by product ID
+                string sql = @"
+                SELECT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags
+                FROM products p
+                LEFT JOIN productTag pt ON p.id = pt.product_id
+                LEFT JOIN tags t ON pt.tag_id = t.id
+                WHERE p.id = @id
+                GROUP BY p.id, p.filename;";
+
+                using var cmd = new NpgsqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@id", productId);
+
+                using var idReader = cmd.ExecuteReader();
+
+                // Read the result and format the output string
+                while (idReader.Read())
+                {
+                    int id = idReader.GetInt32(0);
+                    string filename = idReader.GetString(1);
+                    string tags = idReader.IsDBNull(2) ? "No tags" : idReader.GetString(2);
+                    results.Add($"ID: {id}, Filename: {filename}, Tags: {tags}");
+                }
+            }
+
+            else
+            {
+                //Check if input is Filename.
+
+                // SQL query to get product details and tags by product filename
+                string nameQuery = @"
+                SELECT DISTINCT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags
+                FROM products p
+                LEFT JOIN productTag pt ON p.id = pt.product_id
+                LEFT JOIN tags t ON pt.tag_id = t.id
+                WHERE LOWER(p.filename) LIKE LOWER(@filename)
+                GROUP BY p.id, p.filename; ";
+
+                using var nameCmd = new NpgsqlCommand(nameQuery, conn);
+                nameCmd.Parameters.AddWithValue("@filename", $"%{query}%");
+                using var nameReader = nameCmd.ExecuteReader();
+
+                while (nameReader.Read())
+                {
+                    int id = nameReader.GetInt32(0);
+                    string filename = nameReader.GetString(1);
+                    string tags = nameReader.IsDBNull(2) ? "No tags" : nameReader.GetString(2);
+                    results.Add($"ID: {id}, Filename: {filename}, Tags: {tags}");
+                }
+
+                nameReader.Close();
+
+                //Check if input is a Tag.
+
+                // SQL query to get product details and tags by product Tag
+                string tagQuery = @"
+                SELECT DISTINCT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags
+                FROM products p
+                LEFT JOIN productTag pt ON p.id = pt.product_id
+                LEFT JOIN tags t ON pt.tag_id = t.id
+                WHERE LOWER(t.tagname) LIKE LOWER(@tag)
+                GROUP BY p.id, p.filename; ";
+
+                using var tagCmd = new NpgsqlCommand(tagQuery, conn);
+                tagCmd.Parameters.AddWithValue("@tag", $"%{query}%");
+                using var tagReader = tagCmd.ExecuteReader();
+
+                while (tagReader.Read())
+                {
+                    int id = tagReader.GetInt32(0);
+                    string filename = tagReader.GetString(1);
+                    string tags = tagReader.IsDBNull(2) ? "No tags" : tagReader.GetString(2);
+                    results.Add($"ID: {id}, Filename: {filename}, Tags: {tags}");
+                }
+            }
+
+            if (results.Count == 0)
+            {
+                results.Add("No results found.");
+            }
+
+            ResultsList.ItemsSource = results;
+
+            conn.Close();
         }
+        catch (Exception ex)
+        {
+            ResultsList.ItemsSource = new List<string> { $"Error: {ex.Message}" };
+        }
+        
     }
 
-    // This function is triggered when the replace button is clicked.
-    private void ReplaceAll(object? sender, RoutedEventArgs e)
-    {
-        // Check that all text boxes exist before trying to replace text.
-        if (ContentBox != null && SearchBox != null && ReplaceBox != null)
-        {
-            // Replaces all occurrences of the searched word with the replacement word in the text box.
-            // If the searched word exists multiple times, they all will be replaced.
-            ContentBox.Text = ContentBox.Text.Replace(SearchBox.Text, ReplaceBox.Text);
-        }
-    }
 
     // This function is triggered when the "Open File" button is clicked.
     private async void OpenFile(object? sender, RoutedEventArgs e)
@@ -121,56 +195,125 @@ public partial class MainWindow : Window
             await streamWriter.WriteLineAsync(ContentBox.Text);
         }
     }
+
+    // for the Tags
     private void LoadFiles()
     {
-        var fileDropdown = this.FindControl<ComboBox>("FileDropdown");
-
-        using (var conn = new NpgsqlConnection(connString))
+        try
         {
-            conn.Open();
-            var cmd = new NpgsqlCommand("SELECT filename FROM media;", conn);
-            var reader = cmd.ExecuteReader();
+            var fileDropdown = this.FindControl<ComboBox>("FileDropdown");
+            var products = new List<ProductItem>();
 
-            List<string> files = new List<string>();
-            while (reader.Read())
+            using (var conn = new NpgsqlConnection(connString))
             {
-                files.Add(reader.GetString(0));
+                conn.Open();
+                string query = "SELECT id, filename FROM products;";
+                using var cmd = new NpgsqlCommand(query, conn);
+                using var reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    products.Add(new ProductItem
+                    {
+                        Id = reader.GetInt32(0),
+                        Filename = reader.GetString(1)
+                    });
+                }
             }
 
-            fileDropdown.ItemsSource = files;
+            fileDropdown.ItemsSource = products;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"[ERROR] Failed to load products: {ex.Message}");
         }
     }
+
     private void SaveTags(object? sender, RoutedEventArgs e)
     {
         var fileDropdown = this.FindControl<ComboBox>("FileDropdown");
         var tagInput = this.FindControl<TextBox>("TagInput");
 
-        if (fileDropdown.SelectedItem is string filename && !string.IsNullOrWhiteSpace(tagInput.Text))
+        if (fileDropdown.SelectedItem is ProductItem selectedProduct && !string.IsNullOrWhiteSpace(tagInput.Text))
         {
             string[] tags = tagInput.Text.Split(',', StringSplitOptions.TrimEntries);
-            AddTagsToMedia(filename, tags);
+            AddTagsToMedia(selectedProduct.Filename, tags);
         }
+
     }
 
     private void AddTagsToMedia(string filename, string[] newTags)
     {
-        using (var conn = new NpgsqlConnection(connString))
-        {
-            conn.Open();
-            string query = @"
-                    UPDATE media
-                    SET tags = ARRAY(
-                        SELECT DISTINCT unnest(tags || @newTags)
-                    )
-                    WHERE filename = @filename;";
+        using var conn = new NpgsqlConnection(connString);
+        conn.Open();
 
-            using (var cmd = new NpgsqlCommand(query, conn))
+        Console.WriteLine($"Adding tags for file: {filename}");
+        Console.WriteLine($"Tags: {string.Join(", ", newTags)}");
+
+        // Get the product ID
+        int? productId = null;
+        string getProductIdQuery = "SELECT id FROM products WHERE filename = @filename;";
+        using (var getProductCmd = new NpgsqlCommand(getProductIdQuery, conn))
+        {
+            getProductCmd.Parameters.AddWithValue("@filename", filename);
+            productId = getProductCmd.ExecuteScalar() as int?;
+
+            if (productId == null)
             {
-                cmd.Parameters.AddWithValue("@filename", filename);
-                cmd.Parameters.AddWithValue("@newTags", newTags);
-                cmd.ExecuteNonQuery();
+                Console.WriteLine($"Error: No product found with filename '{filename}'");
+                return;
             }
-            conn.Close();
         }
+
+        foreach (var tag in newTags)
+        {
+            int tagId;
+
+            // Check if tag already exists
+            string checkTagQuery = "SELECT id FROM tags WHERE tagname = @tagname;";
+            using (var checkTagCmd = new NpgsqlCommand(checkTagQuery, conn))
+            {
+                checkTagCmd.Parameters.AddWithValue("@tagname", tag);
+                var result = checkTagCmd.ExecuteScalar();
+
+                if (result == null)
+                {
+                    // Tag does not exist, insert it
+                    string insertTagQuery = "INSERT INTO tags (tagname) VALUES (@tagname) RETURNING id;";
+                    using var insertTagCmd = new NpgsqlCommand(insertTagQuery, conn);
+                    insertTagCmd.Parameters.AddWithValue("@tagname", tag);
+                    tagId = (int)insertTagCmd.ExecuteScalar();
+                }
+                else
+                {
+                    tagId = (int)result;
+                }
+            }
+
+            // Now insert into productTag (if not exists)
+            string insertProductTagQuery = @"
+            INSERT INTO productTag (product_id, tag_id)
+            VALUES (@productId, @tagId)
+            ON CONFLICT DO NOTHING;";
+
+            using (var insertProductTagCmd = new NpgsqlCommand(insertProductTagQuery, conn))
+            {
+                insertProductTagCmd.Parameters.AddWithValue("@productId", productId);
+                insertProductTagCmd.Parameters.AddWithValue("@tagId", tagId);
+                insertProductTagCmd.ExecuteNonQuery();
+            }
+        }
+
+        Console.WriteLine("Tags successfully linked to the product.");
     }
+
+// Helping with the filename dropdown
+public class ProductItem
+{
+    public int Id { get; set; }
+    public string Filename { get; set; }
+
+    public override string ToString() => Filename;
+}
+
 }
