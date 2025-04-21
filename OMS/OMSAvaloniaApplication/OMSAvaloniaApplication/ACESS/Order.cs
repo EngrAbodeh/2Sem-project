@@ -3,7 +3,7 @@ using Npgsql;
 
 namespace OMSAvaloniaApplication
 {
-    internal class Order
+    internal class AddCustomerOrder
     {
         static string host = "localhost";
         static int port = 5432;
