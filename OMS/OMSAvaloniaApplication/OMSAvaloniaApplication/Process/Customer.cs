@@ -1,35 +1,85 @@
 ﻿using System;
-using Npgsql;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.ConstrainedExecution;
+using System.Text;
+using System.Threading.Tasks;
+using System.Xml.Linq;
 
-namespace OMSAvaloniaApplication
+namespace OMSAvaloniaApplication.Process
 {
-    internal class Order
+    /// <summary>
+    /// <c> Customer : </c> <br/>  
+    /// A class that contains the informations related to an specific customer, such as customer, address and affiliation. <br/>  
+    /// </summary>
+    public class Customer : Address
     {
-        static string host = "localhost";
-        static int port = 5432;
-        static string database = "testdatabase";
-        static string username = "postgres";
-        static string password = "1234";
+        public ulong costumer_ID;
+        public string first_name;
+        public string last_name;
+        public string email;
+        public int phone_number;
+        public CustomerType customer_type; 
+        public Affiliation? affiliation;
 
-        string _connString = $"Host={host};Port={port};Username={username};Password={password};Database={database}";
-
-        public void AddCustomer(string first_name, string last_name, string email, string phone_number, string address, int zip_code)
+        public Customer(ulong costumer_ID, CustomerType customer_type, string First_name, string Last_name, string email, int phone_number, string road, int zip, string country, string city) : base(road, zip, country, city)
         {
-            var conn = new NpgsqlConnection(_connString);
-            conn.Open();
+            this.costumer_ID = costumer_ID;
+            this.customer_type = customer_type;
+            this.first_name = First_name;
+            this.last_name = Last_name;
+            this.email = email;
+            this.phone_number = phone_number;
+        }
 
-            using (var cmd = new NpgsqlCommand("INSERT INTO users (first_name, last_name, email, phone_number, address, zip_code) VALUES (@½first_name, @last_name, @email, @phone_number, @address, @zip_code)", conn))
-            {
-            cmd.Parameters.AddWithValue("first_name", first_name);
-            cmd.Parameters.AddWithValue("last_name", last_name);
-            cmd.Parameters.AddWithValue("email", email);
-            cmd.Parameters.AddWithValue("phone_number", phone_number);
-            cmd.Parameters.AddWithValue("address", address);
-            cmd.Parameters.AddWithValue("zip_code", zip_code);
-            
-            cmd.ExecuteNonQuery();
-            Console.WriteLine("Customer added successfully.");
-            }
+        public Customer (ulong costumer_ID, CustomerType customer_type, string First_name, string Last_name, string email, int phone_number, Affiliation affiliation, string road, int zip, string country, string city) : base( road, zip, country, city)
+        {
+            this.costumer_ID = costumer_ID;
+            this.customer_type = customer_type;
+            this.first_name = First_name;
+            this.last_name = Last_name;
+            this.email = email;
+            this.phone_number = phone_number;
+            this.affiliation = affiliation;
+        }
+
+        public Customer(ulong costumer_ID, CustomerType customer_type, string First_name, string Last_name, string email, int phone_number, Affiliation affiliation, Address address) : base(address)
+        {
+            this.costumer_ID = costumer_ID;
+            this.customer_type = customer_type;
+            this.first_name = First_name;
+            this.last_name = Last_name;
+            this.email = email;
+            this.phone_number = phone_number;
+            this.affiliation = affiliation;
+        }
+
+    }
+
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public class Affiliation : Address
+    {
+        public int CVR;
+        public string name;
+
+        public Affiliation(int CVR, string name, string road, int zip, string country, string city) : base(road, zip, country, city)
+        {
+            this.CVR = CVR;
+            this.name = name;
         }
     }
+
+
+    public enum CustomerType
+    {
+        Private,
+        Business,
+        Public
+    }
+
+
+
 }
