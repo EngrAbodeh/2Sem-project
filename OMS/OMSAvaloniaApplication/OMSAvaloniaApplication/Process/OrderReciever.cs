@@ -2,28 +2,26 @@ using System;
 using System.Collections.Generic;
 using Npgsql;
 
-public void ReceiveOrder()
-{
-        Console.Write("Enter Order ID: ");
-        int orderId = int.Parse(Console.ReadLine());
 
+public class OrderService
+{
+    public string ReceiveOrder(int ID)
+    {
         string connString = "Host=localhost;Username=your_user;Password=your_pass;Database=OMS";
 
         using var conn = new NpgsqlConnection(connString);
         conn.Open();
 
-        string query = "SELECT status FROM orders WHERE order_id = @orderId";
+        string query = @"
+            SELECT status, created_on, total, shipping_address
+            FROM orders
+            WHERE order_id = @ID";
+
         using var cmd = new NpgsqlCommand(query, conn);
-        cmd.Parameters.AddWithValue("orderId", orderId);
+        cmd.Parameters.AddWithValue("ID", ID);
 
-        var status = cmd.ExecuteScalar();
+        using var reader = cmd.ExecuteReader();
 
-        if (status != null)
-        {
-            Console.WriteLine($"Order Status: {status}");
-        }
-        else
-        {
-            Console.WriteLine("Order not found.");
-        }
+
+    }
 }
