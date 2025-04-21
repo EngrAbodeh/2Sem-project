@@ -15,11 +15,20 @@ namespace OMSAvaloniaApplication.Process
         public ulong product_ID;
         public string name;
         public double price;
-        public int quantity;
-        public ProductStatus status;
         public int vat;
+
+        // Add comment
+        public int quantity;
+
+        // Add comment
+        public ProductStatus status;
+
+        // Add comment
         public int returned_quantity;
+
+        // Add comment
         public ReturnStatus returned_status;
+
 
         public Product (ulong product_ID, string name, double price, int quantity, int vat)
         {
@@ -28,9 +37,13 @@ namespace OMSAvaloniaApplication.Process
             this.price = price;
             this.quantity = quantity;
             this.vat = vat;
+
+            // Add comment
             this.status = new ProductStatus();
             this.status = ProductStatus.Awaiting;
             this.returned_quantity = 0;
+
+            // Add comment
             this.returned_status = new ReturnStatus();
             this.returned_status = ReturnStatus.None;
         }
@@ -42,8 +55,12 @@ namespace OMSAvaloniaApplication.Process
             this.price = price;
             this.quantity = quantity;
             this.vat = vat;
+
+            // Add comment 
             this.status = status;
             this.returned_quantity = 0;
+
+            // Add comment 
             this.returned_status = new ReturnStatus();
             this.returned_status = ReturnStatus.None;
         }
@@ -53,9 +70,11 @@ namespace OMSAvaloniaApplication.Process
     }
 
 
+    // Add summary.
     public enum ProductStatus
     {
         Awaiting,
+        Backorder,
         Ordered,
         Processing,
         Packing,
@@ -64,6 +83,7 @@ namespace OMSAvaloniaApplication.Process
     }
 
 
+    // Add summary.
     public enum ReturnStatus
     {
         None,

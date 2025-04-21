@@ -54,9 +54,11 @@ namespace OMSAvaloniaApplication.Process
             this.affiliation = affiliation;
         }
 
+        // make a return method that returns address. 
+
     }
 
-
+    // Add summary.
     /// <summary>
     /// 
     /// </summary>
@@ -70,9 +72,12 @@ namespace OMSAvaloniaApplication.Process
             this.CVR = CVR;
             this.name = name;
         }
+
+        // make a return method that returns address. 
+
     }
 
-
+    // Tilføj summary
     public enum CustomerType
     {
         Private,
