@@ -19,7 +19,7 @@ namespace OMSAvaloniaApplication.Process
         public string last_name;
         public string email;
         public int phone_number;
-        public CustomerType customer_type; 
+        public CustomerType customer_type;
         public Affiliation? affiliation;
 
         public Customer(ulong costumer_ID, CustomerType customer_type, string First_name, string Last_name, string email, int phone_number, string road, int zip, string country, string city) : base(road, zip, country, city)
@@ -32,7 +32,7 @@ namespace OMSAvaloniaApplication.Process
             this.phone_number = phone_number;
         }
 
-        public Customer (ulong costumer_ID, CustomerType customer_type, string First_name, string Last_name, string email, int phone_number, Affiliation affiliation, string road, int zip, string country, string city) : base( road, zip, country, city)
+        public Customer(ulong costumer_ID, CustomerType customer_type, string First_name, string Last_name, string email, int phone_number, Affiliation affiliation, string road, int zip, string country, string city) : base(road, zip, country, city)
         {
             this.costumer_ID = costumer_ID;
             this.customer_type = customer_type;
