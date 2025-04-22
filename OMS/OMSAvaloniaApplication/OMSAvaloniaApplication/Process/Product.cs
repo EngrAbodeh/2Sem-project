@@ -17,16 +17,16 @@ namespace OMSAvaloniaApplication.Process
         public double price;
         public int vat;
 
-        // Add comment
+        // The quantity of this product. 
         public int quantity;
 
-        // Add comment
+        // The status of the product, in regards to an order. 
         public ProductStatus status;
 
-        // Add comment
+        // The number of products returned. 
         public int returned_quantity;
 
-        // Add comment
+        // The status of a return-request. 
         public ReturnStatus returned_status;
 
 
@@ -38,14 +38,14 @@ namespace OMSAvaloniaApplication.Process
             this.quantity = quantity;
             this.vat = vat;
 
-            // Add comment
+            // The status is set to "Awaiting" by default, ready to be processed.  
             this.status = new ProductStatus();
             this.status = ProductStatus.Awaiting;
-            this.returned_quantity = 0;
 
-            // Add comment
+            // The return-status is set to "None" by default, since no return request has been made.  
             this.returned_status = new ReturnStatus();
             this.returned_status = ReturnStatus.None;
+            this.returned_quantity = 0;
         }
 
         public Product(ulong product_ID, string name, double price, int quantity, int vat, ProductStatus status)
@@ -56,13 +56,32 @@ namespace OMSAvaloniaApplication.Process
             this.quantity = quantity;
             this.vat = vat;
 
-            // Add comment 
+            // The status is set based on the parameter. 
+            this.status = new ProductStatus();
             this.status = status;
-            this.returned_quantity = 0;
 
-            // Add comment 
+            // The return-status is set to "None" by default, since no return request has been made.  
             this.returned_status = new ReturnStatus();
             this.returned_status = ReturnStatus.None;
+            this.returned_quantity = 0;
+        }
+
+        public Product(ulong product_ID, string name, double price, int quantity, int vat, ProductStatus status, ReturnStatus returned_status, int returned_quantity)
+        {
+            this.product_ID = product_ID;
+            this.name = name;
+            this.price = price;
+            this.quantity = quantity;
+            this.vat = vat;
+
+            // The status is set based on the parameter. 
+            this.status = new ProductStatus();
+            this.status = status;
+
+            // The return-status is set based on the parameter.  
+            this.returned_status = new ReturnStatus();
+            this.returned_status = returned_status;
+            this.returned_quantity = returned_quantity;
         }
 
 
@@ -70,12 +89,15 @@ namespace OMSAvaloniaApplication.Process
     }
 
 
-    // Add summary.
+    /// <summary>
+    /// <c> ProductStatus : </c> <br/>  
+    /// A enum indicating the status of a product in relation to an order. <br/>
+    /// </summary>
     public enum ProductStatus
     {
         Awaiting,
-        Backorder,
         Ordered,
+        Backorder,
         Processing,
         Packing,
         Shipped,
@@ -83,7 +105,10 @@ namespace OMSAvaloniaApplication.Process
     }
 
 
-    // Add summary.
+    /// <summary>
+    /// <c> ReturnStatus : </c> <br/>  
+    /// A enum indicating the status of return-request of a product, in relation to an order. <br/>
+    /// </summary>
     public enum ReturnStatus
     {
         None,

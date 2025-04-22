@@ -13,12 +13,12 @@ namespace OMSAvaloniaApplication.Process
     public class Address
     {
         public string road;
-        public int zip;
+        public string zip;
         public string country;
         public string city;
 
 
-        public Address(string road, int zip, string country, string city)
+        public Address(string road, string zip, string country, string city)
         {
             this.road = road;
             this.zip = zip;
