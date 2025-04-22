@@ -68,8 +68,30 @@ namespace OMSAvaloniaApplication.Access
             using var reader = cmd.ExecuteReader();
 
             // Return string here????
+        if (reader.Read())
+        {
+            string status = reader.GetString(0);
+            DateTime createdOn = reader.GetDateTime(1);
+            decimal total = reader.GetDecimal(2);
+            string address = reader.GetString(3);
+
+            return $"Order #{ID}\nDate: {createdOn}\nStatus: {status}\nTotal: {total:C}\nAddress: {address}";
+        }
+        else
+        {
+            throw new Exception("Order not found.");
         }
 
+        catch (Exception ex)
+            {
+            return $"Error: {ex.Message}";
+            }
 
     }
+
 }
+
+
+
+
+

@@ -23,17 +23,17 @@ namespace OMSAvaloniaApplication.Access
 
         }
 
-        //comment
+        // Method inserts a new ZIP record into the 'zip' table
         public void AddZipRecord(string country, string city)
         {
-            //comment
+            // Establishes a new connection to the PostgreSQL database using the connection string
             using var conn = new NpgsqlConnection(connString);
             conn.Open();
 
-            // comment
+            // Defines the SQL query to insert a new row into the zip table
             string query = "INSERT INTO zip (country, city) VALUES (@country, @city)";
 
-            //comment
+            // Safely adds parameters to the SQL command to avoid SQL injection
             using var cmd = new NpgsqlCommand(query, conn);
             cmd.Parameters.AddWithValue("country", country);
             cmd.Parameters.AddWithValue("city", city);
