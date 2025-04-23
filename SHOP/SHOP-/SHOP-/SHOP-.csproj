@@ -19,17 +19,13 @@
             <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
         </PackageReference>
         <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0-preview.3.25171.5" />
     </ItemGroup>
 
     <ItemGroup>
-      <Compile Update="View\FrontPageViews\FrontPageView.axaml.cs">
-        <DependentUpon>FrontPageView.axaml</DependentUpon>
+      <Compile Update="View\MainWindowView.axaml.cs">
+        <DependentUpon>MainWindowView.axaml</DependentUpon>
         <SubType>Code</SubType>
       </Compile>
-    </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="ViewModels\FrontPageViewModels\" />
-      <Folder Include="View\MainCategoriesView\" />
     </ItemGroup>
 </Project>

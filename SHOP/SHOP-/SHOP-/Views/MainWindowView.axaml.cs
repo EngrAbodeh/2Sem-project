@@ -2,12 +2,13 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
-namespace SHOP;
+namespace SHOP.Views;
 
-public partial class FrontPageView : Window
+public partial class MainWindowView : Window
 {
     private bool _searchVisible = false;
-    public FrontPageView() 
+    
+    public MainWindowView() 
     {
         InitializeComponent();
     }

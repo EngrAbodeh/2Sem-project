@@ -5,23 +5,26 @@ using SHOP.ViewModels;
 
 namespace SHOP;
 
-public class ViewLocater : IDataTemplate
+public class ViewLocator : IDataTemplate
 {
-    public Control? Build(object? data)
+    public Control? Build(object? param)
     {
-        if (data == null)
+        if (param is null)
             return null;
-        
-        var viewName = data.GetType().FullName!.Replace("ViewModels", "View", StringComparison.InvariantCulture);
-        var typeype = Type.GetType(viewName);
-        
-        if (typeype == null)
-            return null;
-        
-        var control = (Control)Activator.CreateInstance(typeype)!;
-        control.DataContext = data;
-        return control;
+
+        var name = param.GetType().FullName!.Replace("ViewModel", "View", StringComparison.Ordinal);
+        var type = Type.GetType(name);
+
+        if (type != null)
+        {
+            return (Control)Activator.CreateInstance(type)!;
+        }
+
+        return new TextBlock { Text = "Not Found: " + name };
     }
 
-    public bool Match(object? data) => data is ViewModelBase;
+    public bool Match(object? data)
+    {
+        return data is ViewModelBase;
+    }
 }

@@ -1,0 +1,50 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:SHOP.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="vm:MainWindowViewModel"
+             x:Class="SHOP.Views.NavigationbarView">
+    
+    <Design.DataContext><vm:MainWindowViewModel></vm:MainWindowViewModel></Design.DataContext>
+    <DockPanel Background="Fuchsia" Height="60" LastChildFill="False" Margin="0,0,0,10" VerticalAlignment="Top">
+    
+        <!-- App Brand Name -->
+        <TextBlock Text="🛍️ ARNE" FontSize="22" FontWeight="Bold" Margin="15,0" 
+                   VerticalAlignment="Center" DockPanel.Dock="Left" />
+
+        <!-- Category Dropdown -->
+        <ComboBox Width="150" Margin="10,0" VerticalAlignment="Center" DockPanel.Dock="Left">
+            <ComboBoxItem Content="All Categories" />
+            <ComboBoxItem Content="PC Components" />
+            <ComboBoxItem Content="Laptops" />
+            <ComboBoxItem Content="Monitors" />
+        </ComboBox>
+
+        <!-- Search Field -->
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0" DockPanel.Dock="Left">
+            <TextBox Watermark="Search products..." Width="250" Height="30" CornerRadius="15"/>
+            <Button  Content="🔍" Width="40" Margin="5,0"/>
+        </StackPanel>
+
+        <!-- Login Button -->
+        <Button Content="👤 Home"
+                Width="100"
+                Margin="10,0"
+                VerticalAlignment="Center"
+                DockPanel.Dock="Right"
+                Command="{Binding GoToHomeCommand}" />
+
+        <!-- Cart Icon with Badge -->
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0" DockPanel.Dock="Right">
+            <Button Content="🛒" Width="40"/>
+            <Border Background="Red" Width="20" Height="20" CornerRadius="10" Margin="-10,0,0,0">
+                <TextBlock Text="3" Foreground="White" HorizontalAlignment="Center"
+                           VerticalAlignment="Center" FontSize="12"/>
+            </Border>
+        </StackPanel>
+        
+    </DockPanel>
+    
+</UserControl>
