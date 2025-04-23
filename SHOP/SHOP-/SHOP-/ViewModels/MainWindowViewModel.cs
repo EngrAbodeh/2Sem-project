@@ -16,7 +16,7 @@ public partial class MainWindowViewModel: ViewModelBase
     [RelayCommand]
     public void NavigateToProducts(string category)
     {
-        CurrentPage = new ProductsPageViewModel(category, this);
+        CurrentPage =_pageFactory.GetPageViewModel(ApplicationPageNames.Products);
     }
 
     public MainWindowViewModel(PageFactory pageFactory)
