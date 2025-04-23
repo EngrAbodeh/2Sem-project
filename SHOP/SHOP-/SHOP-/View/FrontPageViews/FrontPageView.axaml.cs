@@ -1,13 +1,28 @@
-﻿using Avalonia;
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
+namespace SHOP;
 
-namespace SHOP.View.FrontPageViews;
-
-public partial class FrontPageView : UserControl
+public partial class FrontPageView : Window
 {
-    public FrontPageView()
+    private bool _searchVisible = false;
+    public FrontPageView() 
     {
         InitializeComponent();
     }
+
+    // Basket Button logic: (implement)
+   
+    
+    // Toggle Search Button logic
+    private void ToggleSearchVisibility(object? sender, RoutedEventArgs e)
+    {
+        _searchVisible = !_searchVisible;
+        this.FindControl<TextBox>("SearchTextBox").IsVisible = _searchVisible;
+    }
+
+    
+    
+   
 }
