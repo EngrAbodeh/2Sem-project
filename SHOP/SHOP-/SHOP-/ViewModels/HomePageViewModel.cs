@@ -13,7 +13,6 @@ public partial class HomePageViewModel() : PageViewModel(ApplicationPageNames.Ho
     }
 
     [RelayCommand]
-
     public void GoToProductsPage(string category)
     {
         _main.NavigateToProducts(category);

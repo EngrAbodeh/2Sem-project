@@ -3,5 +3,6 @@
 public enum ApplicationPageNames
 {
     Home,
-    Products
+    Products,
+    Product
 }

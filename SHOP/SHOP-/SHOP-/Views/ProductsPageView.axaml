@@ -2,8 +2,10 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:SHOP.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="SHOP.Views.ProductsPageView">
+             x:Class="SHOP.Views.ProductsPageView"
+             x:DataType="vm:ProductsPageViewModel">
     
     <Grid>
         <Grid.RowDefinitions>
@@ -38,8 +40,9 @@
             
             <!-- Product Grid -->
             <WrapPanel Grid.Column="1" Margin="10">
-                <Button  Name="NVIDIA_GeForce_RTX_4090" Content="NVIDIA GeForce RTX 4090" Grid.Row="0" Grid.Column="0" Height="200" Width="200" Margin="5" ></Button>
+                <Button Command="{Binding GoToProductPageCommand}"  Name="NVIDIA_GeForce_RTX_4090" Content="NVIDIA GeForce RTX 4090" Grid.Row="0" Grid.Column="0" Height="200" Width="200" Margin="5" ></Button>
                 <Button  Name="MSI_Raider_GE78_HX" Content="MSI Raider GE78 HX" Height="200" Width="200" Margin="5"></Button>
+                <Button></Button>
             </WrapPanel>
         </Grid>
         

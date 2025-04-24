@@ -31,6 +31,7 @@ public partial class App : Application
         collection.AddSingleton<MainWindowViewModel>();
         collection.AddSingleton<HomePageViewModel>();
         collection.AddSingleton<ProductsPageViewModel>();
+        collection.AddSingleton<ProductPageViewModel>();
         
         
         
@@ -39,7 +40,9 @@ public partial class App : Application
         collection.AddSingleton<Func<ApplicationPageNames, PageViewModel>>(x => name => name switch
         {
             ApplicationPageNames.Home=> x.GetRequiredService<HomePageViewModel>(),
-            ApplicationPageNames.Products => x.GetRequiredService<ProductsPageViewModel>(),
+            ApplicationPageNames.Products => new ProductsPageViewModel("ks", 
+                x.GetRequiredService<MainWindowViewModel>()),
+            ApplicationPageNames.Product => x.GetRequiredService<ProductPageViewModel>(),
             _ => throw new InvalidCastException(),
         });
         

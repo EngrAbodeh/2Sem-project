@@ -18,6 +18,11 @@ public partial class MainWindowViewModel: ViewModelBase
     {
         CurrentPage =_pageFactory.GetPageViewModel(ApplicationPageNames.Products);
     }
+    
+    public void NavigateToProduct()
+    {
+        CurrentPage = new ProductPageViewModel();
+    }
 
     public MainWindowViewModel(PageFactory pageFactory)
     {
