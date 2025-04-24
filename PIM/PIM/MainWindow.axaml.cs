@@ -418,4 +418,40 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer");
         textBoxMessageDisplayer.Text = $"Product:{productId} is updated.";
     }
+
+    public async void AddBulkData_Click(object sender, RoutedEventArgs e) {
+        string filename = "NewProducts.csv";
+
+        int productAmount = new AddBulkData(filename).GetAmountOfProducts();
+
+        DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
+        await connection.StartAsync();
+        ProductsAPI.SetConnection(connection);
+
+        
+
+        for (int i = 0; i < productAmount; i++) {
+            await ProductsAPI.AddBulkDataAPI(filename, i);
+        }
+
+        connection.StopAsync();
+
+        //------------------------------------------------------------
+
+        using var connection2 = await GetConnectionAsync();
+
+        int lastsku = 0;
+
+        using var command = new NpgsqlCommand("SELECT sku FROM products ORDER BY sku DESC LIMIT 1;", connection2);
+        using var reader = await command.ExecuteReaderAsync();
+
+        while (await reader.ReadAsync()) {
+            lastsku = reader.GetInt32(0);
+        }
+
+        displayLastsku.Text = $"{lastsku}";
+
+
+
+    }
 }

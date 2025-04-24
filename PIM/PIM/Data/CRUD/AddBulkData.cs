@@ -4,11 +4,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.IO;
+using PIM.Models;
+using System.Collections;
+using Tmds.DBus.Protocol;
 
 namespace PIM.Data {
     public class AddBulkData {
         //Attributes-------------------------------------------------------------------------------
-        List<Dictionary<string, object>> data = new List<Dictionary<string, object>>();
+        List<Dictionary<string, object>> parameters = new List<Dictionary<string, object>>();
         List<Dictionary<string, object>> categoryData = new List<Dictionary<string, object>>();
         bool AllInformationAvalible = true;
 
@@ -17,7 +20,7 @@ namespace PIM.Data {
             //Adds File to the path, because the files are going to that folder
             ReadFile($"File\\{filename}");
             if (AllInformationAvalible == true) { //The products will only be added to the data base, if all the information is there
-                AddProductsToDatabase(); 
+                //AddProductsToDatabase(); 
             }
         }
 
@@ -45,21 +48,16 @@ namespace PIM.Data {
                 try {
                     parametersProduct.Add("@name", lineSplit[0]);
                     parametersProduct.Add("@manufacturer", lineSplit[1]);
-                    parametersProduct.Add("@retail_price", lineSplit[2]);
-                    parametersProduct.Add("@sales_price_vat", lineSplit[3]); ;
-                    parametersProduct.Add("@height", lineSplit[4]);
-                    parametersProduct.Add("@width", lineSplit[5]);
-                    parametersProduct.Add("@depth", lineSplit[6]);
-                    parametersProduct.Add("@weight", lineSplit[7]);
+                    parametersProduct.Add("@retail_price", double.Parse(lineSplit[2]));
+                    parametersProduct.Add("@sales_price_vat", double.Parse(lineSplit[3])); ;
+                    parametersProduct.Add("@height", Int32.Parse(lineSplit[4]));
+                    parametersProduct.Add("@width", Int32.Parse(lineSplit[5]));
+                    parametersProduct.Add("@depth", Int32.Parse(lineSplit[6]));
+                    parametersProduct.Add("@weight", double.Parse(lineSplit[7]));
                     parametersProduct.Add("@color", lineSplit[8]);
                     parametersProduct.Add("@long_descr", lineSplit[9]);
                     
-                    data.Add(parametersProduct);
-
-                    //I make sure that height, width and depth is integers, if they aren't there is a mistake in the product information
-                    for (int i = 4; i <= 6; i++) {
-                        Int32.Parse(lineSplit[i]);
-                    }
+                    parameters.Add(parametersProduct);
 
                     string categoryLine = lineSplit[10];
 
@@ -84,14 +82,17 @@ namespace PIM.Data {
             }
             reader.Close();
         }
-        private void AddProductsToDatabase() {
-            foreach(var dictionary in data) {
-                AddBulkProductsQuery product = new AddBulkProductsQuery(dictionary);
-            }
-        }
+        //private void AddProductsToDatabase() {
+        //    foreach(var dictionary in parameters) {
+        //        AddBulkProductsQuery query = new AddBulkProductsQuery(dictionary);
 
-        public List<Dictionary<string, object>> GetData() => data;
+        //        List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query);
+        //    }
+        //}
+
+        public List<Dictionary<string, object>> GetParameters() => parameters;
         public List<Dictionary<string, object>> GetCategoryData() => categoryData;
         public bool GetAllInformationAvalible() => AllInformationAvalible;
+        public int GetAmountOfProducts() => parameters.Count();
     }
 }

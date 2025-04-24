@@ -179,6 +179,17 @@
   </StackPanel>
 </TabItem>
 
+<TabItem>
+	<TabItem.Header>
+		<TextBlock> Add file </TextBlock>
+	</TabItem.Header>
+	<StackPanel>
+	<Button Click="AddBulkData_Click" Name="AddBulkData" HorizontalAlignment="Center">Add file</Button>
+	<TextBox Name="displayLastsku"></TextBox>
+	</StackPanel>
+</TabItem>
+		
+
     </TabControl>
   </Grid>
 </Window>
