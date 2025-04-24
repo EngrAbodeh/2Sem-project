@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SHOP.Data;
@@ -18,29 +19,56 @@ public partial class ProductPageViewModel() : PageViewModel(ApplicationPageNames
 /// if the product properties are reused in other pages, we will have to use a dependent class.
 /// it will work for now, since this is a simple small app. 
 /// </summary>
+
+    // fetch product's details from PIM:
     [ObservableProperty] private string name;
     [ObservableProperty] private string manufacturer;
     [ObservableProperty] private decimal retailPrice;
     [ObservableProperty] private decimal salesPrice;
+    [ObservableProperty] private string color;
+    [ObservableProperty] private string? imageUrl;
+    
+    //fetch the product's description from PIM:
+    [ObservableProperty] private string shortDescription;
+    [ObservableProperty] private string longDescription;
+
+    // fetch the product's dimensions from PIM:
     [ObservableProperty] private int height;
     [ObservableProperty] private int width;
     [ObservableProperty] private int depth;
     [ObservableProperty] private decimal weight;
-    [ObservableProperty] private string color;
-    [ObservableProperty] private string shortDescription;
-    [ObservableProperty] private string longDescription;
-    [ObservableProperty] private string? imageUrl;
-
+    
     public string Dimensions => $"{height} x {width} x {depth} cm";
-
-    // fetch product's pictures from DAM
-
-    // fetch product's  description from PIM
-
-    // fetch product's  specifications from PIM
-
-    // fetch product's  
+    
+    // fetch the product's pictures from DAM:
 
 
+
+    public async Task LoadProductAsync(int sku)
+    {
+        // Fetch the product (you may need to add a new query to PIM API for single-product-by-sku if not existing)
+       
+#warning Uncomment the product fetching lines once Shop and PIM branches are merged.
+
+        /*var products = await ProductsAPI.FindProducts(); // This gets all, you'll want to filter or create a single-fetch method
+        var product = products.FirstOrDefault(p => p.SKU == sku);
+        if (product == null)
+            return;
+
+        // Assign values (this auto-updates the UI if you're using [ObservableProperty])
+        Name = product.Name;
+        Manufacturer = product.Manufacturer;
+        RetailPrice = product.RetailPrice;
+        SalesPrice = product.SalesPrice;
+        Color = product.Color;
+        ImageUrl = product.MainImagePath;
+        ShortDescription = product.ShortDescription;
+        LongDescription = product.LongDescription;
+        Height = product.Height;
+        Width = product.Width;
+        Depth = product.Depth;
+        Weight = product.Weight;
+        */
+    }
 
 }
