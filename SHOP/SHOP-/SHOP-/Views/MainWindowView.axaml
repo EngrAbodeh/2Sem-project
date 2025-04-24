@@ -4,7 +4,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:SHOP.ViewModels"
         xmlns:view="clr-namespace:SHOP.Views"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d"
+        MinHeight="400"
+        MinWidth="650"
         x:Class="SHOP.Views.MainWindowView" 
         x:DataType="vm:MainWindowViewModel"
         Title="SHOP">
