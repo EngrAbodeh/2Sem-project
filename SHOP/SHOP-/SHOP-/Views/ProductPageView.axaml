@@ -8,50 +8,134 @@
              x:DataType="vm:ProductPageViewModel">
     
     
-    <Border Background="#FAFAFA" Padding="24">
-        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+           
+   <Grid>
+        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" /> 
+        </Grid.RowDefinitions>
+        
+        <!-- Navigation Bar -->
+        <DockPanel Background="SkyBlue" Height="50">
+           
+            <Button Content="🛒" Width="50" DockPanel.Dock="Right" Click="BasketButtonRedirect" Margin="10"/>
+            <TextBox IsReadOnly="True" Text="ARNE's " FontStretch="ExtraCondensed" FontWeight="SemiBold" FontSize="20" Margin="5" CornerRadius="10" Background="SkyBlue" />
+            <TextBox x:Name="SearchTextBox" Width="400" Margin="10" IsVisible="False"/>
+            <Button  Margin="10" Content="🔍" Width="50" DockPanel.Dock="Left" Click="ToggleSearchVisibility"/>
+        </DockPanel>
+        
+      
+        
+        <!-- Main Content -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width = "0.15*" ></ColumnDefinition>
+                <ColumnDefinition Width = "0.55*" ></ColumnDefinition>
+                <ColumnDefinition Width = "0.30*" ></ColumnDefinition>
+            </Grid.ColumnDefinitions>
             
-            <!-- Product Name -->
-            <TextBlock Text="Eco-Friendly Water Bottle"
-                       FontSize="26"
-                       FontWeight="Bold"
-                       HorizontalAlignment="Center"
-                       Margin="0,10"
-                       Grid.Row="0"
-                       Background="Black"/>
-
-            <!-- Price -->
-            <TextBlock Background="Black"
-                Text="{Binding Price}"
-                       FontSize="20"
-                       Foreground="#2C7A7B"
-                       HorizontalAlignment="Center"
-                       Margin="0,5"
-                       Grid.Row="1" />
-
-            <!-- Description -->
-            <TextBlock Text="A reusable, BPA-free water bottle that's perfect for staying hydrated all day long."
-                       FontSize="14"
-                       Foreground="#666"
-                       TextWrapping="Wrap"
-                       TextAlignment="Center"
-                       Margin="20,10"
-                       Grid.Row="2" />
-
-            <!-- Spacer (optional) -->
-            <Border Height="20" Grid.Row="3"/>
-
-            <!-- Buy Button -->
-            <Button Content="Buy Now"
-                    HorizontalAlignment="Center"
-                    Width="140"
-                    Margin="0,10"
-                    Background="#2C7A7B"
-                    Foreground="White"
-                    FontWeight="Bold"
-                    CornerRadius="12"
-                    Grid.Row="4"/>
+            <!-- Sidebar -->
+            <!--
+            <ListBox ZIndex="0" Background="#38b6ff" Grid.Column="0" 
+                     ItemsSource="{Binding ProductImages}" 
+                     SelectionChanged="SelectingItemsControl_OnSelectionChanged">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Image  IsVisible="True" Source="Assets/1.png" Width="120" Height="120" Margin="5"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            
+            -->
+            
+            <ListBox ZIndex="0" Background="#38b6ff" Grid.Column="0" 
+                     ItemsSource="{Binding ProductImages}" 
+                     SelectionChanged="SelectingItemsControl_OnSelectionChanged">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Image Source="{Binding}" Width="120" Height="120" Margin="5"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            
+            <!-- Produkter  -->
+            
+            <Grid Grid.Column="1" Margin="15">
+                
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition></RowDefinition>
+                </Grid.RowDefinitions>
+                
+                <Image Grid.Row="0" Name="MainProductImage" Width="280" Height="290" 
+                       Source="Assets/1.png" Margin="0,0,0,10" HorizontalAlignment="Left"/> 
+                
+                <StackPanel Grid.Row="3" Orientation="Horizontal" VerticalAlignment="Bottom" >
+                <TextBlock  Margin=" 5" Text="Lenovo Yoga Pro 7" FontSize="24" FontWeight="Bold"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="1">
+                    <TextBlock Text="4.5 ★★★★☆ (8 anmeldelser)" Foreground="Orange" FontSize="10"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Bottom"  >
+                    <TextBlock Text="Specifikationer: R7 8845HS / 16GB RAM / 512GB SSD" FontSize="10"/>
+                </StackPanel>
+                
+                
+            </Grid>
+            <Grid Grid.RowDefinitions="*,*,*,*" Grid.Column="2" >
+                <StackPanel Grid.Column="2" Grid.Row="0" Margin="8">
+              <Border Margin="5" BorderBrush="#87CEEB" BorderThickness="10">
+              <TextBlock Width="215" Height="340" VerticalAlignment="Top" Text="6999 kr.-" TextAlignment="Center" FontStretch="ExtraCondensed" FontWeight="SemiBold" FontSize="20" >   </TextBlock>
+              </Border>
+              <Border Margin="5" BorderBrush="#87CEEB" BorderThickness="10" >
+                  <Button Margin="1" Background="#38b6ff" Width="194" Height="35" Content="Purchase" FontStretch="ExtraCondensed" FontWeight="SemiBold" FontSize="20" HorizontalContentAlignment="Center" VerticalAlignment="Center" >  </Button>
+              </Border>
+                   <Button Grid.Column="2" Grid.Row="1" Width="215" Height="340"></Button> 
+            </StackPanel>
         </Grid>
-    </Border>
+            
+        </Grid>
+        <!-- Footer -->
+        <Border Grid.Row="2" Background="#87CEEB"  
+                BorderBrush="#4682B4"  
+                BorderThickness="1"   
+                Padding="1"
+                CornerRadius="11"
+                Margin="5">          
+           
+     
+           
+            <DockPanel>
+            
+            <!-- Customer Support -->
+            <StackPanel DockPanel.Dock="Left" Margin="10">
+                <TextBlock Text="Customer Support" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="Contact Us" Foreground="White"/>
+                <TextBlock Text="Order Tracking" Foreground="White"/>
+                <TextBlock Text="Returns &amp; Refunds" Foreground="White"/>
+            </StackPanel>
+
+            <!-- Company Info -->
+            <StackPanel HorizontalAlignment="Center" Margin="10">
+                <TextBlock Text="About Us" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="Terms &amp; Conditions" Foreground="White"/>
+                <TextBlock Text="Privacy Policy" Foreground="White"/>
+            </StackPanel>
+
+            <!-- Social Media -->
+            <StackPanel DockPanel.Dock="Right" Margin="10">
+                <TextBlock Text="Follow Us" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="Facebook | Twitter | Instagram" Foreground="White"/>
+            </StackPanel>
+            </DockPanel>
+        </Border>
+    </Grid>
+        
     
 </UserControl>
