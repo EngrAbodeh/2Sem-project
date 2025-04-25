@@ -5,8 +5,8 @@
         xmlns:vm="clr-namespace:SHOP.ViewModels"
         xmlns:view="clr-namespace:SHOP.Views"
         mc:Ignorable="d"
-        MinHeight="400"
-        MinWidth="650"
+        MinHeight="700"
+        MinWidth="950"
         x:Class="SHOP.Views.MainWindowView" 
         x:DataType="vm:MainWindowViewModel"
         Title="SHOP">
