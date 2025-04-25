@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -37,11 +38,9 @@ public partial class ProductPageViewModel() : PageViewModel(ApplicationPageNames
     [ObservableProperty] private int width;
     [ObservableProperty] private int depth;
     [ObservableProperty] private decimal weight;
-    
     public string Dimensions => $"{height} x {width} x {depth} cm";
     
-    // fetch the product's pictures from DAM:
-
+    
 
 
     public async Task LoadProductAsync(int sku)
@@ -70,5 +69,41 @@ public partial class ProductPageViewModel() : PageViewModel(ApplicationPageNames
         Weight = product.Weight;
         */
     }
+    
+    
+    // fetch the product's pictures from DAM:
+    
+    public string Filename { get; set; }
+    public string Path { get; set; }
+    
+#warning the path should be adjusted based on the actual local storage path. And uncomment the lines below when DAM and SHOP branches are merged.
+    /*
+    public string FullImagePath => $"/full/path/to/DAM/root{Path}";
+
+    [ObservableProperty] private ObservableCollection<string> _imagePaths = new();
+
+    public async Task LoadImagesForProductAsync(string productName)
+    {
+        ImagePaths.Clear(); // clear the previous state
+
+        using var conn = new NpgsqlConnection(_connectionString);
+        await conn.OpenAsync();
+        
+        var cmd = new NpgsqlCommand(@"
+        SELECT path 
+        FROM products 
+        WHERE filename ILIKE @filename
+    ", conn);
+        cmd.Parameters.AddWithValue("filename", $"%{productName.Replace(" ", "_")}%");
+
+        using var reader = await cmd.ExecuteReaderAsync();
+        while (await reader.ReadAsync())
+        {
+            string relativePath = reader.GetString(0);
+            string fullPath = Path.Combine("/absolute/path/to/media", relativePath.TrimStart('/'));
+            ImagePaths.Add(fullPath);
+        }
+    }
+*/
 
 }
