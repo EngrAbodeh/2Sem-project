@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SHOP.Data;
+using SHOP.Models;
 
 namespace SHOP.ViewModels;
 
@@ -11,99 +12,39 @@ public partial class ProductPageViewModel() : PageViewModel(ApplicationPageNames
 {
     // shows one product! (item details)
     
-    private readonly ProductsPageViewModel _products;
+    // private readonly ProductsPageViewModel _products;
+     private readonly MainWindowViewModel _main;
 
-    // properties of a product
-    
-    // add properties
-/// <summary>
-/// if the product properties are reused in other pages, we will have to use a dependent class.
-/// it will work for now, since this is a simple small app. 
-/// </summary>
+   [ObservableProperty]
+    private ProductModel _product;
 
-    // fetch product's details from PIM:
-    [ObservableProperty] private string name;
-    [ObservableProperty] private string manufacturer;
-    [ObservableProperty] private decimal retailPrice;
-    [ObservableProperty] private decimal salesPrice;
-    [ObservableProperty] private string color;
-    [ObservableProperty] private string? imageUrl;
-    
-    //fetch the product's description from PIM:
-    [ObservableProperty] private string shortDescription;
-    [ObservableProperty] private string longDescription;
-
-    // fetch the product's dimensions from PIM:
-    [ObservableProperty] private int height;
-    [ObservableProperty] private int width;
-    [ObservableProperty] private int depth;
-    [ObservableProperty] private decimal weight;
-    public string Dimensions => $"{height} x {width} x {depth} cm";
-    
-    
-
-
-    public async Task LoadProductAsync(int sku)
+    public ProductPageViewModel(MainWindowViewModel main) : this()
     {
-        // Fetch the product (you may need to add a new query to PIM API for single-product-by-sku if not existing)
-       
-#warning Uncomment the product fetching lines once Shop and PIM branches are merged.
-
-        /*var products = await ProductsAPI.FindProducts(); // This gets all, you'll want to filter or create a single-fetch method
-        var product = products.FirstOrDefault(p => p.SKU == sku);
-        if (product == null)
-            return;
-
-        // Assign values (this auto-updates the UI if you're using [ObservableProperty])
-        Name = product.Name;
-        Manufacturer = product.Manufacturer;
-        RetailPrice = product.RetailPrice;
-        SalesPrice = product.SalesPrice;
-        Color = product.Color;
-        ImageUrl = product.MainImagePath;
-        ShortDescription = product.ShortDescription;
-        LongDescription = product.LongDescription;
-        Height = product.Height;
-        Width = product.Width;
-        Depth = product.Depth;
-        Weight = product.Weight;
-        */
+        _main = main;
+        _product = new ProductModel(
+            "123343434",
+           "Gaming Laptop",
+             "Alienware",
+             2000,
+            1800,
+             "Black",
+             "Kskouuus.com",
+             "This is a short description of the product.",
+             "This is a long description of the product.",
+             2,
+             10,
+             5,
+           20);
     }
+   
+
+
+    
+     // public string Dimensions => $"{height} x {width} x {depth} cm";
     
     
-    // fetch the product's pictures from DAM:
+
+
     
-    public string Filename { get; set; }
-    public string Path { get; set; }
-    
-#warning the path should be adjusted based on the actual local storage path. And uncomment the lines below when DAM and SHOP branches are merged.
-    /*
-    public string FullImagePath => $"/full/path/to/DAM/root{Path}";
-
-    [ObservableProperty] private ObservableCollection<string> _imagePaths = new();
-
-    public async Task LoadImagesForProductAsync(string productName)
-    {
-        ImagePaths.Clear(); // clear the previous state
-
-        using var conn = new NpgsqlConnection(_connectionString);
-        await conn.OpenAsync();
-        
-        var cmd = new NpgsqlCommand(@"
-        SELECT path 
-        FROM products 
-        WHERE filename ILIKE @filename
-    ", conn);
-        cmd.Parameters.AddWithValue("filename", $"%{productName.Replace(" ", "_")}%");
-
-        using var reader = await cmd.ExecuteReaderAsync();
-        while (await reader.ReadAsync())
-        {
-            string relativePath = reader.GetString(0);
-            string fullPath = Path.Combine("/absolute/path/to/media", relativePath.TrimStart('/'));
-            ImagePaths.Add(fullPath);
-        }
-    }
-*/
 
 }

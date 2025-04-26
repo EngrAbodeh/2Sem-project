@@ -8,8 +8,7 @@ namespace SHOP.ViewModels;
 
 public partial class NavigationBarViewModel : ViewModelBase
 {
-    [ObservableProperty]
-    private ViewModelBase _currentPage;
+    
     
     private readonly MainWindowViewModel _main;
     private PageFactory _pageFactory;
@@ -19,12 +18,16 @@ public partial class NavigationBarViewModel : ViewModelBase
         _main = main;
     }
 
-    public NavigationBarViewModel()
-    {
-        CurrentPage = new HomePageViewModel(); //this 
-    }
 
-    
+
+
     [RelayCommand]
-    private void GoHome() => CurrentPage = _pageFactory.GetPageViewModel(ApplicationPageNames.Home);
+    private void GoHomeezezez() => _main.GoToHomeCommand.Execute(null);
+
+    //todo: under the Pair-programming: 
+    // - do the logic and data context binding for the navigation bar
+    // - right now the binding is done by binding to the MainWindow
+
+    [RelayCommand] 
+    private void GoToCart() => _main.NavigateToCart();
 }

@@ -22,6 +22,7 @@ public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageName
     {
         _main = main;
         Category = category;
+        
     }
     
     [RelayCommand]

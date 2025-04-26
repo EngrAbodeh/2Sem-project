@@ -22,7 +22,8 @@
         <DockPanel>
 
                 <!-- Navigation Bar (Top) -->
-                <view:NavigationbarView x:Name="NavigationBarView" DockPanel.Dock="Top"/>
+                <view:NavigationbarView x:Name="NavigationBarView" DockPanel.Dock="Top"
+                                        DataContext="{Binding NavigationBarVm}"/>
                 
                 <!-- Footer (Bottom) -->
                 <view:FooterView DockPanel.Dock="Bottom"/>

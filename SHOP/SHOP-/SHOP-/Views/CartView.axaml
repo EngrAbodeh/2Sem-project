@@ -1,0 +1,64 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:SHOP.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SHOP.Views.CartView"
+             x:DataType="vm:CartViewModel"
+             Background="{StaticResource PageBackgroundBrush}">
+    
+    
+    <UserControl.Resources>
+        <!-- Palette Option 1: Modern Tech Blue & Gray (Assuming these are available globally or defined here/in App.axaml) -->
+        <SolidColorBrush x:Key="PageBackgroundBrush" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="PrimaryTextBrush" Color="#212529"/>          <!-- Dark Gray/Off-Black -->
+        <SolidColorBrush x:Key="SecondaryTextBrush" Color="#6C757D"/>       <!-- Medium Gray -->
+        <SolidColorBrush x:Key="PrimaryActionBrush" Color="#FFC107"/>       <!-- Amber/Yellow -->
+        <SolidColorBrush x:Key="InfoAccentBrush" Color="#0D6EFD"/>          <!-- Standard Blue -->
+        <SolidColorBrush x:Key="BorderBrush" Color="#DEE2E6"/>              <!-- Light Gray -->
+        <SolidColorBrush x:Key="CardBackgroundBrush" Color="#F8F9FA"/>      <!-- Very Light Gray -->
+        <SolidColorBrush x:Key="ButtonTextBrush" Color="#212529"/>          <!-- Dark text for Amber button -->
+        <SolidColorBrush x:Key="SecondaryButtonTextBrush" Color="#0D6EFD"/> <!-- Blue for secondary button text -->
+        <SolidColorBrush x:Key="ErrorBrush" Color="#DC3545"/>               <!-- Red (Optional for Remove) -->
+
+        <!-- Style for Remove buttons -->
+        
+      
+
+    </UserControl.Resources>
+
+    <Grid Margin="25" RowDefinitions="Auto, *"> <!-- Row 0: Title, Row 1: Main Content -->
+
+        <!-- Page Title -->
+        <TextBlock Grid.Row="0" Text="Shopping Cart" FontSize="28" FontWeight="Bold"
+                   Foreground="{StaticResource PrimaryTextBrush}"
+                   Margin="0,0,0,20"/>
+
+        <!-- Main Content Area: Items List | Summary -->
+        <Grid Grid.Row="1" ColumnDefinitions="2*, 1*"> <!-- 2/3 for items, 1/3 for summary -->
+
+           
+
+
+            <!-- Column 1: Order Summary -->
+            <Border Grid.Column="1" Background="{StaticResource CardBackgroundBrush}"
+                    Padding="20" CornerRadius="8" Height="350" VerticalAlignment="Top"> <!-- Fixed Height or adjust -->
+                <StackPanel Spacing="15">
+                    <TextBlock Text="Order Summary" FontSize="20" FontWeight="Bold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,10"/>
+
+                    <!-- Subtotal -->
+                    <Grid ColumnDefinitions="*, Auto">
+                        <TextBlock Grid.Column="0" Text="Subtotal" Foreground="{StaticResource PrimaryTextBrush}"/>
+                        <TextBlock Grid.Column="1" Text="{Binding CartModel.Items.Count}" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/> <!-- Bind -->
+                    </Grid>
+
+                    <!-- Shipping -->
+                </StackPanel>
+                    
+            </Border>
+
+        </Grid> <!-- End Main Content Grid -->
+
+    </Grid> <!-- End Page Grid -->
+</UserControl>

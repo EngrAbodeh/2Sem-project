@@ -4,5 +4,6 @@ public enum ApplicationPageNames
 {
     Home,
     Products,
-    Product
+    Product,
+    Cart
 }

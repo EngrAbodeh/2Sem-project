@@ -4,47 +4,145 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:SHOP.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:DataType="vm:MainWindowViewModel"
+             x:DataType="vm:NavigationBarViewModel"
              x:Class="SHOP.Views.NavigationbarView">
     
-    <Design.DataContext><vm:MainWindowViewModel></vm:MainWindowViewModel></Design.DataContext>
-    <DockPanel Background="Fuchsia" Height="60" LastChildFill="False" Margin="0,0,0,10" VerticalAlignment="Top">
-    
-        <!-- App Brand Name -->
-        <TextBlock Text="🛍️ ARNE" FontSize="22" FontWeight="Bold" Margin="15,0" 
-                   VerticalAlignment="Center" DockPanel.Dock="Left" />
+    <Design.DataContext>
+        <vm:NavigationBarViewModel/>
+    </Design.DataContext>
 
-        <!-- Category Dropdown -->
-        <ComboBox Width="150" Margin="10,0" VerticalAlignment="Center" DockPanel.Dock="Left">
-            <ComboBoxItem Content="All Categories" />
-            <ComboBoxItem Content="PC Components" />
-            <ComboBoxItem Content="Laptops" />
-            <ComboBoxItem Content="Monitors" />
-        </ComboBox>
+    <UserControl.Resources>
+        <!-- Define Brushes and other non-Style resources here -->
+        <SolidColorBrush x:Key="NavBarBackgroundBrush" Color="#343A40"/> <!-- Dark Gray -->
+        <SolidColorBrush x:Key="NavBarForegroundBrush" Color="#F8F9FA"/> <!-- Very Light Gray/Off-White -->
+        <SolidColorBrush x:Key="NavBarForegroundMutedBrush" Color="#ADB5BD"/> <!-- Lighter Gray for placeholders -->
+        <SolidColorBrush x:Key="NavBarAccentBrush" Color="#0D6EFD"/> <!-- Standard Blue -->
+        <SolidColorBrush x:Key="NavBarControlBackgroundBrush" Color="#495057"/> <!-- Control Background -->
+        <SolidColorBrush x:Key="NavBarControlBorderBrush" Color="#6C757D"/> <!-- Control Border -->
+        <SolidColorBrush x:Key="NavBarHoverBackgroundBrush" Color="#495057"/> <!-- Hover Background -->
+        <SolidColorBrush x:Key="NavBarBadgeBackgroundBrush" Color="#DC3545"/> <!-- Red for Badge -->
+        <SolidColorBrush x:Key="NavBarBadgeForegroundBrush" Color="#FFFFFF"/> <!-- White -->
 
-        <!-- Search Field -->
-        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0" DockPanel.Dock="Left">
-            <TextBox Watermark="Search products..." Width="250" Height="30" CornerRadius="15"/>
-            <Button  Content="🔍" Width="40" Margin="5,0"/>
-        </StackPanel>
+        <!-- *** IMPORTANT: Ensure IntToBoolConverter is registered *** -->
+        <!-- Either here, like below (adjust 'local' namespace if needed): -->
+        <!-- <local:IntToBoolConverter x:Key="IntToBoolConverter"/> -->
+        <!-- OR (Recommended) in your App.axaml resources -->
 
-        <!-- Login Button -->
-        <Button Content="👤 Home"
-                Width="100"
-                Margin="10,0"
-                VerticalAlignment="Center"
-                DockPanel.Dock="Right"
-                Command="{Binding GoToHomeCommand}" />
+    </UserControl.Resources>
 
-        <!-- Cart Icon with Badge -->
-        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0" DockPanel.Dock="Right">
-            <Button Content="🛒" Width="40"/>
-            <Border Background="Red" Width="20" Height="20" CornerRadius="10" Margin="-10,0,0,0">
-                <TextBlock Text="3" Foreground="White" HorizontalAlignment="Center"
-                           VerticalAlignment="Center" FontSize="12"/>
-            </Border>
-        </StackPanel>
+    <UserControl.Styles>
+        <!-- ALL Style definitions go inside UserControl.Styles -->
+
+        <!-- Style for Icon-like Buttons in the NavBar -->
+        <Style Selector="Button.IconButton"> <!-- Removed redundant x:Key -->
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource NavBarForegroundBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Margin" Value="5,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.IconButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource NavBarHoverBackgroundBrush}"/>
+        </Style>
+         <Style Selector="Button.IconButton:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource NavBarControlBackgroundBrush}"/>
+        </Style>
+
+         <!-- Style for ComboBox in the NavBar -->
+        <Style Selector="ComboBox.NavBarComboBox">
+             <Setter Property="Background" Value="{StaticResource NavBarControlBackgroundBrush}"/>
+             <Setter Property="Foreground" Value="{StaticResource NavBarForegroundBrush}"/>
+             <Setter Property="BorderBrush" Value="{StaticResource NavBarControlBorderBrush}"/>
+             <Setter Property="BorderThickness" Value="1"/>
+             <Setter Property="Padding" Value="8,5"/>
+             <Setter Property="CornerRadius" Value="4"/>
+             <Setter Property="VerticalAlignment" Value="Center"/>
+             <Setter Property="Margin" Value="10,0"/>
+        </Style>
+
+         <!-- Style for TextBox within the Search Border -->
+         <Style Selector="TextBox.SearchBox">
+             <Setter Property="Background" Value="Transparent"/>
+             <Setter Property="Foreground" Value="{StaticResource NavBarForegroundBrush}"/>
+             <Setter Property="CaretBrush" Value="{StaticResource NavBarForegroundBrush}"/>
+             <Setter Property="BorderThickness" Value="0"/>
+             <Setter Property="VerticalAlignment" Value="Center"/>
+             <Setter Property="Padding" Value="10,0,0,0"/> <!-- Left padding -->
+             <!-- WatermarkForeground setter removed from here -->
+         </Style>
+
+        <!-- Style for the TextBox Watermark (Correct location) -->
+        <Style Selector="TextBox.SearchBox:watermark">
+            <Setter Property="Foreground" Value="{StaticResource NavBarForegroundMutedBrush}"/>
+        </Style>
+
+    </UserControl.Styles>
+
+    <!-- Main Navigation Bar Container using Grid -->
+    <Grid Height="60"
+          Background="{StaticResource NavBarBackgroundBrush}"
+          ColumnDefinitions="Auto, Auto, *, Auto"
+          VerticalAlignment="Top">
+        <!-- **** REMOVED Grid.Styles block from here **** -->
+
+        <!-- Column 0: App Brand Name -->
+        <Button Grid.Column="0" Content="🛍️ ARNE" FontSize="22" FontWeight="Bold"
+                   Foreground="{StaticResource NavBarForegroundBrush}"
+                   Margin="15,0" VerticalAlignment="Center"
+                   Command="{Binding GoHomeezezezCommand}"
+                   />
+
         
-    </DockPanel>
+
+        <!-- Column 2: Search Field -->
+        <Border Grid.Column="2"
+                Background="{StaticResource NavBarControlBackgroundBrush}"
+                BorderBrush="{StaticResource NavBarControlBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="18"
+                Height="36"
+                MaxWidth="500"
+                VerticalAlignment="Center"
+                Margin="20,0">
+            <Grid ColumnDefinitions="*, Auto">
+                <TextBox Grid.Column="0"
+                         Watermark="Search products..."
+                         Classes="SearchBox" />
+
+                <Button Grid.Column="1"
+                        Content="🔍"
+                        Classes="IconButton"
+                        Padding="10,0"
+                        Margin="0"
+                        CornerRadius="0 18 18 0"/>
+            </Grid>
+        </Border>
+
+        <!-- Column 3: Action Buttons (Cart, Home/Login) -->
+        <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,15,0">
+             <Grid Width="45" Height="40" Margin="5,0">
+                 <Button Name="CartButton" Content="🛒" FontSize="16"
+                         Classes="IconButton"
+                         HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                         Command="{Binding GoToCartCommand}"/>
+                 <!--
+                 <Border Background="{StaticResource NavBarBadgeBackgroundBrush}"
+                         Width="20" Height="20" CornerRadius="10"
+                         HorizontalAlignment="Right" VerticalAlignment="Top"
+                         Margin="0,-2,-2,0"
+                         IsVisible="{Binding IsCartBadgeVisible}">
+                     <TextBlock Text="{Binding CartItemCount}"
+                                Foreground="{StaticResource NavBarBadgeForegroundBrush}"
+                                HorizontalAlignment="Center" VerticalAlignment="Center"
+                                FontSize="11" FontWeight="SemiBold"/>
+                 </Border-->
+             </Grid>
+            <Button Name="HomeButton" Content="👤" FontSize="16" ToolTip.Tip="Home / Account"
+                    Classes="IconButton"/>
+        </StackPanel>
+    </Grid>
     
 </UserControl>
