@@ -9,16 +9,7 @@
              Background="{StaticResource PageBackgroundBrush}">
     
     
-    <UserControl.Resources>
-        <!-- Palette Option 1: Modern Tech Blue & Gray -->
-        <SolidColorBrush x:Key="PageBackgroundBrush" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="PrimaryTextBrush" Color="#212529"/>
-        <SolidColorBrush x:Key="PrimaryActionBrush" Color="#FFC107"/>
-        <SolidColorBrush x:Key="SecondaryAccentBrush" Color="#F8F9FA"/> <!-- Very Light Gray -->
-        <SolidColorBrush x:Key="InfoAccentBrush" Color="#0D6EFD"/> <!-- Standard Blue -->
-        <SolidColorBrush x:Key="ButtonTextBrush" Color="#212529"/> <!-- Dark text for contrast on Amber -->
-        <SolidColorBrush x:Key="SecondaryButtonTextBrush" Color="#0D6EFD"/> <!-- Blue -->
-    </UserControl.Resources>
+    
 
     <Grid ColumnDefinitions="*, 1.5*" Margin="20">
 

@@ -11,5 +11,25 @@
              
     <Application.Styles>
         <FluentTheme />
+        
     </Application.Styles>
+             
+             <Application.Resources>
+                 <ResourceDictionary>
+                     <ResourceDictionary.MergedDictionaries>
+                         <!-- **** MERGE COLORS FIRST **** -->
+                         <MergeResourceInclude Source="Styles/StylesColors.axaml"/>
+
+                         <!-- **** MERGE BUTTON STYLES **** -->
+                         <MergeResourceInclude Source="Styles/StylesButtons.axaml"/>
+
+                         <!-- **** MERGE OTHER RESOURCE FILES HERE (e.g., TextBoxStyles.axaml) **** -->
+
+                     </ResourceDictionary.MergedDictionaries>
+
+                     
+
+                 </ResourceDictionary>
+             </Application.Resources>   
+            
 </Application>

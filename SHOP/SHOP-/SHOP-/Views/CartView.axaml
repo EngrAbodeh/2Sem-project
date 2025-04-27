@@ -9,24 +9,7 @@
              Background="{StaticResource PageBackgroundBrush}">
     
     
-    <UserControl.Resources>
-        <!-- Palette Option 1: Modern Tech Blue & Gray (Assuming these are available globally or defined here/in App.axaml) -->
-        <SolidColorBrush x:Key="PageBackgroundBrush" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="PrimaryTextBrush" Color="#212529"/>          <!-- Dark Gray/Off-Black -->
-        <SolidColorBrush x:Key="SecondaryTextBrush" Color="#6C757D"/>       <!-- Medium Gray -->
-        <SolidColorBrush x:Key="PrimaryActionBrush" Color="#FFC107"/>       <!-- Amber/Yellow -->
-        <SolidColorBrush x:Key="InfoAccentBrush" Color="#0D6EFD"/>          <!-- Standard Blue -->
-        <SolidColorBrush x:Key="BorderBrush" Color="#DEE2E6"/>              <!-- Light Gray -->
-        <SolidColorBrush x:Key="CardBackgroundBrush" Color="#F8F9FA"/>      <!-- Very Light Gray -->
-        <SolidColorBrush x:Key="ButtonTextBrush" Color="#212529"/>          <!-- Dark text for Amber button -->
-        <SolidColorBrush x:Key="SecondaryButtonTextBrush" Color="#0D6EFD"/> <!-- Blue for secondary button text -->
-        <SolidColorBrush x:Key="ErrorBrush" Color="#DC3545"/>               <!-- Red (Optional for Remove) -->
-
-        <!-- Style for Remove buttons -->
-        
-      
-
-    </UserControl.Resources>
+    
 
     <Grid Margin="25" RowDefinitions="Auto, *"> <!-- Row 0: Title, Row 1: Main Content -->
 
