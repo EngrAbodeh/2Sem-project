@@ -11,8 +11,8 @@ using Tmds.DBus.Protocol;
 namespace PIM.Data {
     public class AddBulkData {
         //Attributes-------------------------------------------------------------------------------
-        List<Dictionary<string, object>> parameters = new List<Dictionary<string, object>>();
-        List<Dictionary<string, object>> categoryData = new List<Dictionary<string, object>>();
+        List<Dictionary<string, object>> allProductParameters = new List<Dictionary<string, object>>();
+        List<Dictionary<string, object>> allCategoryParameters = new List<Dictionary<string, object>>();
         bool AllInformationAvalible = true;
 
         //Constructor------------------------------------------------------------------------------
@@ -30,15 +30,15 @@ namespace PIM.Data {
             string file = new FindPath(filename).GetPath();
             using StreamReader reader = new StreamReader(file);
 
-            Dictionary<string, object> parametersProduct;
-            Dictionary<string, object> parametersCategory;
-            int produktNumber = 0;
+            Dictionary<string, object> productParameters;
+            Dictionary<string, object> categoryParameters;
+            int productNumber = 0;//used in the exceptions, so it informs which is incorrect
 
             while (reader.EndOfStream == false) {
-                produktNumber++;
+                productNumber++;
 
                 //Has to be initialized her so that a new is made for each line if the file
-                parametersProduct = new Dictionary<string, object>();
+                productParameters = new Dictionary<string, object>();
                 
                 //Reads every line of the file and splits them at ;
                 string line = reader.ReadLine();
@@ -46,53 +46,45 @@ namespace PIM.Data {
                 lineSplit = line.Split(";");
 
                 try {
-                    parametersProduct.Add("@name", lineSplit[0]);
-                    parametersProduct.Add("@manufacturer", lineSplit[1]);
-                    parametersProduct.Add("@retail_price", double.Parse(lineSplit[2]));
-                    parametersProduct.Add("@sales_price_vat", double.Parse(lineSplit[3])); ;
-                    parametersProduct.Add("@height", Int32.Parse(lineSplit[4]));
-                    parametersProduct.Add("@width", Int32.Parse(lineSplit[5]));
-                    parametersProduct.Add("@depth", Int32.Parse(lineSplit[6]));
-                    parametersProduct.Add("@weight", double.Parse(lineSplit[7]));
-                    parametersProduct.Add("@color", lineSplit[8]);
-                    parametersProduct.Add("@long_descr", lineSplit[9]);
+                    productParameters.Add("@name", lineSplit[0]);
+                    productParameters.Add("@manufacturer", lineSplit[1]);
+                    productParameters.Add("@retail_price", double.Parse(lineSplit[2]));
+                    productParameters.Add("@sales_price_vat", double.Parse(lineSplit[3])); ;
+                    productParameters.Add("@height", Int32.Parse(lineSplit[4]));
+                    productParameters.Add("@width", Int32.Parse(lineSplit[5]));
+                    productParameters.Add("@depth", Int32.Parse(lineSplit[6]));
+                    productParameters.Add("@weight", double.Parse(lineSplit[7]));
+                    productParameters.Add("@color", lineSplit[8]);
+                    productParameters.Add("@long_descr", lineSplit[9]);
                     
-                    parameters.Add(parametersProduct);
+                    allProductParameters.Add(productParameters);
 
                     string categoryLine = lineSplit[10];
 
                     lineSplit = categoryLine.Split(",");
 
                     foreach (string category in lineSplit) {
-                        parametersCategory = new Dictionary<string, object>();
+                        categoryParameters = new Dictionary<string, object>();
 
-                        parametersCategory.Add("@category", category);
-                        categoryData.Add(parametersCategory);
+                        categoryParameters.Add("@category", category);
+                        allCategoryParameters.Add(categoryParameters);
                     }
-                    
                 }
                 catch (FormatException) {
-                    Console.WriteLine($"Product on line {produktNumber} has incorrect information");
+                    Console.WriteLine($"Product on line {productNumber} has incorrect information");
                     AllInformationAvalible = false;
                 }
                 catch { 
-                    Console.WriteLine($"Product on line {produktNumber} is missing information"); 
+                    Console.WriteLine($"Product on line {productNumber} is missing information"); 
                     AllInformationAvalible = false;
                 }
             }
             reader.Close();
         }
-        //private void AddProductsToDatabase() {
-        //    foreach(var dictionary in parameters) {
-        //        AddBulkProductsQuery query = new AddBulkProductsQuery(dictionary);
 
-        //        List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query);
-        //    }
-        //}
-
-        public List<Dictionary<string, object>> GetParameters() => parameters;
-        public List<Dictionary<string, object>> GetCategoryData() => categoryData;
+        public List<Dictionary<string, object>> GetProductParameters() => allProductParameters;
+        public List<Dictionary<string, object>> GetCategoryParameters() => allCategoryParameters;
         public bool GetAllInformationAvalible() => AllInformationAvalible;
-        public int GetAmountOfProducts() => parameters.Count();
+        public int GetAmountOfProducts() => allProductParameters.Count();
     }
 }

@@ -14,7 +14,7 @@ namespace PIMtest {
         public void ReadFileTest() {
             AddBulkData addBulkData = new AddBulkData("TestNewProducts.csv");
             List <Dictionary<string, object>> data = addBulkData.GetData();
-            List<Dictionary<string, object>> categoryData = addBulkData.GetCategoryData();
+            List<Dictionary<string, object>> categoryData = addBulkData.GetCategoryParameters();
 
             Assert.That(data[0]["@manufacturer"], Is.EqualTo("SteelSeries"));
             Assert.That(data[2]["@retail_price"], Is.EqualTo("700"));

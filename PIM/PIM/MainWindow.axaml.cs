@@ -419,38 +419,56 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         textBoxMessageDisplayer.Text = $"Product:{productId} is updated.";
     }
 
-    public async void AddBulkData_Click(object sender, RoutedEventArgs e) {
-        string filename = "NewProducts.csv";
+    //Amalie-----------------------------------------------------------------------------------------------------------
+    public async Task<int> GetLastProductSKU() {
+        using var connection = await GetConnectionAsync();
 
-        int productAmount = new AddBulkData(filename).GetAmountOfProducts();
+        int lastProductSKU = 0;
+
+        using var command = new NpgsqlCommand("SELECT sku FROM products ORDER BY sku DESC LIMIT 1;", connection);
+        using var reader = await command.ExecuteReaderAsync();
+
+        while (await reader.ReadAsync()) {
+            lastProductSKU = reader.GetInt32(0);
+        }
+        return lastProductSKU;
+    }
+    private async void AddProducts(string filename) {
+        AddBulkData addBulkData = new AddBulkData(filename);
+        int productAmount = addBulkData.GetAmountOfProducts();
 
         DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
         await connection.StartAsync();
         ProductsAPI.SetConnection(connection);
 
-        
-
         for (int i = 0; i < productAmount; i++) {
             await ProductsAPI.AddBulkDataAPI(filename, i);
         }
-
         connection.StopAsync();
+    }
+    private async void GetAndAddCategory(string filename) {
+        Console.WriteLine("slay");
+    }
+    public async void AddBulkData_Click(object sender, RoutedEventArgs e) {
+        string filename = "NewProducts.csv";
+        AddBulkData addBulkData = new AddBulkData(filename);
 
-        //------------------------------------------------------------
+        Dictionary<string, int> categories = new Dictionary<string, int>();
 
-        using var connection2 = await GetConnectionAsync();
-
-        int lastsku = 0;
-
-        using var command = new NpgsqlCommand("SELECT sku FROM products ORDER BY sku DESC LIMIT 1;", connection2);
+        using var connection = await GetConnectionAsync();
+        using var command = new NpgsqlCommand("SELECT * FROM categories", connection);
         using var reader = await command.ExecuteReaderAsync();
 
         while (await reader.ReadAsync()) {
-            lastsku = reader.GetInt32(0);
+            categories.Add(reader.GetString(1), reader.GetInt32(0));
         }
 
-        displayLastsku.Text = $"{lastsku}";
 
+
+
+        //-----------------------------------------------
+
+        displayLastsku.Text = $"{categories["Smart"]}\n{categories.Count}";
 
 
     }

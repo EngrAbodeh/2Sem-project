@@ -87,11 +87,10 @@ public static class ProductsAPI
         if (!connection.isConnected()) {
             throw new Exception("Cannot access method \"AddBulkData\" without starting DatabaseConnection first \n(Use method StartAsync)");
         }
-
         
         AddBulkData addBulkData = new AddBulkData(filename);
 
-        AddBulkProductsQuery query = new AddBulkProductsQuery(addBulkData.GetParameters()[i]);
+        AddProductsQuery query = new AddProductsQuery(addBulkData.GetProductParameters()[i]);
 
         List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query);
 
