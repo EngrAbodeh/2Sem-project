@@ -12,7 +12,9 @@ namespace PIM.Data {
     public class AddBulkData {
         //Attributes-------------------------------------------------------------------------------
         List<Dictionary<string, object>> allProductParameters = new List<Dictionary<string, object>>();
-        List<Dictionary<string, object>> allCategoryParameters = new List<Dictionary<string, object>>();
+        //List<Dictionary<string, object>> allCategoryParameters = new List<Dictionary<string, object>>();
+        HashSet<string> allCategories = new HashSet<string>();
+
         bool AllInformationAvalible = true;
 
         //Constructor------------------------------------------------------------------------------
@@ -64,10 +66,12 @@ namespace PIM.Data {
                     lineSplit = categoryLine.Split(",");
 
                     foreach (string category in lineSplit) {
-                        categoryParameters = new Dictionary<string, object>();
+                    //    categoryParameters = new Dictionary<string, object>();
 
-                        categoryParameters.Add("@category", category);
-                        allCategoryParameters.Add(categoryParameters);
+                    //    categoryParameters.Add("@category", category);
+                    //    allCategoryParameters.Add(categoryParameters);
+                          
+                        allCategories.Add(category);
                     }
                 }
                 catch (FormatException) {
@@ -83,7 +87,8 @@ namespace PIM.Data {
         }
 
         public List<Dictionary<string, object>> GetProductParameters() => allProductParameters;
-        public List<Dictionary<string, object>> GetCategoryParameters() => allCategoryParameters;
+        //public List<Dictionary<string, object>> GetCategoryParameters() => allCategoryParameters;
+        public HashSet<string> GetAllCategories() => allCategories;
         public bool GetAllInformationAvalible() => AllInformationAvalible;
         public int GetAmountOfProducts() => allProductParameters.Count();
     }

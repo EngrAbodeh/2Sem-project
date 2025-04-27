@@ -420,7 +420,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     }
 
     //Amalie-----------------------------------------------------------------------------------------------------------
-    public async Task<int> GetLastProductSKU() {
+    private async Task<int> GetLastProductSKU() {
         using var connection = await GetConnectionAsync();
 
         int lastProductSKU = 0;
@@ -446,11 +446,16 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
         connection.StopAsync();
     }
-    private async void GetAndAddCategory(string filename) {
-        Console.WriteLine("slay");
+    private async void AddCategory(string category) {
+        DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
+        await connection.StartAsync();
+        ProductsAPI.SetConnection(connection);
+
+        await ProductsAPI.AddCategory(category);
+
+        connection.StopAsync();
     }
-    public async void AddBulkData_Click(object sender, RoutedEventArgs e) {
-        string filename = "NewProducts.csv";
+    private async Task<Dictionary<string, int>> GetCategoriesInDatabaseAndAddNewFromBulk(string filename) {
         AddBulkData addBulkData = new AddBulkData(filename);
 
         Dictionary<string, int> categories = new Dictionary<string, int>();
@@ -463,12 +468,26 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             categories.Add(reader.GetString(1), reader.GetInt32(0));
         }
 
+        HashSet<string> newCategories = addBulkData.GetAllCategories();
+        foreach (string category in newCategories) {
+            bool containsCategory = categories.ContainsKey(category);
+            if (containsCategory == false) {
+                categories.Add(category, categories.Count + 1);
+                AddCategory(category);
+            }
+        }
 
+        return categories;
+    }
+    public async void AddBulkData_Click(object sender, RoutedEventArgs e) {
+        string filename = "NewProducts.csv";
+
+        GetCategoriesInDatabaseAndAddNewFromBulk(filename);
 
 
         //-----------------------------------------------
 
-        displayLastsku.Text = $"{categories["Smart"]}\n{categories.Count}";
+        displayLastsku.Text = $"slay";
 
 
     }

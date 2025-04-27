@@ -97,5 +97,24 @@ public static class ProductsAPI
         return results;
     }
 
+    public static async Task<List<ProductDisplay>> AddCategory(string category) {
+
+        if (connection == null) {
+            throw new Exception("Cannot access method \"AddCategory\" without supplying DatabaseConnection first");
+        }
+        if (!connection.isConnected()) {
+            throw new Exception("Cannot access method \"AddCategory\" without starting DatabaseConnection first \n(Use method StartAsync)");
+        }
+
+        Dictionary<string, object?> param = new Dictionary<string, object?>();
+        param.Add("@category", category);
+
+        AddCategoriesQuery query = new AddCategoriesQuery(param);
+
+        List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query);
+
+        return results;
+    }
+
 
 }
