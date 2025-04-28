@@ -4,7 +4,7 @@ CREATE DATABASE OMS;
 
 -- ZIP Table
 CREATE TABLE zip (
-    zip_code SERIAL PRIMARY KEY,
+    zip_code INT PRIMARY KEY,
     country VARCHAR(59) NOT NULL,
     city VARCHAR(50) NOT NULL
 );

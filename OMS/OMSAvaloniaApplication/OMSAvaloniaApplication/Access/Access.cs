@@ -15,6 +15,7 @@ namespace OMSAvaloniaApplication.Access
         private string database;
         private string username;
         private string password;
+        string connectionString = $"Host={host};Port={port};Database={database};Username={username};Password={password}";
         private string connString;
 
 
@@ -24,18 +25,19 @@ namespace OMSAvaloniaApplication.Access
         }
 
         // Method inserts a new ZIP record into the 'zip' table
-        public void AddZipRecord(string country, string city)
+        public void AddZipRecord(string country, string city, int zip_code)
         {
             using var conn = new NpgsqlConnection(connString);
             conn.Open();
 
             // Insert command with parameters
             using (var cmd = new NpgsqlCommand(@"
-                INSERT INTO zip (country, city)
-                VALUES (@country, @city)", conn))
+        INSERT INTO zip (country, city, zip_code)
+        VALUES (@country, @city, @zip_code)", conn))
             {
                 cmd.Parameters.AddWithValue("country", country);
                 cmd.Parameters.AddWithValue("city", city);
+                cmd.Parameters.AddWithValue("zip_code", zip_code);
                 cmd.ExecuteNonQuery();
             }
 
