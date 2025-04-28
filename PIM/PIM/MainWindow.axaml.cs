@@ -14,7 +14,8 @@ using System.Xml;
 using Path = System.IO.Path;
 
 namespace PIM;
-using PIM;  
+using PIM;
+using System.Linq;
 
 public partial class MainWindow : Window, INotifyPropertyChanged
 {
@@ -507,26 +508,34 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         string filename = "NewProducts.csv";
 
         AddBulkData addBulkData = new AddBulkData(filename);
-        
-        int productSKU = await AddProducts(filename);//Both adds the new products and returns productSKU
-        Dictionary<string, int> categoriesInDatebase = await AddCategory(filename);//Both adds the new categories and returns all categories and there id from the data base
-        List<List<string>> categories = addBulkData.GetCategoriesSortedByProduct();
-        int productAmount = addBulkData.GetAmountOfProducts();
 
-        //Add types
-        DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
-        await connection.StartAsync();
-        ProductsAPI.SetConnection(connection);
+        if (addBulkData.GetAllInformationAvalible()) {
+            int productSKU = await AddProducts(filename);//Both adds the new products and returns productSKU
+            Dictionary<string, int> categoriesInDatebase = await AddCategory(filename);//Both adds the new categories and returns all categories and there id from the data base
+            List<List<string>> categories = addBulkData.GetCategoriesSortedByProduct();
+            int productAmount = addBulkData.GetAmountOfProducts();
 
-        for (int i = 0; i < productAmount; i++) {
-            for (int j = 0; j < categories[i].Count; j++) {
-                await ProductsAPI.AddTypes(productSKU, categoriesInDatebase[categories[i][j]]);
-                //i is the product number, so 0 would be the first product from the document
-                //j is the category number for that specific product
-                //categories[2][0] would be "Monitor" for NewProducts.csv, because that is category number 0 for product number 2
+            //Add types
+            DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
+            await connection.StartAsync();
+            ProductsAPI.SetConnection(connection);
+
+            for (int i = 0; i < productAmount; i++) {
+                for (int j = 0; j < categories[i].Count; j++) {
+                    await ProductsAPI.AddTypes(productSKU, categoriesInDatebase[categories[i][j]]);
+                    //i is the product number, so 0 would be the first product from the document
+                    //j is the category number for that specific product
+                    //categories[2][0] would be "Monitor" for NewProducts.csv, because that is category number 0 for product number 2
+                }
+                productSKU++;
             }
-            productSKU++;
+            await connection.StopAsync();
+
+            displayInformation.Text = $"{productAmount} products were added";
         }
-        await connection.StopAsync();
+        else {
+            string mistakesInFile = string.Join("\n", addBulkData.GetMistakesInFile());
+            displayInformation.Text = $"No products were added, fix the mistakes in your file:\n{mistakesInFile}";
+        }
     }
 }

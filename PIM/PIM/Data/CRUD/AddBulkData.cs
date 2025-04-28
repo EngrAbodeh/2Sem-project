@@ -15,6 +15,7 @@ namespace PIM.Data {
         //List<Dictionary<string, object>> allCategoryParameters = new List<Dictionary<string, object>>();
         HashSet<string> allCategories = new HashSet<string>();
         List<List<string>> categoriesSortedByProduct = new List<List<string>>();
+        List<string> mistakesInFile = new List<string>();
 
         bool AllInformationAvalible = true;
 
@@ -22,9 +23,6 @@ namespace PIM.Data {
         public AddBulkData(string filename) {
             //Adds File to the path, because the files are going to that folder
             ReadFile($"File\\{filename}");
-            if (AllInformationAvalible == true) { //The products will only be added to the data base, if all the information is there
-                //AddProductsToDatabase(); 
-            }
         }
 
         //Methodes---------------------------------------------------------------------------------
@@ -77,11 +75,15 @@ namespace PIM.Data {
                     categoriesSortedByProduct.Add(categoriesForProduct);
                 }
                 catch (FormatException) {
-                    Console.WriteLine($"Product on line {productNumber} has incorrect information");
+                    string message = $"Line {productNumber} has incorrect information";
+                    mistakesInFile.Add(message);
+                    Console.WriteLine(message);
                     AllInformationAvalible = false;
                 }
-                catch { 
-                    Console.WriteLine($"Product on line {productNumber} is missing information"); 
+                catch {
+                    string message = $"Line {productNumber} is missing information";
+                    mistakesInFile.Add(message);
+                    Console.WriteLine(message);
                     AllInformationAvalible = false;
                 }
             }
@@ -93,5 +95,6 @@ namespace PIM.Data {
         public HashSet<string> GetAllCategories() => allCategories;
         public bool GetAllInformationAvalible() => AllInformationAvalible;
         public int GetAmountOfProducts() => allProductParameters.Count();
+        public List<string> GetMistakesInFile() => mistakesInFile;
     }
 }
