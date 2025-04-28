@@ -79,7 +79,7 @@ public static class ProductsAPI
         return results;
     }
 
-    public static async Task<List<ProductDisplay>> AddBulkDataAPI(string filename, int i) {
+    public static async Task<List<ProductDisplay>> AddProductsInBulk(string filename, int i) {
 
         if (connection == null) {
             throw new Exception("Cannot access method \"AddBulkData\" without supplying DatabaseConnection first");
@@ -110,6 +110,26 @@ public static class ProductsAPI
         param.Add("@category", category);
 
         AddCategoriesQuery query = new AddCategoriesQuery(param);
+
+        List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query);
+
+        return results;
+    }
+
+    public static async Task<List<ProductDisplay>> AddTypes(int product, int category) {
+
+        if (connection == null) {
+            throw new Exception("Cannot access method \"AddTypes\" without supplying DatabaseConnection first");
+        }
+        if (!connection.isConnected()) {
+            throw new Exception("Cannot access method \"AddTypes\" without starting DatabaseConnection first \n(Use method StartAsync)");
+        }
+
+        Dictionary<string, object?> param = new Dictionary<string, object?>();
+        param.Add("@product", product);
+        param.Add("@category", category);
+
+        AddTypesQuery query = new AddTypesQuery(param);
 
         List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query);
 

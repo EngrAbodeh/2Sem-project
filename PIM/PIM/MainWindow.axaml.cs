@@ -432,8 +432,10 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             lastProductSKU = reader.GetInt32(0);
         }
         return lastProductSKU;
-    }
-    private async void AddProducts(string filename) {
+    }//used in AddProducts
+    private async Task<int> AddProducts(string filename) {
+        int productSKU = await GetLastProductSKU() +1;
+
         AddBulkData addBulkData = new AddBulkData(filename);
         int productAmount = addBulkData.GetAmountOfProducts();
 
@@ -442,23 +444,28 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         ProductsAPI.SetConnection(connection);
 
         for (int i = 0; i < productAmount; i++) {
-            await ProductsAPI.AddBulkDataAPI(filename, i);
+            await ProductsAPI.AddProductsInBulk(filename, i);
         }
         connection.StopAsync();
+
+        return productSKU;
     }
-    private async void AddCategory(string category) {
+    private async void AddCategory(List<string> newCategories) {
         DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
         await connection.StartAsync();
         ProductsAPI.SetConnection(connection);
 
-        await ProductsAPI.AddCategory(category);
+        for (int i = 0; i < newCategories.Count; i++) {
+            await ProductsAPI.AddCategory(newCategories[i]);
+        }
 
         connection.StopAsync();
-    }
-    private async Task<Dictionary<string, int>> GetCategoriesInDatabaseAndAddNewFromBulk(string filename) {
+    }//used in GetCategories
+    private async Task<Dictionary<string, int>> GetCategories(string filename) {
         AddBulkData addBulkData = new AddBulkData(filename);
 
         Dictionary<string, int> categories = new Dictionary<string, int>();
+        List<string> newCategories = new List<string>();
 
         using var connection = await GetConnectionAsync();
         using var command = new NpgsqlCommand("SELECT * FROM categories", connection);
@@ -468,26 +475,52 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             categories.Add(reader.GetString(1), reader.GetInt32(0));
         }
 
-        HashSet<string> newCategories = addBulkData.GetAllCategories();
-        foreach (string category in newCategories) {
+        HashSet<string> AllCategories = addBulkData.GetAllCategories();
+        
+        foreach (string category in AllCategories) {
             bool containsCategory = categories.ContainsKey(category);
             if (containsCategory == false) {
                 categories.Add(category, categories.Count + 1);
-                AddCategory(category);
+                newCategories.Add(category);
             }
         }
+        AddCategory(newCategories);
 
         return categories;
     }
     public async void AddBulkData_Click(object sender, RoutedEventArgs e) {
         string filename = "NewProducts.csv";
+        Dictionary<string, int> categoriesInDatebase = await GetCategories(filename);
+        int productSKU = await AddProducts(filename);
+        
 
-        GetCategoriesInDatabaseAndAddNewFromBulk(filename);
+        //------------
+
+        AddBulkData addBulkData = new AddBulkData(filename);
+
+        List<List<string>> categories = addBulkData.GetCategoriesSortedByProduct();
+
+        //int productAmount = addBulkData.GetAmountOfProducts();
+
+        DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
+        await connection.StartAsync();
+        ProductsAPI.SetConnection(connection);
+
+        //await ProductsAPI.AddTypes(1, 1);
+        //await ProductsAPI.AddTypes(productSKU, categoriesInDatebase[categories[0][0]]);
+
+        ////for (int i = 0; i < productAmount; i++) {
+        ////    for (int j = 0; j < categories.Count; j++) {
+        ////        await ProductsAPI.AddTypes(productSKU, categoriesInDatebase[categories[i][j]]);
+        ////    }
+        ////    productSKU++;
+        ////}
+        await connection.StopAsync();
 
 
         //-----------------------------------------------
 
-        displayLastsku.Text = $"slay";
+        displayLastsku.Text = $"{categoriesInDatebase.Count}, {categoriesInDatebase["Smart"]}, {categoriesInDatebase["Headset"]}";
 
 
     }

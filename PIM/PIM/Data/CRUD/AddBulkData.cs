@@ -14,6 +14,7 @@ namespace PIM.Data {
         List<Dictionary<string, object>> allProductParameters = new List<Dictionary<string, object>>();
         //List<Dictionary<string, object>> allCategoryParameters = new List<Dictionary<string, object>>();
         HashSet<string> allCategories = new HashSet<string>();
+        List<List<string>> categoriesSortedByProduct = new List<List<string>>();
 
         bool AllInformationAvalible = true;
 
@@ -33,7 +34,7 @@ namespace PIM.Data {
             using StreamReader reader = new StreamReader(file);
 
             Dictionary<string, object> productParameters;
-            Dictionary<string, object> categoryParameters;
+            List<string> categoriesForProduct;
             int productNumber = 0;//used in the exceptions, so it informs which is incorrect
 
             while (reader.EndOfStream == false) {
@@ -62,17 +63,18 @@ namespace PIM.Data {
                     allProductParameters.Add(productParameters);
 
                     string categoryLine = lineSplit[10];
-
                     lineSplit = categoryLine.Split(",");
 
-                    foreach (string category in lineSplit) {
-                    //    categoryParameters = new Dictionary<string, object>();
+                    categoriesForProduct = new List<string>();
 
-                    //    categoryParameters.Add("@category", category);
-                    //    allCategoryParameters.Add(categoryParameters);
-                          
+                    foreach (string category in lineSplit) {
+                        //Adds categories to a list<list<string>> so that is easy to see which categories goes to which product
+                        categoriesForProduct.Add(category);
+                        
+                        //Adds categories so it's easy to check if the category is in the database, or needs to be added
                         allCategories.Add(category);
                     }
+                    categoriesSortedByProduct.Add(categoriesForProduct);
                 }
                 catch (FormatException) {
                     Console.WriteLine($"Product on line {productNumber} has incorrect information");
@@ -87,9 +89,10 @@ namespace PIM.Data {
         }
 
         public List<Dictionary<string, object>> GetProductParameters() => allProductParameters;
-        //public List<Dictionary<string, object>> GetCategoryParameters() => allCategoryParameters;
+        public List<List<string>> GetCategoriesSortedByProduct() => categoriesSortedByProduct;
         public HashSet<string> GetAllCategories() => allCategories;
         public bool GetAllInformationAvalible() => AllInformationAvalible;
         public int GetAmountOfProducts() => allProductParameters.Count();
+        public int GetAmountOfCategories() => allCategories.Count();
     }
 }
