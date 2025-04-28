@@ -419,8 +419,12 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         textBoxMessageDisplayer.Text = $"Product:{productId} is updated.";
     }
 
-    //Amalie-----------------------------------------------------------------------------------------------------------
+    //Add bulk data -----------------------------------------------------------------------------------------------------------
     private async Task<int> GetLastProductSKU() {
+        //Finds the sku for the last product, when i know that i can easily calculate the sku for new products that gets added.
+        //This is needed when i have to add the connection between the product and its categories in the types table.
+        //The value has to be returned by AddProducts(), otherwise it doesn't work, i'm not sure why.
+
         using var connection = await GetConnectionAsync();
 
         int lastProductSKU = 0;
@@ -434,6 +438,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         return lastProductSKU;
     }//used in AddProducts
     private async Task<(Dictionary<string, int>, List<string>)> GetCategories(string filename) {
+        //Makes a dictionary of all the category in the database (including the new categories), the key is the category and the id. Used when adding to the types table.
+        //The value has to be returned by AddCategory(), otherwise it doesn't work, i'm not sure why.
+
+        //It also makes a list of the items that has to be added to the database. Used in AddCategory() to add the categories to the database :D
+
         AddBulkData addBulkData = new AddBulkData(filename);
 
         Dictionary<string, int> categories = new Dictionary<string, int>();
@@ -459,6 +468,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         return (categories, newCategories);
     }//used in AddCategory
     private async Task<int> AddProducts(string filename) {
+        //Adds all the new products to the database and return the sku of the first one
+
         int productSKU = await GetLastProductSKU() +1;
 
         AddBulkData addBulkData = new AddBulkData(filename);
@@ -476,6 +487,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         return productSKU;
     }
     private async Task<Dictionary<string, int>> AddCategory(string filename) {
+        //Adds all the new categories to the database and return all the categories and there id
+
         (Dictionary<string, int> categories, List<string> newCategories) = await GetCategories(filename);
 
         DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
@@ -500,6 +513,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         List<List<string>> categories = addBulkData.GetCategoriesSortedByProduct();
         int productAmount = addBulkData.GetAmountOfProducts();
 
+        //Add types
         DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
         await connection.StartAsync();
         ProductsAPI.SetConnection(connection);
