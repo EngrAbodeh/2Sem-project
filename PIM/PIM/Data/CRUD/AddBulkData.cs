@@ -93,6 +93,5 @@ namespace PIM.Data {
         public HashSet<string> GetAllCategories() => allCategories;
         public bool GetAllInformationAvalible() => AllInformationAvalible;
         public int GetAmountOfProducts() => allProductParameters.Count();
-        public int GetAmountOfCategories() => allCategories.Count();
     }
 }

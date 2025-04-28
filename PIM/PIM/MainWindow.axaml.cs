@@ -477,7 +477,6 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     }
     private async Task<Dictionary<string, int>> AddCategory(string filename) {
         (Dictionary<string, int> categories, List<string> newCategories) = await GetCategories(filename);
-        //List<string> newCategories = await GetCategories(filename).Result.Item2;
 
         DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
         await connection.StartAsync();
@@ -493,37 +492,27 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     }
     public async void AddBulkData_Click(object sender, RoutedEventArgs e) {
         string filename = "NewProducts.csv";
-        int productSKU = await AddProducts(filename);
-        Dictionary<string, int> categoriesInDatebase = await AddCategory(filename);
-
-        //------------
 
         AddBulkData addBulkData = new AddBulkData(filename);
-
+        
+        int productSKU = await AddProducts(filename);//Both adds the new products and returns productSKU
+        Dictionary<string, int> categoriesInDatebase = await AddCategory(filename);//Both adds the new categories and returns all categories and there id from the data base
         List<List<string>> categories = addBulkData.GetCategoriesSortedByProduct();
-
-        //int productAmount = addBulkData.GetAmountOfProducts();
+        int productAmount = addBulkData.GetAmountOfProducts();
 
         DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
         await connection.StartAsync();
         ProductsAPI.SetConnection(connection);
 
-        //await ProductsAPI.AddTypes(1, 1);
-        await ProductsAPI.AddTypes(productSKU, categoriesInDatebase[categories[0][0]]);
-
-        ////for (int i = 0; i < productAmount; i++) {
-        ////    for (int j = 0; j < categories.Count; j++) {
-        ////        await ProductsAPI.AddTypes(productSKU, categoriesInDatebase[categories[i][j]]);
-        ////    }
-        ////    productSKU++;
-        ////}
+        for (int i = 0; i < productAmount; i++) {
+            for (int j = 0; j < categories[i].Count; j++) {
+                await ProductsAPI.AddTypes(productSKU, categoriesInDatebase[categories[i][j]]);
+                //i is the product number, so 0 would be the first product from the document
+                //j is the category number for that specific product
+                //categories[2][0] would be "Monitor" for NewProducts.csv, because that is category number 0 for product number 2
+            }
+            productSKU++;
+        }
         await connection.StopAsync();
-
-
-        //-----------------------------------------------
-
-        //displayLastsku.Text = $"{categoriesInDatebase.Count}, {categoriesInDatebase["Smart"]}, {categoriesInDatebase["Headset"]}";
-
-
     }
 }
