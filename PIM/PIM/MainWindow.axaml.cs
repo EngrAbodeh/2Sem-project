@@ -14,8 +14,12 @@ using System.Xml;
 using Path = System.IO.Path;
 
 namespace PIM;
+
+using Avalonia.Platform.Storage;
 using PIM;
+using System.IO;
 using System.Linq;
+using System.Text;
 
 public partial class MainWindow : Window, INotifyPropertyChanged
 {
@@ -501,10 +505,16 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
         return categories;
     }
-    public async void AddBulkData_Click(object sender, RoutedEventArgs e) {
-        string filename = "NewProducts.csv";
+    public async void AddBulkDataConfirm_Click(object sender, RoutedEventArgs e) {
+        string? filepath = null;
 
-        AddBulkData addBulkData = new AddBulkData(filename);
+        //Reads the path
+        using (StreamReader sr = new StreamReader("filepath.txt")) {
+            filepath = sr.ReadLine();
+        }
+        File.Delete("filepath.txt");
+
+        AddBulkData addBulkData = new AddBulkData(filepath);
 
         if (addBulkData.GetAllInformationAvalible()) {
             int productSKU = await AddProducts(addBulkData);//Both adds the new products and returns productSKU
@@ -529,10 +539,52 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             await connection.StopAsync();
 
             displayInformation.Text = $"{productAmount} products were added";
+            AddBulkDataConfirm.IsEnabled = false;
         }
         else {
             string mistakesInFile = string.Join("\n", addBulkData.GetMistakesInFile());
             displayInformation.Text = $"No products were added, fix the mistakes in your file:\n{mistakesInFile}";
+        }
+
+    }
+
+    private async void OpenFileButton_Click(object sender, RoutedEventArgs args) {
+        string? localPath = null;
+
+        //I only wan't csv files
+        FilePickerFileType csvFileType = new FilePickerFileType("Only CSV files") {
+            Patterns = new[] { "*.csv" }
+        };
+
+        // Get top level from the current control.
+        TopLevel? topLevel = TopLevel.GetTopLevel(this);
+
+        // Start async operation to open the dialog.
+        var files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions {
+            Title = "Open CSV File",
+            AllowMultiple = false,
+            FileTypeFilter = new[] { csvFileType }
+        });
+
+        if (files.Count == 1) {
+            localPath = files[0].TryGetLocalPath();
+
+            if (localPath != null) {
+                displayInformation.Text = $"You have selected this file:\n{localPath}\n\nIf this is correct press confirm.";
+
+                //Make sure no path exist
+                if (File.Exists("filepath.txt")) {
+                    File.Delete("filepath.txt");
+                }
+
+                //Create file with the file path
+                using (FileStream fs = File.Create("filepath.txt")) {
+                    byte[] info = new UTF8Encoding(true).GetBytes(localPath);
+                    // Add some filepath to the file.
+                    fs.Write(info, 0, info.Length);
+                }
+                AddBulkDataConfirm.IsEnabled = true;
+            }
         }
     }
 }

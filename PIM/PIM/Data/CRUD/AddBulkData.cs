@@ -20,16 +20,16 @@ namespace PIM.Data {
         bool AllInformationAvalible = true;
 
         //Constructor------------------------------------------------------------------------------
-        public AddBulkData(string filename) {
+        public AddBulkData(string filepath) {
             //Adds File to the path, because the files are going to that folder
-            ReadFile($"File\\{filename}");
+            ReadFile(filepath);
+            //ReadFile($"File\\{filename}");
         }
 
         //Methodes---------------------------------------------------------------------------------
-        private void ReadFile(string filename) {
+        private void ReadFile(string filepath) {
             //Find and open readable file
-            string file = new FindPath(filename).GetPath();
-            using StreamReader reader = new StreamReader(file);
+            using StreamReader reader = new StreamReader(filepath);
 
             Dictionary<string, object> productParameters;
             List<string> categoriesForProduct;
