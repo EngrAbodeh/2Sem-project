@@ -12,7 +12,6 @@ namespace PIM.Data {
     public class AddBulkData {
         //Attributes-------------------------------------------------------------------------------
         List<Dictionary<string, object>> allProductParameters = new List<Dictionary<string, object>>();
-        //List<Dictionary<string, object>> allCategoryParameters = new List<Dictionary<string, object>>();
         HashSet<string> allCategories = new HashSet<string>();
         List<List<string>> categoriesSortedByProduct = new List<List<string>>();
         List<string> mistakesInFile = new List<string>();
@@ -23,7 +22,6 @@ namespace PIM.Data {
         public AddBulkData(string filepath) {
             //Adds File to the path, because the files are going to that folder
             ReadFile(filepath);
-            //ReadFile($"File\\{filename}");
         }
 
         //Methodes---------------------------------------------------------------------------------
