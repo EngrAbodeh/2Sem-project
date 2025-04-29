@@ -1,28 +1,13 @@
+DROP VIEW AllDetails_view;
 DROP TABLE types;
-DROP TABLE products;
 DROP TABLE categories;
+DROP TABLE products;
 
-
-
---Kategorier
+--Tables----------------------------------------------------------------------------------------------------------------
 CREATE TABLE categories(
     id serial PRIMARY KEY,
     category varchar (30) NOT NULL
 );
-INSERT INTO categories (id, category) VALUES
-(1, 'Desktop'),
-(2, 'Mouse'),
-(3, 'Keyboard'),
-(4, 'Laptop'),
-(5, 'Gaming'),
-(6, 'School'),
-(7, 'Monitor'),
-(8, 'Component'),
-(9, 'Graphics card'),
-(10, 'Processor'),
-(11, 'RAM'),
-(12, 'Motherboard'),
-(13, 'Cases');
 
 CREATE TABLE products(
     sku serial PRIMARY KEY,
@@ -41,26 +26,46 @@ CREATE TABLE products(
     date_added timestamp DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
 
+CREATE TABLE types(
+    product integer NOT NULL REFERENCES products(sku),
+    category integer NOT NULL REFERENCES categories(id)
+);
+
+--Insert----------------------------------------------------------------------------------------------------------------
+INSERT INTO categories (id, category) VALUES
+(1, 'Desktop'),
+(2, 'Mouse'),
+(3, 'Keyboard'),
+(4, 'Laptop'),
+(5, 'Gaming'),
+(6, 'School'),
+(7, 'Monitor'),
+(8, 'Component'),
+(9, 'Graphics card'),
+(10, 'Processor'),
+(11, 'RAM'),
+(12, 'Motherboard'),
+(13, 'Cases'),
+(14, 'TV'),
+(15, 'Smart');
 
 
--- Indsæt produkter i produkt-tabellen
 INSERT INTO products (name, manufacturer, retail_price, sales_price_vat, height, width, depth, weight, color, long_descr) VALUES
--- Mus
-('Logitech G Pro X Superlight', 'Logitech', 300, 999, 125, 63, 40, 0.063, 'Black', 'Logitech G Pro X Superlight er en ultralet gaming-mus med HERO 25K sensor, trådløs LIGHTSPEED teknologi, og op til 70 timers batterilevetid. Designet til professionelle esports-atleter, reducerer denne mus friktion og vægt for optimal præcision og ydeevne.'),
+-- Mouse
+('Logitech G Pro X Superlight', 'Logitech', 300, 999, 125, 63, 40, 0.063, 'Black', 'Logitech G Pro X Superlight er en ultralet mus med HERO 25K sensor, trådløs LIGHTSPEED teknologi, og op til 70 timers batterilevetid. Designet til professionelle esports-atleter, reducerer denne mus friktion og vægt for optimal præcision og ydeevne.'),
 ('Razer DeathAdder V3 Pro', 'Razer', 400, 1199, 127, 68, 44, 0.063, 'White', 'Razer DeathAdder V3 Pro er en trådløs gaming-mus med Razer Focus Pro 30K optisk sensor, ultralet design på kun 63g og HyperSpeed Wireless teknologi. Med en batterilevetid på op til 90 timer er den perfekt til intense gaming-sessioner og turneringsbrug.'),
 --Keyboard
 ('SteelSeries Apex Pro TKL', 'SteelSeries', 500, 1699, 355, 128, 42, 1.1, 'Black', 'SteelSeries Apex Pro TKL er et mekanisk gaming-tastatur med OmniPoint 2.0 justerbare switcher, som giver mulighed for lynhurtige tastetryk. TKL-designet gør det pladsbesparende, mens magnetiske håndledsstøtte sikrer komfort. RGB-baggrundsbelysning og aluminium chassis sikrer holdbarhed og stil.'),
 ('Corsair K70 RGB MK.2', 'Corsair', 400, 1399, 438, 166, 40, 1.25, 'Black', 'Corsair K70 RGB MK.2 er et mekanisk gaming-tastatur med Cherry MX Red switches, holdbart aluminium chassis og RGB-baggrundsbelysning. Med dedikerede multimedieknapper og 8 MB indbygget hukommelse til makroer er det et perfekt valg til seriøse gamere og professionelle brugere.'),
 -- Monitors
-('ASUS ROG Swift PG259QN', 'ASUS', 1000, 4499, 557, 379, 236, 6.2, 'Black', 'ASUS ROG Swift PG259QN er en 24.5-tommer FHD gaming-skærm med en opdateringshastighed på 360Hz og 1ms responstid. Med NVIDIA G-Sync teknologi, HDR10-understøttelse og ergonomisk design er den ideel til esports-entusiaster, der kræver den bedste ydeevne og minimal input lag.'),
-('LG UltraGear 27GN950', 'LG', 1000, 5999, 614, 364, 271, 7.3, 'Black', 'LG UltraGear 27GN950 er en 27-tommer 4K UHD gaming-skærm med Nano IPS teknologi, 1ms responstid og 144Hz opdateringshastighed. Den understøtter NVIDIA G-Sync, HDR600 og har et bredt farvespektrum, hvilket gør den perfekt til både gaming og kreativt arbejde.'),
+('ASUS ROG Swift PG259QN', 'ASUS', 1000, 4499, 557, 379, 236, 6.2, 'Black', 'ASUS ROG Swift PG259QN er en 24.5-tommer FHD skrærm med en opdateringshastighed på 360Hz og 1ms responstid. Med NVIDIA G-Sync teknologi, HDR10-understøttelse og ergonomisk design er den ideel til esports-entusiaster, der kræver den bedste ydeevne og minimal input lag.'),
+('LG UltraGear 27GN950', 'LG', 1000, 5999, 614, 364, 271, 7.3, 'Black', 'LG UltraGear 27GN950 er en 27-tommer 4K UHD skærm med Nano IPS teknologi, 1ms responstid og 144Hz opdateringshastighed. Den understøtter NVIDIA G-Sync, HDR600 og har et bredt farvespektrum, hvilket gør den perfekt til både gaming og kreativt arbejde.'),
 -- Graphics Cards
 ('NVIDIA GeForce RTX 4090', 'NVIDIA', 4000, 15999, 310, 140, 60, 2.2, 'Black', 'NVIDIA GeForce RTX 4090 er et high-end grafikkort med Ada Lovelace arkitektur, 24GB GDDR6X VRAM og Ray Tracing-teknologi. Ideelt til 4K gaming og AI-accelererede opgaver, giver dette kort ekstrem ydeevne til entusiaster og professionelle brugere.'),
 ('AMD Radeon RX 7900 XTX', 'AMD', 2000 , 10999, 287, 120, 50, 1.9, 'Black', 'AMD Radeon RX 7900 XTX leverer topklasse gaming-ydelse med RDNA 3 arkitektur, 24GB GDDR6 hukommelse og support for ray tracing. Ideelt til 4K gaming med avanceret billedbehandling og høj energieffektivitet.'),
---Gaming Laptops
+-- Laptops
 ('ASUS ROG Strix G16', 'ASUS', 3500, 14999, 354, 259, 26, 2.5, 'Black', 'ASUS ROG Strix G16 er en kraftfuld gaming-laptop med en Intel Core i9-processor, NVIDIA RTX 4070-grafikkort og en 16-tommer QHD-skærm med 240Hz opdateringshastighed, der leverer en hurtig og flydende gamingoplevelse.'),
 ('MSI Raider GE78 HX', 'MSI', 5000, 18999, 380, 275, 30, 2.9, 'Black', 'MSI Raider GE78 HX er en high-end gaming-laptop med Intel Core i9 13. gen-processor, NVIDIA RTX 4080 GPU, mekanisk RGB-tastatur og en 17,3-tommer QHD-skærm med 240Hz opdatering.'),
--- School Laptops
 ('Apple MacBook Air M2', 'Apple', 2000, 10999, 304, 212, 16, 1.2, 'Silver', 'Apple MacBook Air M2 leverer en kraftfuld oplevelse med M2-chip, 13,6-tommer Liquid Retina-skærm, 18-timers batterilevetid og et let og elegant design ideelt til studerende og professionelle.'),
 ('Dell XPS 13', 'Dell', 1500, 9999, 295, 199, 15, 1.1, 'Platinum Silver', 'Dell XPS 13 er en ultra-kompakt laptop med 13,4-tommer InfinityEdge FHD+ skærm, Intel Core i7 12. gen-processor, og op til 16GB RAM, perfekt til studerende og kontorbrugere.'),
 --Smart TV
@@ -77,41 +82,41 @@ INSERT INTO products (name, manufacturer, retail_price, sales_price_vat, height,
 ('MSI MEG X670E Ace', 'MSI', 1100, 3999, 305, 244, 6, 1.6, 'Black', 'MSI MEG X670E Ace er et avanceret AMD-bundkort med DDR5-understøttelse, PCIe 5.0 og udvidet VRM-køling for optimal ydeevne.'),
 -- Computer Cases
 ('Lian Li O11 Dynamic EVO', 'Lian Li', 350, 1699, 471, 285, 465, 10.8, 'Black', 'Lian Li O11 Dynamic EVO er et modulært mid-tower kabinet med høj luftstrøm, panoramisk glasdesign og plads til omfattende vandkølingsløsninger.'),
-('NZXT H7 Flow', 'NZXT', 200, 1299, 480, 230, 505, 9.5, 'Black', 'NZXT H7 Flow er et minimalistisk mid-tower kabinet med perforeret frontpanel for øget airflow, rummeligt interiør og nem kabelstyring.');
-
-
-
---Match alle produkter med kategorier
-CREATE TABLE types(
-    product integer NOT NULL REFERENCES products(sku),
-    category integer NOT NULL REFERENCES categories(id)
-);
+('NZXT H7 Flow', 'NZXT', 200, 1299, 480, 230, 505, 9.5, 'Black', 'NZXT H7 Flow er et minimalistisk mid-tower kabinet med perforeret frontpanel for øget airflow, rummeligt interiør og nem kabelstyring.'),
+-- Desktop PC
+('Dell XPS Desktop', 'Dell', 12999, 12999, 350, 180, 400, 8.5, 'Black', 'Dell XPS Desktop is a high-performance computer with Intel Core i7 processor, 32GB RAM, 1TB SSD, and NVIDIA RTX 3060 graphics card, perfect for work and gaming.'),
+('HP Omen 45L', 'HP', 15999, 15999, 450, 200, 500, 10.2, 'Black', 'HP Omen 45L is a powerful gaming desktop with AMD Ryzen 9 processor, 64GB RAM, 2TB SSD, and NVIDIA RTX 4080, designed for extreme gaming performance and creative work.');
 
 INSERT INTO types (product, category) VALUES
 (1, 2),
-(1, 5),
 (2, 2),
 (2, 5),
-(3, 2),
-(4, 2),
+(3, 3),
+(3, 5),
+(4, 3),
+(4, 5),
 (5, 7),
 (6, 7),
 (7, 9),
+(7, 8),
 (8, 9),
+(8, 8),
+(9, 4),
 (9, 5),
-(9, 7),
+(10, 4),
 (10, 5),
-(10, 7),
 (11, 4),
 (11, 6),
 (12, 4),
-(12, 6),
-(13, 7),
-(14, 7),
+(13, 14),
+(13, 15),
+(14, 14),
+(14,15),
 (15, 8),
 (15, 10),
 (16, 8),
 (16, 10),
+(17, 5),
 (17, 8),
 (17, 11),
 (18, 8),
@@ -121,9 +126,32 @@ INSERT INTO types (product, category) VALUES
 (20, 8),
 (20, 12),
 (21, 13),
-(22, 13);
+(22, 13),
+(23, 1),
+(24, 1),
+(24, 5);
 
-SELECT * FROM products;
-SELECT * FROM types;
-SELECT * FROM categories;
 
+--View------------------------------------------------------------------------------------------------------------------
+CREATE VIEW AllDetails_view AS
+    SELECT
+        products.sku,
+        products.name,
+        products.manufacturer,
+        products.sales_price_vat,
+        products.sales_price,
+        products.height,
+        products.width,
+        products.depth,
+        products.weight,
+        products.color,
+        products.long_descr,
+        products.short_descr,
+        STRING_AGG(categories.category, ', ' order by categories.category) as categories
+        --it will put the categories in one string and put them in alfabetical order
+FROM products
+LEFT JOIN types ON products.sku = types.product
+LEFT JOIN categories ON categories.id = types.category
+GROUP BY products.sku;
+
+select * FROM AllDetails_view;

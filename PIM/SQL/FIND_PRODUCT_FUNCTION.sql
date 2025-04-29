@@ -11,26 +11,19 @@ CREATE OR REPLACE FUNCTION FindProducts(filterTerm VARCHAR(50) DEFAULT null,
 RETURNS TABLE (
     sku INT,
     name VARCHAR,
-    manufacturer VARCHAR,
-    retail_price DECIMAL,
     sales_price_vat DECIMAL,
-    sales_price DECIMAL,
     height INT,
     width INT,
     depth INT,
     weight DECIMAL,
     color VARCHAR,
-    long_descr TEXT,
-    short_descr TEXT,
-    date_added TIMESTAMP
+    short_descr TEXT
 ) 
 AS $$
 	BEGIN
 	RETURN QUERY
-		SELECT products.sku, products.name, products.manufacturer, products.retail_price,
-				products.sales_price_vat, products.sales_price, products.height, products.width,
-				products.depth, products.weight, products.color, products.long_descr, products.short_descr, 
-				products.date_added
+		SELECT products.sku, products.name, products.sales_price_vat, products.height, products.width,
+				products.depth, products.weight, products.color,products.short_descr
 		FROM products
 		LEFT JOIN types ON products.sku = types.product
 		LEFT JOIN categories ON types.category = categories.id

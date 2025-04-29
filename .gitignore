@@ -20,6 +20,7 @@ obj/
 *.dll
 *.pdb
 *.nuget
+credentials.csv
 
 # Ignore ASP.NET Core specific files
 appsettings*.json

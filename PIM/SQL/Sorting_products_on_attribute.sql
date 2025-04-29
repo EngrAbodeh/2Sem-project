@@ -9,7 +9,7 @@
 -- Retrieve all products in the category "Gaming": SELECT * FROM FindProductsBySorting('Gaming');
 -- Retrieve alle products including "laptop" in their name: SELECT * FROM FindProductsBySorting(NULL, 'Laptop');
 -- Retrieve all products in the category "gaming" and sort it by price: SELECT * FROM FindProductsBySorting('Gaming', NULL, 'retail_price', 'ASC');
-CREATE OR REPLACE FUNCTION FindProductsBySorting(
+CREATE OR REPLACE FUNCTION FindProducts(
     categoryTerm VARCHAR(50) DEFAULT NULL, -- category
     searchTerm VARCHAR(50) DEFAULT NULL, -- name
     sortBy VARCHAR(50) DEFAULT 'name', -- attribute to sort by
@@ -18,26 +18,19 @@ CREATE OR REPLACE FUNCTION FindProductsBySorting(
 RETURNS TABLE (
     sku INT,
     name VARCHAR,
-    manufacturer VARCHAR,
-    retail_price DECIMAL,
     sales_price_vat DECIMAL,
-    sales_price DECIMAL,
     height INT,
     width INT,
     depth INT,
     weight DECIMAL,
     color VARCHAR,
-    long_descr TEXT,
-    short_descr TEXT,
-    date_added TIMESTAMP
+    short_descr TEXT
 )
 AS $$
 BEGIN
     RETURN QUERY
-    SELECT products.sku, products.name, products.manufacturer, products.retail_price,
-           products.sales_price_vat, products.sales_price, products.height, products.width,
-           products.depth, products.weight, products.color, products.long_descr,
-           products.short_descr, products.date_added
+    SELECT products.sku, products.name, products.sales_price_vat, products.height, products.width,
+           products.depth, products.weight, products.color,products.short_descr
     FROM products
     LEFT JOIN types ON products.sku = types.product
     LEFT JOIN categories ON types.category = categories.id
@@ -45,9 +38,10 @@ BEGIN
     AND (searchTerm IS NULL OR products.name LIKE '%' || searchTerm || '%')
     ORDER BY
         CASE WHEN sortBy = 'name' THEN products.name END ASC,
-        CASE WHEN sortBy = 'retail_price' THEN products.retail_price END ASC,
+        CASE WHEN sortBy = 'sales_price_vat' THEN products.sales_price_vat END ASC,
         CASE WHEN sortBy = 'date_added' THEN products.date_added END ASC;
 END;
 $$ LANGUAGE plpgsql;
 
 
+SELECT * FROM FindProducts('Gaming', 'Pro', 'sales_price_vat', 'DESC');
