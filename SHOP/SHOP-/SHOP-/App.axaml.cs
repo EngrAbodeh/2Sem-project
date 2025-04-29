@@ -21,7 +21,6 @@ public partial class App : Application
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
-        
     }
 
     public override void OnFrameworkInitializationCompleted()
@@ -33,6 +32,8 @@ public partial class App : Application
         collection.AddSingleton<ProductsPageViewModel>();
         collection.AddSingleton<ProductPageViewModel>();
         collection.AddSingleton<NavigationBarViewModel>();
+        collection.AddSingleton<CategoryViewModel>();
+        
         
         
         
@@ -45,6 +46,7 @@ public partial class App : Application
             ApplicationPageNames.Products => new ProductsPageViewModel("Monitor", 
                 x.GetRequiredService<MainWindowViewModel>()),
             ApplicationPageNames.Product => x.GetRequiredService<ProductPageViewModel>(),
+           
             _ => throw new InvalidCastException(),
         });
         

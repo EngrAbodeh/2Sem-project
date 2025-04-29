@@ -3,7 +3,7 @@
              xmlns:local="clr-namespace:SHOP"
              x:Class="SHOP_.App"
              RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+             <!-- "Default" ThemeVariant follows the system theme variant. "Dark" or "Light" are other available options. -->
 
              <Application.DataTemplates>
                  <local:ViewLocator></local:ViewLocator>
@@ -11,25 +11,17 @@
              
     <Application.Styles>
         <FluentTheme />
-        
+        <!-- **** INCLUDE THE NEW THEME FILE **** -->
+        <StyleInclude Source="/Styles/Colors.axaml"/>
+        <!-- Ensure Path is relative to the project root -->
+
+        <!-- **** INCLUDE BUTTON STYLES (Rooted with <Styles>) **** -->
+        <StyleInclude Source="/Styles/Buttons.axaml"/>
+        <!-- Ensure Path is relative to the project root -->
+
+        <!-- **** INCLUDE OTHER STYLE FILES HERE **** -->
     </Application.Styles>
              
-             <Application.Resources>
-                 <ResourceDictionary>
-                     <ResourceDictionary.MergedDictionaries>
-                         <!-- **** MERGE COLORS FIRST **** -->
-                         <MergeResourceInclude Source="Styles/StylesColors.axaml"/>
-
-                         <!-- **** MERGE BUTTON STYLES **** -->
-                         <MergeResourceInclude Source="Styles/StylesButtons.axaml"/>
-
-                         <!-- **** MERGE OTHER RESOURCE FILES HERE (e.g., TextBoxStyles.axaml) **** -->
-
-                     </ResourceDictionary.MergedDictionaries>
-
-                     
-
-                 </ResourceDictionary>
-             </Application.Resources>   
+              
             
 </Application>

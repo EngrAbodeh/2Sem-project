@@ -11,24 +11,7 @@
         <vm:NavigationBarViewModel/>
     </Design.DataContext>
 
-    <UserControl.Resources>
-        <!-- Define Brushes and other non-Style resources here -->
-        <SolidColorBrush x:Key="NavBarBackgroundBrush" Color="#343A40"/> <!-- Dark Gray -->
-        <SolidColorBrush x:Key="NavBarForegroundBrush" Color="#F8F9FA"/> <!-- Very Light Gray/Off-White -->
-        <SolidColorBrush x:Key="NavBarForegroundMutedBrush" Color="#ADB5BD"/> <!-- Lighter Gray for placeholders -->
-        <SolidColorBrush x:Key="NavBarAccentBrush" Color="#0D6EFD"/> <!-- Standard Blue -->
-        <SolidColorBrush x:Key="NavBarControlBackgroundBrush" Color="#495057"/> <!-- Control Background -->
-        <SolidColorBrush x:Key="NavBarControlBorderBrush" Color="#6C757D"/> <!-- Control Border -->
-        <SolidColorBrush x:Key="NavBarHoverBackgroundBrush" Color="#495057"/> <!-- Hover Background -->
-        <SolidColorBrush x:Key="NavBarBadgeBackgroundBrush" Color="#DC3545"/> <!-- Red for Badge -->
-        <SolidColorBrush x:Key="NavBarBadgeForegroundBrush" Color="#FFFFFF"/> <!-- White -->
-
-        <!-- *** IMPORTANT: Ensure IntToBoolConverter is registered *** -->
-        <!-- Either here, like below (adjust 'local' namespace if needed): -->
-        <!-- <local:IntToBoolConverter x:Key="IntToBoolConverter"/> -->
-        <!-- OR (Recommended) in your App.axaml resources -->
-
-    </UserControl.Resources>
+    
 
     <UserControl.Styles>
         <!-- ALL Style definitions go inside UserControl.Styles -->

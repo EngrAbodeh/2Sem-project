@@ -5,5 +5,6 @@ public enum ApplicationPageNames
     Home,
     Products,
     Product,
-    Cart
+    Cart,
+    Category
 }
