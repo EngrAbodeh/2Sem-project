@@ -36,9 +36,10 @@ public partial class MainWindowViewModel: ViewModelBase
     }
     
     
-    public void NavigateToProduct() 
+    public void NavigateToProduct(string productId) 
     {
-        CurrentPage = new ProductPageViewModel(this);
+        CurrentPage = new ProductPageViewModel(this, productId);
+        
     }
     
     [RelayCommand]

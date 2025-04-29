@@ -18,9 +18,10 @@ public partial class ProductPageViewModel() : PageViewModel(ApplicationPageNames
    [ObservableProperty]
     private ProductModel _product;
 
-    public ProductPageViewModel(MainWindowViewModel main) : this()
+    public ProductPageViewModel(MainWindowViewModel main, string productId) : this()
     {
         _main = main;
+        //todo: grab the product from database, instead of hard-coding th mock up.
         _product = new ProductModel(
             "123343434",
            "Gaming Laptop",
