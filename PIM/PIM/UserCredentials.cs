@@ -27,6 +27,7 @@ public class UserCredentials
         else
         {
             Console.WriteLine("File does not exist");
+            _credentials["postgres"] = "postgres"; // if file does not exist, it will create a new file with username and password ["postgres", "postgres"]
         }
     }
     

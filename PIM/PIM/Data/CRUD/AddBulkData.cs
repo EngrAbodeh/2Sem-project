@@ -13,7 +13,7 @@ namespace PIM.Data {
             
         }
 
-        public List<string> ReadFile(string filename) {
+       /* public List<string> ReadFile(string filename) {
             file = new FindPath(filename).GetPath();
             using StreamReader reader = new StreamReader(file);
 
@@ -45,13 +45,13 @@ namespace PIM.Data {
                 lineSplit = categoryLine.Split(",");
 
                 foreach(string category in lineSplit) {
-                    parametersCategory.Add(lineSplit[category]);
+                    parametersCategory.Add(category);
                 }
                 
 
             }
             reader.Close();
             return products;
-        }
+        }*/
     }
 }

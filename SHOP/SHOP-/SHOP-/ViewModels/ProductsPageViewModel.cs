@@ -1,11 +1,13 @@
 ﻿using System;
 using System.Collections.ObjectModel;
+using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SHOP.Data;
 using SHOP.Factories;
 using SHOP.Models;
 using SHOP.ViewModels.SubCategories;
+using PIM.Data;
 
 namespace SHOP.ViewModels;
 
@@ -28,57 +30,58 @@ public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageName
 
     public ProductsPageViewModel(MainWindowViewModel main, string category) : this()
     {
+        
         _main = main;
         Category = category;
         //_productsModel = new ProductsModel();
         _productslist = new ObservableCollection<ProductModel>
-        {
-            new ProductModel(
-                "123343434",
-                "Gaming Laptop",
-                "Alienware",
-                2000,
-                1800,
-                "Black",
-                "Kskouuus.com",
-                "This is a short description of the product.",
-                "This is a long description of the product.",
-                2,
-                10,
-                5,
-                20),
-            new ProductModel(
-                "223343431",
-                "Office Monitor",
-                "Alienware",
-                2000,
-                1800,
-                "Black",
-                "Kskouuus.com",
-                "This is a short description of the product.",
-                "This is a long description of the product.",
-                2,
-                10,
-                5,
-                20),
-            new ProductModel(
-                "323343431",
-                "RGB Chair",
-                "Alienware",
-                2000,
-                1800,
-                "Black",
-                "Kskouuus.com",
-                "This is a short description of the product.",
-                "This is a long description of the product.",
-                2,
-                10,
-                5,
-                20)
-        };
+         {
+             new ProductModel(
+                 "123343434",
+                 "Gaming Laptop",
+                 "Alienware",
+                 2000,
+                 1800,
+                 "Black",
+                 "Kskouuus.com",
+                 "This is a short description of the product.",
+                 "This is a long description of the product.",
+                 2,
+                 10,
+                 5,
+                 20),
+             new ProductModel(
+                 "223343431",
+                 "Office Monitor",
+                 "Alienware",
+                 2000,
+                 1800,
+                 "Black",
+                 "Kskouuus.com",
+                 "This is a short description of the product.",
+                 "This is a long description of the product.",
+                 2,
+                 10,
+                 5,
+                 20),
+             new ProductModel(
+                 "323343431",
+                 "RGB Chair",
+                 "Alienware",
+                 2000,
+                 1800,
+                 "Black",
+                 "Kskouuus.com",
+                 "This is a short description of the product.",
+                 "This is a long description of the product.",
+                 2,
+                 10,
+                 5,
+                 20)
+         };
 
 
-
+ 
     }
     
     [RelayCommand]
@@ -92,6 +95,13 @@ public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageName
     {
         _main.NavigateToProduct(productId);
     }
+    
+    public async Task LoadProductsAsync()
+    {
+        var products = await ProductsAPI.FindProducts();
+        
+    }
+    
     
     
 }

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Globalization;
+using System.Threading.Tasks;
 using Avalonia.Data.Converters;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -46,9 +47,13 @@ public partial class MainWindowViewModel: ViewModelBase
     public void GoToHome() => CurrentPage =_pageFactory.GetPageViewModel(ApplicationPageNames.Home);
     
     [RelayCommand]
-    public void NavigateToProducts(string category)
+    public /*async Task*/ void NavigateToProducts(string category)
     {
-        CurrentPage = new ProductsPageViewModel(this, category);
+        var vm  = new ProductsPageViewModel(this, category);
+
+        // await vm.LoadProductsAsync();
+
+        CurrentPage = vm;
     }
     
     

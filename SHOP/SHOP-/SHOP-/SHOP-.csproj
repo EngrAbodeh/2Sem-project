@@ -30,4 +30,8 @@
         <SubType>Code</SubType>
       </Compile>
     </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\PIM\PIM\PIM.csproj" />
+    </ItemGroup>
 </Project>
