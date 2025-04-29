@@ -438,13 +438,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
         return lastProductSKU;
     }//used in AddProducts
-    private async Task<(Dictionary<string, int>, List<string>)> GetCategories(string filename) {
+    private async Task<(Dictionary<string, int>, List<string>)> GetCategories(AddBulkData addBulkData) {
         //Makes a dictionary of all the category in the database (including the new categories), the key is the category and the id. Used when adding to the types table.
         //The value has to be returned by AddCategory(), otherwise it doesn't work, i'm not sure why.
 
         //It also makes a list of the items that has to be added to the database. Used in AddCategory() to add the categories to the database :D
-
-        AddBulkData addBulkData = new AddBulkData(filename);
 
         Dictionary<string, int> categories = new Dictionary<string, int>();
         List<string> newCategories = new List<string>();
@@ -468,12 +466,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
         return (categories, newCategories);
     }//used in AddCategory
-    private async Task<int> AddProducts(string filename) {
+    private async Task<int> AddProducts(AddBulkData addBulkData) {
         //Adds all the new products to the database and return the sku of the first one
 
         int productSKU = await GetLastProductSKU() +1;
 
-        AddBulkData addBulkData = new AddBulkData(filename);
         int productAmount = addBulkData.GetAmountOfProducts();
 
         DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
@@ -481,16 +478,16 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         ProductsAPI.SetConnection(connection);
 
         for (int i = 0; i < productAmount; i++) {
-            await ProductsAPI.AddProductsInBulk(filename, i);
+            await ProductsAPI.AddProductsInBulk(addBulkData, i);
         }
         connection.StopAsync();
 
         return productSKU;
     }
-    private async Task<Dictionary<string, int>> AddCategory(string filename) {
+    private async Task<Dictionary<string, int>> AddCategory(AddBulkData addBulkData) {
         //Adds all the new categories to the database and return all the categories and there id
 
-        (Dictionary<string, int> categories, List<string> newCategories) = await GetCategories(filename);
+        (Dictionary<string, int> categories, List<string> newCategories) = await GetCategories(addBulkData);
 
         DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
         await connection.StartAsync();
@@ -510,8 +507,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         AddBulkData addBulkData = new AddBulkData(filename);
 
         if (addBulkData.GetAllInformationAvalible()) {
-            int productSKU = await AddProducts(filename);//Both adds the new products and returns productSKU
-            Dictionary<string, int> categoriesInDatebase = await AddCategory(filename);//Both adds the new categories and returns all categories and there id from the data base
+            int productSKU = await AddProducts(addBulkData);//Both adds the new products and returns productSKU
+            Dictionary<string, int> categoriesInDatebase = await AddCategory(addBulkData);//Both adds the new categories and returns all categories and there id from the data base
             List<List<string>> categories = addBulkData.GetCategoriesSortedByProduct();
             int productAmount = addBulkData.GetAmountOfProducts();
 

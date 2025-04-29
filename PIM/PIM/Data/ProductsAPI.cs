@@ -79,7 +79,7 @@ public static class ProductsAPI
         return results;
     }
 
-    public static async Task<List<ProductDisplay>> AddProductsInBulk(string filename, int i) {
+    public static async Task<List<ProductDisplay>> AddProductsInBulk(AddBulkData addBulkData, int i) {
 
         if (connection == null) {
             throw new Exception("Cannot access method \"AddBulkData\" without supplying DatabaseConnection first");
@@ -87,8 +87,6 @@ public static class ProductsAPI
         if (!connection.isConnected()) {
             throw new Exception("Cannot access method \"AddBulkData\" without starting DatabaseConnection first \n(Use method StartAsync)");
         }
-        
-        AddBulkData addBulkData = new AddBulkData(filename);
 
         AddProductsQuery query = new AddProductsQuery(addBulkData.GetProductParameters()[i]);
 
