@@ -11,7 +11,7 @@ namespace SHOP.ViewModels;
 
 public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageNames.Products)
 {
-    private ProductsModel _productsModel;
+  //  private ProductsModel _productsModel;
    
     
         
@@ -30,9 +30,55 @@ public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageName
     {
         _main = main;
         Category = category;
-        _productsModel = new ProductsModel();
-        _productslist = new ObservableCollection<ProductModel> (_productsModel.GetSampleProducts());
-        
+        //_productsModel = new ProductsModel();
+        _productslist = new ObservableCollection<ProductModel>
+        {
+            new ProductModel(
+                "123343434",
+                "Gaming Laptop",
+                "Alienware",
+                2000,
+                1800,
+                "Black",
+                "Kskouuus.com",
+                "This is a short description of the product.",
+                "This is a long description of the product.",
+                2,
+                10,
+                5,
+                20),
+            new ProductModel(
+                "223343431",
+                "Office Monitor",
+                "Alienware",
+                2000,
+                1800,
+                "Black",
+                "Kskouuus.com",
+                "This is a short description of the product.",
+                "This is a long description of the product.",
+                2,
+                10,
+                5,
+                20),
+            new ProductModel(
+                "323343431",
+                "RGB Chair",
+                "Alienware",
+                2000,
+                1800,
+                "Black",
+                "Kskouuus.com",
+                "This is a short description of the product.",
+                "This is a long description of the product.",
+                2,
+                10,
+                5,
+                20)
+        };
+
+
+
     }
     
     [RelayCommand]
