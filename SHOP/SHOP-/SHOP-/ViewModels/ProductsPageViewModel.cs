@@ -18,7 +18,7 @@ public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageName
     private readonly MainWindowViewModel _main;
     public string Category { get;}
 
-    public ProductsPageViewModel(string category, MainWindowViewModel main) : this()
+    public ProductsPageViewModel(MainWindowViewModel main, string category) : this()
     {
         _main = main;
         Category = category;

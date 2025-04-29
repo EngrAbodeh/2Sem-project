@@ -12,12 +12,14 @@ public partial class CategoryViewModel() : PageViewModel(ApplicationPageNames.Ca
 {
     
         private CategoryModel _categoryModel;
-
-        [ObservableProperty] private ObservableCollection<string> _categories;
-    
         // Reference to the main VM or a navigation service (injected)
         // This is needed if the CategoryViewModel itself handles navigation
         private readonly MainWindowViewModel _mainViewModel; // Or a dedicated INavigationService
+        
+
+        [ObservableProperty] private ObservableCollection<string> _categories;
+    
+       
 
         // Constructor
         public CategoryViewModel(MainWindowViewModel mainViewModel) : this()
@@ -33,7 +35,7 @@ public partial class CategoryViewModel() : PageViewModel(ApplicationPageNames.Ca
         // --- Command for Navigation ---
         // This command will be triggered when the category card is clicked
         [RelayCommand]
-        private void NavigateToCategory(string categoryName)
+        public void NavigateToProducts(string categoryName)
         {
             // Tell the MainWindowViewModel (or navigation service) to navigate
             // to the Products page, passing this category's ID.

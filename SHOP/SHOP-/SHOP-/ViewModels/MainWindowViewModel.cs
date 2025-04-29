@@ -26,7 +26,6 @@ public partial class MainWindowViewModel: ViewModelBase
     {
         _pageFactory= pageFactory;
         NavigationBarVm = new NavigationBarViewModel(this);
-        
         CurrentPage = new HomePageViewModel(this);
 
     }
@@ -48,7 +47,7 @@ public partial class MainWindowViewModel: ViewModelBase
     [RelayCommand]
     public void NavigateToProducts(string category)
     {
-        CurrentPage =_pageFactory.GetPageViewModel(ApplicationPageNames.Products);
+        CurrentPage = new ProductsPageViewModel(this, category);
     }
     
     

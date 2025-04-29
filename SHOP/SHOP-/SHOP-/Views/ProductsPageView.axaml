@@ -39,6 +39,8 @@
             </StackPanel>
             
             <!-- Product Grid -->
+            <!-- Category Text -->
+            <TextBlock Text="{Binding Category}" FontSize="18" FontWeight="Bold" Margin="10, 10, 10, 10" Grid.Row="0" Grid.Column="1" />
             <WrapPanel Grid.Column="1" Margin="10">
                 <Button Command="{Binding GoToProductPageCommand}"  Name="NVIDIA_GeForce_RTX_4090" Content="NVIDIA GeForce RTX 4090" Grid.Row="0" Grid.Column="0" Height="200" Width="200" Margin="5" ></Button>
                 <Button  Name="MSI_Raider_GE78_HX" Content="MSI Raider GE78 HX" Height="200" Width="200" Margin="5"></Button>
