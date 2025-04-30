@@ -10,17 +10,25 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace PIM.Data;
-public static class ProductsAPI
+public class ProductsAPI : IProductAPI
 {
-    static DatabaseConnection? connection; // The one and only connection needed for operating entire PIM
+    private static readonly ProductsAPI productsAPI = new();
+    DatabaseConnection? connection; // The one and only connection needed for operating entire PIM
 
-    public static DatabaseConnection? GetConnection()
+    private ProductsAPI() { }
+
+    public static ProductsAPI GetProductAPI()
+    {
+        return productsAPI;
+    }
+
+    public DatabaseConnection? GetConnection()
     {
         return connection;
     }
-    public static void SetConnection(DatabaseConnection connection) // Has to be called before use (With a started connection)
+    public void SetConnection(DatabaseConnection connection) // Has to be called before use (With a started connection)
     {
-        ProductsAPI.connection = connection;
+        this.connection = connection;
     }
 
     // Method for finding products, with the added functionalities:
@@ -28,7 +36,7 @@ public static class ProductsAPI
     // ('filterTerm' should be assigned either null or the name of a category)
     // Searching: Will only return results whose 'name' attribute includes 'searchTerm'
     // (Searching follows the (PG)SQL format LIKE '%' || searchTerm || '%'
-    public static async Task<List<ProductDisplay>> FindProducts(string? filterTerm = null, string? searchTerm = null, string? sortBy = null, string? sortOrder = null)
+    public async Task<List<ProductDisplay>> FindProducts(string? filterTerm = null, string? searchTerm = null, string? sortBy = null, string? sortOrder = null)
     {
         if (connection == null) 
         {
@@ -55,7 +63,7 @@ public static class ProductsAPI
 
     }
 
-    public static async Task<List<ProductDisplay>> DeleteProductById(int sku)
+    internal async Task<List<ProductDisplay>> DeleteProductById(int sku)
     {
 
         if (connection == null) 
@@ -76,5 +84,26 @@ public static class ProductsAPI
         
         return results;
     }
-    
+
+    public async Task<ProductFull> GetProduct(int sku)
+    {
+        if (connection == null)
+        {
+            throw new Exception("Cannot access method \"FindProducts\" without supplying DatabaseConnection first");
+        }
+        if (!connection.isConnected())
+        {
+            throw new Exception("Cannot access method \"FindProducts\" without starting DatabaseConnection first \n(Use method StartAsync)");
+        }
+
+        Dictionary<string, object?> param = new Dictionary<string, object?>();
+        param.Add("@id", sku);
+
+        GetProductBySkuQuery query = new GetProductBySkuQuery(param);
+
+        List<ProductFull> results = await connection.ExecuteQueryAsync<ProductFull>(query);
+
+        return results[0];
+
+    }
 }
