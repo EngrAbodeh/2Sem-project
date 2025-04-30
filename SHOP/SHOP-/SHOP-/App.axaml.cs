@@ -73,7 +73,8 @@ public partial class App : Application
         // Perform your async initialization here
       
         // database connection:
-        string connectionString = $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.password};Database=PIM Clone";
+        //string connectionString = $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.password};Database=PIM Clone"; // Home pc database
+        string connectionString = $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.password};Database=Pim Clone"; // laptop database
 
         //var conn = new NpgsqlConnection(connectionString);
         //conn.Open();
