@@ -11,6 +11,7 @@ public class UserCredentials
         
     public static UserCredentials credentials; // Declaring variable of type UserCredential class, without initialization
     public static string username = "postgres";
+    public static string password = "abodeh";
     public static string ConnectionString; // Declare without initialization
     
     private Dictionary<string, string> _credentials; // Dictionairy der skal indeholde username og passowrd som strings

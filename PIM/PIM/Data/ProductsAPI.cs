@@ -40,19 +40,19 @@ public static class ProductsAPI
         }
         
         // Used for inserting the paramaters into the sql query later
-        Dictionary<string, object?> param = new Dictionary<string, object?>(){
-            {"@filterTerm", filterTerm},
-            {"@searchTerm", searchTerm },
-            {"@sortBy", sortBy},
-            {"@sortOrder", sortOrder }
+        Dictionary<string, object?> param = new Dictionary<string, object?>()
+        {
+            { "@filterTerm", filterTerm ?? (object)DBNull.Value },
+            { "@searchTerm", searchTerm ?? (object)DBNull.Value },
+            { "@sortBy", sortBy ?? (object)DBNull.Value },
+            { "@sortOrder", sortOrder ?? (object)DBNull.Value }
+
         };
+            FindProductsQuery query = new FindProductsQuery(param); // Creating the query with the relevant paramaters
 
-        FindProductsQuery query = new FindProductsQuery(param); // Creating the query with the relevant paramaters
+            List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query); // Executing the query via (DatabaseConnection) connection
 
-        List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query); // Executing the query via (DatabaseConnection) connection
-        
-        return results;
-
+            return results;
     }
 
     public static async Task<List<ProductDisplay>> DeleteProductById(int sku)

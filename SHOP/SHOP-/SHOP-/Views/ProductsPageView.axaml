@@ -30,7 +30,7 @@
                     <StackPanel Spacing="8">
                         <TextBlock Text="Price Range" FontWeight="Medium" Foreground="{StaticResource PrimaryTextBrush}"/>
                         <Slider Minimum="0" Maximum="20000" Value="15000"/> <!-- Sample Values -->
-                        <TextBlock Text="Up to $15,000.00" Foreground="{StaticResource SecondaryTextBrush}" FontSize="12" HorizontalAlignment="Right"/> <!-- Sample Text -->
+                        <TextBlock Text="Up to DKK 15,000.00" Foreground="{StaticResource SecondaryTextBrush}" FontSize="12" HorizontalAlignment="Right"/> <!-- Sample Text -->
                     </StackPanel>
 
                     <!-- Screen Size Filter (Example) -->
@@ -116,10 +116,8 @@
                                       <StackPanel Spacing="6" Margin="12">
                                            <TextBlock Text="{Binding Name}" Height="40" FontWeight="Medium" TextWrapping="Wrap" Foreground="{StaticResource PrimaryTextBrush}" ToolTip.Tip="{Binding Name}"/>
                                            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Left">
-                                              <TextBlock Text="{Binding SalesPrice, StringFormat={}{0:C}}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryActionBrush}"/>
-                                              <!-- Use IsVisible binding for retail price -->
-                                              <TextBlock Text="{Binding RetailPrice, StringFormat={}{0:C}}" Foreground="{StaticResource SecondaryTextBrush}" TextDecorations="Strikethrough" VerticalAlignment="Center"
-                                                         />
+                                               <TextBlock  Text="{Binding SalesPrice}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryActionBrush}"/>
+                                               <TextBlock  Text="dkk" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryActionBrush}"/>
                                            </StackPanel>
                                             <!-- Add Rating binding if available -->
                                             <TextBlock Text="★★★★☆" FontSize="14" Foreground="{StaticResource PrimaryActionBrush}" Margin="0,-5,0,3"/>

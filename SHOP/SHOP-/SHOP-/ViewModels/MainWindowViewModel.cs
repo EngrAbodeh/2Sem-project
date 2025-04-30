@@ -47,11 +47,11 @@ public partial class MainWindowViewModel: ViewModelBase
     public void GoToHome() => CurrentPage =_pageFactory.GetPageViewModel(ApplicationPageNames.Home);
     
     [RelayCommand]
-    public /*async Task*/ void NavigateToProducts(string category)
+    public async Task  NavigateToProducts(string category)
     {
         var vm  = new ProductsPageViewModel(this, category);
 
-        // await vm.LoadProductsAsync();
+        await vm.LoadProductsAsync();
 
         CurrentPage = vm;
     }

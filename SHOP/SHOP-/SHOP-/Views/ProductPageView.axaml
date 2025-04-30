@@ -44,7 +44,7 @@
 
                 <!-- Price -->
                 <TextBlock FontSize="26" FontWeight="SemiBold" Margin="0,5,0,0">
-                    <Run Text="$" Foreground="{StaticResource PrimaryActionBrush}"/>
+                    <Run Text="dkk" Foreground="{StaticResource PrimaryActionBrush}"/>
                     <Run Text="{Binding Product.SalesPrice}" Foreground="{StaticResource PrimaryActionBrush}"/>
                     <Run Text=" "/>
                     <!-- Strikethrough price uses SecondaryAccentBrush, which is now VERY light gray. Make it darker? -->

@@ -34,7 +34,8 @@ public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageName
         _main = main;
         Category = category;
         //_productsModel = new ProductsModel();
-        _productslist = new ObservableCollection<ProductModel>
+        /*
+        
          {
              new ProductModel(
                  "123343434",
@@ -80,7 +81,7 @@ public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageName
                  20)
          };
 
-
+*/
  
     }
     
@@ -99,7 +100,41 @@ public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageName
     public async Task LoadProductsAsync()
     {
         var products = await ProductsAPI.FindProducts();
+
+        _productslist = new ObservableCollection<ProductModel>();
+
+        ProductModel pm;
         
+        foreach (var product in products)
+        {
+             pm = new ProductModel(product.sku, product.name, product.priceInclVAT, product.size,
+                product.weight, product.color, product.shortDesc);
+             
+             _productslist.Add(pm);
+             
+        }
+        
+        
+        
+
+        
+        /*
+          new ProductModel(
+                 "123343434",
+                 "Gaming Laptop",
+                 "Alienware",
+                 2000,
+                 1800,
+                 "Black",
+                 "Kskouuus.com",
+                 "This is a short description of the product.",
+                 "This is a long description of the product.",
+                 2,
+                 10,
+                 5,
+                 20)
+         */
+        Console.WriteLine("products loaded");
     }
     
     

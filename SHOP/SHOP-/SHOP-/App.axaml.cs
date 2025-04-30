@@ -6,6 +6,8 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Data.Core.Plugins;
 using Avalonia.Markup.Xaml;
 using Microsoft.Extensions.DependencyInjection;
+using Npgsql;
+using PIM.Data;
 using SHOP;
 using SHOP.Data;
 using SHOP.Factories;
@@ -25,6 +27,9 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        InitializeAsync();
+       
+        
         
         var collection = new ServiceCollection();
         collection.AddSingleton<MainWindowViewModel>();
@@ -33,10 +38,6 @@ public partial class App : Application
         collection.AddSingleton<ProductPageViewModel>();
         collection.AddSingleton<NavigationBarViewModel>();
         collection.AddSingleton<CategoryViewModel>();
-        
-        
-        
-        
         
         collection.AddSingleton<PageFactory>();
 
@@ -66,6 +67,38 @@ public partial class App : Application
         }
         base.OnFrameworkInitializationCompleted();
     }
+    
+    private async void InitializeAsync()
+    {
+        // Perform your async initialization here
+      
+        // database connection:
+        string connectionString = $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.password};Database=PIM Clone";
+
+        //var conn = new NpgsqlConnection(connectionString);
+        //conn.Open();
+        
+        DatabaseConnection dbConnection = new DatabaseConnection(connectionString);
+        
+       
+         bool started =  await dbConnection.StartAsync().ConfigureAwait(false);
+       
+        if (!started || !dbConnection.isConnected())
+        {
+            // Handle connection failure (log error, show message, exit?)
+            Console.Error.WriteLine("FATAL: Failed to start database connection!");
+            // Optionally throw an exception or handle gracefully
+            throw new Exception("Database connection could not be established.");
+        }
+        Console.WriteLine("Database connection started successfully.");
+
+
+       
+        // 5. Set Connection in ProductsAPI
+        ProductsAPI.SetConnection(dbConnection);
+
+    }
+    
     private void DisableAvaloniaDataAnnotationValidation()
     {
         // Get an array of plugins to remove
