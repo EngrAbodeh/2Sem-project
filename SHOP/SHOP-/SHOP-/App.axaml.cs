@@ -75,7 +75,8 @@ public partial class App : Application
         // database connection:
 #warning I want to use some credentials provided from PIM team to connect to their database instead of the local clone!
         string connectionString = $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.password};Database=PIM Clone";
-
+        // string connectionString = $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.password};Database=Pim Clone"; // database laptop
+ 
         //var conn = new NpgsqlConnection(connectionString);
         //conn.Open();
         
