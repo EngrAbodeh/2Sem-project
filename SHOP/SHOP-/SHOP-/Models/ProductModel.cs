@@ -8,7 +8,7 @@ public class ProductModel
     // properties of a product
     
     // fetch product's details from PIM:
-    public string SKU { get; set; }
+    public int SKU { get; set; }
     public string Name { get; set;}
     public string Manufacturer { get; set; }
     public float RetailPrice { get; set; }
@@ -28,7 +28,7 @@ public class ProductModel
     public float Weight { get; set; }
 
     // the constructor that fetches the full product's details from PIM:'
-    public ProductModel(string sku, string name, string manufacturer, float retailPrice, float salesPrice, string color, string? imageUrl, string shortDescription, string longDescription, int height, int width, int depth, float weight)
+    public ProductModel(int sku, string name, string manufacturer, float retailPrice, float salesPrice, string color/*, string? imageUrl*/, string shortDescription, string longDescription, int[] size, float weight)
     {
         this.SKU = sku;
         this.Name = name;
@@ -36,14 +36,15 @@ public class ProductModel
         this.RetailPrice = retailPrice;
         this.SalesPrice = salesPrice ;
         this.Color = color;
-        this.ImageUrl = imageUrl;
+        //this.ImageUrl = imageUrl;
         this.ShortDescription = shortDescription;
         this.LongDescription = longDescription;
-        this.Height = height;
-        this.Width = width;
-        this.Depth = depth;
+        this.Height = size[0];
+        this.Width = size[1];
+        this.Depth = size[2];
         this.Weight = weight;
     }
+    
     
     // fetch the Display product details from PIM:'
     public ProductModel(
@@ -56,7 +57,7 @@ public class ProductModel
         string shortDesc
     )
     {
-        this.SKU = sku.ToString();
+        this.SKU = sku;
         this.Name = name;
         this.SalesPrice = priceInclVAT;
         this.Height = size[0];

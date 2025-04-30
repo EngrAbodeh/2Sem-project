@@ -53,6 +53,8 @@ public static class ProductsAPI
             List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query); // Executing the query via (DatabaseConnection) connection
 
             return results;
+            
+            
     }
 
     public static async Task<List<ProductDisplay>> DeleteProductById(int sku)
@@ -76,5 +78,26 @@ public static class ProductsAPI
         
         return results;
     }
-    
+
+    public static async Task<ProductFull> GetProduct(int sku)
+    {
+        if (connection == null) 
+        {
+            throw new Exception("Cannot access method \"FindProducts\" without supplying DatabaseConnection first");
+        }
+        if (!connection.isConnected())
+        {
+            throw new Exception("Cannot access method \"FindProducts\" without starting DatabaseConnection first \n(Use method StartAsync)");
+        }
+        
+     
+        Dictionary<string, object?> param = new Dictionary<string, object?>();
+        param.Add("@sku", sku);
+       
+        FindProductQuery query = new FindProductQuery(param); // Creating the query with the relevant paramaters
+
+       List<ProductFull> results = await connection.ExecuteQueryAsync<ProductFull>(query); // Executing the query via (DatabaseConnection) connection
+
+        return results[0];
+    }
 }

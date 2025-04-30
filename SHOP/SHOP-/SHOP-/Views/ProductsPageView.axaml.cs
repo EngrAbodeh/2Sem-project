@@ -28,7 +28,7 @@ public partial class ProductsPageView : UserControl
                 if (this.DataContext is ProductsPageViewModel productsViewModel)
                 {
                     // 4. Get the Sku directly as a string
-                    string? productSku = clickedProduct.SKU; // Sku is already a string
+                    int? productSku = clickedProduct.SKU; // Sku is already a string
 
                     Console.WriteLine($"PointerPressed on product: {clickedProduct.Name} (Sku: {productSku})");
 

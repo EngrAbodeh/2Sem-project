@@ -20,7 +20,7 @@ public  class ProductFull
     public string desc;
     public string shortDesc;
     public DateTime dateAdded;
-    public List<string> categories;
+   
 
     public ProductFull(int sku, 
                        string name, 
@@ -33,8 +33,7 @@ public  class ProductFull
                        string color, 
                        string desc, 
                        string shortDesc, 
-                       DateTime dateAdded,
-                       List<string> categories
+                       DateTime dateAdded
                        )
 
     {
@@ -50,6 +49,6 @@ public  class ProductFull
         this.desc = desc;
         this.shortDesc = shortDesc;
         this.dateAdded = dateAdded;
-        this.categories = categories;
+        
     }
 }

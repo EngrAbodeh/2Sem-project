@@ -36,11 +36,14 @@ public partial class MainWindowViewModel: ViewModelBase
         CurrentPage = new CartViewModel(this);
     }
     
-    
-    public void NavigateToProduct(string productId) 
+    [RelayCommand]
+    public async Task NavigateToProduct(int productId) 
     {
-        CurrentPage = new ProductPageViewModel(this, productId);
+        var vm  = new ProductPageViewModel(this, productId);
         
+        await vm.LoadProductAsync(productId);
+
+        CurrentPage = vm;
     }
     
     [RelayCommand]

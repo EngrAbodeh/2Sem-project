@@ -11,113 +11,92 @@
     
     
 
+     <!-- Resources assumed global -->
+
     <Grid ColumnDefinitions="*, 1.5*" Margin="20">
 
         <!-- == Image Area (Column 0) == -->
-        <Border Grid.Column="0"
-                CornerRadius="8"
-                Margin="0,0,20,0"
-                ClipToBounds="True"
-                BorderThickness="1" 
-                BorderBrush="#DEE2E6"> <!-- Optional: Add a subtle border -->
-                <!-- Optional: A light gray border from Bootstrap colors -->
-                <!-- **** REMOVED: Background="#FAAA8D" **** -->
-                <!-- **** REMOVED: Placeholder TextBlock **** -->
-                <!-- Image will go here later. The border provides a visual container. -->
-                <!-- If you prefer no border while empty, remove BorderThickness/BorderBrush -->
+        <Border Grid.Column="0" CornerRadius="8" Margin="0,0,20,0" ClipToBounds="True"
+                BorderThickness="1" BorderBrush="{StaticResource BorderBrush}">
+            <!-- Bind Image Source -->
+            <Image Source="{Binding Product.ImageUrl}" Stretch="Uniform"
+                   HorizontalAlignment="Center" VerticalAlignment="Top" MinHeight="300"/>
+             <!-- TODO: Add better placeholder/fallback if ImageUrl is null -->
         </Border>
 
 
         <!-- == Details Area (Column 1) == -->
         <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
-            <StackPanel Spacing="15">
+            <StackPanel>
 
                 <!-- Product Title -->
-                <TextBlock Text="Awesome Modern Gadget Pro"
-                           FontSize="28" FontWeight="Bold" TextWrapping="Wrap"
+                <TextBlock  Text="{Binding Product.Name}" FontSize="28" FontWeight="Bold" TextWrapping="Wrap"
                            Foreground="{StaticResource PrimaryTextBrush}"/>
+                
+                
 
-                <!-- Short Tagline or Category -->
-                <TextBlock Text="Category: Electronics | High-Performance Series"
-                           FontSize="14" Foreground="{StaticResource InfoAccentBrush}"
-                           Margin="0,-10,0,5"/>
+                <!-- Category/Manufacturer -->
+                <TextBlock Margin="0,15,0,5" Text="{Binding Product.Manufacturer, StringFormat='Manufacturer: {0}'}" FontSize="14" Foreground="{StaticResource InfoAccentBrush}" />
+                 <!-- Using Manufacturer as stand-in for category -->
 
                 <!-- Price -->
                 <TextBlock FontSize="26" FontWeight="SemiBold" Margin="0,5,0,0">
-                    <Run Text="dkk" Foreground="{StaticResource PrimaryActionBrush}"/>
-                    <Run Text="{Binding Product.SalesPrice}" Foreground="{StaticResource PrimaryActionBrush}"/>
+                    <Run Text="DKK " Foreground="{StaticResource PrimaryActionBrush}"/> <!-- Changed Currency Symbol -->
+                    <Run Text="{Binding Product.SalesPrice}" Foreground="{StaticResource PrimaryActionBrush}"/> <!-- Bind to Formatted VM Prop -->
                     <Run Text=" "/>
-                    <!-- Strikethrough price uses SecondaryAccentBrush, which is now VERY light gray. Make it darker? -->
-                    <Run Text="$290.49" FontSize="16" Foreground="#6C757D" TextDecorations="Strikethrough"/> <!-- CHANGED: Using a darker gray for better visibility -->
+                    <!-- Bind Retail Price, Format, and Visibility -->
+                    <Run Text="{Binding Product.RetailPrice}" FontSize="16" Foreground="#6C757D" TextDecorations="Strikethrough"/>
                 </TextBlock>
 
-                <!-- Ratings (Example) -->
+                <!-- Ratings (Still Hardcoded Example) -->
                 <StackPanel Orientation="Horizontal" Spacing="5">
-                     <!-- Keep existing Gold color for stars, it fits well with the Amber CTA -->
                     <TextBlock Text="★★★★☆" FontSize="18" Foreground="#FFC107"/>
-                    <TextBlock Text="(125 Reviews)" VerticalAlignment="Center" Foreground="{StaticResource InfoAccentBrush}" /> <!-- Blue review text -->
+                    <!-- TODO: Bind Review Count if available -->
+                    <TextBlock Text="(125 Reviews)" VerticalAlignment="Center" Foreground="{StaticResource InfoAccentBrush}" />
                 </StackPanel>
 
                 <!-- Product Description -->
                 <TextBlock Name="ProductDescription"
-                           Text="Introducing the revolutionary Awesome Modern Gadget Pro, designed for maximum efficiency and user comfort. Experience unparalleled performance with its state-of-the-art processor and sleek, ergonomic design. Perfect for professionals and enthusiasts alike who demand the best."
+                           Text="{Binding Product.LongDescription}" 
                            FontSize="15" TextWrapping="Wrap" LineHeight="22"
                            Foreground="{StaticResource PrimaryTextBrush}"
                            Margin="0,10,0,10"/>
 
-                <!-- Quantity Selector -->
+                <!-- Quantity Selector 
                 <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" Margin="0,10,0,10">
-                    <TextBlock Text="Quantity:" FontWeight="SemiBold" VerticalAlignment="Center"
-                               Foreground="{StaticResource PrimaryTextBrush}"/>
-                    <NumericUpDown Value="1" Minimum="1" Maximum="10" Width="80" />
-                </StackPanel>
+                    <TextBlock Text="Quantity:" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{StaticResource PrimaryTextBrush}"/>
+                     Bind Value to SelectedQuantity (TwoWay is default for Value) 
+                    <NumericUpDown Value="{Binding SelectedQuantity}" Minimum="1" Maximum="99" Width="80" />  todo: quantitiy 
+                </StackPanel-->
 
                 <!-- Action Buttons -->
                 <StackPanel Orientation="Horizontal" Spacing="15" Margin="0,15,0,0">
 
-                    <!-- Add to Cart Button (Primary) - Wrapped in Border for Shadow -->
+                    <!-- Add to Cart Button 
                     <Border CornerRadius="5" Margin="0" Padding="0" BoxShadow="0 3 5 0 #33000000">
-                       
-                        <Button Name="AddToCartButton"
-                                Content="Add to Cart" Padding="25,12" FontSize="16" FontWeight="Bold"
-                                Background="{StaticResource PrimaryActionBrush}" 
-                                Foreground="{StaticResource ButtonTextBrush}" 
-                                BorderThickness="0" CornerRadius="5" Cursor="Hand" Margin="0"> <!-- Dark Text & Amber Bg-->
-                            <Button.Styles>
-                                <Style Selector="Button:pointerover /template/ ContentPresenter">
-                                    <Setter Property="Background" Value="#FFCA2C"/> <!-- Lighter Amber on hover -->
-                                </Style>
-                            </Button.Styles>
-                        </Button>
-                    </Border>
+                        <Button Name="AddToCartButton" Content="Add to Cart" Padding="25,12" FontSize="16" FontWeight="Bold"
+                                Background="{StaticResource PrimaryActionBrush}" Foreground="{StaticResource PrimaryActionTextBrush}"
+                                BorderThickness="0" CornerRadius="5" Cursor="Hand" Margin="0"
+                                Command="{Binding AddToCartCommand}">  todo:Create/Bind AddToCartCommand 
+                    <Button.Styles>
+                        <Style Selector="Button:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#FFCA2C"/>
+                        </Style>
+                    </Button.Styles>
+                    </Button>
+                    </Border>  -->
+                    
 
-                    <!-- Wishlist/Save Button (Secondary) -->
-                     <Button Name="AddToWishlistButton"
-                            Content="♡ Add to Wishlist" Padding="20,12" FontSize="14" FontWeight="Normal"
-                            Background="Transparent"
-                            Foreground="{StaticResource InfoAccentBrush}" 
-                            BorderBrush="{StaticResource InfoAccentBrush}" 
-                            BorderThickness="1" CornerRadius="5" Cursor="Hand"> <!-- Blue Border & Blue Text -->
-                         <Button.Styles>
-                             <!-- Slightly lighten blue background on hover -->
-                            <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-                               <Setter Property="Background" Value="#E7F1FF"/>
-                               <Setter Property="TextBlock.Foreground" Value="{StaticResource InfoAccentBrush}"/>
-                            </Style>
-                         </Button.Styles>
-                     </Button>
+                   
                 </StackPanel>
 
                  <!-- Additional Info Tabs/Sections (Placeholder) -->
-                 <!-- Separator uses SecondaryAccentBrush (Very Light Gray). Make it darker? -->
-                 <Border Background="#DEE2E6" Height="1" Margin="0,25,0,15" /> <!-- CHANGED: Using a darker gray for visibility -->
+                 <Border Background="#DEE2E6" Height="1" Margin="0,25,0,15" />
                  <TextBlock Text="Specifications | Reviews | Shipping Info"
-                            Foreground="{StaticResource InfoAccentBrush}" 
-                            FontSize="14" FontWeight="SemiBold"/> <!-- Blue Text -->
+                            Foreground="{StaticResource InfoAccentBrush}" FontSize="14" FontWeight="SemiBold"/>
 
             </StackPanel>
         </ScrollViewer>
-
     </Grid>
     
 </UserControl>

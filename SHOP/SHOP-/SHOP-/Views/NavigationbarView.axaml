@@ -13,56 +13,7 @@
 
     
 
-    <UserControl.Styles>
-        <!-- ALL Style definitions go inside UserControl.Styles -->
-
-        <!-- Style for Icon-like Buttons in the NavBar -->
-        <Style Selector="Button.IconButton"> <!-- Removed redundant x:Key -->
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="{StaticResource NavBarForegroundBrush}"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding" Value="8"/>
-            <Setter Property="Margin" Value="5,0"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="CornerRadius" Value="4"/>
-            <Setter Property="Cursor" Value="Hand"/>
-        </Style>
-        <Style Selector="Button.IconButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Background" Value="{StaticResource NavBarHoverBackgroundBrush}"/>
-        </Style>
-         <Style Selector="Button.IconButton:pressed /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Background" Value="{StaticResource NavBarControlBackgroundBrush}"/>
-        </Style>
-
-         <!-- Style for ComboBox in the NavBar -->
-        <Style Selector="ComboBox.NavBarComboBox">
-             <Setter Property="Background" Value="{StaticResource NavBarControlBackgroundBrush}"/>
-             <Setter Property="Foreground" Value="{StaticResource NavBarForegroundBrush}"/>
-             <Setter Property="BorderBrush" Value="{StaticResource NavBarControlBorderBrush}"/>
-             <Setter Property="BorderThickness" Value="1"/>
-             <Setter Property="Padding" Value="8,5"/>
-             <Setter Property="CornerRadius" Value="4"/>
-             <Setter Property="VerticalAlignment" Value="Center"/>
-             <Setter Property="Margin" Value="10,0"/>
-        </Style>
-
-         <!-- Style for TextBox within the Search Border -->
-         <Style Selector="TextBox.SearchBox">
-             <Setter Property="Background" Value="Transparent"/>
-             <Setter Property="Foreground" Value="{StaticResource NavBarForegroundBrush}"/>
-             <Setter Property="CaretBrush" Value="{StaticResource NavBarForegroundBrush}"/>
-             <Setter Property="BorderThickness" Value="0"/>
-             <Setter Property="VerticalAlignment" Value="Center"/>
-             <Setter Property="Padding" Value="10,0,0,0"/> <!-- Left padding -->
-             <!-- WatermarkForeground setter removed from here -->
-         </Style>
-
-        <!-- Style for the TextBox Watermark (Correct location) -->
-        <Style Selector="TextBox.SearchBox:watermark">
-            <Setter Property="Foreground" Value="{StaticResource NavBarForegroundMutedBrush}"/>
-        </Style>
-
-    </UserControl.Styles>
+   
 
     <!-- Main Navigation Bar Container using Grid -->
     <Grid Height="60"
@@ -123,8 +74,7 @@
                                 FontSize="11" FontWeight="SemiBold"/>
                  </Border-->
              </Grid>
-            <Button Name="HomeButton" Content="👤" FontSize="16" ToolTip.Tip="Home / Account"
-                    Classes="IconButton"/>
+            
         </StackPanel>
     </Grid>
     

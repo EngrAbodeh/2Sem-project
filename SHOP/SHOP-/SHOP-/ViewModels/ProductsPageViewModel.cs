@@ -30,59 +30,8 @@ public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageName
 
     public ProductsPageViewModel(MainWindowViewModel main, string category) : this()
     {
-        
         _main = main;
         Category = category;
-        //_productsModel = new ProductsModel();
-        /*
-        
-         {
-             new ProductModel(
-                 "123343434",
-                 "Gaming Laptop",
-                 "Alienware",
-                 2000,
-                 1800,
-                 "Black",
-                 "Kskouuus.com",
-                 "This is a short description of the product.",
-                 "This is a long description of the product.",
-                 2,
-                 10,
-                 5,
-                 20),
-             new ProductModel(
-                 "223343431",
-                 "Office Monitor",
-                 "Alienware",
-                 2000,
-                 1800,
-                 "Black",
-                 "Kskouuus.com",
-                 "This is a short description of the product.",
-                 "This is a long description of the product.",
-                 2,
-                 10,
-                 5,
-                 20),
-             new ProductModel(
-                 "323343431",
-                 "RGB Chair",
-                 "Alienware",
-                 2000,
-                 1800,
-                 "Black",
-                 "Kskouuus.com",
-                 "This is a short description of the product.",
-                 "This is a long description of the product.",
-                 2,
-                 10,
-                 5,
-                 20)
-         };
-
-*/
- 
     }
     
     [RelayCommand]
@@ -92,9 +41,9 @@ public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageName
     }
     
     [RelayCommand]
-    public void GoToProductPage(string productId)
+    public void GoToProductPage(int productId)
     {
-        _main.NavigateToProduct(productId);
+        _main.NavigateToProductCommand.Execute(productId);
     }
     
     public async Task LoadProductsAsync()
@@ -113,28 +62,7 @@ public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageName
              _productslist.Add(pm);
              
         }
-        
-        
-        
-
-        
-        /*
-          new ProductModel(
-                 "123343434",
-                 "Gaming Laptop",
-                 "Alienware",
-                 2000,
-                 1800,
-                 "Black",
-                 "Kskouuus.com",
-                 "This is a short description of the product.",
-                 "This is a long description of the product.",
-                 2,
-                 10,
-                 5,
-                 20)
-         */
-        Console.WriteLine("products loaded");
+       
     }
     
     
