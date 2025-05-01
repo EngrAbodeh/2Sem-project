@@ -1,34 +1,25 @@
-//using System;
-//using Npgsql;
-//namespace OMSAvaloniaApplication.Process
-//{
-//    internal class AddOrder
-//    {
-//        // Database connection info
-//        static string host = "localhost";
-//        static int port = 5432;
-//        static string database = "postgres";
-//        static string username = "postgres";
-//        static string password = "1234";
-//        string _connString = $"Host={host};Port={port};Database={database};Username={username};Password={password}";
+   namespace OMSAvaloniaApplication.Access
+   {
+    private int InsertOrder(string status, DateTime created_on, decimal total, string shipping_address, decimal delivery_fee, int shipping_option_id, int customer_id)
+    {
+        const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
+        using var conn = new NpgsqlConnection(connString);
+        conn.Open();
 
-//        public void InsertOrder(string status, int order_id, DateTime createdOn, int costomer_id)
-//        {
-//            using var conn = new NpgsqlConnection(_connString);
-//            conn.Open();
-//            // Insert command with parameters
-//            using (var cmd = new NpgsqlCommand(@"
-//    INSERT INTO orders (status, order_id, created_on, customer_id) 
-//    VALUES (@status, @order_id, @created_on, @customer_id)", conn))
-//            {
-//                cmd.Parameters.AddWithValue("status", status);
-//                cmd.Parameters.AddWithValue("order_id", order_id);
-//                cmd.Parameters.AddWithValue("created_on", createdOn);
-//                cmd.Parameters.AddWithValue("customer_id", costomer_id);
-//                cmd.ExecuteNonQuery();
-//            }
+        using var cmd = new NpgsqlCommand(@"
+        INSERT INTO orders (shipping_option_id, delivery_fee, status, created_on, total, shipping_address, customer_id)
+        VALUES (@shipping_option_id, @delivery_fee, @status, @created_on, @total, @shipping_address, @customer_id)
+        RETURNING order_id", conn);
 
-//            conn.Close();
-//        }
-//    }
-//}
+        cmd.Parameters.AddWithValue("shipping_option_id", shipping_option_id);
+        cmd.Parameters.AddWithValue("delivery_fee", delivery_fee);
+        cmd.Parameters.AddWithValue("status", status);
+        cmd.Parameters.AddWithValue("created_on", created_on);
+        cmd.Parameters.AddWithValue("total", total);
+        cmd.Parameters.AddWithValue("shipping_address", shipping_address);
+        cmd.Parameters.AddWithValue("customer_id", customer_id);
+
+        return (int)cmd.ExecuteScalar();
+        conn.Close();
+    }
+}
