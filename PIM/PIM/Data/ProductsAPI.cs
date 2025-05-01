@@ -104,7 +104,7 @@ public class ProductsAPI : IProductAPI
         return results;
     }
 
-    public static async Task<List<ProductDisplay>> AddCategory(string category) {
+    internal async Task<List<ProductDisplay>> AddCategory(string category) {
 
         if (connection == null) {
             throw new Exception("Cannot access method \"AddCategory\" without supplying DatabaseConnection first");
@@ -123,7 +123,7 @@ public class ProductsAPI : IProductAPI
         return results;
     }
 
-    public static async Task<List<ProductDisplay>> AddTypes(int product, int category) {
+    internal async Task<List<ProductDisplay>> AddTypes(int product, int category) {
 
         if (connection == null) {
             throw new Exception("Cannot access method \"AddTypes\" without supplying DatabaseConnection first");
@@ -142,7 +142,6 @@ public class ProductsAPI : IProductAPI
 
         return results;
     }
-}
 
     public async Task<ProductFull> GetProduct(int sku)
     {

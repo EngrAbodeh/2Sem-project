@@ -578,10 +578,10 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
         DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
         await connection.StartAsync();
-        ProductsAPI.SetConnection(connection);
+        productsAPI.SetConnection(connection);
 
         for (int i = 0; i < newCategories.Count; i++) {
-            await ProductsAPI.AddCategory(newCategories[i]);
+            await productsAPI.AddCategory(newCategories[i]);
         }
 
         connection.StopAsync();
@@ -608,11 +608,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             //Add types
             DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
             await connection.StartAsync();
-            ProductsAPI.SetConnection(connection);
+            productsAPI.SetConnection(connection);
 
             for (int i = 0; i < productAmount; i++) {
                 for (int j = 0; j < categories[i].Count; j++) {
-                    await ProductsAPI.AddTypes(productSKU, categoriesInDatebase[categories[i][j]]);
+                    await productsAPI.AddTypes(productSKU, categoriesInDatebase[categories[i][j]]);
                     //i is the product number, so 0 would be the first product from the document
                     //j is the category number for that specific product
                     //categories[2][0] would be "Monitor" for NewProducts.csv, because that is category number 0 for product number 2
