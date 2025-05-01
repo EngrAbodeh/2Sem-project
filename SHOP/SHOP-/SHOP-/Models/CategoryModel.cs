@@ -37,7 +37,7 @@ public class CategoryModel
         List<string> L = new List<string>();
         L.Add("Monitor");
         L.Add("Laptop");
-        L.Add("PcComponents");
+        L.Add("Component");
 
         return L;
     }
