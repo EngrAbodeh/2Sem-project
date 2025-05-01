@@ -25,12 +25,17 @@ using System.Text;
 
 public partial class MainWindow : Window, INotifyPropertyChanged
 {
+    ProductsAPI productsAPI;
     public MainWindow()
     {
         InitializeComponent();
         UserCredentials.credentials = new UserCredentials(UserCredentials.filePath); // Initialize credentials in constructor
         UserCredentials.ConnectionString =
             $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.credentials.GetPassword(UserCredentials.username)};Database=postgres";
+        productsAPI = ProductsAPI.GetProductAPI();
+        DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
+        connection.StartAsync(); // Not awaited, but shouldnt cause problems
+        productsAPI.SetConnection(connection);
         MyComboBox.ItemsSource = _availableTags;
     }
     public static async Task<NpgsqlConnection> GetConnectionAsync()
@@ -434,15 +439,9 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     private async void ConfirmDelete(object? sender, RoutedEventArgs e)
     {
-        DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
-        await connection.StartAsync();
-        ProductsAPI.SetConnection(connection);
         
             Console.WriteLine(Delid.Text);
-            await ProductsAPI.DeleteProductById(Int32.Parse(Delid.Text));
-            
-        connection.StopAsync();
-        
+            await productsAPI.DeleteProductById(Int32.Parse(Delid.Text));        
         DelGUIReset();
     }
 
