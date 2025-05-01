@@ -1,5 +1,8 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using System;
+using System.Threading.Tasks;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PIM.Data;
 using SHOP.Data;
 using SHOP.Factories;
 using SHOP.ViewModels.SubCategories;
@@ -24,10 +27,16 @@ public partial class NavigationBarViewModel : ViewModelBase
     [RelayCommand]
     private void GoHomeezezez() => _main.GoToHomeCommand.Execute(null);
 
-    //todo: under the Pair-programming: 
-    // - do the logic and data context binding for the navigation bar
-    // - right now the binding is done by binding to the MainWindow
+    
 
     [RelayCommand] 
     private void GoToCart() => _main.NavigateToCart();
+    
+    [RelayCommand]
+    private async Task SearchProduct(string productName)
+    {
+        var product = await ProductsAPI.FindProducts(null, productName);
+        Console.WriteLine(product);
+        _main.NavigateToProductCommand.Execute(product[0].sku);
+    }
 }

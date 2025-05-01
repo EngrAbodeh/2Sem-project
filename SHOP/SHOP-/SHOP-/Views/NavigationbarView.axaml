@@ -42,7 +42,8 @@
                 VerticalAlignment="Center"
                 Margin="20,0">
             <Grid ColumnDefinitions="*, Auto">
-                <TextBox Grid.Column="0"
+                <TextBox x:Name="SearchTextBox"
+                         Grid.Column="0"
                          Watermark="Search products..."
                          Classes="SearchBox" />
 
@@ -51,7 +52,11 @@
                         Classes="IconButton"
                         Padding="10,0"
                         Margin="0"
-                        CornerRadius="0 18 18 0"/>
+                        CornerRadius="0 18 18 0"
+                        Command="{Binding SearchProductCommand}"
+                        CommandParameter="{Binding Text, ElementName=SearchTextBox}"
+                        />
+                        
             </Grid>
         </Border>
 
