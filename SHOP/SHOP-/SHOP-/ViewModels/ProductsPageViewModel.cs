@@ -48,7 +48,7 @@ public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageName
     
     public async Task LoadProductsAsync()
     {
-        var products = await ProductsAPI.FindProducts();
+        var products = await ProductsAPI.FindProducts(Category);
 
         _productslist = new ObservableCollection<ProductModel>();
 

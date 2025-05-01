@@ -75,7 +75,7 @@
             <Border DockPanel.Dock="Top" Padding="0,0,0,15" Margin="0,0,0,15"
                     BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
                 <Grid ColumnDefinitions="*, Auto">
-                     <TextBlock Grid.Column="0" Text="Sample Category Title" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{StaticResource PrimaryTextBrush}"/>
+                     <TextBlock Grid.Column="0" Text="{Binding Category}" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{StaticResource PrimaryTextBrush}"/>
                      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
                          <TextBlock Text="Sort by:" VerticalAlignment="Center" Foreground="{StaticResource SecondaryTextBrush}"/>
                          <ComboBox Width="150" SelectedIndex="0"> <!-- Sample Selection -->
@@ -87,7 +87,7 @@
                 </Grid>
             </Border>
 
-            <!-- Product Grid -->
+            
            <!-- Product Grid -->
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <!-- **** OUTER ItemsControl - Bind to the correct collection **** -->

@@ -13,11 +13,11 @@ public partial class HomePageViewModel() : PageViewModel(ApplicationPageNames.Ho
     
     
     
-    public HomePageViewModel(MainWindowViewModel main) : this()
+    public HomePageViewModel(MainWindowViewModel main) : this() 
     {
         _main = main;
         
-        CategoryVm = new CategoryViewModel(main);
+        CategoryVm = new CategoryViewModel(main); // todo: check where to run the Async function LoadCategories!
     }
 
    

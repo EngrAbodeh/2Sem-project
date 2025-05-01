@@ -27,7 +27,7 @@ public partial class MainWindowViewModel: ViewModelBase
     {
         _pageFactory= pageFactory;
         NavigationBarVm = new NavigationBarViewModel(this);
-        CurrentPage = new HomePageViewModel(this);
+        CurrentPage = new HomePageViewModel(this); 
 
     }
     
@@ -35,6 +35,7 @@ public partial class MainWindowViewModel: ViewModelBase
     {
         CurrentPage = new CartViewModel(this);
     }
+    
     
     [RelayCommand]
     public async Task NavigateToProduct(int productId) 

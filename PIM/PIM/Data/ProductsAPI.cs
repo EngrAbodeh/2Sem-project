@@ -79,6 +79,7 @@ public static class ProductsAPI
         return results;
     }
 
+    
     public static async Task<ProductFull> GetProduct(int sku)
     {
         if (connection == null) 
@@ -98,6 +99,9 @@ public static class ProductsAPI
 
        List<ProductFull> results = await connection.ExecuteQueryAsync<ProductFull>(query); // Executing the query via (DatabaseConnection) connection
 
+       
+
         return results[0];
+        
     }
 }

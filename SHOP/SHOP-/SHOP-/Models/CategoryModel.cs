@@ -35,7 +35,7 @@ public class CategoryModel
     public List<string> GetSampleCategories()
     {
         List<string> L = new List<string>();
-        L.Add("monitor");
+        L.Add("Monitor");
         L.Add("Laptop");
         L.Add("PcComponents");
 
