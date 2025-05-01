@@ -3,8 +3,8 @@ using OMSAvaloniaApplication.Process;
 namespace UnitTesting.Process;
 
 [TestFixture]
-[TestOf(typeof(Product))]
-public class ProductTest
+[TestOf(typeof(Item))]
+public class ItemTest
 {
 
     [Test]

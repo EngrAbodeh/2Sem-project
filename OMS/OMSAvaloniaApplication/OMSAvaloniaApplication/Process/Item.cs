@@ -7,40 +7,41 @@ using System.Threading.Tasks;
 namespace OMSAvaloniaApplication.Process
 {
     /// <summary>
-    /// <c> Product : </c> <br/>  
-    /// A class that contains the informations related to an specific product, such as product Id, name, price, quantity, status and return status. <br/>  
+    /// <c> Item : </c> <br/>  
+    /// A class that contains the informations related to an specific item, such as item Id, name, price, quantity, status and return status. <br/>  
     /// </summary>
-    public class Product
+    public class Item
     {
-        public ulong product_ID;
-        public string name;
-        public double price;
-        public int vat;
+        public int item_ID;
+        public string name; 
+        public double price_per_unit;
+        public double? procent_discount;
+        public double? flat_discount;
+        public int? vat;
 
-        // The quantity of this product. 
+        // The quantity of this item. 
         public int quantity;
 
-        // The status of the product, in regards to an order. 
-        public ProductStatus status;
+        // The status of the item, in regards to an order. 
+        public ItemStatus status;
 
-        // The number of products returned. 
+        // The number of items returned. 
         public int returned_quantity;
 
         // The status of a return-request. 
         public ReturnStatus returned_status;
 
 
-        public Product (ulong product_ID, string name, double price, int quantity, int vat)
+        public Item (int item_ID, double price, int quantity, int vat = 0)
         {
-            this.product_ID = product_ID;
-            this.name = name;
-            this.price = price;
+            this.item_ID = item_ID;
+            this.price_per_unit = price;
             this.quantity = quantity;
             this.vat = vat;
 
             // The status is set to "Awaiting" by default, ready to be processed.  
-            this.status = new ProductStatus();
-            this.status = ProductStatus.Awaiting;
+            this.status = new ItemStatus();
+            this.status = ItemStatus.Awaiting;
 
             // The return-status is set to "None" by default, since no return request has been made.  
             this.returned_status = new ReturnStatus();
@@ -48,16 +49,15 @@ namespace OMSAvaloniaApplication.Process
             this.returned_quantity = 0;
         }
 
-        public Product(ulong product_ID, string name, double price, int quantity, int vat, ProductStatus status)
+        public Item(int item_ID, double price, int quantity, int vat, ItemStatus status)
         {
-            this.product_ID = product_ID;
-            this.name = name;
-            this.price = price;
+            this.item_ID = item_ID;
+            this.price_per_unit = price;
             this.quantity = quantity;
             this.vat = vat;
 
             // The status is set based on the parameter. 
-            this.status = new ProductStatus();
+            this.status = new ItemStatus();
             this.status = status;
 
             // The return-status is set to "None" by default, since no return request has been made.  
@@ -66,16 +66,15 @@ namespace OMSAvaloniaApplication.Process
             this.returned_quantity = 0;
         }
 
-        public Product(ulong product_ID, string name, double price, int quantity, int vat, ProductStatus status, ReturnStatus returned_status, int returned_quantity)
+        public Item(int item_ID, double price, int quantity, int vat, ItemStatus status, ReturnStatus returned_status, int returned_quantity)
         {
-            this.product_ID = product_ID;
-            this.name = name;
-            this.price = price;
+            this.item_ID = item_ID;
+            this.price_per_unit = price;
             this.quantity = quantity;
             this.vat = vat;
 
             // The status is set based on the parameter. 
-            this.status = new ProductStatus();
+            this.status = new ItemStatus();
             this.status = status;
 
             // The return-status is set based on the parameter.  
@@ -90,10 +89,10 @@ namespace OMSAvaloniaApplication.Process
 
 
     /// <summary>
-    /// <c> ProductStatus : </c> <br/>  
-    /// A enum indicating the status of a product in relation to an order. <br/>
+    /// <c> ItemStatus : </c> <br/>  
+    /// A enum indicating the status of a item in relation to an order. <br/>
     /// </summary>
-    public enum ProductStatus
+    public enum ItemStatus
     {
         Awaiting,
         Ordered,
@@ -107,7 +106,7 @@ namespace OMSAvaloniaApplication.Process
 
     /// <summary>
     /// <c> ReturnStatus : </c> <br/>  
-    /// A enum indicating the status of return-request of a product, in relation to an order. <br/>
+    /// A enum indicating the status of return-request of a item, in relation to an order. <br/>
     /// </summary>
     public enum ReturnStatus
     {

@@ -3,7 +3,7 @@ using OMSAvaloniaApplication.Process;
 namespace UnitTesting.Process;
 
 [TestFixture]
-[TestOf(typeof(Order))]
+[TestOf(typeof(Order_Data))]
 public class OrderTest
 {
 

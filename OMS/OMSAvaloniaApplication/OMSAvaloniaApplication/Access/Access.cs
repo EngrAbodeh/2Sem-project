@@ -4,11 +4,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using OMSAvaloniaApplication.Process;
 
 namespace OMSAvaloniaApplication.Access
 {
     public class Access
     {
+        private static Access access_instance;
+        private OMSAvaloniaApplication.Process.Process process_instance;
 
         private string host;
         private int port;
@@ -20,8 +23,23 @@ namespace OMSAvaloniaApplication.Access
 
         public Access ()
         {
-
+            this.process_instance = OMSAvaloniaApplication.Process.Process.GetInstance();
         }
+
+
+        public static Access GetInstance()
+        {
+            if (access_instance == null)
+            {
+                access_instance = new Access();
+            }
+            return access_instance;
+        }
+
+
+
+
+
 
         // Method inserts a new ZIP record into the 'zip' table
         public void AddZipRecord(string country, string city)
