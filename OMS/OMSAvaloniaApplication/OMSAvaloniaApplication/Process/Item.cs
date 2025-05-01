@@ -15,9 +15,9 @@ namespace OMSAvaloniaApplication.Process
         public int item_ID;
         public string name; 
         public double price_per_unit;
-        public double? procent_discount;
-        public double? flat_discount;
-        public int? vat;
+        public double procent_discount;
+        public double flat_discount;
+        protected double vat_procent;
 
         // The quantity of this item. 
         public int quantity;
@@ -32,12 +32,15 @@ namespace OMSAvaloniaApplication.Process
         public ReturnStatus returned_status;
 
 
-        public Item (int item_ID, double price, int quantity, int vat = 0)
+        public Item (int item_ID, double price, int quantity, double vat_procent = 0.0D)
         {
             this.item_ID = item_ID;
-            this.price_per_unit = price;
             this.quantity = quantity;
-            this.vat = vat;
+            this.price_per_unit = price;
+            this.procent_discount = 0.0;
+            this.flat_discount = 0.0;
+            this.vat_procent = vat_procent;
+
 
             // The status is set to "Awaiting" by default, ready to be processed.  
             this.status = new ItemStatus();
@@ -49,12 +52,14 @@ namespace OMSAvaloniaApplication.Process
             this.returned_quantity = 0;
         }
 
-        public Item(int item_ID, double price, int quantity, int vat, ItemStatus status)
+        public Item(int item_ID, double price, int quantity, ItemStatus status, double vat_procent = 0.0D)
         {
             this.item_ID = item_ID;
-            this.price_per_unit = price;
             this.quantity = quantity;
-            this.vat = vat;
+            this.price_per_unit = price;
+            this.procent_discount = 0.0;
+            this.flat_discount = 0.0;
+            this.vat_procent = vat_procent;
 
             // The status is set based on the parameter. 
             this.status = new ItemStatus();
@@ -66,12 +71,14 @@ namespace OMSAvaloniaApplication.Process
             this.returned_quantity = 0;
         }
 
-        public Item(int item_ID, double price, int quantity, int vat, ItemStatus status, ReturnStatus returned_status, int returned_quantity)
+        public Item(int item_ID, double price, int quantity, ItemStatus status, ReturnStatus returned_status, int returned_quantity, double vat_procent = 0.0D)
         {
             this.item_ID = item_ID;
-            this.price_per_unit = price;
             this.quantity = quantity;
-            this.vat = vat;
+            this.price_per_unit = price;
+            this.procent_discount = 0.0;
+            this.flat_discount = 0.0;
+            this.vat_procent = vat_procent;
 
             // The status is set based on the parameter. 
             this.status = new ItemStatus();

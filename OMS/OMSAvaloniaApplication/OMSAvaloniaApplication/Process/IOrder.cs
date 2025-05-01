@@ -24,11 +24,13 @@ namespace OMSAvaloniaApplication.Process
         public double Get_flat_discount();
         public double Get_price_Total();
         public double Get_tariff();
+        public double Get_vat_Total();
 
 
         public void Set_procent_discount(double procent_discount);
         public void Set_flat_discount(double flat_discount);
         public void Set_tariff(double tariff);
+        public void Set_vat(double tariff);
 
 
 

@@ -14,15 +14,16 @@ namespace OMSAvaloniaApplication.Process
     {
 
         protected Customer customer_info;
-        protected List<Item>? item_List;
-        protected Address? shipping_Address;
+        protected List<Item> item_List;
+        protected Address shipping_Address;
 
         protected OrderStatus status;
 
-        protected double? procent_discount;
-        protected double? flat_discount;
-        protected double? price_Total;
-        protected double? tariff;
+        protected double procent_discount;
+        protected double flat_discount;
+        protected double price_Total;
+        protected double tariff;
+        protected double vat_Total;
 
 
 
@@ -32,6 +33,12 @@ namespace OMSAvaloniaApplication.Process
             this.item_List = item_List;
             this.shipping_Address = customer_info.address;
             this.status = OrderStatus.Awaiting;
+
+            this.procent_discount = 0.0D;
+            this.flat_discount = 0.0D;
+            this.price_Total = 0.0D;
+            this.tariff = 0.0D;
+            this.vat_Total = 0.0D;
         }
 
         
@@ -41,6 +48,12 @@ namespace OMSAvaloniaApplication.Process
             this.item_List = item_List;
             this.shipping_Address = shipping_Address;
             this.status = OrderStatus.Awaiting;
+
+            this.procent_discount = 0.0D;
+            this.flat_discount = 0.0D;
+            this.price_Total = 0.0D;
+            this.tariff = 0.0D;
+            this.vat_Total = 0.0D;
         }
 
 

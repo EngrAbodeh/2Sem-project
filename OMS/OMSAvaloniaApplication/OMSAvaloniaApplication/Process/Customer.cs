@@ -22,9 +22,8 @@ namespace OMSAvaloniaApplication.Process
         public Address address;
         public Affiliation? affiliation;
 
-        public Customer(int costumer_ID, CustomerType customer_type, string first_name, string last_name, string email, int phone_number, string road, string zip, string country, string city)
+        public Customer(CustomerType customer_type, string first_name, string last_name, string email, int phone_number, string road, string zip, string country, string city)
         {
-            this.costumer_ID = costumer_ID;
             this.customer_type = customer_type;
             this.first_name = first_name;
             this.last_name = last_name;
@@ -33,9 +32,8 @@ namespace OMSAvaloniaApplication.Process
             this.address = new Address(road, zip, country, city);
         }
 
-        public Customer(int costumer_ID, CustomerType customer_type, string first_name, string last_name, string email, int phone_number, Address address)
+        public Customer(CustomerType customer_type, string first_name, string last_name, string email, int phone_number, Address address)
         {
-            this.costumer_ID = costumer_ID;
             this.customer_type = customer_type;
             this.first_name = first_name;
             this.last_name = last_name;
@@ -44,9 +42,8 @@ namespace OMSAvaloniaApplication.Process
             this.address = address;
         }
 
-        public Customer(int costumer_ID, CustomerType customer_type, string first_name, string last_name, string email, int phone_number, string road, string zip, string country, string city, Affiliation affiliation)
+        public Customer(CustomerType customer_type, string first_name, string last_name, string email, int phone_number, string road, string zip, string country, string city, Affiliation affiliation)
         {
-            this.costumer_ID = costumer_ID;
             this.customer_type = customer_type;
             this.first_name = first_name;
             this.last_name = last_name;
@@ -56,9 +53,8 @@ namespace OMSAvaloniaApplication.Process
             this.affiliation = affiliation;
         }
 
-        public Customer(int costumer_ID, CustomerType customer_type, string first_name, string last_name, string email, int phone_number, Address address, Affiliation affiliation)
+        public Customer(CustomerType customer_type, string first_name, string last_name, string email, int phone_number, Address address, Affiliation affiliation)
         {
-            this.costumer_ID = costumer_ID;
             this.customer_type = customer_type;
             this.first_name = first_name;
             this.last_name = last_name;

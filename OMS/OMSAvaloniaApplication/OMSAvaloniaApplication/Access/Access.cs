@@ -22,7 +22,7 @@ namespace OMSAvaloniaApplication.Access
         private string connString;
 
 
-        public Access ()
+        private Access ()
         {
             this.process_instance = OMSAvaloniaApplication.Process.Process.GetInstance();
         }
@@ -35,6 +35,8 @@ namespace OMSAvaloniaApplication.Access
                 access_instance = new Access();
             }
             return access_instance;
+        }
+
+
     }
-}
 }
