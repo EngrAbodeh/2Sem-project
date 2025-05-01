@@ -17,8 +17,7 @@ public class UserCredentials
 
     public UserCredentials(string filePath)
     {
-        _credentials =
-            new Dictionary<string, string>(); // Når et instans af klassen "UserCredentials" er dannet initialiseres Dictionairy
+        _credentials = new Dictionary<string, string>(); // Når et instans af klassen "UserCredentials" er dannet initialiseres Dictionairy
         if (File.Exists(filePath))
         {
             LoadCredentials(filePath); // using the the lower method ("LoadCredentials"), to the filepath given.

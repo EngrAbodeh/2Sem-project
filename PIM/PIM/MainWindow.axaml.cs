@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.IO;
 using System.Runtime.CompilerServices;
 using Avalonia.Controls;
 using Npgsql;
@@ -8,22 +9,21 @@ using System.Threading.Tasks;
 using System.Xml;
 using Avalonia.Interactivity;
 using Avalonia.Controls.Shapes;
+using Avalonia.Media.Imaging;
 using Path = System.IO.Path;
 
 namespace PIM
 {
-    
-    public partial class MainWindow : Window, INotifyPropertyChanged // INotifyPropertyChanged interfacet gør at UI kan detecte ændringer og opdatere sig følgene
+    public partial class MainWindow : Window // INotifyPropertyChanged interfacet gør at UI kan detecte ændringer og opdatere sig følgene
     {
         
-
+        
         public MainWindow()
         {
             InitializeComponent();
             UserCredentials.credentials = new UserCredentials(UserCredentials.filePath); // Initialize credentials in constructor
             UserCredentials.ConnectionString =
                 $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.credentials.GetPassword(UserCredentials.username)};Database=postgres"; // Initialize credentials in constructor
-            
         }
         
         public async Task<NpgsqlConnection> GetConnectionAsync()
@@ -32,10 +32,9 @@ namespace PIM
             await connection.OpenAsync();
             return connection;
         }
-
         
         
-        
+// start Update Product
 private async void OnShowcaseInformationClick(object sender, RoutedEventArgs e)
 {
     //Gør dem read only
@@ -55,7 +54,7 @@ private async void OnShowcaseInformationClick(object sender, RoutedEventArgs e)
     var sku = writeProductIdTextBox?.Text?.Trim(); // Vi laver textbox input om til variabel kaldt sku, ser bedre ud sådan i command, siden den hele code ville se lang ud inde i SQL Commanden vi laver. 
     var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer"); // defining TextBoxMessageDisplayer
     
-   
+    
     
     using var connection = await GetConnectionAsync(); // connection
     
@@ -78,7 +77,6 @@ private async void OnShowcaseInformationClick(object sender, RoutedEventArgs e)
 
         if (await reader.ReadAsync())
         {
-            var a = reader.GetColumnSchema();
             
                 this.FindControl<TextBox>("TextBoxShowName").Text = reader.GetString(0);
                 this.FindControl<TextBox>("TextBoxShowManufacturer").Text = reader.GetString(1);
@@ -101,11 +99,7 @@ private async void OnShowcaseInformationClick(object sender, RoutedEventArgs e)
         textBoxMessageDisplayer.Text = $"Incorrect input format,\nProductId is a number.";
     }
     
-    
 }
-
-
-
 
 public async void OnUpdateProductClick(object sender, RoutedEventArgs e)
 {
@@ -152,7 +146,6 @@ public async void OnSaveProductInformationClick(object sender, RoutedEventArgs e
         var productId = this.FindControl<TextBox>("WriteProductIdTextBox").Text;
         
         
-        
         //Gør dem read only
         this.FindControl<TextBox>("TextBoxShowName").IsReadOnly = true;
         this.FindControl<TextBox>("TextBoxShowManufacturer").IsReadOnly = true;
@@ -164,9 +157,6 @@ public async void OnSaveProductInformationClick(object sender, RoutedEventArgs e
         this.FindControl<TextBox>("TextBoxShowWeight").IsReadOnly = true; // decimal
         this.FindControl<TextBox>("TextBoxShowColor").IsReadOnly = true; 
         this.FindControl<TextBox>("TextBoxShowLongDescription").IsReadOnly = true;
-        
-        
-        
         
         
         var name = this.FindControl<TextBox>("TextBoxShowName").Text;
@@ -237,45 +227,89 @@ public async void OnSaveProductInformationClick(object sender, RoutedEventArgs e
     
 
 }
+// end Update Product
 
 
-        public async Task InsertNumberAsync(int number)
-        {
-            using var connection = await GetConnectionAsync();
-            using var command = new NpgsqlCommand("INSERT INTO numbers (number) VALUES (@num)", connection);
-            command.Parameters.AddWithValue("@num", number);
-            await command.ExecuteNonQueryAsync();
-        }
+
+
+
+
+
+
+// picture Identifier
+public async void ClickHandlerShowPicture(object sender, RoutedEventArgs e)
+{
+    
+    IDamPictureProvider damPictureProvider = new ImageProvider();
+    
+    var writeProductIdPictureTextBox = this.FindControl<TextBox>("TextBoxWriteProductId"); // sku / productId textbox
+    var sku = writeProductIdPictureTextBox?.Text?.Trim(); // Vi laver textbox input om til variabel kaldt sku, ser bedre ud sådan i command, siden den hele code ville se lang ud inde i SQL Commanden vi laver. 
+    var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayerPicture"); // defining TextBoxMessageDisplayer
+    
+    
+    
+    using var connection = await GetConnectionAsync(); // connection
+    
+    if (string.IsNullOrWhiteSpace(sku)) // ser hvis sku er empty
+    {
+        textBoxMessageDisplayer.Text = "ProductId is required"; // display message // den her message kommer ikke frem 
+    }
+    if (int.TryParse(sku, out int productId)) // ser hvis input er forkert format, hvis ikke er et tal.
+    {
         
-        //private async void Button_Click(object sender, EventArgs e)
-        private async void Button_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
-        {
-            int numberToInsert = Int32.Parse(input.Text);
-            await InsertNumberAsync(numberToInsert);
-            Console.WriteLine($"Inserted: {numberToInsert}");
-            var numbers = await GetAllNumbersAsync();
-            output.Text = ("Retrieved numbers: \n" + string.Join(",\n", numbers));
-        }
         
-        public async Task<List<int>> GetAllNumbersAsync()
+        // Query som fetcher alle product information
+        
+        using var command = new NpgsqlCommand("SELECT name,  sales_price_vat, height, width, depth, weight, color FROM products WHERE sku = @sku", connection);
+        command.Parameters.AddWithValue("@sku", productId);
+        
+        using var reader = await command.ExecuteReaderAsync(); // kører commanden kun read operation
+        
+        if (await reader.ReadAsync())
         {
-            var numbers = new List<int>();
-
-            using var connection = await GetConnectionAsync();
-            using var command = new NpgsqlCommand("SELECT number FROM numbers", connection);
-            using var reader = await command.ExecuteReaderAsync();
-
-            while (await reader.ReadAsync())
+                this.FindControl<TextBox>("TextBoxName").Text = reader.GetString(0);
+                this.FindControl<TextBox>("TextBoxPrice").Text = reader.GetDecimal(1).ToString();
+                this.FindControl<TextBox>("TextBoxHeight").Text = reader.GetDecimal(2).ToString();
+                this.FindControl<TextBox>("TextBoxWidth").Text = reader.GetDecimal(3).ToString();
+                this.FindControl<TextBox>("TextBoxDepth").Text = reader.GetDecimal(4).ToString();
+                this.FindControl<TextBox>("TextBoxWeight").Text = reader.GetDecimal(5).ToString();
+                this.FindControl<TextBox>("TextBoxColor").Text = reader.GetString(6);
+                
+                textBoxMessageDisplayer.Text = "Information Shown. Well Done!";
+        }
+       
+        
+        byte[] productImage = damPictureProvider.GetPicture(productId); // bruger interface metoden med parameter productId
+        
+        if (productImage != null && productImage.Length > 0)
+        {
+            using (var ms = new MemoryStream(productImage)) // kører en memorystream, en memory stream er næsten 
             {
-                numbers.Add(reader.GetInt32(0));
+                ms.Position = 0;
+                
+                Bitmap picture = new Avalonia.Media.Imaging.Bitmap(ms);
+                this.FindControl<Image>("ProductImage").Source = picture; // man sætter image til at være en source
+                
+                textBoxMessageDisplayer.Text += "\nPicture Shown. Well Done!";
+
             }
-
-            return numbers;
+            
         }
-
-     
+        else
+        {
+            textBoxMessageDisplayer.Text += "\nNo image found!";
+        }
+        
+        
+    }
+    else // hvis productId / sku er forkert format
+    {
+        textBoxMessageDisplayer.Text = $"Incorrect input format,\nProductId is a number.";
     }
     
-
+    
+}
+     
+    }
 }
 
