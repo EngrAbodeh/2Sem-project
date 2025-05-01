@@ -88,7 +88,7 @@ public class ProductsAPI : IProductAPI
         return results;
     }
 
-    public static async Task<List<ProductDisplay>> AddProductsInBulk(AddBulkData addBulkData, int i) {
+    internal async Task<List<ProductDisplay>> AddProductsInBulk(AddBulkData addBulkData, int i) {
 
         if (connection == null) {
             throw new Exception("Cannot access method \"AddBulkData\" without supplying DatabaseConnection first");

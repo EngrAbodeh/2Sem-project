@@ -564,14 +564,10 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
         int productAmount = addBulkData.GetAmountOfProducts();
 
-        DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
-        await connection.StartAsync();
-        ProductsAPI.SetConnection(connection);
 
         for (int i = 0; i < productAmount; i++) {
-            await ProductsAPI.AddProductsInBulk(addBulkData, i);
+            await productsAPI.AddProductsInBulk(addBulkData, i);
         }
-        connection.StopAsync();
 
         return productSKU;
     }
