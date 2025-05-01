@@ -1,5 +1,8 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
+using PIM.Data;
 using SHOP.Interfaces;
 using SHOP.Models;
 using SHOP.ViewModels;
@@ -28,6 +31,19 @@ public partial class CartService : ObservableObject, ICartService
             //UpdateCount(); // Initial count
         }
 
+        public async Task<List<ProductModel>> GetItemsList()
+        {
+            List<ProductModel> lPM = new List<ProductModel>();
+            foreach(var key in _currentCart.Items.Keys)
+            {
+                var product = await ProductsAPI.GetProduct(key);
+     
+                lPM.Add(new ProductModel(product.sku, product.name,product.manufacturer,product.priceExclVAT, product.priceInclVAT, product.color,product.shortDesc, product.desc, product.size,
+                    product.weight));
+            }
+            return lPM;
+        }
+
         // Example method showing interaction with the _currentCart
         public void AddItem(ProductModel productModel, int quantity = 1)
         {
@@ -48,17 +64,19 @@ public partial class CartService : ObservableObject, ICartService
             UpdateCount();
         }
 
-        /* Example method
         public void RemoveItem(int productId)
         {
-             var itemToRemove = _currentCart.Items.FirstOrDefault(item => item.ProductId == productId);
-             if (itemToRemove != null)
+            var itemToRemove = _currentCart.Items.FirstOrDefault(item => item.Key == productId);
+             if (itemToRemove.Value > 0)
              {
-                 _currentCart.Items.Remove(itemToRemove);
+                 _currentCart.Items.Remove(itemToRemove.Key);
                  UpdateCount(); // Update the count
              }
         }
-*/
+
+        
+       
+
         // Method to update the observable property based on the Cart instance
         private void UpdateCount()
         {

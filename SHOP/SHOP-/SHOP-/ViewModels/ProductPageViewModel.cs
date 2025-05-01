@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.Input;
 using PIM.Data;
 using SHOP.Data;
 using SHOP.Factories;
+using SHOP.Interfaces;
 using SHOP.Models;
 using SHOP.Services;
 
@@ -16,17 +17,17 @@ public partial class ProductPageViewModel() : PageViewModel(ApplicationPageNames
     // shows one product! (item details)
     
    
-     private readonly MainWindowViewModel _main;
+    private readonly MainWindowViewModel _main;
      
-     private readonly CartService _cartService;
-     
-     [ObservableProperty] private int _quantity  = 1;
+    private ICartService _cartService;
+    
+    [ObservableProperty] private int _quantity  = 1;
      
 
     [ObservableProperty]
     private ProductModel _product;
 
-    public ProductPageViewModel(MainWindowViewModel main,CartService cartService, int productId) : this()
+    public ProductPageViewModel(MainWindowViewModel main,ICartService cartService, int productId) : this()
     {
         _main = main;
         _cartService = cartService;
@@ -44,7 +45,7 @@ public partial class ProductPageViewModel() : PageViewModel(ApplicationPageNames
     [RelayCommand]
     public void AddItemToCart()
     {
-        
+        _cartService.AddItem(Product, Quantity);
     }
 
     

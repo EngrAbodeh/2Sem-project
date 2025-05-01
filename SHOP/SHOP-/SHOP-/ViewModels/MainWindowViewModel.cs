@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SHOP.Data;
 using SHOP.Factories;
+using SHOP.Interfaces;
 using SHOP.Services;
 using SHOP.ViewModels.SubCategories;
 
@@ -17,6 +18,8 @@ public partial class MainWindowViewModel: ViewModelBase
     private ViewModelBase _currentPage;
     
     private PageFactory _pageFactory;
+
+    public ICartService _cartService;
     
     public NavigationBarViewModel NavigationBarVm { get; } // Public property
     
@@ -24,24 +27,28 @@ public partial class MainWindowViewModel: ViewModelBase
     
     
 
-    public MainWindowViewModel(PageFactory pageFactory)
+    public MainWindowViewModel(PageFactory pageFactory, ICartService cartService)
     {
         _pageFactory= pageFactory;
-        NavigationBarVm = new NavigationBarViewModel(this);
-        CurrentPage = new HomePageViewModel(this); 
+        NavigationBarVm = new NavigationBarViewModel(this, cartService);
+        CurrentPage = new HomePageViewModel(this);
+        _cartService = cartService;
 
     }
     
-    public void NavigateToCart() 
+    public async Task NavigateToCart() 
     {
-        CurrentPage = new CartViewModel(this);
+        var vm = new CartViewModel(this, _cartService);
+        await vm.LoadProductsAsync();        
+        CurrentPage = new CartViewModel(this, _cartService);
+        
     }
     
     
     [RelayCommand]
     public async Task NavigateToProduct(int productId) 
     {
-        var vm  = new ProductPageViewModel(this,new CartService() , productId);
+        var vm  = new ProductPageViewModel(this, _cartService, productId);
         await vm.LoadProductAsync(productId);
         CurrentPage = vm;
     }
@@ -52,7 +59,7 @@ public partial class MainWindowViewModel: ViewModelBase
     [RelayCommand]
     public async Task  NavigateToProducts(string category)
     {
-        var vm  = new ProductsPageViewModel(this, category);
+        var vm  = new ProductsPageViewModel(this, category, _cartService);
         await vm.LoadProductsAsync();
         CurrentPage = vm;
     }

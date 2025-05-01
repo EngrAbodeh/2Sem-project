@@ -1,10 +1,13 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PIM.Data;
+using PIM.Models;
 using SHOP.Data;
 using SHOP.Factories;
+using SHOP.Interfaces;
 using SHOP.ViewModels.SubCategories;
 
 namespace SHOP.ViewModels;
@@ -15,10 +18,12 @@ public partial class NavigationBarViewModel : ViewModelBase
     
     private readonly MainWindowViewModel _main;
     private PageFactory _pageFactory;
+    private ICartService cartService;
 
-    public NavigationBarViewModel(MainWindowViewModel main)
+    public NavigationBarViewModel(MainWindowViewModel main, ICartService cartService)
     {
         _main = main;
+        this.cartService = cartService;
     }
 
 
@@ -35,8 +40,21 @@ public partial class NavigationBarViewModel : ViewModelBase
     [RelayCommand]
     private async Task SearchProduct(string productName)
     {
-        var product = await ProductsAPI.FindProducts(null, productName);
-        Console.WriteLine(product);
-        _main.NavigateToProductCommand.Execute(product[0].sku);
+        if (!string.IsNullOrEmpty(productName))
+        {
+            List<ProductDisplay> product = await ProductsAPI.FindProducts(null, productName);
+            if (product.Count > 0)
+            {
+                Console.WriteLine(product);
+                _main.NavigateToProductCommand.Execute(product[0].sku); 
+            }
+            // Todo: else{} Popup/place a dialogue that says no items were found inside this else
+            /*
+             * else{
+             *
+             * }
+             */
+        }
+        
     }
 }

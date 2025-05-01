@@ -76,6 +76,7 @@
                         <Button Name="AddToCartButton" Content="Add to Cart" Padding="25,12" FontSize="16" FontWeight="Bold"
                                 Background="{StaticResource PrimaryActionBrush}" Foreground="{StaticResource PrimaryActionTextBrush}"
                                 BorderThickness="0" CornerRadius="5" Cursor="Hand" Margin="0"
+                                Command="{Binding AddItemToCartCommand}"
                                 > <!-- todo:Create/Bind AddToCartCommand --> 
                     <Button.Styles>
                         <Style Selector="Button:pointerover /template/ ContentPresenter">

@@ -119,14 +119,35 @@
                                                <TextBlock  Text="{Binding SalesPrice}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryActionBrush}"/>
                                                <TextBlock  Text="dkk" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryActionBrush}"/>
                                            </StackPanel>
-                                            <!-- Add Rating binding if available -->
+                                           
                                             <TextBlock Text="★★★★☆" FontSize="14" Foreground="{StaticResource PrimaryActionBrush}" Margin="0,-5,0,3"/>
                                              <!-- Add Command binding if available on ProductModel or wrap in ProductViewModel -->
-                                             <Button Content="Add to Cart" Classes="secondary small" HorizontalAlignment="Stretch"/>
+                                           <Border Width="120" Background="Transparent" CornerRadius="0" BorderThickness="0"
+                                                    Cursor="Hand" Padding="0"
+                                                   Margin="0,0,15,15"
+                                                   PointerPressed="AddToCartButton_PointerPressed">
+                                               <Border.Styles>
+                                                   <Style Selector="Border:pointerover">
+                                                       <Setter Property="BoxShadow" Value="0 0 0 0 transparent" />
+                                                   </Style>
+                                               </Border.Styles>
+                                               <StackPanel>
+                                                   <TextBlock Text="Product Name" Margin="0,0,0,10" Foreground="White"/>
+                                                   <!--todo: this button requires a lot of work
+                                                   
+                                                   Button Content="Add to Cart"
+                                                           Classes="secondary small"
+                                                           HorizontalAlignment="Stretch"
+                                                           IsHitTestVisible="False" 
+                                                           Background="White"
+                                                           Foreground="Black"/-->
+                                               </StackPanel>
+                                           </Border>
                                       </StackPanel>
                                   </StackPanel>
                                    <Border.Styles><Style Selector="Border:pointerover"><Setter Property="BoxShadow" Value="0 5 15 0 #1A000000" /></Style></Border.Styles>
                               </Border>
+                             
                           </DataTemplate>
                     </ItemsControl.ItemTemplate>
                     <!-- **** REMOVED the nested ItemsControl and sample Border items **** -->

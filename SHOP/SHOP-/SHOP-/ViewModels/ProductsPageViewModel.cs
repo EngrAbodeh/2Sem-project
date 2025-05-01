@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.ObjectModel;
+using System.Threading;
 using System.Threading.Tasks;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SHOP.Data;
@@ -8,6 +10,7 @@ using SHOP.Factories;
 using SHOP.Models;
 using SHOP.ViewModels.SubCategories;
 using PIM.Data;
+using SHOP.Interfaces;
 
 namespace SHOP.ViewModels;
 
@@ -19,19 +22,22 @@ public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageName
         
 
     [ObservableProperty] private ObservableCollection<ProductModel> _productslist;
-
-    
     
     private PageFactory _pageFactory;
-    
+    private static readonly SemaphoreSlim _productLock = new SemaphoreSlim(1, 1);
+
     
     private readonly MainWindowViewModel _main;
     public string Category { get;}
+    
+    public ICartService CartService { get; }
 
-    public ProductsPageViewModel(MainWindowViewModel main, string category) : this()
+
+    public ProductsPageViewModel(MainWindowViewModel main, string category, ICartService cartService) : this()
     {
         _main = main;
         Category = category;
+        CartService = cartService;
     }
     
     [RelayCommand]
@@ -64,6 +70,32 @@ public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageName
         }
        
     }
+    
+    [RelayCommand]
+    public async Task AddItemToCart(int sku)
+    {
+        //await AddItemToCartTask(sku);
+    }
+    
+    private async Task AddItemToCartTask(int sku)
+    {
+        
+        var product = await ProductsAPI.GetProduct(sku);
+         
+        ProductModel productM = new ProductModel(product.sku, product.name,product.manufacturer,product.priceExclVAT, product.priceInclVAT, product.color,product.shortDesc, product.desc, product.size,
+            product.weight);
+
+        await Dispatcher.UIThread.InvokeAsync(() => // PROBLEM IS HERE Cuz Avalonia is not thread safe!
+        {
+            CartService.AddItem(productM, 1);
+        });
+            
+
+        
+        
+    }
+    
+    
     
     
     
