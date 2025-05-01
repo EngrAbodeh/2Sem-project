@@ -13,32 +13,20 @@ public partial class ProductPageViewModel() : PageViewModel(ApplicationPageNames
 {
     // shows one product! (item details)
     
-    // private readonly ProductsPageViewModel _products;
+   
      private readonly MainWindowViewModel _main;
+     
+     [ObservableProperty] private int _quantity  = 20;
+     
 
-   [ObservableProperty]
+    [ObservableProperty]
     private ProductModel _product;
 
     public ProductPageViewModel(MainWindowViewModel main, int productId) : this()
     {
         _main = main;
-        //todo: grab the product from database, instead of hard-coding th mock up.
-        /*_product = new ProductModel(
-            "123343434",
-           "Gaming Laptop",
-             "Alienware",
-             2000,
-            1800,
-             "Black",
-             "Kskouuus.com",
-             "This is a short description of the product.",
-             "This is a long description of the product.",
-             2,
-             10,
-             5,
-           20);
-           */
-     
+
+        
     }
     public async Task LoadProductAsync(int productId)
     {
@@ -49,15 +37,5 @@ public partial class ProductPageViewModel() : PageViewModel(ApplicationPageNames
 
       
     }
-   
     
-
-    
-    
-    
-    
-
-
-    
-
 }
