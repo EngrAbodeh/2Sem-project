@@ -586,66 +586,6 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
         return categories;
     }
-    public async void AddBulkDataConfirm_Click(object sender, RoutedEventArgs e) {
-        string? filepath = null;
-
-        //Reads the path
-        using (StreamReader sr = new StreamReader("filepath.txt")) {
-            filepath = sr.ReadLine();
-        }
-        File.Delete("filepath.txt");
-
-        AddBulkData addBulkData = new AddBulkData(filepath);
-
-        if (addBulkData.GetAllInformationAvalible()) {
-            int productSKU = await AddProducts(addBulkData);//Both adds the new products and returns productSKU
-            Dictionary<string, int> categoriesInDatebase = await AddCategory(addBulkData.GetAllCategories());//Both adds the new categories and returns all categories and there id from the data base
-            List<List<string>> categories = addBulkData.GetCategoriesSortedByProduct();
-            int productAmount = addBulkData.GetAmountOfProducts();
-
-            //Add types
-            DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
-            await connection.StartAsync();
-            productsAPI.SetConnection(connection);
-
-            for (int i = 0; i < productAmount; i++) {
-                for (int j = 0; j < categories[i].Count; j++) {
-                    await productsAPI.AddTypes(productSKU, categoriesInDatebase[categories[i][j]]);
-                    //i is the product number, so 0 would be the first product from the document
-                    //j is the category number for that specific product
-                    //categories[2][0] would be "Monitor" for NewProducts.csv, because that is category number 0 for product number 2
-                }
-                productSKU++;
-            }
-            await connection.StopAsync();
-
-            displayInformation.Text = $"{productAmount} products were added";
-            AddBulkDataConfirm.IsEnabled = false;
-        }
-        else {
-            string mistakesInFile = string.Join("\n", addBulkData.GetMistakesInFile());
-            displayInformation.Text = $"No products were added, fix the mistakes in your file:\n{mistakesInFile}";
-        }
-    }
-    private void ClearTags_Click(object? sender, RoutedEventArgs e)
-    {
-        SelectedBox.Text = "";
-    }
-
-    private void NewCategory(object? sender, RoutedEventArgs e)
-    {
-        string newTag = NewTagTextBox.Text;
-
-        if (!string.IsNullOrEmpty(newTag) && !_availableTags.Contains(newTag))
-        {
-            _availableTags.Add(newTag); 
-            // Clear the existing binding
-            MyComboBox.ItemsSource = null;
-            MyComboBox.ItemsSource = _availableTags; // Rebind the updated list
-        }
-        NewTagConfirm.Text = $"Created tag: {newTag}";
-    }
-
     private async void OpenFileButton_Click(object sender, RoutedEventArgs args) 
     {
         string? localPath = null;
@@ -694,6 +634,69 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             }
         }
     }
+    public async void AddBulkDataConfirm_Click(object sender, RoutedEventArgs e) {
+        string? filepath = null;
+
+        //Reads the path
+        using (StreamReader sr = new StreamReader("filepath.txt")) {
+            filepath = sr.ReadLine();
+        }
+        File.Delete("filepath.txt");
+
+        AddBulkData addBulkData = new AddBulkData(filepath);
+
+        if (addBulkData.GetAllInformationAvalible()) {
+            int productSKU = await AddProducts(addBulkData);//Both adds the new products and returns productSKU
+            Dictionary<string, int> categoriesInDatebase = await AddCategory(addBulkData.GetAllCategories());//Both adds the new categories and returns all categories and there id from the data base
+            List<List<string>> categories = addBulkData.GetCategoriesSortedByProduct();
+            int productAmount = addBulkData.GetAmountOfProducts();
+
+            //Add types
+            DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
+            await connection.StartAsync();
+            productsAPI.SetConnection(connection);
+
+            for (int i = 0; i < productAmount; i++) {
+                for (int j = 0; j < categories[i].Count; j++) {
+                    await productsAPI.AddTypes(productSKU, categoriesInDatebase[categories[i][j]]);
+                    //i is the product number, so 0 would be the first product from the document
+                    //j is the category number for that specific product
+                    //categories[2][0] would be "Monitor" for NewProducts.csv, because that is category number 0 for product number 2
+                }
+                productSKU++;
+            }
+            await connection.StopAsync();
+
+            displayInformation.Text = $"{productAmount} products were added";
+            AddBulkDataConfirm.IsEnabled = false;
+        }
+        else {
+            string mistakesInFile = string.Join("\n", addBulkData.GetMistakesInFile());
+            displayInformation.Text = $"No products were added, fix the mistakes in your file:\n{mistakesInFile}";
+        }
+    }
+
+    //Add Product ---------------------------------------------------------------------------------------------------------------
+    private void ClearTags_Click(object? sender, RoutedEventArgs e)
+    {
+        SelectedBox.Text = "";
+    }
+
+    private void NewCategory(object? sender, RoutedEventArgs e)
+    {
+        string newTag = NewTagTextBox.Text;
+
+        if (!string.IsNullOrEmpty(newTag) && !_availableTags.Contains(newTag))
+        {
+            _availableTags.Add(newTag); 
+            // Clear the existing binding
+            MyComboBox.ItemsSource = null;
+            MyComboBox.ItemsSource = _availableTags; // Rebind the updated list
+        }
+        NewTagConfirm.Text = $"Created tag: {newTag}";
+    }
+
+
     private void AddTagToAvailableTags(string newTag)
     {
         // Add the new tag to _availableTags if it's not already present
