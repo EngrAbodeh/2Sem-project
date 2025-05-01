@@ -1,4 +1,5 @@
 ﻿using Npgsql;
+using NpgsqlTypes;
 using PIM.Data.Queries;
 using PIM.Models;
 using System;
@@ -49,10 +50,10 @@ public class ProductsAPI : IProductAPI
         
         // Used for inserting the paramaters into the sql query later
         Dictionary<string, object?> param = new Dictionary<string, object?>(){
-            {"@filterTerm", filterTerm},
-            {"@searchTerm", searchTerm },
-            {"@sortBy", sortBy},
-            {"@sortOrder", sortOrder }
+        { "@filterTerm", filterTerm ?? (object)DBNull.Value},
+        {"@searchTerm", searchTerm ?? (object)DBNull.Value},
+        {"@sortBy", sortBy ?? (object)DBNull.Value},
+        {"@sortOrder", sortOrder ?? (object)DBNull.Value}
         };
 
         FindProductsQuery query = new FindProductsQuery(param); // Creating the query with the relevant paramaters
