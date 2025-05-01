@@ -7,7 +7,6 @@ using System.Threading.Tasks;
 
 namespace PIM.Data {
     public class FindPath {
-        //Put you files in the Files directory
         //Used like this:
         //string filePath = new FindPath("filename").GetPath();
 
