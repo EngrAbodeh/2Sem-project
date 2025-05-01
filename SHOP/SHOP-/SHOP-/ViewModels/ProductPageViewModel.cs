@@ -16,7 +16,7 @@ public partial class ProductPageViewModel() : PageViewModel(ApplicationPageNames
    
      private readonly MainWindowViewModel _main;
      
-     [ObservableProperty] private int _quantity  = 20;
+     [ObservableProperty] private int _quantity  = 1;
      
 
     [ObservableProperty]
@@ -25,8 +25,6 @@ public partial class ProductPageViewModel() : PageViewModel(ApplicationPageNames
     public ProductPageViewModel(MainWindowViewModel main, int productId) : this()
     {
         _main = main;
-
-        
     }
     public async Task LoadProductAsync(int productId)
     {
