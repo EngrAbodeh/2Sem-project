@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace PIM.Data {
-    class FindPath {
+    public class FindPath {
         //Put you files in the Files directory
         //Used like this:
         //string filePath = new FindPath("filename").GetPath();
@@ -18,7 +18,6 @@ namespace PIM.Data {
         public string GetPath() => FindLocalPath() + filename;
         public string FindLocalPath() {
             string localDir = Directory.GetParent(Environment.CurrentDirectory).Parent.Parent.FullName;
-            localDir = localDir + "\\Files";
             return localDir;
         }
     }

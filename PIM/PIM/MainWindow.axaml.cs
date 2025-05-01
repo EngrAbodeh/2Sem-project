@@ -14,7 +14,12 @@ using System.Xml;
 using Path = System.IO.Path;
 
 namespace PIM;
-using PIM;  
+
+using Avalonia.Platform.Storage;
+using PIM;
+using System.IO;
+using System.Linq;
+using System.Text;
 
 public partial class MainWindow : Window, INotifyPropertyChanged
 {
@@ -417,5 +422,169 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
         var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer");
         textBoxMessageDisplayer.Text = $"Product:{productId} is updated.";
+    }
+
+    //Add bulk data -----------------------------------------------------------------------------------------------------------
+    private async Task<int> GetLastProductSKU() {
+        //Finds the sku for the last product, when i know that i can easily calculate the sku for new products that gets added.
+        //This is needed when i have to add the connection between the product and its categories in the types table.
+        //The value has to be returned by AddProducts(), otherwise it doesn't work, i'm not sure why.
+
+        using var connection = await GetConnectionAsync();
+
+        int lastProductSKU = 0;
+
+        using var command = new NpgsqlCommand("SELECT sku FROM products ORDER BY sku DESC LIMIT 1;", connection);
+        using var reader = await command.ExecuteReaderAsync();
+
+        while (await reader.ReadAsync()) {
+            lastProductSKU = reader.GetInt32(0);
+        }
+        return lastProductSKU;
+    }//used in AddProducts
+    private async Task<(Dictionary<string, int>, List<string>)> GetCategories(AddBulkData addBulkData) {
+        //Makes a dictionary of all the category in the database (including the new categories), the key is the category and the id. Used when adding to the types table.
+        //The value has to be returned by AddCategory(), otherwise it doesn't work, i'm not sure why.
+
+        //It also makes a list of the items that has to be added to the database. Used in AddCategory() to add the categories to the database :D
+
+        Dictionary<string, int> categories = new Dictionary<string, int>();
+        List<string> newCategories = new List<string>();
+
+        using var connection = await GetConnectionAsync();
+        using var command = new NpgsqlCommand("SELECT * FROM categories", connection);
+        using var reader = await command.ExecuteReaderAsync();
+
+        while (await reader.ReadAsync()) {
+            categories.Add(reader.GetString(1), reader.GetInt32(0));
+        }
+
+        HashSet<string> AllCategories = addBulkData.GetAllCategories();
+        
+        foreach (string category in AllCategories) {
+            bool containsCategory = categories.ContainsKey(category);
+            if (containsCategory == false) {
+                categories.Add(category, categories.Count + 1);
+                newCategories.Add(category);
+            }
+        }
+        return (categories, newCategories);
+    }//used in AddCategory
+    private async Task<int> AddProducts(AddBulkData addBulkData) {
+        //Adds all the new products to the database and return the sku of the first one
+
+        int productSKU = await GetLastProductSKU() +1;
+
+        int productAmount = addBulkData.GetAmountOfProducts();
+
+        DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
+        await connection.StartAsync();
+        ProductsAPI.SetConnection(connection);
+
+        for (int i = 0; i < productAmount; i++) {
+            await ProductsAPI.AddProductsInBulk(addBulkData, i);
+        }
+        connection.StopAsync();
+
+        return productSKU;
+    }
+    private async Task<Dictionary<string, int>> AddCategory(AddBulkData addBulkData) {
+        //Adds all the new categories to the database and return all the categories and there id
+
+        (Dictionary<string, int> categories, List<string> newCategories) = await GetCategories(addBulkData);
+
+        DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
+        await connection.StartAsync();
+        ProductsAPI.SetConnection(connection);
+
+        for (int i = 0; i < newCategories.Count; i++) {
+            await ProductsAPI.AddCategory(newCategories[i]);
+        }
+
+        connection.StopAsync();
+
+        return categories;
+    }
+    public async void AddBulkDataConfirm_Click(object sender, RoutedEventArgs e) {
+        string? filepath = null;
+
+        //Reads the path
+        using (StreamReader sr = new StreamReader("filepath.txt")) {
+            filepath = sr.ReadLine();
+        }
+        File.Delete("filepath.txt");
+
+        AddBulkData addBulkData = new AddBulkData(filepath);
+
+        if (addBulkData.GetAllInformationAvalible()) {
+            int productSKU = await AddProducts(addBulkData);//Both adds the new products and returns productSKU
+            Dictionary<string, int> categoriesInDatebase = await AddCategory(addBulkData);//Both adds the new categories and returns all categories and there id from the data base
+            List<List<string>> categories = addBulkData.GetCategoriesSortedByProduct();
+            int productAmount = addBulkData.GetAmountOfProducts();
+
+            //Add types
+            DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
+            await connection.StartAsync();
+            ProductsAPI.SetConnection(connection);
+
+            for (int i = 0; i < productAmount; i++) {
+                for (int j = 0; j < categories[i].Count; j++) {
+                    await ProductsAPI.AddTypes(productSKU, categoriesInDatebase[categories[i][j]]);
+                    //i is the product number, so 0 would be the first product from the document
+                    //j is the category number for that specific product
+                    //categories[2][0] would be "Monitor" for NewProducts.csv, because that is category number 0 for product number 2
+                }
+                productSKU++;
+            }
+            await connection.StopAsync();
+
+            displayInformation.Text = $"{productAmount} products were added";
+            AddBulkDataConfirm.IsEnabled = false;
+        }
+        else {
+            string mistakesInFile = string.Join("\n", addBulkData.GetMistakesInFile());
+            displayInformation.Text = $"No products were added, fix the mistakes in your file:\n{mistakesInFile}";
+        }
+
+    }
+
+    private async void OpenFileButton_Click(object sender, RoutedEventArgs args) {
+        string? localPath = null;
+
+        //I only wan't csv files
+        FilePickerFileType csvFileType = new FilePickerFileType("Only CSV files") {
+            Patterns = new[] { "*.csv" }
+        };
+
+        // Get top level from the current control.
+        TopLevel? topLevel = TopLevel.GetTopLevel(this);
+
+        // Start async operation to open the dialog.
+        var files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions {
+            Title = "Open CSV File",
+            AllowMultiple = false,
+            FileTypeFilter = new[] { csvFileType }
+        });
+
+        if (files.Count == 1) {
+            localPath = files[0].TryGetLocalPath();
+
+            if (localPath != null) {
+                displayInformation.Text = $"You have selected this file:\n{localPath}\n\nIf this is correct press confirm.";
+
+                //Make sure no path exist
+                if (File.Exists("filepath.txt")) {
+                    File.Delete("filepath.txt");
+                }
+
+                //Create file with the file path
+                using (FileStream fs = File.Create("filepath.txt")) {
+                    byte[] info = new UTF8Encoding(true).GetBytes(localPath);
+                    // Add some filepath to the file.
+                    fs.Write(info, 0, info.Length);
+                }
+                AddBulkDataConfirm.IsEnabled = true;
+            }
+        }
     }
 }

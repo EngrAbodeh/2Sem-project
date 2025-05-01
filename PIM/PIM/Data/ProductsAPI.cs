@@ -2,12 +2,14 @@
 using PIM.Data.Queries;
 using PIM.Models;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Data.Common;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace PIM.Data;
 public static class ProductsAPI
@@ -76,5 +78,59 @@ public static class ProductsAPI
         
         return results;
     }
-    
+
+    public static async Task<List<ProductDisplay>> AddProductsInBulk(AddBulkData addBulkData, int i) {
+
+        if (connection == null) {
+            throw new Exception("Cannot access method \"AddBulkData\" without supplying DatabaseConnection first");
+        }
+        if (!connection.isConnected()) {
+            throw new Exception("Cannot access method \"AddBulkData\" without starting DatabaseConnection first \n(Use method StartAsync)");
+        }
+
+        AddProductsQuery query = new AddProductsQuery(addBulkData.GetProductParameters()[i]);
+
+        List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query);
+
+        return results;
+    }
+
+    public static async Task<List<ProductDisplay>> AddCategory(string category) {
+
+        if (connection == null) {
+            throw new Exception("Cannot access method \"AddCategory\" without supplying DatabaseConnection first");
+        }
+        if (!connection.isConnected()) {
+            throw new Exception("Cannot access method \"AddCategory\" without starting DatabaseConnection first \n(Use method StartAsync)");
+        }
+
+        Dictionary<string, object?> param = new Dictionary<string, object?>();
+        param.Add("@category", category);
+
+        AddCategoriesQuery query = new AddCategoriesQuery(param);
+
+        List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query);
+
+        return results;
+    }
+
+    public static async Task<List<ProductDisplay>> AddTypes(int product, int category) {
+
+        if (connection == null) {
+            throw new Exception("Cannot access method \"AddTypes\" without supplying DatabaseConnection first");
+        }
+        if (!connection.isConnected()) {
+            throw new Exception("Cannot access method \"AddTypes\" without starting DatabaseConnection first \n(Use method StartAsync)");
+        }
+
+        Dictionary<string, object?> param = new Dictionary<string, object?>();
+        param.Add("@product", product);
+        param.Add("@category", category);
+
+        AddTypesQuery query = new AddTypesQuery(param);
+
+        List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query);
+
+        return results;
+    }
 }
