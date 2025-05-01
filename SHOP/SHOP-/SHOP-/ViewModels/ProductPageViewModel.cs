@@ -5,7 +5,9 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PIM.Data;
 using SHOP.Data;
+using SHOP.Factories;
 using SHOP.Models;
+using SHOP.Services;
 
 namespace SHOP.ViewModels;
 
@@ -16,15 +18,19 @@ public partial class ProductPageViewModel() : PageViewModel(ApplicationPageNames
    
      private readonly MainWindowViewModel _main;
      
+     private readonly CartService _cartService;
+     
      [ObservableProperty] private int _quantity  = 1;
      
 
     [ObservableProperty]
     private ProductModel _product;
 
-    public ProductPageViewModel(MainWindowViewModel main, int productId) : this()
+    public ProductPageViewModel(MainWindowViewModel main,CartService cartService, int productId) : this()
     {
         _main = main;
+        _cartService = cartService;
+        
     }
     public async Task LoadProductAsync(int productId)
     {
@@ -32,8 +38,14 @@ public partial class ProductPageViewModel() : PageViewModel(ApplicationPageNames
      
       _product = new ProductModel(product.sku, product.name,product.manufacturer,product.priceExclVAT, product.priceInclVAT, product.color,product.shortDesc, product.desc, product.size,
        product.weight);
-
       
     }
+    
+    [RelayCommand]
+    public void AddItemToCart()
+    {
+        
+    }
+
     
 }

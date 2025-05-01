@@ -11,7 +11,9 @@ using PIM.Data;
 using SHOP;
 using SHOP.Data;
 using SHOP.Factories;
-
+using SHOP.Interfaces;
+using SHOP.Models;
+using SHOP.Services;
 using SHOP.ViewModels;
 using SHOP.ViewModels.SubCategories;
 using SHOP.Views;
@@ -38,6 +40,8 @@ public partial class App : Application
         collection.AddSingleton<ProductPageViewModel>();
         collection.AddSingleton<NavigationBarViewModel>();
         collection.AddSingleton<CategoryViewModel>();
+        collection.AddSingleton<ICartService, CartService>();
+        collection.AddSingleton<CartViewModel>();
         
         collection.AddSingleton<PageFactory>();
 

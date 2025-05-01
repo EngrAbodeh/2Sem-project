@@ -33,7 +33,7 @@
                     <!-- Subtotal -->
                     <Grid ColumnDefinitions="*, Auto">
                         <TextBlock Grid.Column="0" Text="Subtotal" Foreground="{StaticResource PrimaryTextBrush}"/>
-                        <TextBlock Grid.Column="1" Text="{Binding CartModel.Items.Count}" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/> <!-- Bind -->
+                        <TextBlock Grid.Column="1" Text="{Binding CartService.ItemCount}" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/> <!-- Bind -->
                     </Grid>
 
                     <!-- Shipping -->

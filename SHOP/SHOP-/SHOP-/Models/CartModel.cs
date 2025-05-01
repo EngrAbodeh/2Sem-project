@@ -18,7 +18,7 @@ public class CartModel
    // private int _cartItemCount = 0;
     // The Model that represents the shopping Cart itself
 
-    public Dictionary<string, int> Items { get; } = new Dictionary<string, int>();
+    public Dictionary<int, int> Items { get; } = new Dictionary<int, int>();
     
     // --- Methods related to querying the Cart state ---
 
@@ -55,7 +55,7 @@ public class CartModel
     public CartModel()
     {
         // Initialization, if any, happens via the Items property initializer.
-        Items = new Dictionary<string, int>();
+        Items = new Dictionary<int, int>();
     }
 
     // Note: Methods to AddItem, RemoveItem, UpdateQuantity are usually placed

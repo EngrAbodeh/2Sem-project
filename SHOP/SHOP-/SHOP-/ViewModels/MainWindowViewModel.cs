@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SHOP.Data;
 using SHOP.Factories;
+using SHOP.Services;
 using SHOP.ViewModels.SubCategories;
 
 namespace SHOP.ViewModels;
@@ -40,10 +41,8 @@ public partial class MainWindowViewModel: ViewModelBase
     [RelayCommand]
     public async Task NavigateToProduct(int productId) 
     {
-        var vm  = new ProductPageViewModel(this, productId);
-        
+        var vm  = new ProductPageViewModel(this,new CartService() , productId);
         await vm.LoadProductAsync(productId);
-
         CurrentPage = vm;
     }
     
@@ -54,9 +53,7 @@ public partial class MainWindowViewModel: ViewModelBase
     public async Task  NavigateToProducts(string category)
     {
         var vm  = new ProductsPageViewModel(this, category);
-
         await vm.LoadProductsAsync();
-
         CurrentPage = vm;
     }
     
