@@ -22,7 +22,7 @@ namespace OMSAvaloniaApplication.Process
         public Address address;
         public Affiliation? affiliation;
 
-        public Customer(CustomerType customer_type, string first_name, string last_name, string email, int phone_number, string road, string zip, string country, string city)
+        public Customer(CustomerType customer_type, string first_name, string last_name, string email, int phone_number, string road, int zip, string country, string city)
         {
             this.customer_type = customer_type;
             this.first_name = first_name;
@@ -42,7 +42,7 @@ namespace OMSAvaloniaApplication.Process
             this.address = address;
         }
 
-        public Customer(CustomerType customer_type, string first_name, string last_name, string email, int phone_number, string road, string zip, string country, string city, Affiliation affiliation)
+        public Customer(CustomerType customer_type, string first_name, string last_name, string email, int phone_number, string road, int zip, string country, string city, Affiliation affiliation)
         {
             this.customer_type = customer_type;
             this.first_name = first_name;

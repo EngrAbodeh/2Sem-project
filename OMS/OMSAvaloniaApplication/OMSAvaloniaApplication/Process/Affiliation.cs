@@ -20,7 +20,7 @@ namespace OMSAvaloniaApplication.Process
         public string name;
         public Address address;
 
-        public Affiliation(int CVR, string name, string road, string zip, string country, string city)
+        public Affiliation(int CVR, string name, string road, int zip, string country, string city)
         {
             this.CVR = CVR;
             this.name = name;

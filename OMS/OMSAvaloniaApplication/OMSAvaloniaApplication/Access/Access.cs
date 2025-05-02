@@ -21,7 +21,7 @@ namespace OMSAvaloniaApplication.Access
         private string database;
         private string username;
         private string password;
-        private const string ConnString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
+        private readonly string ConnString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
         private string connString;
 
 

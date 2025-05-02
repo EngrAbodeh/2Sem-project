@@ -18,6 +18,7 @@ namespace OMSAvaloniaApplication.Process
         protected Address shipping_Address;
 
         protected OrderStatus status;
+        protected Shipping_Options shipping_Options;
 
         protected double procent_discount;
         protected double flat_discount;
@@ -73,8 +74,9 @@ namespace OMSAvaloniaApplication.Process
         Shipped,
         Delivered
     }
-    
-
-
+    public enum Shipping_Options
+    {
+        Nearest_postbox, At_home
+    }
 }
 

@@ -11,14 +11,9 @@ namespace OMSAvaloniaApplication.Access
     public class Customer_Handler
     {
         private static Customer_Handler customer_handler_instance;
+        new 
 
-        private string host;
-        private int port;
-        private string database;
-        private string username;
-        private string password;
-        private string connString;
-
+        private readonly string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
 
         private Customer_Handler()
         {
@@ -42,10 +37,10 @@ namespace OMSAvaloniaApplication.Access
             int temp_customer_id, temp_zip_id;
 
             // Step 1. insert ZIP.
-            temp_zip_id = InsertZIP(string country, string city, int zip_code);
+            temp_zip_id = InsertZIP(new_customer.address.country, new_customer.address.city, new_customer.address.zip);
 
             // Step 2. insert customer.
-            temp_customer_id = InsertCustomer(string first_name, string last_name, string email, int phone_number, string address, temp_zip_id);
+            temp_customer_id = InsertCustomer(new_customer.first_name, new_customer.last_name, new_customer.email, new_customer.phone_number, new_customer.address.road, temp_zip_id);
 
             return temp_customer_id;
 
@@ -109,7 +104,7 @@ namespace OMSAvaloniaApplication.Access
 
 
 
-        public int InsertCustomer(string first_name, string last_name, string email, int phone_number, string address, int zip_id)
+        private int InsertCustomer(string first_name, string last_name, string email, int phone_number, string address, int zip_id)
         {
             // Create and connect to the database, using the "connString". 
             using var conn = new NpgsqlConnection(connString);

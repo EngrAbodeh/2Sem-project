@@ -12,7 +12,7 @@ namespace OMSAvaloniaApplication.Process
     /// </summary>
     public class Item
     {
-        public int item_ID;
+        public int product_ID;
         public string name; 
         public double price_per_unit;
         public double procent_discount;
@@ -34,7 +34,7 @@ namespace OMSAvaloniaApplication.Process
 
         public Item (int item_ID, double price, int quantity, double vat_procent = 0.0D)
         {
-            this.item_ID = item_ID;
+            this.product_ID = item_ID; 
             this.quantity = quantity;
             this.price_per_unit = price;
             this.procent_discount = 0.0;
@@ -54,7 +54,7 @@ namespace OMSAvaloniaApplication.Process
 
         public Item(int item_ID, double price, int quantity, ItemStatus status, double vat_procent = 0.0D)
         {
-            this.item_ID = item_ID;
+            this.product_ID = item_ID;
             this.quantity = quantity;
             this.price_per_unit = price;
             this.procent_discount = 0.0;
@@ -73,7 +73,7 @@ namespace OMSAvaloniaApplication.Process
 
         public Item(int item_ID, double price, int quantity, ItemStatus status, ReturnStatus returned_status, int returned_quantity, double vat_procent = 0.0D)
         {
-            this.item_ID = item_ID;
+            this.product_ID = item_ID;
             this.quantity = quantity;
             this.price_per_unit = price;
             this.procent_discount = 0.0;

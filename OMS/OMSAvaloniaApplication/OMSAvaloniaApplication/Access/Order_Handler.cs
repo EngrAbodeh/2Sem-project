@@ -5,6 +5,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using OMSAvaloniaApplication.Process;
+using Avalonia;
+using System.Diagnostics;
 
 namespace OMSAvaloniaApplication.Access
 {
@@ -35,7 +37,7 @@ namespace OMSAvaloniaApplication.Access
         }
 
 
-
+        
 
         public int Add_Order_toDatabase (Order new_order)
         {
@@ -46,30 +48,25 @@ namespace OMSAvaloniaApplication.Access
             // Step 2. insert customer.
             customer_handler_instance.Add_Customer_toDatabase( new_order.Get_customer_info() );
 
-            // Step 3. insert shipping options.
-            InsertShippingOption( , );
+            // Step 3. insert shipping options. Insert additional delervery company
+            InsertShipping(new_order.Get_Order_ID(), "1234", 0);
 
+            DateTime temp_shipping_date = new DateTime();
             // Step 4. insert order.
-            temp_order_ID = InsertOrder( , , , , , , );
+            temp_order_ID = InsertOrder((new_order.Get_order_status()).ToString(), temp_shipping_date, (decimal)new_order.Get_price_Total(), (new_order.Get_shipping_Address()).road, 123 , 122, new_order.Get_Customer_ID(), (int)new_order.Get_vat_Total());
 
-            // Step 5. insert supplier.
-            InsertSupplier( );
-
-            // Step 6. insert product.
-            InsertProduct( , , , , , );
-
-            // Step 7. insert item list.
-            InsertItemList( , , , );
-
-            // Step 8. insert Shipping.
-            InsertShipping( , , , , , );
-
+            // Step 5. insert product.
+            foreach (Item item in new_order.Get_item_List())
+            {
+                InsertItemList(new_order.Get_Order_ID(), item.product_ID, item.quantity, (decimal)item.price_per_unit);
+            }
             return temp_order_ID;
+
         }
+        
 
 
-
-        private int InsertOrder(string status, DateTime created_on, decimal total, string shipping_address, decimal delivery_fee, int shipping_option_id, int customer_id)
+        private int InsertOrder(string status, DateTime created_on, decimal total, string shipping_address, decimal delivery_fee, int shipping_option_id, int customer_id, int vat_total)
         {
             // Create and connect to the database, using the "connString". 
             const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
@@ -79,8 +76,8 @@ namespace OMSAvaloniaApplication.Access
             // Creates the Quary to be send/executed by the database. 
             // "RETURNING order_id" returns the ID.
             using var cmd = new NpgsqlCommand(@"
-            INSERT INTO orders (shipping_option_id, delivery_fee, status, created_on, total, shipping_address, customer_id)
-            VALUES (@shipping_option_id, @delivery_fee, @status, @created_on, @total, @shipping_address, @customer_id)
+            INSERT INTO orders (shipping_option_id, delivery_fee, status, created_on, total, shipping_address, customer_id, vat_total)
+            VALUES (@shipping_option_id, @delivery_fee, @status, @created_on, @total, @shipping_address, @customer_id, @vat_total)
             RETURNING order_id", conn);
 
             // Fills up the quary with the data needed. 
@@ -91,6 +88,7 @@ namespace OMSAvaloniaApplication.Access
             cmd.Parameters.AddWithValue("total", total);
             cmd.Parameters.AddWithValue("shipping_address", shipping_address);
             cmd.Parameters.AddWithValue("customer_id", customer_id);
+            cmd.Parameters.AddWithValue("vat_total", vat_total);
 
             // Sends/executer the quary and returns an int value (the ID). 
             return (int)cmd.ExecuteScalar();
@@ -99,7 +97,7 @@ namespace OMSAvaloniaApplication.Access
         }
 
 
-        private int InsertProduct(string product_name, string category, string description, decimal price, int stock_quantity, int supplier_id)
+        private int InsertProduct(string product_name, decimal price, int stock_quantity)
         {
             // Create and connect to the database, using the "connString". 
             const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
@@ -109,17 +107,14 @@ namespace OMSAvaloniaApplication.Access
             // Creates the Quary to be send/executed by the database. 
             // "RETURNING order_id" returns the ID.
             using var cmd = new NpgsqlCommand(@"
-            INSERT INTO product (name, category, description, price, stock_quantity, supplier_id) 
-            VALUES (@name, @category, @description, @price, @stock_quantity, @supplier_id) 
+            INSERT INTO product (name, price, stock_quantity) 
+            VALUES (@name, @price, @stock_quantity) 
             RETURNING product_id", conn);
 
             // Fills up the quary with the data needed. 
             cmd.Parameters.AddWithValue("name", product_name);
-            cmd.Parameters.AddWithValue("category", category);
-            cmd.Parameters.AddWithValue("description", description);
             cmd.Parameters.AddWithValue("price", price);
             cmd.Parameters.AddWithValue("stock_quantity", stock_quantity);
-            cmd.Parameters.AddWithValue("supplier_id", supplier_id);
 
             // Sends/executer the quary and returns an int value (the ID). 
             return (int)cmd.ExecuteScalar();
@@ -152,8 +147,8 @@ namespace OMSAvaloniaApplication.Access
 
         }
 
-
-        private int InsertShipping(int order_id, string shipping_method, string tracking_number, DateTime shipped_on, DateTime estimated_delivery, string shipping_status)
+        // Create a forign key refrencing the company doing the delivery, and remove the status
+        private int InsertShipping(int order_id, string tracking_number, int shipping_options_id)
         {
             // Create and connect to the database, using the "connString". 
             const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
@@ -163,18 +158,15 @@ namespace OMSAvaloniaApplication.Access
             // Creates the Quary to be send/executed by the database. 
             // "RETURNING order_id" returns the ID.
             using var cmd = new NpgsqlCommand(@"
-            INSERT INTO shipping (order_id, shipping_method, tracking_number, shipped_on, estimated_delivery, status) 
-            VALUES (@order_id, @shipping_method, @tracking_number, @shipped_on, @estimated_delivery, @status) 
+            INSERT INTO shipping (order_id, tracking_number, shipping_options_id) 
+            VALUES (@order_id, @tracking_number, @shipping_options_id) 
             ON CONFLICT (tracking_number) DO NOTHING
             RETURNING shipping_id", conn);
 
             // Fills up the quary with the data needed. 
             cmd.Parameters.AddWithValue("order_id", order_id);
-            cmd.Parameters.AddWithValue("shipping_method", shipping_method);
             cmd.Parameters.AddWithValue("tracking_number", tracking_number);
-            cmd.Parameters.AddWithValue("shipped_on", shipped_on);
-            cmd.Parameters.AddWithValue("estimated_delivery", estimated_delivery);
-            cmd.Parameters.AddWithValue("status", shipping_status);
+            cmd.Parameters.AddWithValue("shipping_options_id", shipping_options_id);
 
             // Sends/executer the quary and returns an int value (the ID). 
             var result = cmd.ExecuteScalar();
@@ -187,7 +179,6 @@ namespace OMSAvaloniaApplication.Access
 
             // Creates the Quary to be send/executed by the database. 
             using var fetchCmd = new NpgsqlCommand("SELECT shipping_id FROM shipping WHERE tracking_number = @tracking_number", conn);
-
             // Fills up the quary with the data needed. 
             fetchCmd.Parameters.AddWithValue("tracking_number", tracking_number);
 
@@ -198,8 +189,7 @@ namespace OMSAvaloniaApplication.Access
         }
 
 
-
-        private int InsertShippingOption(string delivery_option, decimal delivery_price)
+        private int InsertShippingOption(string delivery_option, decimal delivery_price, string delivery_company)
         {
             // Create and connect to the database, using the "connString". 
             const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
@@ -209,62 +199,19 @@ namespace OMSAvaloniaApplication.Access
             // Creates the Quary to be send/executed by the database. 
             // "RETURNING order_id" returns the ID.
             using var cmd = new NpgsqlCommand(@"
-            INSERT INTO shipping_options (delivery_option, price) 
-            VALUES (@delivery_option, @price) RETURNING id", conn);
+            INSERT INTO shipping_options (delivery_option, price, delivery_company) 
+            VALUES (@delivery_option, @price, @delivery_company) RETURNING id", conn);
 
             // Fills up the quary with the data needed. 
             cmd.Parameters.AddWithValue("delivery_option", delivery_option);
             cmd.Parameters.AddWithValue("price", delivery_price);
+            cmd.Parameters.AddWithValue("delivery_company", delivery_company);
 
             // Sends/executer the quary and returns an int value (the ID). 
             return (int)cmd.ExecuteScalar();
             
             //conn.Close();
         }
-
-
-        private int InsertSupplier(string name)
-        {
-            // Create and connect to the database, using the "connString". 
-            const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
-            using var conn = new NpgsqlConnection(connString);
-            conn.Open();
-
-            // Creates the Quary to be send/executed by the database. 
-            // "RETURNING order_id" returns the ID.
-            using var cmd = new NpgsqlCommand(@"
-            INSERT INTO supplier (name)
-            VALUES (@name)
-            ON CONFLICT (name) DO NOTHING
-            RETURNING supplier_id", conn);
-
-            // Fills up the quary with the data needed. 
-            cmd.Parameters.AddWithValue("name", name);
-
-            // Sends/executer the quary and returns an int value (the ID). 
-            var result = cmd.ExecuteScalar();
-
-            // Check if still works?
-            if (result != null)
-            {
-                return (int)result;
-            }
-
-            // Creates the Quary to be send/executed by the database. 
-            using var fetchCmd = new NpgsqlCommand("SELECT supplier_id FROM supplier WHERE name = @name", conn);
-
-            // Fills up the quary with the data needed. 
-            fetchCmd.Parameters.AddWithValue("name", name);
-
-            // Sends/executer the quary and returns an int value (the ID).
-            return (int)fetchCmd.ExecuteScalar();
-
-            //conn.Close();
-        }
-
-
-
-
 
         public int Get_ReturnedItemList(string reason, string return_status, DateTime processed_on, int quantity_returned, int order_id, int item_id)
         {
