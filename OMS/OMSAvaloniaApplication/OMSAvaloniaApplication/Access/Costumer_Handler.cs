@@ -11,7 +11,6 @@ namespace OMSAvaloniaApplication.Access
     public class Customer_Handler
     {
         private static Customer_Handler customer_handler_instance;
-        private Access access_instance;
 
         private string host;
         private int port;
@@ -23,7 +22,6 @@ namespace OMSAvaloniaApplication.Access
 
         private Customer_Handler()
         {
-            this.access_instance = Access.GetInstance();
         }
 
 

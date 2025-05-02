@@ -11,7 +11,10 @@ namespace OMSAvaloniaApplication.Access
     public class Access
     {
         private static Access access_instance;
-        private OMSAvaloniaApplication.Process.Process process_instance;
+        private Order_Handler order_handler_instance;
+        private Customer_Handler customer_handler_instance;
+        private Stock_Handler stock_handler_instance;
+        private Login_Handler login_handler_instance;
 
         private string host;
         private int port;
@@ -22,9 +25,10 @@ namespace OMSAvaloniaApplication.Access
         private string connString;
 
 
+
         private Access ()
         {
-            this.process_instance = OMSAvaloniaApplication.Process.Process.GetInstance();
+
         }
 
 

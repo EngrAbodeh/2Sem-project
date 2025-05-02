@@ -29,7 +29,6 @@ namespace OMSAvaloniaApplication.Process
             this.customer_ID = customer_ID;
         }
 
-
         public Order(int order_ID, int customer_ID, Customer customer_info, List<Item> item_List, Address shipping_Address) : base(customer_info, item_List)
         {
             this.order_ID = order_ID;
@@ -39,37 +38,40 @@ namespace OMSAvaloniaApplication.Process
 
 
 
+
         public int Get_Order_ID()
         {
-            return order_ID;
+            return this.order_ID;
         }
 
         public int Get_Customer_ID()
         {
-            return customer_ID;
+            return this.customer_ID;
         }
+
+
 
 
 
         public Customer Get_customer_info()
         {
-            return (Customer) customer_info;
+            return this.customer_info;
         }
 
         public List<Item> Get_item_List()
         {
-            return item_List;
+            return this.item_List;
         }
 
         public Address Get_shipping_Address()
         {
-            return shipping_Address;
+            return this.shipping_Address;
         }
 
 
         public OrderStatus Get_order_status()
         {
-            return status;
+            return this.status;
         }
 
 
@@ -78,106 +80,156 @@ namespace OMSAvaloniaApplication.Process
 
         public double Get_procent_discount()
         {
-            return procent_discount;
+            return this.procent_discount;
         }
 
         public double Get_flat_discount()
         {
-            return flat_discount;
+            return this.flat_discount;
         }
 
         public double Get_price_Total()
         {
-            price_Total = Calculate_price_Total();
-            return price_Total;
-        }
-
-        public double Get_tariff()
-        {
-            return tariff;
+            this.price_Total = Calculate_price_Total();
+            return this.price_Total;
         }
 
         public double Get_vat_Total()
         {
-
-            return vat;
+            this.vat_Total = Calculate_vat_Total();
+            return this.vat_Total;
         }
 
 
 
 
-        private double Calculate_price_Total()
-        {
-            double temp_price_Total = 0;
 
-            double temp_itemPrice = 0;
-            foreach (Item item in item_List)
+        private bool Calculate_price_Total(ref double temp_price_Total, ref double temp_vat_Total, ref double temp_itemPrice)
+        {
+
+            // . 
+            foreach (Item item in this.item_List) 
             {
-                temp_itemPrice = (item.price_per_unit * (double)item.quantity) * (1.0D + item.procent_discount) - item.flat_discount;
+                temp_itemPrice = (item.price_per_unit * (double)item.quantity) * (1.0D - item.procent_discount) - item.flat_discount;
+
+                temp_vat_Total += temp_itemPrice * (1.0D - item.vat_procent);
+
                 temp_price_Total += temp_itemPrice;
             }
 
-            temp_price_Total = (temp_price_Total * procent_discount) - flat_discount;
+            // . 
+            temp_price_Total = (temp_price_Total * this.procent_discount);
+            temp_vat_Total = (temp_vat_Total * this.procent_discount);
+
+            // .
+            temp_vat_Total = temp_vat_Total - (this.flat_discount / (temp_price_Total/temp_vat_Total) );
+            temp_price_Total = temp_price_Total - this.flat_discount;
+
+            // . 
+            if (this.customer_info.customer_type == CustomerType.Private) 
+            {
+                temp_price_Total = temp_price_Total + temp_vat_Total;
+            }
+            else
+            {
+                temp_vat_Total = 0.0D;
+            }
+
+            return true;
+        }
+
+        private double Calculate_price_Total()
+        {
+            double temp_price_Total = 0.0D;
+            double temp_vat_Total = 0.0D;
+
+            double temp_itemPrice = 0;
+
+            // . 
+            Calculate_price_Total(ref temp_price_Total, ref temp_vat_Total, ref temp_itemPrice);
 
             return temp_price_Total;
         }
 
-
         private double Calculate_vat_Total()
         {
+            double temp_price_Total = 0.0D;
+            double temp_vat_Total = 0.0D;
 
+            double temp_itemPrice = 0;
+
+            // . 
+            Calculate_price_Total(ref temp_price_Total, ref temp_vat_Total, ref temp_itemPrice);
+
+            return temp_vat_Total;
         }
 
 
 
 
-        public void Set_procent_discount(double procent_discount)
+
+        public bool Set_procent_discount(double procent_discount)
         {
-            try
+            if ((procent_discount >= 0.0D) && (procent_discount <= 1.0D))
             {
-                if ( <)
-                {
-
-                }
+                this.procent_discount = procent_discount;
             }
+            else
+            {
+                return false;
+            }
+
+            return true;
         }
 
-        public void Set_flat_discount(double flat_discount)
+        public bool Set_flat_discount(double flat_discount)
         {
+            if (flat_discount >= 0.0D)
+            {
+                this.flat_discount = flat_discount;
+            }
+            else
+            {
+                return false;
+            }
 
+            return true;
         }
 
-        public void Set_tariff(double tariff)
+        public bool Set_vat_procent_AllItems(double new_vat_procent)
         {
-
+            foreach (Item item in this.item_List) 
+            {
+                item.vat_procent = new_vat_procent;
+            }
+            return true;
         }
 
-        public void Set_vat_procent(double tariff)
-        {
 
+
+
+        public bool Set_customer_info(Customer new_customer_info)
+        {
+            this.customer_info = new_customer_info;
+            return true;
         }
 
-
-
-
-        public void Set_customer_info(Customer new_customer_info)
+        public bool Set_item_List(List<Item> new_item_List)
         {
-
+            this.item_List = new_item_List;
+            return true;
         }
 
-        public void Set_item_List(List<Item> new_item_List)
+        public bool Set_shipping_Address(Address new_shipping_Address)
         {
-
+            this.shipping_Address = new_shipping_Address;
+            return true;
         }
 
-        public void Set_shipping_Address(Address new_shipping_Address)
+        public bool AddTo_item_List(Item new_item)
         {
-
-        }
-
-        public void AddTo_item_List(Item new_item)
-        {
-
+            this.item_List.Add(new_item);
+            return true;
         }
 
 

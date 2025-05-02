@@ -23,21 +23,19 @@ namespace OMSAvaloniaApplication.Process
         public double Get_procent_discount();
         public double Get_flat_discount();
         public double Get_price_Total();
-        public double Get_tariff();
         public double Get_vat_Total();
 
 
-        public void Set_procent_discount(double procent_discount);
-        public void Set_flat_discount(double flat_discount);
-        public void Set_tariff(double tariff);
-        public void Set_vat(double tariff);
+        public bool Set_procent_discount(double procent_discount);
+        public bool Set_flat_discount(double flat_discount);
+        public bool Set_vat_procent_AllItems(double new_vat_procent);
 
 
 
-        public void Set_customer_info(Customer new_customer_info);
-        public void Set_item_List(List<Item> new_item_List);
-        public void Set_shipping_Address(Address new_shipping_Address);
-        public void AddTo_item_List(Item new_item);
+        public bool Set_customer_info(Customer new_customer_info);
+        public bool Set_item_List(List<Item> new_item_List);
+        public bool Set_shipping_Address(Address new_shipping_Address);
+        public bool AddTo_item_List(Item new_item);
 
 
 

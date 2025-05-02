@@ -37,13 +37,14 @@ namespace OMSAvaloniaApplication.Process
 
 
 
-        public Order_Data create_Order_Data(Customer customer_info, List<Item> item_List) 
+
+        private Order_Data create_Order_Data(Customer customer_info, List<Item> item_List) 
         {
             return current_OrderData = new Order_Data(customer_info, item_List);
         }
 
 
-        public Order_Data create_Order_Data(Customer customer_info, List<Item> item_List, Address shipping_Address)
+        private Order_Data create_Order_Data(Customer customer_info, List<Item> item_List, Address shipping_Address)
         {
             return current_OrderData = new Order_Data(customer_info, item_List, shipping_Address);
         }

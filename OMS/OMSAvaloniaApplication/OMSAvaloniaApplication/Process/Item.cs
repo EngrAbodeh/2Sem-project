@@ -17,7 +17,7 @@ namespace OMSAvaloniaApplication.Process
         public double price_per_unit;
         public double procent_discount;
         public double flat_discount;
-        protected double vat_procent;
+        public double vat_procent;
 
         // The quantity of this item. 
         public int quantity;

@@ -12,7 +12,6 @@ namespace OMSAvaloniaApplication.Access
     {
         private static Order_Handler order_handler_instance;
         private Customer_Handler customer_handler_instance;
-        private Access access_instance;
 
         private string host;
         private int port;
@@ -23,10 +22,8 @@ namespace OMSAvaloniaApplication.Access
 
         private Order_Handler()
         {
-            this.access_instance = Access.GetInstance();
             this.customer_handler_instance = Customer_Handler.GetInstance();
         }
-
 
         public static Order_Handler GetInstance()
         {
@@ -36,6 +33,7 @@ namespace OMSAvaloniaApplication.Access
             }
             return order_handler_instance;
         }
+
 
 
 
@@ -333,24 +331,20 @@ namespace OMSAvaloniaApplication.Access
             using var reader = cmd.ExecuteReader();
 
             // Return string here????
-        if (reader.Read())
-        {
-            string status = reader.GetString(0);
-            DateTime createdOn = reader.GetDateTime(1);
-            decimal total = reader.GetDecimal(2);
-            string address = reader.GetString(3);
-
-            return $"Order #{ID}\nDate: {createdOn}\nStatus: {status}\nTotal: {total:C}\nAddress: {address}";
-        }
-        else
-        {
-            throw new Exception("Order not found.");
-        }
-
-        catch (Exception ex)
+            if (reader.Read())
             {
-            return $"Error: {ex.Message}";
+                string status = reader.GetString(0);
+                DateTime createdOn = reader.GetDateTime(1);
+                decimal total = reader.GetDecimal(2);
+                string address = reader.GetString(3);
+
+                return $"Order #{ID}\nDate: {createdOn}\nStatus: {status}\nTotal: {total:C}\nAddress: {address}";
             }
+            else
+            {
+                throw new Exception("Order not found.");
+            }
+        }
 
     }
 

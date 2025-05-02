@@ -11,8 +11,7 @@ namespace OMSAvaloniaApplication.Process
     {
 
         private static Process process_instance;
-        private OMSAvaloniaApplication.Access.Access access_instance;
-
+        private Access.Access access_instance;
         private Order_Processor order_processor_instance;
 
 
@@ -21,7 +20,7 @@ namespace OMSAvaloniaApplication.Process
 
         private Process() 
         {
-            this.access_instance = OMSAvaloniaApplication.Access.Access.GetInstance();
+            this.access_instance = Access.Access.GetInstance();
             this.order_processor_instance = Order_Processor.GetInstance();
         }
 

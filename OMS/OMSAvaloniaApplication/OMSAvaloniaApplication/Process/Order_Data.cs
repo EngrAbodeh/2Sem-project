@@ -22,7 +22,6 @@ namespace OMSAvaloniaApplication.Process
         protected double procent_discount;
         protected double flat_discount;
         protected double price_Total;
-        protected double tariff;
         protected double vat_Total;
 
 
@@ -37,7 +36,6 @@ namespace OMSAvaloniaApplication.Process
             this.procent_discount = 0.0D;
             this.flat_discount = 0.0D;
             this.price_Total = 0.0D;
-            this.tariff = 0.0D;
             this.vat_Total = 0.0D;
         }
 
@@ -52,7 +50,6 @@ namespace OMSAvaloniaApplication.Process
             this.procent_discount = 0.0D;
             this.flat_discount = 0.0D;
             this.price_Total = 0.0D;
-            this.tariff = 0.0D;
             this.vat_Total = 0.0D;
         }
 
