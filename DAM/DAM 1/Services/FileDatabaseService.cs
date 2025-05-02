@@ -7,19 +7,32 @@ using SixLabors.ImageSharp.Processing;
 using SixLabors.ImageSharp.Formats;
 using NpgsqlTypes;
 
+
 namespace DAM_1;
 
 public class FileDatabaseService
 {
-    private readonly string connString = "Host=localhost;Port=5432;Database=2nd_sem-2-DAM;Username=2nd_sem_user;Password=Password";
-    private readonly string _storagePath = "*/media"; // Sørg for, at dette er din ønskede lagringssti.
+    /// <summary>
+    /// This is the connection to the database
+    /// </summary>
+    private readonly string connString;
+    
+    /// <summary>
+    /// Path to the storrage folder
+    /// </summary>
+    private readonly string _storagePath = "*/media";
 
-    public FileDatabaseService()
+    public FileDatabaseService(string connString)
     {
-        InitializeDatabase();
+        this.connString = connString;
+        CreateDatabase();
+        
     }
 
-    private void InitializeDatabase()
+    /// <summary>
+    /// This creates the database tables and populate it with data
+    /// </summary>
+    private void CreateDatabase()
     {
         using (var conn = new NpgsqlConnection(connString))
         {
@@ -168,6 +181,12 @@ public class FileDatabaseService
 
     }
 
+
+    /// <summary>
+    /// Saves the Metadata in the database
+    /// </summary>
+    /// <param name="fileName"> The name of the file</param>
+    /// <param name="filePath"> The path to the file</param>
     public void SaveFileMetadata(string fileName, string filePath)
     {
         using var conn = new NpgsqlConnection(connString);
@@ -185,61 +204,67 @@ public class FileDatabaseService
         });
     }
 
-    public string GetFilePathById(int id)
-    {
-        using var connection = new NpgsqlConnection(connString);
-        return connection.QueryFirstOrDefault<string>(
-            "SELECT path FROM products WHERE id = @Id", new { Id = id });
-    }
 
-    public void DeleteFile(int id)
-    {
-        string filePath = GetFilePathById(id);
-        if (!string.IsNullOrEmpty(filePath) && File.Exists(filePath))
-        {
-            File.Delete(filePath);
-        }
+    //public string GetFilePathById(int id)
+    //{
+    //    using var connection = new NpgsqlConnection(connString);
+    //    return connection.QueryFirstOrDefault<string>(
+    //        "SELECT path FROM products WHERE id = @Id", new { Id = id });
+    //}
 
-        using var connection = new NpgsqlConnection(connString);
-        connection.Execute("DELETE FROM products WHERE id = @Id", new { Id = id });
-    }
+    //public void DeleteFile(int id)
+    //{
+    //    string filePath = GetFilePathById(id);
+    //    if (!string.IsNullOrEmpty(filePath) && File.Exists(filePath))
+    //    {
+    //        File.Delete(filePath);
+    //    }
 
-    public void RenameFile(int id, string newFileName)
-    {
-        string oldFilePath = GetFilePathById(id);
-        if (!string.IsNullOrEmpty(oldFilePath) && File.Exists(oldFilePath))
-        {
-            string newFilePath = Path.Combine(_storagePath, newFileName);
-            File.Move(oldFilePath, newFilePath);
+    //    using var connection = new NpgsqlConnection(connString);
+    //    connection.Execute("DELETE FROM products WHERE id = @Id", new { Id = id });
+    //}
 
-            using var connection = new NpgsqlConnection(connString);
-            connection.Execute(@"
-            UPDATE products 
-            SET filename = @FileName, path = @Path 
-            WHERE id = @Id",
-                new { FileName = newFileName, Path = newFilePath, Id = id });
-        }
-    }
+    //public void RenameFile(int id, string newFileName)
+    //{
+    //    string oldFilePath = GetFilePathById(id);
+    //    if (!string.IsNullOrEmpty(oldFilePath) && File.Exists(oldFilePath))
+    //    {
+    //        string newFilePath = Path.Combine(_storagePath, newFileName);
+    //        File.Move(oldFilePath, newFilePath);
 
-    public void MoveFile(int id, string newDirectory)
-    {
-        string oldFilePath = GetFilePathById(id);
-        if (!string.IsNullOrEmpty(oldFilePath) && File.Exists(oldFilePath))
-        {
-            string newDirectoryPath = Path.Combine(_storagePath, newDirectory);
-            if (!Directory.Exists(newDirectoryPath))
-            {
-                Directory.CreateDirectory(newDirectoryPath);
-            }
+    //        using var connection = new NpgsqlConnection(connString);
+    //        connection.Execute(@"
+    //        UPDATE products 
+    //        SET filename = @FileName, path = @Path 
+    //        WHERE id = @Id",
+    //            new { FileName = newFileName, Path = newFilePath, Id = id });
+    //    }
+    //}
 
-            string newFilePath = Path.Combine(newDirectoryPath, Path.GetFileName(oldFilePath));
-            File.Move(oldFilePath, newFilePath);
+    //public void MoveFile(int id, string newDirectory)
+    //{
+    //    string oldFilePath = GetFilePathById(id);
+    //    if (!string.IsNullOrEmpty(oldFilePath) && File.Exists(oldFilePath))
+    //    {
+    //        string newDirectoryPath = Path.Combine(_storagePath, newDirectory);
+    //        if (!Directory.Exists(newDirectoryPath))
+    //        {
+    //            Directory.CreateDirectory(newDirectoryPath);
+    //        }
 
-            using var connection = new NpgsqlConnection(connString);
-            connection.Execute("UPDATE products SET path = @Path WHERE id = @Id",
-                new { Path = newFilePath, Id = id });
-        }
-    }
+    //        string newFilePath = Path.Combine(newDirectoryPath, Path.GetFileName(oldFilePath));
+    //        File.Move(oldFilePath, newFilePath);
+
+    //        using var connection = new NpgsqlConnection(connString);
+    //        connection.Execute("UPDATE products SET path = @Path WHERE id = @Id",
+    //            new { Path = newFilePath, Id = id });
+    //    }
+    //}
+
+    /// <summary>
+    /// Funktion that inserts a batch af data in the database
+    /// </summary>
+    /// <param name="relativePath"> For when you dont know the full path</param>
     public void InsertFilesFromDirectory(string relativePath)
     {
         string absolutePath = Path.GetFullPath(relativePath);
@@ -288,6 +313,11 @@ public class FileDatabaseService
         }
     }
 
+    /// <summary>
+    /// Finds the dimansions of the image
+    /// </summary>
+    /// <param name="filePath"></param>
+    /// <returns></returns>
     private string GetImageDimensions(string filePath)
     {
         try
@@ -305,7 +335,11 @@ public class FileDatabaseService
     }
 
 
-
+    /// <summary>
+    /// Finds the file type
+    /// </summary>
+    /// <param name="extension"></param>
+    /// <returns></returns>
     private string GetMimeType(string extension)
     {
         return extension.ToLower() switch
