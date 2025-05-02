@@ -28,7 +28,11 @@ public partial class MainWindow : Window
 
     }
 
-    // This function is triggered when the search button is clicked.
+    /// <summary>
+    /// This function is triggered when the search button is clicked.
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
     private void OnSearchClicked(object? sender, RoutedEventArgs e)
     {
         // Get the user input from the search box.
@@ -139,11 +143,14 @@ public partial class MainWindow : Window
         {
             ResultsList.ItemsSource = new List<string> { $"Error: {ex.Message}" };
         }
-        
+
     }
 
-
-    // This function is triggered when the "Open File" button is clicked.
+    /// <summary>
+    /// This function is triggered when the "Open File" button is clicked.
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
     private async void OpenFile(object? sender, RoutedEventArgs e)
     {
         // Get the top-level window to display the file picker dialog.
@@ -174,7 +181,11 @@ public partial class MainWindow : Window
         }
     }
 
-    // This function is triggered when the "Save File" button is clicked.
+    /// <summary>
+    /// This function is triggered when the "Save File" button is clicked.
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
     private async void SaveFile(object? sender, RoutedEventArgs e)
     {
         // Get the top-level window to display the save file dialog.
@@ -197,7 +208,11 @@ public partial class MainWindow : Window
     }
 
     // for the Tags
-    private void LoadFiles()
+
+    /// <summary>
+    /// findes the filename and displays as a dropdown list
+    /// </summary>
+    private void LoadFiles() 
     {
         try
         {
@@ -220,7 +235,7 @@ public partial class MainWindow : Window
                     });
                 }
             }
-
+            
             fileDropdown.ItemsSource = products;
         }
         catch (Exception ex)
@@ -229,7 +244,12 @@ public partial class MainWindow : Window
         }
     }
 
-    private void SaveTags(object? sender, RoutedEventArgs e)
+    /// <summary>
+    /// Saves the new tag
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    private void SaveTags(object? sender, RoutedEventArgs e) 
     {
         var fileDropdown = this.FindControl<ComboBox>("FileDropdown");
         var tagInput = this.FindControl<TextBox>("TagInput");
@@ -242,7 +262,12 @@ public partial class MainWindow : Window
 
     }
 
-    private void AddTagsToMedia(string filename, string[] newTags)
+    /// <summary>
+    /// Adds the tags to the database
+    /// </summary>
+    /// <param name="filename"></param>
+    /// <param name="newTags"></param>
+    private void AddTagsToMedia(string filename, string[] newTags) 
     {
         using var conn = new NpgsqlConnection(connString);
         conn.Open();
@@ -307,13 +332,16 @@ public partial class MainWindow : Window
         Console.WriteLine("Tags successfully linked to the product.");
     }
 
-// Helping with the filename dropdown
-public class ProductItem
-{
-    public int Id { get; set; }
-    public string Filename { get; set; }
 
-    public override string ToString() => Filename;
-}
+    /// <summary>
+    /// Helping with the filename dropdown
+    /// </summary>
+    public class ProductItem
+    {
+        public int Id { get; set; }
+        public string Filename { get; set; }
+
+        public override string ToString() => Filename;
+    }
 
 }
