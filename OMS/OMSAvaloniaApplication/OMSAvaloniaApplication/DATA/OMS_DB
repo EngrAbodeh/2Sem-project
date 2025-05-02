@@ -35,6 +35,7 @@ CREATE TABLE orders (
                         customer_id INT NOT NULL,
                         status VARCHAR(50) CHECK (status IN ('New', 'Processing', 'Shipped', 'Delivered', 'Canceled', 'Returned')),
                         total DECIMAL(10,2) NOT NULL CHECK (total >= 0),
+                        vat_total decimal (10,2) check ( vat_total >= 0 ),
                         shipping_address VARCHAR(255) NOT NULL,
                         shipping_option_id INT NOT NULL,
                         delivery_fee DECIMAL(10,2) NOT NULL CHECK (delivery_fee >= 0),
@@ -42,22 +43,12 @@ CREATE TABLE orders (
                         FOREIGN KEY (shipping_option_id) REFERENCES shipping_options(id) ON DELETE CASCADE
 );
 
--- Supplier Table
-CREATE TABLE supplier (
-                          supplier_id SERIAL PRIMARY KEY,
-                          name VARCHAR(100) UNIQUE NOT NULL
-);
-
 -- Products Table
 CREATE TABLE product (
                          product_id SERIAL PRIMARY KEY,
-                         supplier_id INT NOT NULL,
                          name VARCHAR(255) NOT NULL,
-                         category TEXT,
-                         description TEXT,
                          price DECIMAL(10,2) NOT NULL CHECK (price > 0),
                          stock_quantity INT NOT NULL CHECK (stock_quantity >= 0),
-                         FOREIGN KEY (supplier_id) REFERENCES supplier(supplier_id) ON DELETE CASCADE
 );
 
 -- Item List Table (Products in an order)
@@ -78,7 +69,6 @@ CREATE TABLE shipping (
                           shipping_options_id int not null,
                           order_id INT NOT NULL,
                           tracking_number VARCHAR(50) UNIQUE,
-                          estimated_delivery TIMESTAMP DEFAULT NULL,
                           foreign key (shipping_options_id) REFERENCES shipping_options(id),
                           FOREIGN KEY (order_id) REFERENCES orders(order_id) ON DELETE CASCADE
 
@@ -96,6 +86,3 @@ CREATE TABLE returned_item_list (
                                     FOREIGN KEY (order_id) REFERENCES orders(order_id) ON DELETE CASCADE,
                                     FOREIGN KEY (item_id) REFERENCES item_list(item_id) ON DELETE CASCADE
 );
-
--- Optional: Reset shipping_options sequence if needed
-SELECT setval('shipping_options_id_seq', (SELECT MAX(id) FROM shipping_options));
