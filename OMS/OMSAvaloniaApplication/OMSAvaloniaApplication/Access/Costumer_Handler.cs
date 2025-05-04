@@ -11,14 +11,20 @@ namespace OMSAvaloniaApplication.Access
     public class Customer_Handler
     {
         private static Customer_Handler customer_handler_instance;
-        new 
+        private static string overrideConnString = null;
 
-        private readonly string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
+        private readonly string connString;
 
         private Customer_Handler()
         {
+            connString = overrideConnString ?? "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
         }
 
+        public static void SetConnectionStringForTesting(string testConnString)
+        {
+            overrideConnString = testConnString;
+            customer_handler_instance = null; // Reset instance to use the new string
+        }
 
         public static Customer_Handler GetInstance()
         {
@@ -45,9 +51,6 @@ namespace OMSAvaloniaApplication.Access
             return temp_customer_id;
 
         }
-
-
-
 
         public int InsertZIP(string country, string city, int zip_code)
         {
