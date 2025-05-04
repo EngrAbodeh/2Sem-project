@@ -25,7 +25,12 @@ public partial class MainWindowViewModel: ViewModelBase
     
   
     
+    /*
+     * the dialog stuff:
+     */
     
+    [ObservableProperty]
+    private DialogViewModel _currentDialog;
 
     public MainWindowViewModel(PageFactory pageFactory, ICartService cartService)
     {
