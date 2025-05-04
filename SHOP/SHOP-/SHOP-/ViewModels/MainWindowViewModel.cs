@@ -28,9 +28,26 @@ public partial class MainWindowViewModel: ViewModelBase
     /*
      * the dialog stuff:
      */
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsDialogActive))]
+    private bool _isDialogOverlayVisible;
+
+    public bool IsDialogActive => IsDialogOverlayVisible && CurrentDialog != null;
     
     [ObservableProperty]
     private DialogViewModel _currentDialog;
+
+
+    public async Task ShowDialogAsync(DialogViewModel dialogVm)
+    {
+        CurrentDialog = dialogVm;
+        IsDialogOverlayVisible = true;
+
+        if (CurrentDialog != null)
+        {
+            await CurrentDialog.WaitAsync(); // Wait for dialog completion
+        }
+    }
 
     public MainWindowViewModel(PageFactory pageFactory, ICartService cartService)
     {

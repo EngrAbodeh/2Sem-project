@@ -4,7 +4,11 @@ using CommunityToolkit.Mvvm.ComponentModel;
 namespace SHOP.ViewModels;
 
 public partial class DialogViewModel : ViewModelBase
-{
+{ 
+    
+    // this is a generic view model for dialogs.
+    
+    
     //Properties:
     
     // this will determine the dialog state whereas it is opened/closed.
@@ -43,6 +47,6 @@ public partial class DialogViewModel : ViewModelBase
     {
         IsDialogOpen = false;
         
-        closeTask.SetResult();
+        closeTask.TrySetResult();
     }
 }

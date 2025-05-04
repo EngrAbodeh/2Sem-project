@@ -1,6 +1,36 @@
-﻿namespace SHOP.ViewModels;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
-public partial class ItemsNotFoundDialogViewModel : ViewModelBase
+namespace SHOP.ViewModels;
+
+public partial class ItemsNotFoundDialogViewModel : DialogViewModel
 {
+    [ObservableProperty] private string _message = "The Item you searched for is not found"; // [ Bindable]
+
+    [ObservableProperty] private bool _confirmed;
+
     
+    //Todo: check if this constructor is needed:
+    // The Constructor allows a custom message 
+
+    public ItemsNotFoundDialogViewModel(string? customMessage = null) : base()
+    {
+        if (!string.IsNullOrEmpty(customMessage))
+            Message = customMessage; // ("The Item you searched for is not found")
+    }
+    
+    
+    [RelayCommand]
+    public void ItemFound()
+    {
+        Confirmed = true;
+        CloseDialog();
+    }
+
+    [RelayCommand]
+    public void ItemNotFound()
+    {
+        Confirmed = false;
+        CloseDialog();
+    }
 }

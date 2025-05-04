@@ -49,11 +49,14 @@ public partial class NavigationBarViewModel : ViewModelBase
                 _main.NavigateToProductCommand.Execute(product[0].sku); 
             }
             // Todo: else{} Popup/place a dialogue that says no items were found inside this else
-            /*
-             * else{
-             *
-             * }
-             */
+
+            else if (product.Count == 0)
+            {
+                var dialogVm = new ItemsNotFoundDialogViewModel($"Item {productName} was not found");
+                
+                await _main.ShowDialogAsync(dialogVm);
+            }
+             
         }
         
     }
