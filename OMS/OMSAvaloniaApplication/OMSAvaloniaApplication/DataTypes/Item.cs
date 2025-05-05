@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OMSAvaloniaApplication.Process
+namespace OMSAvaloniaApplication.DataTypes
 {
     /// <summary>
     /// <c> Item : </c> <br/>  
@@ -13,7 +13,7 @@ namespace OMSAvaloniaApplication.Process
     public class Item
     {
         public int product_ID;
-        public string name; 
+        public string name;
         public double price_per_unit;
         public double procent_discount;
         public double flat_discount;
@@ -32,33 +32,33 @@ namespace OMSAvaloniaApplication.Process
         public ReturnStatus returned_status;
 
 
-        public Item (int item_ID, double price, int quantity, double vat_procent = 0.0D)
+        public Item(int item_ID, double price, int quantity, double vat_procent = 0.0D)
         {
-            this.product_ID = item_ID; 
+            product_ID = item_ID;
             this.quantity = quantity;
-            this.price_per_unit = price;
-            this.procent_discount = 0.0;
-            this.flat_discount = 0.0;
+            price_per_unit = price;
+            procent_discount = 0.0;
+            flat_discount = 0.0;
             this.vat_procent = vat_procent;
 
 
             // The status is set to "Awaiting" by default, ready to be processed.  
-            this.status = new ItemStatus();
-            this.status = ItemStatus.Awaiting;
+            status = new ItemStatus();
+            status = ItemStatus.Awaiting;
 
             // The return-status is set to "None" by default, since no return request has been made.  
-            this.returned_status = new ReturnStatus();
-            this.returned_status = ReturnStatus.None;
-            this.returned_quantity = 0;
+            returned_status = new ReturnStatus();
+            returned_status = ReturnStatus.None;
+            returned_quantity = 0;
         }
 
         public Item(int item_ID, double price, int quantity, ItemStatus status, double vat_procent = 0.0D)
         {
-            this.product_ID = item_ID;
+            product_ID = item_ID;
             this.quantity = quantity;
-            this.price_per_unit = price;
-            this.procent_discount = 0.0;
-            this.flat_discount = 0.0;
+            price_per_unit = price;
+            procent_discount = 0.0;
+            flat_discount = 0.0;
             this.vat_procent = vat_procent;
 
             // The status is set based on the parameter. 
@@ -66,18 +66,18 @@ namespace OMSAvaloniaApplication.Process
             this.status = status;
 
             // The return-status is set to "None" by default, since no return request has been made.  
-            this.returned_status = new ReturnStatus();
-            this.returned_status = ReturnStatus.None;
-            this.returned_quantity = 0;
+            returned_status = new ReturnStatus();
+            returned_status = ReturnStatus.None;
+            returned_quantity = 0;
         }
 
         public Item(int item_ID, double price, int quantity, ItemStatus status, ReturnStatus returned_status, int returned_quantity, double vat_procent = 0.0D)
         {
-            this.product_ID = item_ID;
+            product_ID = item_ID;
             this.quantity = quantity;
-            this.price_per_unit = price;
-            this.procent_discount = 0.0;
-            this.flat_discount = 0.0;
+            price_per_unit = price;
+            procent_discount = 0.0;
+            flat_discount = 0.0;
             this.vat_procent = vat_procent;
 
             // The status is set based on the parameter. 

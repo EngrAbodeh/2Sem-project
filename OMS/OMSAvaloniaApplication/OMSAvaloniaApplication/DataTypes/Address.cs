@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OMSAvaloniaApplication.Process
+namespace OMSAvaloniaApplication.DataTypes
 {
     /// <summary>
     /// <c> Address : </c> <br/>  
@@ -28,10 +28,10 @@ namespace OMSAvaloniaApplication.Process
 
         public Address(Address address)
         {
-            this.road = address.road;
-            this.zip = address.zip;
-            this.country = address.country;
-            this.city = address.city;
+            road = address.road;
+            zip = address.zip;
+            country = address.country;
+            city = address.city;
         }
 
     }

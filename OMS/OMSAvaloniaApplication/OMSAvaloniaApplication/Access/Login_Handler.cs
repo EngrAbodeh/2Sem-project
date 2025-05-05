@@ -3,32 +3,20 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using OMSAvaloniaApplication.DataTypes;
 
 namespace OMSAvaloniaApplication.Access
 {
     public class Login_Handler
     {
-        private static Login_Handler login_handler_instance;
+        
+        private readonly string connString;
 
-        private string host;
-        private int port;
-        private string database;
-        private string username;
-        private string password;
-        private string connString;
 
-        private Login_Handler()
+
+
+        public Login_Handler(string connString)
         {
-        }
-
-
-        public static Login_Handler GetInstance()
-        {
-            if (login_handler_instance == null)
-            {
-                login_handler_instance = new Login_Handler();
-            }
-            return login_handler_instance;
         }
 
     }

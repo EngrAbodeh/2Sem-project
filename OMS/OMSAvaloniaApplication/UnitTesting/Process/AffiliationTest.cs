@@ -1,4 +1,4 @@
-using OMSAvaloniaApplication.Process;
+using OMSAvaloniaApplication.DataTypes;
 
 namespace UnitTesting.Process;
 
