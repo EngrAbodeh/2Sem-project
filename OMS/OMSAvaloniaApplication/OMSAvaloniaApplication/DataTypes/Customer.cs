@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
-namespace OMSAvaloniaApplication.Process
+namespace OMSAvaloniaApplication.DataTypes
 {
     /// <summary>
     /// <c> Customer : </c> <br/>  
@@ -29,7 +29,7 @@ namespace OMSAvaloniaApplication.Process
             this.last_name = last_name;
             this.email = email;
             this.phone_number = phone_number;
-            this.address = new Address(road, zip, country, city);
+            address = new Address(road, zip, country, city);
         }
 
         public Customer(CustomerType customer_type, string first_name, string last_name, string email, int phone_number, Address address)
@@ -49,7 +49,7 @@ namespace OMSAvaloniaApplication.Process
             this.last_name = last_name;
             this.email = email;
             this.phone_number = phone_number;
-            this.address = new Address(road, zip, country, city);
+            address = new Address(road, zip, country, city);
             this.affiliation = affiliation;
         }
 

@@ -6,10 +6,10 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
-namespace OMSAvaloniaApplication.Process
+namespace OMSAvaloniaApplication.DataTypes
 {
-    
-    
+
+
     /// <summary>
     /// <c> Addiliation : </c> <br/>  
     /// A class that contains the informations related to an affiliation like instituts, companies or groups. <br/>
@@ -24,7 +24,7 @@ namespace OMSAvaloniaApplication.Process
         {
             this.CVR = CVR;
             this.name = name;
-            this.address = new Address(road, zip, country, city);
+            address = new Address(road, zip, country, city);
         }
 
         public Affiliation(int CVR, string name, Address address)

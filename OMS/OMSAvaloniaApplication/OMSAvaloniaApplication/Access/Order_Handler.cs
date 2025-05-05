@@ -4,36 +4,22 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using OMSAvaloniaApplication.Process;
 using Avalonia;
 using System.Diagnostics;
+using OMSAvaloniaApplication.DataTypes;
 
 namespace OMSAvaloniaApplication.Access
 {
     public class Order_Handler
     {
-        private static Order_Handler order_handler_instance;
-        private Customer_Handler customer_handler_instance;
+        private Customer_Handler customer_handler;
 
-        private string host;
-        private int port;
-        private string database;
-        private string username;
-        private string password;
-        private string connString;
+        private readonly string connString;
 
-        private Order_Handler()
+
+        public Order_Handler(string connString, ref Customer_Handler customer_handler)
         {
-            this.customer_handler_instance = Customer_Handler.GetInstance();
-        }
-
-        public static Order_Handler GetInstance()
-        {
-            if (order_handler_instance == null)
-            {
-                order_handler_instance = new Order_Handler();
-            }
-            return order_handler_instance;
+            this.customer_handler = customer_handler;
         }
 
 
@@ -46,7 +32,7 @@ namespace OMSAvaloniaApplication.Access
 
             // Step 1. insert ZIP.
             // Step 2. insert customer.
-            customer_handler_instance.Add_Customer_toDatabase( new_order.Get_customer_info() );
+            customer_handler.Add_Customer_toDatabase( new_order.Get_customer_info() );
 
             // Step 3. insert shipping options. Insert additional delervery company
             InsertShipping(new_order.Get_Order_ID(), "1234", 0);

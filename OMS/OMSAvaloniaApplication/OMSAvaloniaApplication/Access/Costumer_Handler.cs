@@ -1,41 +1,27 @@
 ﻿using Npgsql;
-using OMSAvaloniaApplication.Process;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
+using OMSAvaloniaApplication.DataTypes;
 
 namespace OMSAvaloniaApplication.Access
 {
     public class Customer_Handler
     {
-        private static Customer_Handler customer_handler_instance;
-        private static string overrideConnString = null;
-
+        
         private readonly string connString;
 
-        private Customer_Handler()
+
+
+        public Customer_Handler(string connString)
         {
-            connString = overrideConnString ?? "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
+            this.connString = connString;
         }
 
-        public static void SetConnectionStringForTesting(string testConnString)
-        {
-            overrideConnString = testConnString;
-            customer_handler_instance = null; // Reset instance to use the new string
-        }
 
-        public static Customer_Handler GetInstance()
-        {
-            if (customer_handler_instance == null)
-            {
-                customer_handler_instance = new Customer_Handler();
-            }
-            return customer_handler_instance;
-        }
-
-        // #################### INSERTERS #################### //
-        public int Add_Customer_toDatabase (Process.Customer new_customer)
+        public int Add_Customer_toDatabase (Customer new_customer)
         {
 
             // calls all the insert method to create an new order in the database. 
@@ -50,6 +36,9 @@ namespace OMSAvaloniaApplication.Access
             return temp_customer_id;
 
         }
+
+
+
 
         public int InsertZIP(string country, string city, int zip_code)
         {
@@ -155,7 +144,7 @@ namespace OMSAvaloniaApplication.Access
             return null;
         }
 
-        public Process.Customer? GetCustomerById(int customer_id)
+        public Customer? GetCustomerById(int customer_id)
         {
             using var conn = new NpgsqlConnection(connString);
             conn.Open();
@@ -185,14 +174,14 @@ namespace OMSAvaloniaApplication.Access
                 string customerTypeStr = reader.GetString(9);
 
                 // Parse customer_type enum from string
-                if (!Enum.TryParse<Process.CustomerType>(customerTypeStr, out var customerType))
+                if (!Enum.TryParse<CustomerType>(customerTypeStr, out var customerType))
                 {
                     // Fallback if parsing fails
-                    customerType = Process.CustomerType.Private;
+                    customerType = CustomerType.Private;
                 }
 
                 // Create the Customer object with the retrieved values
-                return new Process.Customer(
+                return new Customer(
                     customerType,
                     firstName,
                     lastName,

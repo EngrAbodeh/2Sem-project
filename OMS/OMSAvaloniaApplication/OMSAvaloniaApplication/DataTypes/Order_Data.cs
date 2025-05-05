@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OMSAvaloniaApplication.Process
+namespace OMSAvaloniaApplication.DataTypes
 {
     /// <summary>
     /// <c> Order_Data : </c> <br/>  
@@ -15,10 +15,10 @@ namespace OMSAvaloniaApplication.Process
 
         protected Customer customer_info;
         protected List<Item> item_List;
+        protected Shipping shipping_info;
         protected Address shipping_Address;
 
         protected OrderStatus status;
-        protected Shipping_Options shipping_Options;
 
         protected double procent_discount;
         protected double flat_discount;
@@ -27,31 +27,33 @@ namespace OMSAvaloniaApplication.Process
 
 
 
-        public Order_Data (Customer customer_info, List<Item> item_List)
+        public Order_Data(Customer customer_info, List<Item> item_List, Shipping shipping_info)
         {
             this.customer_info = customer_info;
             this.item_List = item_List;
-            this.shipping_Address = customer_info.address;
-            this.status = OrderStatus.Awaiting;
+            this.shipping_info = shipping_info;
+            shipping_Address = customer_info.address;
+            status = OrderStatus.Awaiting;
 
-            this.procent_discount = 0.0D;
-            this.flat_discount = 0.0D;
-            this.price_Total = 0.0D;
-            this.vat_Total = 0.0D;
+            procent_discount = 0.0D;
+            flat_discount = 0.0D;
+            price_Total = 0.0D;
+            vat_Total = 0.0D;
         }
 
-        
-        public Order_Data (Customer customer_info, List<Item> item_List, Address shipping_Address)
-        {
-            this.customer_info = customer_info; 
-            this.item_List = item_List;
-            this.shipping_Address = shipping_Address;
-            this.status = OrderStatus.Awaiting;
 
-            this.procent_discount = 0.0D;
-            this.flat_discount = 0.0D;
-            this.price_Total = 0.0D;
-            this.vat_Total = 0.0D;
+        public Order_Data(Customer customer_info, List<Item> item_List, Shipping shipping_info, Address shipping_Address)
+        {
+            this.customer_info = customer_info;
+            this.item_List = item_List;
+            this.shipping_info = shipping_info;
+            this.shipping_Address = shipping_Address;
+            status = OrderStatus.Awaiting;
+
+            procent_discount = 0.0D;
+            flat_discount = 0.0D;
+            price_Total = 0.0D;
+            vat_Total = 0.0D;
         }
 
 
@@ -67,16 +69,12 @@ namespace OMSAvaloniaApplication.Process
     /// </summary>
     public enum OrderStatus
     {
-        Awaiting, 
+        Awaiting,
         Ordered,
         Processing,
         Packing,
         Shipped,
         Delivered
-    }
-    public enum Shipping_Options
-    {
-        Nearest_postbox, At_home
     }
 }
 
