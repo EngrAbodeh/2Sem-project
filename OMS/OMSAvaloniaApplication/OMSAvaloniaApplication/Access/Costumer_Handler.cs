@@ -99,8 +99,6 @@ namespace OMSAvaloniaApplication.Access
             }
 
             return zip_id;
-            
-            //conn.Close();
         }
 
 
@@ -160,7 +158,7 @@ namespace OMSAvaloniaApplication.Access
         {
             using var conn = new NpgsqlConnection(connString);
             conn.Open();
-
+            // .c refers to the customer table, and .z refers to the zip table.
             using var cmd = new NpgsqlCommand(@"
         SELECT 
             c.customer_id, c.first_name, c.last_name, c.email, c.phone_number, c.address, 
