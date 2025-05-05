@@ -4,7 +4,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace OMSAvaloniaApplication.Access
 {
@@ -35,7 +34,7 @@ namespace OMSAvaloniaApplication.Access
             return customer_handler_instance;
         }
 
-
+        // #################### INSERTERS #################### //
         public int Add_Customer_toDatabase (Process.Customer new_customer)
         {
 
@@ -84,7 +83,7 @@ namespace OMSAvaloniaApplication.Access
                 else
                 {
                     // Creates the Quary to be send/executed by the database. 
-                    // "RETURNING order_id" returns the ID.
+                    // "RETURNING id" returns the ID.
                     using var fetchCmd = new NpgsqlCommand(@"
                     SELECT id FROM zip 
                     WHERE country = @country AND city = @city AND zip_code = @zip_code", conn);
@@ -105,7 +104,7 @@ namespace OMSAvaloniaApplication.Access
         }
 
 
-
+        // ######################### FETCHERS ######################### //
 
         private int InsertCustomer(string first_name, string last_name, string email, int phone_number, string address, int zip_id)
         {
@@ -133,12 +132,82 @@ namespace OMSAvaloniaApplication.Access
 
             //conn.Close();
         }
+        public (int zipCode, string country, string city)? GetZIPByid(int zip_id)
+        {
+            using var conn = new NpgsqlConnection(connString);
+            conn.Open();
 
+            using var cmd = new NpgsqlCommand(@"
+        SELECT zip_code, country, city 
+        FROM zip 
+        WHERE id = @zip_id", conn);
 
+            cmd.Parameters.AddWithValue("zip_id", zip_id);
 
+            using var reader = cmd.ExecuteReader();
+            if (reader.Read())
+            {
+                int zipCode = reader.GetInt32(0);
+                string country = reader.GetString(1);
+                string city = reader.GetString(2);
+                return (zipCode, country, city);
+            }
 
+            return null;
+        }
 
+        public Process.Customer? GetCustomerById(int customer_id)
+        {
+            using var conn = new NpgsqlConnection(connString);
+            conn.Open();
 
+            using var cmd = new NpgsqlCommand(@"
+        SELECT 
+            c.customer_id, c.first_name, c.last_name, c.email, c.phone_number, c.address, 
+            z.zip_code, z.country, z.city,c.customer_type
+        FROM customer c
+        JOIN zip z ON c.zip_id = z.id
+        WHERE c.customer_id = @customer_id", conn);
+
+            cmd.Parameters.AddWithValue("customer_id", customer_id);
+
+            using var reader = cmd.ExecuteReader();
+            if (reader.Read())
+            {
+                // Reads the current values from the database, and stores them in the variables.
+                string firstName = reader.GetString(1);
+                string lastName = reader.GetString(2);
+                string email = reader.GetString(3);
+                int phoneNumber = reader.GetInt32(4);
+                string road = reader.GetString(5);
+                int zip = reader.GetInt32(6);
+                string country = reader.GetString(7);
+                string city = reader.GetString(8);
+                string customerTypeStr = reader.GetString(9);
+
+                // Parse customer_type enum from string
+                if (!Enum.TryParse<Process.CustomerType>(customerTypeStr, out var customerType))
+                {
+                    // Fallback if parsing fails
+                    customerType = Process.CustomerType.Private;
+                }
+
+                // Create the Customer object with the retrieved values
+                return new Process.Customer(
+                    customerType,
+                    firstName,
+                    lastName,
+                    email,
+                    phoneNumber,
+                    road,
+                    zip,
+                    country,
+                    city
+                );
+            }
+
+            return null;
+        }
 
     }
 }
