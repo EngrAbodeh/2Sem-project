@@ -11,7 +11,7 @@ using Tmds.DBus.Protocol;
 namespace PIM.Data {
     public class AddBulkData {
         //Attributes-------------------------------------------------------------------------------
-        List<Dictionary<string, object>> allProductParameters = new List<Dictionary<string, object>>();
+        List<List<object>> allProductParameters = new List<List<object>>();
         HashSet<string> allCategories = new HashSet<string>();
         List<List<string>> categoriesSortedByProduct = new List<List<string>>();
         List<string> mistakesInFile = new List<string>();
@@ -29,7 +29,7 @@ namespace PIM.Data {
             //Find and open readable file
             using StreamReader reader = new StreamReader(filepath);
 
-            Dictionary<string, object> productParameters;
+            List<object> productParameters;
             List<string> categoriesForProduct;
             int productNumber = 0;//used in the exceptions, so it informs which is incorrect
 
@@ -37,7 +37,7 @@ namespace PIM.Data {
                 productNumber++;
 
                 //Has to be initialized her so that a new is made for each line if the file
-                productParameters = new Dictionary<string, object>();
+                productParameters = new List<object>();
                 
                 //Reads every line of the file and splits them at ;
                 string line = reader.ReadLine();
@@ -45,16 +45,16 @@ namespace PIM.Data {
                 lineSplit = line.Split(";");
 
                 try {
-                    productParameters.Add("@name", lineSplit[0]);
-                    productParameters.Add("@manufacturer", lineSplit[1]);
-                    productParameters.Add("@retail_price", double.Parse(lineSplit[2]));
-                    productParameters.Add("@sales_price_vat", double.Parse(lineSplit[3])); ;
-                    productParameters.Add("@height", Int32.Parse(lineSplit[4]));
-                    productParameters.Add("@width", Int32.Parse(lineSplit[5]));
-                    productParameters.Add("@depth", Int32.Parse(lineSplit[6]));
-                    productParameters.Add("@weight", double.Parse(lineSplit[7]));
-                    productParameters.Add("@color", lineSplit[8]);
-                    productParameters.Add("@long_descr", lineSplit[9]);
+                    productParameters.Add(lineSplit[0]);
+                    productParameters.Add(lineSplit[1]);
+                    productParameters.Add(double.Parse(lineSplit[2]));
+                    productParameters.Add(double.Parse(lineSplit[3])); ;
+                    productParameters.Add(Int32.Parse(lineSplit[4]));
+                    productParameters.Add(Int32.Parse(lineSplit[5]));
+                    productParameters.Add(Int32.Parse(lineSplit[6]));
+                    productParameters.Add(double.Parse(lineSplit[7]));
+                    productParameters.Add(lineSplit[8]);
+                    productParameters.Add(lineSplit[9]);
                     
                     allProductParameters.Add(productParameters);
 
@@ -88,7 +88,7 @@ namespace PIM.Data {
             reader.Close();
         }
 
-        public List<Dictionary<string, object>> GetProductParameters() => allProductParameters;
+        public List<List<object>> GetProductParameters() => allProductParameters;
         public List<List<string>> GetCategoriesSortedByProduct() => categoriesSortedByProduct;
         public HashSet<string> GetAllCategories() => allCategories;
         public bool GetAllInformationAvalible() => AllInformationAvalible;

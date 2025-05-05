@@ -88,7 +88,7 @@ public class ProductsAPI : IProductAPI
         return results;
     }
 
-    internal async Task<List<ProductDisplay>> AddProductsInBulk(AddBulkData addBulkData, int i) {
+    internal async Task<List<ProductDisplay>> AddProducts(List<object> allProductParameters) {
 
         if (connection == null) {
             throw new Exception("Cannot access method \"AddBulkData\" without supplying DatabaseConnection first");
@@ -97,7 +97,19 @@ public class ProductsAPI : IProductAPI
             throw new Exception("Cannot access method \"AddBulkData\" without starting DatabaseConnection first \n(Use method StartAsync)");
         }
 
-        AddProductsQuery query = new AddProductsQuery(addBulkData.GetProductParameters()[i]);
+        Dictionary<string, object?> param = new Dictionary<string, object?>();
+        param.Add("@name", allProductParameters[0]);
+        param.Add("@manufacturer", allProductParameters[1]);
+        param.Add("@retail_price", allProductParameters[2]);
+        param.Add("@sales_price_vat", allProductParameters[3]);
+        param.Add("@height", allProductParameters[4]);
+        param.Add("@width", allProductParameters[5]);
+        param.Add("@depth", allProductParameters[6]);
+        param.Add("@weight", allProductParameters[7]);
+        param.Add("@color", allProductParameters[8]);
+        param.Add("@long_descr", allProductParameters[9]);
+            
+        AddProductsQuery query = new AddProductsQuery(param);
 
         List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query);
 

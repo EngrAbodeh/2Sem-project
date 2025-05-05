@@ -22,6 +22,7 @@ using PIM;
 using System.IO;
 using System.Linq;
 using System.Text;
+using Tmds.DBus.Protocol;
 
 public partial class MainWindow : Window, INotifyPropertyChanged
 {
@@ -515,7 +516,6 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     private async Task<int> GetLastProductSKU() {
         //Finds the sku for the last product, when i know that i can easily calculate the sku for new products that gets added.
         //This is needed when i have to add the connection between the product and its categories in the types table.
-        //The value has to be returned by AddProducts(), otherwise it doesn't work, i'm not sure why.
 
         using var connection = await GetConnectionAsync();
 
@@ -528,7 +528,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             lastProductSKU = reader.GetInt32(0);
         }
         return lastProductSKU;
-    }//DON'T USE, used in AddProducts
+    }
     private async Task<(Dictionary<string, int>, List<string>)> GetCategories(HashSet<string> AllCategories) {
         //Makes a dictionary of all the category in the database (including the new categories), the key is the category and the id. Used when adding to the types table.
         //The value has to be returned by AddCategory(), otherwise it doesn't work, i'm not sure why.
@@ -555,37 +555,29 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
         return (categories, newCategories);
     }//DON'T USE, used in AddCategory
-    private async Task<int> AddProducts(AddBulkData addBulkData) {
-        //Adds all the new products to the database and return the sku of the first one
+    private async void AddProducts(List<List<object>> allProductParameters) {
+        //Adds all the new products to the database
 
         int productSKU = await GetLastProductSKU() +1;
 
-        int productAmount = addBulkData.GetAmountOfProducts();
-
-
-        for (int i = 0; i < productAmount; i++) {
-            await productsAPI.AddProductsInBulk(addBulkData, i);
+        for (int i = 0; i < allProductParameters.Count; i++) {
+            await productsAPI.AddProducts(allProductParameters[i]);
         }
-
-        return productSKU;
     }
     private async Task<Dictionary<string, int>> AddCategory(HashSet<string> AllCategories) {
         //Adds all the new categories to the database and return all the categories and there id
 
         (Dictionary<string, int> categories, List<string> newCategories) = await GetCategories(AllCategories);
 
-        DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
-        await connection.StartAsync();
-        productsAPI.SetConnection(connection);
-
         for (int i = 0; i < newCategories.Count; i++) {
             await productsAPI.AddCategory(newCategories[i]);
         }
 
-        connection.StopAsync();
-
         return categories;
     }
+
+
+    private string filepath = null;
     private async void OpenFileButton_Click(object sender, RoutedEventArgs args) 
     {
         string? localPath = null;
@@ -595,10 +587,10 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             Patterns = new[] { "*.csv" }
         };
 
-        // Get top level from the current control.
+        //Get top level from the current control.
         TopLevel? topLevel = TopLevel.GetTopLevel(this);
 
-        // Start async operation to open the dialog.
+        //Start async operation to open the dialog.
         var files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions {
             Title = "Open CSV File",
             AllowMultiple = false,
@@ -609,44 +601,19 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             localPath = files[0].TryGetLocalPath();
 
             if (localPath != null) {
-                displayInformation.Text = $"You have selected this file:\n{localPath}\n\nIf this is correct press confirm.";
+                displayInformation.Text = $"You have selected this file:\n{localPath}\n\nIf this is correct press confirm, otherwise choose another file.";
+                filepath = localPath;
 
-                //Make sure no path exist
-                if (File.Exists("filepath.txt")) {
-                    File.Delete("filepath.txt");
-                }
-                //Create file with the file path
-                using (FileStream fs = File.Create("filepath.txt"))
-                {
-                    byte[] info = new UTF8Encoding(true).GetBytes(localPath);
-                    // Add some filepath to the file.
-                    fs.Write(info, 0, info.Length);
-                }
-             
-                //Create file with the file path
-                using (FileStream fs = File.Create("filepath.txt"))
-                {
-                    byte[] info = new UTF8Encoding(true).GetBytes(localPath);
-                    // Add some filepath to the file.
-                    fs.Write(info, 0, info.Length);
-                }
                 AddBulkDataConfirm.IsEnabled = true;
             }
         }
     }
     public async void AddBulkDataConfirm_Click(object sender, RoutedEventArgs e) {
-        string? filepath = null;
-
-        //Reads the path
-        using (StreamReader sr = new StreamReader("filepath.txt")) {
-            filepath = sr.ReadLine();
-        }
-        File.Delete("filepath.txt");
-
         AddBulkData addBulkData = new AddBulkData(filepath);
 
         if (addBulkData.GetAllInformationAvalible()) {
-            int productSKU = await AddProducts(addBulkData);//Both adds the new products and returns productSKU
+            int productSKU = await GetLastProductSKU() + 1;
+            AddProducts(addBulkData.GetProductParameters());//Adds the new products
             Dictionary<string, int> categoriesInDatebase = await AddCategory(addBulkData.GetAllCategories());//Both adds the new categories and returns all categories and there id from the data base
             List<List<string>> categories = addBulkData.GetCategoriesSortedByProduct();
             int productAmount = addBulkData.GetAmountOfProducts();
