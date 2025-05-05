@@ -2,6 +2,7 @@ using System.Security.Cryptography.X509Certificates;
 using Npgsql;
 using OMSAvaloniaApplication.Access;
 using OMSAvaloniaApplication.Process;
+using OMSAvaloniaApplication.DataTypes;
 using NUnit.Framework;
 
 namespace UnitTesting.Access;
@@ -12,12 +13,13 @@ namespace UnitTesting.Access;
 public class CustomerHandlerTests
 {
     private const string TestConnString = "Host=localhost;Port=5432;Database=oms_test;Username=postgres;Password=1234";
+    Customer_Handler handler;
 
     [SetUp]
     public void SetUp()
     {
         // Inject test connection string
-        Customer_Handler.SetConnectionStringForTesting(TestConnString);
+        handler = new Customer_Handler(TestConnString);
 
         // Clear test tables for new tests
         using var conn = new NpgsqlConnection(TestConnString);
@@ -29,7 +31,6 @@ public class CustomerHandlerTests
     [Test]
     public void ZIP_test()
     {
-        var handler = Customer_Handler.GetInstance();
         int zip_ID = handler.InsertZIP("Testland", "Testville", 12345);
 
         Assert.That(zip_ID, Is.GreaterThan(0));
@@ -38,7 +39,6 @@ public class CustomerHandlerTests
     [Test]
     public void Add_Customer_toDatabase_test()
     {
-        var handler = Customer_Handler.GetInstance();
         var customer = new Customer(
             CustomerType.Private,
             "Testy",

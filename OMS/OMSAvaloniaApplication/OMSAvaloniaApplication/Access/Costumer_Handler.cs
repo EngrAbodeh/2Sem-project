@@ -17,6 +17,7 @@ namespace OMSAvaloniaApplication.Access
 
         public Customer_Handler(string connString)
         {
+            this.connString = connString;
         }
 
 
@@ -142,7 +143,7 @@ namespace OMSAvaloniaApplication.Access
             return null;
         }
 
-        public Process.Customer? GetCustomerById(int customer_id)
+        public Customer? GetCustomerById(int customer_id)
         {
             using var conn = new NpgsqlConnection(connString);
             conn.Open();
@@ -172,14 +173,14 @@ namespace OMSAvaloniaApplication.Access
                 string customerTypeStr = reader.GetString(9);
 
                 // Parse customer_type enum from string
-                if (!Enum.TryParse<Process.CustomerType>(customerTypeStr, out var customerType))
+                if (!Enum.TryParse<CustomerType>(customerTypeStr, out var customerType))
                 {
                     // Fallback if parsing fails
-                    customerType = Process.CustomerType.Private;
+                    customerType = CustomerType.Private;
                 }
 
                 // Create the Customer object with the retrieved values
-                return new Process.Customer(
+                return new Customer(
                     customerType,
                     firstName,
                     lastName,
