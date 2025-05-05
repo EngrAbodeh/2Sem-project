@@ -16,12 +16,12 @@ namespace PIMtest {
             string pathNoMistake = new FindPath("File\\TestNewProducts.csv").GetPath();
             AddBulkData noMistakes = new AddBulkData(pathNoMistake);
 
-            List <Dictionary<string, object>> data = noMistakes.GetProductParameters();
+            List <List<object>> data = noMistakes.GetProductParameters();
             List<List<string>> categoryData = noMistakes.GetCategoriesSortedByProduct();
 
-            Assert.That(data[0]["@manufacturer"], Is.EqualTo("SteelSeries"));
-            Assert.That(data[2]["@retail_price"], Is.EqualTo(700));
-            Assert.That(data[4]["@color"], Is.EqualTo("Black"));
+            Assert.That(data[0][1], Is.EqualTo("SteelSeries"));//name
+            Assert.That(data[2][2], Is.EqualTo(700));//sales_price_vat
+            Assert.That(data[4][8], Is.EqualTo("Black"));//color
 
             Assert.That(categoryData[0][0], Is.EqualTo("Headset"));
             Assert.That(categoryData[2][2], Is.EqualTo("Work"));
