@@ -130,6 +130,7 @@ namespace OMSAvaloniaApplication.Access
 
             //conn.Close();
         }
+
         public (int zipCode, string country, string city)? GetZIPByid(int zip_id)
         {
             using var conn = new NpgsqlConnection(connString);
@@ -145,10 +146,10 @@ namespace OMSAvaloniaApplication.Access
             using var reader = cmd.ExecuteReader();
             if (reader.Read())
             {
-                int zipCode = reader.GetInt32(0);
+                int zip_code = reader.GetInt32(0);
                 string country = reader.GetString(1);
                 string city = reader.GetString(2);
-                return (zipCode, country, city);
+                return (zip_code, country, city);
             }
 
             return null;

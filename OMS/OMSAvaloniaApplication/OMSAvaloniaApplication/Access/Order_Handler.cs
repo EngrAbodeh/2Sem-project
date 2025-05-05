@@ -97,7 +97,7 @@ namespace OMSAvaloniaApplication.Access
         }
 
 
-        private int InsertProduct(string product_name, decimal price, int stock_quantity)
+        public int InsertProduct(string product_name, decimal price, int stock_quantity)
         {
             // Create and connect to the database, using the "connString". 
             const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
@@ -189,7 +189,7 @@ namespace OMSAvaloniaApplication.Access
         }
 
 
-        private int InsertShippingOption(string delivery_option, decimal delivery_price, string delivery_company)
+        public int InsertShippingOption(string delivery_option, decimal delivery_price, string delivery_company)
         {
             // Create and connect to the database, using the "connString". 
             const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
