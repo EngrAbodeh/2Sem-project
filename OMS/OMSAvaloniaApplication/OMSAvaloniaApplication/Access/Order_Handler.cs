@@ -251,8 +251,8 @@ namespace OMSAvaloniaApplication.Access
             var price = reader.GetDecimal(reader.GetOrdinal("price"));
             var company = reader.GetString(reader.GetOrdinal("delivery_company"));
 
-            var option = new Shipping_option(delivery_option, price, company); // Adapt constructor
-            return new Shipping_option(delivery_option, tracking, option); // Adapt constructor
+            var Option = new Shipping_Option(order_id, delivery_option, price, company); 
+            return new Shipping_Option(delivery_option, tracking_number); 
         }
         public Order GetOrderById(int order_id)
         {
@@ -277,7 +277,7 @@ namespace OMSAvaloniaApplication.Access
             double vatTotal = (double)reader.GetDecimal(reader.GetOrdinal("vat_total"));
 
             // Fetch related entities
-            Customer customer = GetCustomerById(customer_id);
+            Customer customer = customer_handler.GetCustomerById(customer_id);
             List<Item> items = GetItemsByOrderId(order_id);
             Shipping shipping = GetShippingByOrderId(order_id);
 
