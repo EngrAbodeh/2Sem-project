@@ -325,10 +325,10 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         string inser_manu = P_manu.Text;
         float insert_retail_price = float.Parse(P_retprice.Text);
         float insert_sales_price_var = float.Parse(P_saleprice_vat.Text);
-        float insert_hei = float.Parse(P_height.Text);
-        float insert_wid = float.Parse((P_width.Text));
-        float insert_dep = float.Parse(P_depth.Text);
-        float insert_wei = float.Parse(P_weight.Text);
+        int insert_hei = int.Parse(P_height.Text);
+        int insert_wid = int.Parse((P_width.Text));
+        int insert_dep = int.Parse(P_depth.Text);
+        int insert_wei = int.Parse(P_weight.Text);
         string insert_col = P_color.Text;
         string insert_long_d = P_long_d.Text;
         string insert_cat = SelectedBox.Text;
