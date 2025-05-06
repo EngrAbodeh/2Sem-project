@@ -513,39 +513,22 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     }
 
     //Add bulk data -----------------------------------------------------------------------------------------------------------
-    private async Task<int> GetLastProductSKU() {
-        //Finds the sku for the last product, when i know that i can easily calculate the sku for new products that gets added.
-        //This is needed when i have to add the connection between the product and its categories in the types table.
+    private async Task<int> GetSKU() {
 
-        using var connection = await GetConnectionAsync();
+        int lastSKU = await productsAPI.GetLastSKU() + 1;
 
-        int lastProductSKU = 0;
-
-        using var command = new NpgsqlCommand("SELECT sku FROM products ORDER BY sku DESC LIMIT 1;", connection);
-        using var reader = await command.ExecuteReaderAsync();
-
-        while (await reader.ReadAsync()) {
-            lastProductSKU = reader.GetInt32(0);
-        }
-        return lastProductSKU;
+        return lastSKU;
     }
-    private async Task<(Dictionary<string, int>, List<string>)> GetCategories(HashSet<string> AllCategories) {
+    private async Task<(Dictionary<string, int>, HashSet<string>)> GetCategories(HashSet<string> AllCategories) {
         //Makes a dictionary of all the category in the database (including the new categories), the key is the category and the id. Used when adding to the types table.
         //The value has to be returned by AddCategory(), otherwise it doesn't work, i'm not sure why.
 
         //It also makes a list of the items that has to be added to the database. Used in AddCategory() to add the categories to the database :D
 
-        Dictionary<string, int> categories = new Dictionary<string, int>();
-        List<string> newCategories = new List<string>();
+        HashSet<string> newCategories = new HashSet<string>();
 
-        using var connection = await GetConnectionAsync();
-        using var command = new NpgsqlCommand("SELECT * FROM categories", connection);
-        using var reader = await command.ExecuteReaderAsync();
+        Dictionary<string, int> categories = await productsAPI.GetCategories();
 
-        while (await reader.ReadAsync()) {
-            categories.Add(reader.GetString(1), reader.GetInt32(0));
-        }
-        
         foreach (string category in AllCategories) {
             bool containsCategory = categories.ContainsKey(category);
             if (containsCategory == false) {
@@ -553,12 +536,13 @@ public partial class MainWindow : Window, INotifyPropertyChanged
                 newCategories.Add(category);
             }
         }
+
         return (categories, newCategories);
     }//DON'T USE, used in AddCategory
-    private async void AddProducts(List<List<object>> allProductParameters) {
+    private async Task AddProducts(List<List<object>> allProductParameters) {
         //Adds all the new products to the database
 
-        int productSKU = await GetLastProductSKU() +1;
+        //int productSKU = await GetLastProductSKU() +1;
 
         for (int i = 0; i < allProductParameters.Count; i++) {
             await productsAPI.AddProducts(allProductParameters[i]);
@@ -567,15 +551,25 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     private async Task<Dictionary<string, int>> AddCategory(HashSet<string> AllCategories) {
         //Adds all the new categories to the database and return all the categories and there id
 
-        (Dictionary<string, int> categories, List<string> newCategories) = await GetCategories(AllCategories);
+        (Dictionary<string, int> categories, HashSet<string> newCategories) = await GetCategories(AllCategories);
 
-        for (int i = 0; i < newCategories.Count; i++) {
-            await productsAPI.AddCategory(newCategories[i]);
+        foreach (string category in newCategories) {
+            await productsAPI.AddCategory(category);
         }
 
         return categories;
     }
-
+    private async Task AddTypes(int productSKU, List<List<string>> CategoriesSortedByProduct, Dictionary<string, int> categoriesInDatebase, int productAmount = 1) {        
+        for (int i = 0; i < productAmount; i++) {
+            for (int j = 0; j < CategoriesSortedByProduct[i].Count; j++) {
+                await productsAPI.AddTypes(productSKU, categoriesInDatebase[CategoriesSortedByProduct[i][j]]);
+                //i is the product number, so 0 would be the first product from the document
+                //j is the category number for that specific product
+                //categories[2][0] would be "Monitor" for NewProducts.csv, because that is category number 0 for product number 2
+            }
+            productSKU++;
+        }
+    }
 
     private string filepath = null;
     private async void OpenFileButton_Click(object sender, RoutedEventArgs args) 
@@ -612,30 +606,22 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         AddBulkData addBulkData = new AddBulkData(filepath);
 
         if (addBulkData.GetAllInformationAvalible()) {
-            int productSKU = await GetLastProductSKU() + 1;
-            AddProducts(addBulkData.GetProductParameters());//Adds the new products
-            Dictionary<string, int> categoriesInDatebase = await AddCategory(addBulkData.GetAllCategories());//Both adds the new categories and returns all categories and there id from the data base
-            List<List<string>> categories = addBulkData.GetCategoriesSortedByProduct();
+            int SKU = await GetSKU();
             int productAmount = addBulkData.GetAmountOfProducts();
 
-            //Add types
-            DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
-            await connection.StartAsync();
-            productsAPI.SetConnection(connection);
+            List<List<string>> CategoriesSortedByProduct = addBulkData.GetCategoriesSortedByProduct();
 
-            for (int i = 0; i < productAmount; i++) {
-                for (int j = 0; j < categories[i].Count; j++) {
-                    await productsAPI.AddTypes(productSKU, categoriesInDatebase[categories[i][j]]);
-                    //i is the product number, so 0 would be the first product from the document
-                    //j is the category number for that specific product
-                    //categories[2][0] would be "Monitor" for NewProducts.csv, because that is category number 0 for product number 2
-                }
-                productSKU++;
-            }
-            await connection.StopAsync();
+
+            Dictionary<string, int> categoriesInDatebase = await AddCategory(addBulkData.GetAllCategories());//Both adds the new categories and returns all categories and there id from the data base
+
+            await AddProducts(addBulkData.GetProductParameters());//Adds the new products
+            await AddTypes(SKU, CategoriesSortedByProduct, categoriesInDatebase, productAmount);
 
             displayInformation.Text = $"{productAmount} products were added";
             AddBulkDataConfirm.IsEnabled = false;
+
+            //(Dictionary<string, int> categories, List<string> newCategories) = await GetCategories(addBulkData.GetAllCategories());
+            //displayInformation.Text = $"{newCategories[0]}";
         }
         else {
             string mistakesInFile = string.Join("\n", addBulkData.GetMistakesInFile());
