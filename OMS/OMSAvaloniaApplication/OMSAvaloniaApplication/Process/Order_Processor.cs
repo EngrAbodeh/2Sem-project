@@ -27,6 +27,14 @@ namespace OMSAvaloniaApplication.Process
 
 
 
+        public int Create_Order(Customer customer_info, List<Item> item_List, Shipping shipping_info);
+
+        public int Create_Order(Customer customer_info, List<Item> item_List, Shipping shipping_info, Address shipping_address);
+
+
+
+
+
 
         private Order_Data create_Order_Data(Customer customer_info, List<Item> item_List, Shipping shipping_info) 
         {

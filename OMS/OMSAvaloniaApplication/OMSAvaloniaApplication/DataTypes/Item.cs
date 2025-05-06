@@ -32,9 +32,9 @@ namespace OMSAvaloniaApplication.DataTypes
         public ReturnStatus returned_status;
 
 
-        public Item(int item_ID, double price, int quantity, double vat_procent = 0.0D)
+        public Item(int product_ID, double price, int quantity, double vat_procent = 0.0D)
         {
-            product_ID = item_ID;
+            this.product_ID = product_ID;
             this.quantity = quantity;
             price_per_unit = price;
             procent_discount = 0.0;
@@ -52,9 +52,9 @@ namespace OMSAvaloniaApplication.DataTypes
             returned_quantity = 0;
         }
 
-        public Item(int item_ID, double price, int quantity, ItemStatus status, double vat_procent = 0.0D)
+        public Item(int product_ID, double price, int quantity, ItemStatus status, double vat_procent = 0.0D)
         {
-            product_ID = item_ID;
+            this.product_ID = product_ID;
             this.quantity = quantity;
             price_per_unit = price;
             procent_discount = 0.0;
@@ -71,9 +71,9 @@ namespace OMSAvaloniaApplication.DataTypes
             returned_quantity = 0;
         }
 
-        public Item(int item_ID, double price, int quantity, ItemStatus status, ReturnStatus returned_status, int returned_quantity, double vat_procent = 0.0D)
+        public Item(int product_ID, double price, int quantity, ItemStatus status, ReturnStatus returned_status, int returned_quantity, double vat_procent = 0.0D)
         {
-            product_ID = item_ID;
+            this.product_ID = product_ID;
             this.quantity = quantity;
             price_per_unit = price;
             procent_discount = 0.0;
@@ -88,6 +88,28 @@ namespace OMSAvaloniaApplication.DataTypes
             this.returned_status = new ReturnStatus();
             this.returned_status = returned_status;
             this.returned_quantity = returned_quantity;
+        }
+
+
+
+
+        public override int GetHashCode()
+        {
+            return base.GetHashCode();
+        }
+
+
+        public string ToString(string assign_string = ":")
+        {
+            return "";
+        }
+
+
+        public string[] ToStringArray(string assign_string = ":", string seperator_string = "\n")
+        {
+            string[] stringArray = new string[1];
+            stringArray[0] = "";
+            return stringArray;
         }
 
 

@@ -19,5 +19,10 @@ namespace OMSAvaloniaApplication.Access
         {
         }
 
+
+
+        // Protect against SQL Injection. 
+        // Check input.
+
     }
 }

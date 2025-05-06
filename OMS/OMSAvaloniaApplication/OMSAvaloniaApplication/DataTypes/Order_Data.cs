@@ -59,6 +59,28 @@ namespace OMSAvaloniaApplication.DataTypes
 
 
 
+        public override int GetHashCode()
+        {
+            return base.GetHashCode();
+        }
+
+
+        public virtual string ToString(string assign_string = ":")
+        {
+            return "";
+        }
+
+
+        public virtual string[] ToStringArray(string assign_string = ":", string seperator_string = "\n")
+        {
+            string[] stringArray = new string[1];
+            stringArray[0] = "";
+            return stringArray;
+        }
+
+
+
+
     }
 
 

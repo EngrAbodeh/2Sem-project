@@ -7,34 +7,9 @@ using OMSAvaloniaApplication.DataTypes;
 
 namespace OMSAvaloniaApplication.Process
 {
-    internal interface IProcess
+    internal interface IProcess : IOrder_Process, ICustomer_Process, 
     {
-        //Create methods.
-        public int Create_Order(Customer customer_info, List<Item> item_List, Shipping shipping_info);
-
-        public int Create_Order(Customer customer_info, List<Item> item_List, Shipping shipping_info, Address shipping_address);
-
-
-
-        public int Create_Customer(CustomerType customer_type, string first_name, string last_name, string email, int phone_number, Address address);
-
-        public int Create_Customer(CustomerType customer_type, string first_name, string last_name, string email, int phone_number, Address address, Affiliation affiliation);
-
-
         
-        //Create product
-
-
-
-        //Create Shipping
-
-
-
-        //Create Shipping options
-
-
-
-        //Creat Affiliation
 
 
 
@@ -56,6 +31,10 @@ namespace OMSAvaloniaApplication.Process
         public string[] Get_CustomerOrders_List_StrArray(int customer_id);
 
 
+
+        public Item Get_OrderItem(int order_id, int item_id);
+
+        public List<Item> Get_OrderItem_List(int order_id);
 
         public double Get_OrderItem_PricePerUnit(int order_id, int item_id);
 
@@ -85,9 +64,9 @@ namespace OMSAvaloniaApplication.Process
 
 
 
-        public Item Get_Product(int product_id);
+        public Product Get_Product(int product_id);
 
-        public List<Item> Get_Product_List();
+        public List<Product> Get_Product_List();
 
         public int Get_Product_CurrentlyInstock(int product_id);
 
@@ -170,7 +149,7 @@ namespace OMSAvaloniaApplication.Process
 
         public bool Delete_Affiliation(int cvr);
 
-        public bool Delete_ZIP(int order_id, int item_id);
+        public bool Delete_OrderItem(int order_id, int item_id);
 
 
 

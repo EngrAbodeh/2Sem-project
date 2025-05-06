@@ -12,9 +12,9 @@ namespace OMSAvaloniaApplication.DataTypes
     /// </summary>
     public class Order : Order_Data, IOrder
     {
-        private int order_ID;
-        private int customer_ID;
-        private int shipping_ID;
+        private readonly int order_ID;
+        private readonly int customer_ID;
+        private readonly int shipping_ID;
 
 
 
@@ -255,6 +255,28 @@ namespace OMSAvaloniaApplication.DataTypes
                 item.vat_procent = new_vat_procent;
             }
             return true;
+        }
+
+
+
+
+        public override int GetHashCode()
+        {
+            return base.GetHashCode();
+        }
+
+
+        public override string ToString(string assign_string = ":")
+        {
+            return "";
+        }
+
+
+        public override string[] ToStringArray(string assign_string = ":", string seperator_string = "\n")
+        {
+            string[] stringArray = new string[1];
+            stringArray[0] = "";
+            return stringArray;
         }
 
 
