@@ -70,7 +70,7 @@ namespace OMSAvaloniaApplication.DataTypes
             return item_List;
         }
 
-        public Shipping Get_shipping_info()
+        public Shipping Get_shipping_info(string adress)
         {
             return shipping_info;
         }

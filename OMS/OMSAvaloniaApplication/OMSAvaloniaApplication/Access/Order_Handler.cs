@@ -23,23 +23,23 @@ namespace OMSAvaloniaApplication.Access
         }
 
 
-        
 
-        public int Add_Order_toDatabase (Order new_order)
+
+        public int Add_Order_toDatabase(Order new_order)
         {
             // calls all the insert method to create an new order in the database. 
             int temp_order_ID;
 
             // Step 1. insert ZIP.
             // Step 2. insert customer.
-            customer_handler.Add_Customer_toDatabase( new_order.Get_customer_info() );
+            customer_handler.Add_Customer_toDatabase(new_order.Get_customer_info());
 
             // Step 3. insert shipping options. Insert additional delervery company
             InsertShipping(new_order.Get_Order_ID(), "1234", 0);
 
             DateTime temp_shipping_date = new DateTime();
             // Step 4. insert order.
-            temp_order_ID = InsertOrder((new_order.Get_order_status()).ToString(), temp_shipping_date, (decimal)new_order.Get_price_Total(), (new_order.Get_shipping_Address()).road, 123 , 122, new_order.Get_Customer_ID(), (int)new_order.Get_vat_Total());
+            temp_order_ID = InsertOrder((new_order.Get_order_status()).ToString(), temp_shipping_date, (decimal)new_order.Get_price_Total(), (new_order.Get_shipping_Address()).road, 123, 122, new_order.Get_Customer_ID(), (int)new_order.Get_vat_Total());
 
             // Step 5. insert product.
             foreach (Item item in new_order.Get_item_List())
@@ -49,7 +49,7 @@ namespace OMSAvaloniaApplication.Access
             return temp_order_ID;
 
         }
-        
+
 
 
         private int InsertOrder(string status, DateTime created_on, decimal total, string shipping_address, decimal delivery_fee, int shipping_option_id, int customer_id, int vat_total)
@@ -78,12 +78,12 @@ namespace OMSAvaloniaApplication.Access
 
             // Sends/executer the quary and returns an int value (the ID). 
             return (int)cmd.ExecuteScalar();
-            
+
             //conn.Close();
         }
 
 
-        private int InsertProduct(string product_name, decimal price, int stock_quantity)
+        public int InsertProduct(string product_name, decimal price, int stock_quantity)
         {
             // Create and connect to the database, using the "connString". 
             const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
@@ -175,7 +175,7 @@ namespace OMSAvaloniaApplication.Access
         }
 
 
-        private int InsertShippingOption(string delivery_option, decimal delivery_price, string delivery_company)
+        public int InsertShippingOption(string delivery_option, decimal delivery_price, string delivery_company)
         {
             // Create and connect to the database, using the "connString". 
             const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
@@ -195,7 +195,7 @@ namespace OMSAvaloniaApplication.Access
 
             // Sends/executer the quary and returns an int value (the ID). 
             return (int)cmd.ExecuteScalar();
-            
+
             //conn.Close();
         }
 
@@ -226,64 +226,70 @@ namespace OMSAvaloniaApplication.Access
         }
 
 
-
-
-
-
-
-
-
-
-
-
-
-        // NEEDS HEAVY reworking. 
-        public string ReceiveOrder(int ID)
+        public Shipping GetShippingByOrderId(int order_id)
         {
-            // Defines the PostgreSQL connection string
-
-            string connString = "Host=localhost;Username=your_user;Password=your_pass;Database=OMS";
-
-            // Creates and opens a connection to the database
             using var conn = new NpgsqlConnection(connString);
             conn.Open();
 
-            // SQL query to get order details by order_id
-            string query = @"
-            SELECT status, created_on, total, shipping_address
-            FROM orders
-            WHERE order_id = @ID";
+            using var cmd = new NpgsqlCommand(@"
+        SELECT 
+            s.shipping_id, s.tracking_number,
+            so.delivery_option, so.price, so.delivery_company
+        FROM shipping s
+        JOIN shipping_options so ON s.shipping_options_id = so.id
+        WHERE s.order_id = @order_id", conn);
 
-            // Prepares the SQL command with the query and connection
-            using var cmd = new NpgsqlCommand(query, conn);
+            cmd.Parameters.AddWithValue("order_id", order_id);
 
-            // Adds parameter to prevent SQL injection
-            cmd.Parameters.AddWithValue("ID", ID);
-
-            // Executes the command and retrieve the results
             using var reader = cmd.ExecuteReader();
+            if (!reader.Read())
+                throw new Exception($"Shipping info for Order ID {order_id} not found.");
 
-            // Return string here????
-            if (reader.Read())
-            {
-                string status = reader.GetString(0);
-                DateTime createdOn = reader.GetDateTime(1);
-                decimal total = reader.GetDecimal(2);
-                string address = reader.GetString(3);
+            var shipping_id = reader.GetInt32(reader.GetOrdinal("shipping_id"));
+            var tracking = reader.GetString(reader.GetOrdinal("tracking_number"));
+            var delivery_option = reader.GetString(reader.GetOrdinal("delivery_option"));
+            var price = reader.GetDecimal(reader.GetOrdinal("price"));
+            var company = reader.GetString(reader.GetOrdinal("delivery_company"));
 
-                return $"Order #{ID}\nDate: {createdOn}\nStatus: {status}\nTotal: {total:C}\nAddress: {address}";
-            }
-            else
-            {
-                throw new Exception("Order not found.");
-            }
+            var option = new Shipping_option(delivery_option, price, company); // Adapt constructor
+            return new Shipping_option(delivery_option, tracking, option); // Adapt constructor
+        }
+        public Order GetOrderById(int order_id)
+        {
+            using var conn = new NpgsqlConnection(connString);
+            conn.Open();
+
+            using var cmd = new NpgsqlCommand(@"
+        SELECT order_id, customer_id, shipping_option_id, shipping_address, status, total, vat_total
+        FROM orders
+        WHERE order_id = @order_id", conn);
+
+            cmd.Parameters.AddWithValue("order_id", order_id);
+
+            using var reader = cmd.ExecuteReader();
+            if (!reader.Read())
+                throw new Exception($"Order with ID {order_id} not found.");
+
+            int customer_id = reader.GetInt32(reader.GetOrdinal("customer_id"));
+            string status = reader.GetString(reader.GetOrdinal("status"));
+            string shippingAddress = reader.GetString(reader.GetOrdinal("shipping_address"));
+            double total = (double)reader.GetDecimal(reader.GetOrdinal("total"));
+            double vatTotal = (double)reader.GetDecimal(reader.GetOrdinal("vat_total"));
+
+            // Fetch related entities
+            Customer customer = GetCustomerById(customer_id);
+            List<Item> items = GetItemsByOrderId(order_id);
+            Shipping shipping = GetShippingByOrderId(order_id);
+
+            // Instantiate the Order (adapt constructor as needed)
+            var order = new Order(order_id, customerId, shipping.GetId(), customer, shipping, items);
+            order.Set_shipping_Address(new Address(shippingAddress));
+            order.Set_flat_discount(0); 
+            order.Set_procent_discount(1);
+            order.Set_order_status(Enum.Parse<OrderStatus>(status, true));
+
+            return order;
         }
 
     }
-
 }
-
-
-
-
-

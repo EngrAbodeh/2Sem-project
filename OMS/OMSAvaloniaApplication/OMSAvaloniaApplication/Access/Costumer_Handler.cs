@@ -91,7 +91,7 @@ namespace OMSAvaloniaApplication.Access
         }
 
 
-        // ######################### FETCHERS ######################### //
+
 
         private int InsertCustomer(string first_name, string last_name, string email, int phone_number, string address, int zip_id)
         {
@@ -119,6 +119,9 @@ namespace OMSAvaloniaApplication.Access
 
             //conn.Close();
         }
+
+        // ######################### FETCHERS ######################### //
+
         public (int zipCode, string country, string city)? GetZIPByid(int zip_id)
         {
             using var conn = new NpgsqlConnection(connString);
@@ -134,10 +137,10 @@ namespace OMSAvaloniaApplication.Access
             using var reader = cmd.ExecuteReader();
             if (reader.Read())
             {
-                int zipCode = reader.GetInt32(0);
+                int zip_code = reader.GetInt32(0);
                 string country = reader.GetString(1);
                 string city = reader.GetString(2);
-                return (zipCode, country, city);
+                return (zip_code, country, city);
             }
 
             return null;
@@ -151,7 +154,7 @@ namespace OMSAvaloniaApplication.Access
             using var cmd = new NpgsqlCommand(@"
         SELECT 
             c.customer_id, c.first_name, c.last_name, c.email, c.phone_number, c.address, 
-            z.zip_code, z.country, z.city,c.customer_type
+            z.zip_code, z.country, z.city, c.customer_type
         FROM customer c
         JOIN zip z ON c.zip_id = z.id
         WHERE c.customer_id = @customer_id", conn);
