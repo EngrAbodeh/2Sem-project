@@ -334,6 +334,67 @@ public partial class MainWindow : Window
 
 
     /// <summary>
+    /// Handles delete button click
+    /// </summary>
+    private void OnDeleteAssetClicked(object? sender, RoutedEventArgs e)
+    {
+        var input = DeleteIdInput.Text?.Trim();
+
+        if (!string.IsNullOrEmpty(input) && int.TryParse(input, out int assetId))
+        {
+            DeleteAsset(assetId);
+        }
+        else
+        {
+            ResultsList.ItemsSource = new List<string> { "Please enter a valid ID." };
+        }
+    }
+
+    /// <summary>
+    /// Deletes an asset and its related data
+    /// </summary>
+    private void DeleteAsset(int assetId)
+    {
+        using var conn = new NpgsqlConnection(connString);
+        conn.Open();
+
+        // Check if product exists
+        string checkSql = "SELECT filename FROM products WHERE id = @id;";
+        using var checkCmd = new NpgsqlCommand(checkSql, conn);
+        checkCmd.Parameters.AddWithValue("@id", assetId);
+        var filename = checkCmd.ExecuteScalar() as string;
+
+        if (filename == null)
+        {
+            ResultsList.ItemsSource = new List<string> { $"No product found with ID {assetId}." };
+            return;
+        }
+
+        // Delete associated tags
+        string deleteTagsSql = "DELETE FROM productTag WHERE product_id = @id;";
+        using var deleteTagsCmd = new NpgsqlCommand(deleteTagsSql, conn);
+        deleteTagsCmd.Parameters.AddWithValue("@id", assetId);
+        deleteTagsCmd.ExecuteNonQuery();
+
+        // Delete product itself
+        string deleteProductSql = "DELETE FROM products WHERE id = @id;";
+        using var deleteProductCmd = new NpgsqlCommand(deleteProductSql, conn);
+        deleteProductCmd.Parameters.AddWithValue("@id", assetId);
+        deleteProductCmd.ExecuteNonQuery();
+
+        // Delete file from disk
+        if (File.Exists(filename))
+        {
+            File.Delete(filename);
+        }
+
+        ResultsList.ItemsSource = new List<string> { $"Asset {assetId} deleted." };
+    }
+
+
+
+
+    /// <summary>
     /// Helping with the filename dropdown
     /// </summary>
     public class ProductItem

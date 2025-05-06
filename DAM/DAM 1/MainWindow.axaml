@@ -14,6 +14,8 @@
 						<TextBox HorizontalAlignment="Left" Name="SearchBox" Width="650" Watermark="Type to search..." />
 						<Button Content="Search" Click="OnSearchClicked" Width="100" Margin="0 10"/>
 						<ListBox Name="ResultsList" Width="650" Height="200"/>
+						<TextBox Name="DeleteIdInput" Width="200" Watermark="Enter Asset ID to delete..." Margin="0 10"/>
+						<Button Content="Delete Asset" Click="OnDeleteAssetClicked" Width="120" Margin="0 10"/>
 					</StackPanel>
 				</StackPanel>
 
