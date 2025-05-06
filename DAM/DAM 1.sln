@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35818.85 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAM 1", "DAM 1\DAM 1.csproj", "{B37A6CDC-1B90-49FD-A850-5FCB0CB7D6DE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DAMTest", "DAMTest\DAMTest.csproj", "{753E47AA-BDE7-493D-9739-5D695C94119A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B37A6CDC-1B90-49FD-A850-5FCB0CB7D6DE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B37A6CDC-1B90-49FD-A850-5FCB0CB7D6DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B37A6CDC-1B90-49FD-A850-5FCB0CB7D6DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B37A6CDC-1B90-49FD-A850-5FCB0CB7D6DE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{753E47AA-BDE7-493D-9739-5D695C94119A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{753E47AA-BDE7-493D-9739-5D695C94119A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{753E47AA-BDE7-493D-9739-5D695C94119A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{753E47AA-BDE7-493D-9739-5D695C94119A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B205B410-4E8B-4996-8103-15E7A21D8312}
+	EndGlobalSection
+EndGlobal
