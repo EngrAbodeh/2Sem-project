@@ -45,13 +45,12 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         return connection;
     }
 
-    // Tilf�j bruger knap
+    // Add user button
     private async void Button_Add_User(object? sender, RoutedEventArgs e)
     {
         string username = Username_Add.Text;
         string password = Password_Add.Text;
-
-        // Tjek om felterne er tomme eller ugyldige
+        
         if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password) || password.Length < 8)
         {
             outputAdd.Text = "-Username or password can't be\n empty or have whitespaces  \n-Password must be at least 8\n characters long.";
@@ -62,7 +61,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
         if (secretCode == "Arnes_Store")
         {
-            await Authentication.InsertUserAsync(username, password); // Tilf�j brugeren i databasen
+            await Authentication.InsertUserAsync(username, password); // Add user and password to database 
             outputAdd.Text = "User added to database: \n" + username;
             Username_Add.Text = "";
             Password_Add.Text = "";
@@ -75,19 +74,19 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
     }
 
-    // Slet bruger
+    // Delete user
     private async void Button_Delete_User(object? sender, RoutedEventArgs e)
     {
-        var users = await Authentication.GetAllUsersAsync(); // Hent alle brugere
+        var users = await Authentication.GetAllUsersAsync(); // Retrieve all users 
         string username = Username_Delete.Text;
 
-        // Tjek om brugeren findes i databasen
+        // Is user in database
         if (users.Contains(username))
         {
             string secretCode = SupervisorCode_Delete.Text;
             if (secretCode == "Arnes_Store")
             {
-                await Authentication.DeleteUserAsync(username); // Slet bruger
+                await Authentication.DeleteUserAsync(username); // Delete user
                 outputAdd_Delete.Text = "User Removed From Database: \n" + username;
                 Username_Delete.Text = "";
                 SupervisorCode_Delete.Text = "";
@@ -104,7 +103,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
     }
 
-    // Log ind
+    // Log in
     private int _timesWrong = 0;
     private async void LoginButton_Click(object? sender, RoutedEventArgs e)
     {
@@ -114,7 +113,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         string username = Username_LogIn.Text;
         string password = Password_LogIn.Text;
 
-        // Hvis brugernavn og kodeord matcher, log ind
+        // If user and password matches log in
         if (users.Contains(username) && passwords.Contains(password))
         {
             _timesWrong = 0;
@@ -152,12 +151,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
     }
 
-    // Hvis man har skrevet forkert 3+ gange, kan Arne l�se op med en kode
+    // Types wrong 3+ times
     private void SecretCode_Click(object? sender, RoutedEventArgs e)
     {
         if (Supervisor_Code.Text == "Arnes_Store")
         {
-            // Giver adgang igen
             Button_LogIn.IsEnabled = true;
             Password_LogIn.IsEnabled = true;
             Button_LogOut.IsEnabled = false;
@@ -178,7 +176,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
     }
 
-    // Log ud
+    // Log out
     private void LogOutButton_Click(object? sender, RoutedEventArgs e)
     {
         outputLogIn.Text = "Logged Out Successfully";
@@ -192,7 +190,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         Button_LogIn.IsEnabled = true;
     }
 
-    // Vis produktinformation - Ramin
+    // Show product information
     public async void OnShowcaseInformationClick(object sender, RoutedEventArgs e)
     {
         //G�r dem read only
@@ -250,7 +248,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
     }
 
-    // Rediger produktinformation - Ramin
+    // Edit product information
     public async void OnUpdateProductClick(object sender, RoutedEventArgs e)
     {
         var textBoxShowName = this.FindControl<TextBox>("TextBoxShowName");

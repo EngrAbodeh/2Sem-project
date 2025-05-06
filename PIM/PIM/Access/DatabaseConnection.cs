@@ -95,7 +95,7 @@ public class DatabaseConnection
     }
 
 
-    // Used for executing a query that doesnt expect response (rows) from DB.
+    // Used for executing a query that doesn't expect response (rows) from DB.
     // Practical for INSERT, DELETE & UPDATE
     // Simply using the QueryBase will not work. Instead; create a class that inherits from QueryBase
     // ^(See Data/Queries/QueryBase.cs for further instructions)
@@ -103,7 +103,7 @@ public class DatabaseConnection
     {
         using NpgsqlCommand command = new NpgsqlCommand(query.GetQuery(), connection);
 
-        // Binds the set query paramaters (dictionary) to values in "actual" query (string)
+        // Binds the set query parameters (dictionary) to values in "actual" query (string)
         // Eg:
         // Q: SELECT * FROM products WHERE id = @id;
         // Params dict: {'@id': '42' }

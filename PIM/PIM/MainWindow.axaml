@@ -185,7 +185,7 @@
 	</TabItem.Header>
 	<StackPanel Margin="15">
         <Button Click="OpenFileButton_Click" Name="OpenFileButton" HorizontalAlignment="Center">Find file</Button>
-		<TextBox Name="displayInformation" Margin="15" Padding="0,4*"></TextBox>
+		<TextBox Name="displayInformation" Margin="15" Padding="0,4"></TextBox>
 		<Button Click="AddBulkDataConfirm_Click" Name="AddBulkDataConfirm" HorizontalAlignment="Center" IsEnabled="False">Confirm</Button>
 	</StackPanel>
 </TabItem>

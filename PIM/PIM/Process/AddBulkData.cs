@@ -8,6 +8,7 @@ using PIM.Models;
 using System.Collections;
 using Tmds.DBus.Protocol;
 
+
 namespace PIM.Data {
     public class AddBulkData {
         //Attributes-------------------------------------------------------------------------------
@@ -96,3 +97,4 @@ namespace PIM.Data {
         public List<string> GetMistakesInFile() => mistakesInFile;
     }
 }
+
