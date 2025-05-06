@@ -346,7 +346,7 @@ public partial class MainWindow : Window
         }
         else
         {
-            ResultsList.ItemsSource = new List<string> { "Please enter a valid ID." };
+            Results_List.ItemsSource = new List<string> { "Please enter a valid ID." };
         }
     }
 
@@ -366,7 +366,7 @@ public partial class MainWindow : Window
 
         if (filename == null)
         {
-            ResultsList.ItemsSource = new List<string> { $"No product found with ID {assetId}." };
+            Results_List.ItemsSource = new List<string> { $"No product found with ID {assetId}." };
             return;
         }
 
@@ -388,7 +388,7 @@ public partial class MainWindow : Window
             File.Delete(filename);
         }
 
-        ResultsList.ItemsSource = new List<string> { $"Asset {assetId} deleted." };
+        Results_List.ItemsSource = new List<string> { $"Asset {assetId} deleted." };
     }
 
 
