@@ -513,65 +513,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     }
 
     //Add bulk data -----------------------------------------------------------------------------------------------------------
-    private async Task<int> GetSKU() {
-
-        int lastSKU = await productsAPI.GetLastSKU() + 1;
-
-        return lastSKU;
-    }
-    private async Task<(Dictionary<string, int>, HashSet<string>)> GetCategories(HashSet<string> AllCategories) {
-        //Makes a dictionary of all the category in the database (including the new categories), the key is the category and the id. Used when adding to the types table.
-        //The value has to be returned by AddCategory(), otherwise it doesn't work, i'm not sure why.
-
-        //It also makes a list of the items that has to be added to the database. Used in AddCategory() to add the categories to the database :D
-
-        HashSet<string> newCategories = new HashSet<string>();
-
-        Dictionary<string, int> categories = await productsAPI.GetCategories();
-
-        foreach (string category in AllCategories) {
-            bool containsCategory = categories.ContainsKey(category);
-            if (containsCategory == false) {
-                categories.Add(category, categories.Count + 1);
-                newCategories.Add(category);
-            }
-        }
-
-        return (categories, newCategories);
-    }//DON'T USE, used in AddCategory
-    private async Task AddProducts(List<List<object>> allProductParameters) {
-        //Adds all the new products to the database
-
-        //int productSKU = await GetLastProductSKU() +1;
-
-        for (int i = 0; i < allProductParameters.Count; i++) {
-            await productsAPI.AddProducts(allProductParameters[i]);
-        }
-    }
-    private async Task<Dictionary<string, int>> AddCategory(HashSet<string> AllCategories) {
-        //Adds all the new categories to the database and return all the categories and there id
-
-        (Dictionary<string, int> categories, HashSet<string> newCategories) = await GetCategories(AllCategories);
-
-        foreach (string category in newCategories) {
-            await productsAPI.AddCategory(category);
-        }
-
-        return categories;
-    }
-    private async Task AddTypes(int productSKU, List<List<string>> CategoriesSortedByProduct, Dictionary<string, int> categoriesInDatebase, int productAmount = 1) {        
-        for (int i = 0; i < productAmount; i++) {
-            for (int j = 0; j < CategoriesSortedByProduct[i].Count; j++) {
-                await productsAPI.AddTypes(productSKU, categoriesInDatebase[CategoriesSortedByProduct[i][j]]);
-                //i is the product number, so 0 would be the first product from the document
-                //j is the category number for that specific product
-                //categories[2][0] would be "Monitor" for NewProducts.csv, because that is category number 0 for product number 2
-            }
-            productSKU++;
-        }
-    }
-
     private string filepath = null;
+
     private async void OpenFileButton_Click(object sender, RoutedEventArgs args) 
     {
         string? localPath = null;
@@ -603,29 +546,15 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
     }
     public async void AddBulkDataConfirm_Click(object sender, RoutedEventArgs e) {
-        AddBulkData addBulkData = new AddBulkData(filepath);
+        AddData addData = new AddData(filepath);
 
-        if (addBulkData.GetAllInformationAvalible()) {
-            int SKU = await GetSKU();
-            int productAmount = addBulkData.GetAmountOfProducts();
-
-            List<List<string>> CategoriesSortedByProduct = addBulkData.GetCategoriesSortedByProduct();
-
-
-            Dictionary<string, int> categoriesInDatebase = await AddCategory(addBulkData.GetAllCategories());//Both adds the new categories and returns all categories and there id from the data base
-
-            await AddProducts(addBulkData.GetProductParameters());//Adds the new products
-            await AddTypes(SKU, CategoriesSortedByProduct, categoriesInDatebase, productAmount);
-
-            displayInformation.Text = $"{productAmount} products were added";
+        if (addData.GetAllInformationAvalible()) {
+            addData.AddDataNow();
+            displayInformation.Text = $"{addData.GetProductAmount()} products were added";
             AddBulkDataConfirm.IsEnabled = false;
-
-            //(Dictionary<string, int> categories, List<string> newCategories) = await GetCategories(addBulkData.GetAllCategories());
-            //displayInformation.Text = $"{newCategories[0]}";
         }
         else {
-            string mistakesInFile = string.Join("\n", addBulkData.GetMistakesInFile());
-            displayInformation.Text = $"No products were added, fix the mistakes in your file:\n{mistakesInFile}";
+            displayInformation.Text = $"No products were added, fix the mistakes in your file:\n{addData.GetMistakesInFile()}";
         }
     }
 
