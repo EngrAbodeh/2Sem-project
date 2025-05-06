@@ -247,12 +247,12 @@ namespace OMSAvaloniaApplication.Access
 
             var shipping_id = reader.GetInt32(reader.GetOrdinal("shipping_id"));
             var tracking = reader.GetString(reader.GetOrdinal("tracking_number"));
-            var delivery_option = reader.GetString(reader.GetOrdinal("delivery_option"));
+            var delivery_option = reader.GetInt32(reader.GetOrdinal("delivery_option"));
             var price = reader.GetDecimal(reader.GetOrdinal("price"));
             var company = reader.GetString(reader.GetOrdinal("delivery_company"));
 
-            var Option = new Shipping_Option(order_id, delivery_option, price, company); 
-            return new Shipping_Option(delivery_option, tracking_number); 
+            var Option = new Shipping_Option(order_id, (Delivery_option) delivery_option, price, company); 
+            return new Shipping_Option((Delivery_option)delivery_option, shipping_price tracking_number); 
         }
         public Order GetOrderById(int order_id)
         {
