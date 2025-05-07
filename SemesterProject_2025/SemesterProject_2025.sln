@@ -7,7 +7,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SemesterProject_2025", "Sem
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS", "OMS\OMS.csproj", "{E339AFA0-41A0-451A-BF25-EEBC9E313B72}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS_UnitTesting", "UnitTesting\OMS_UnitTesting.csproj", "{FA6652A6-EA10-45AC-ADB1-9A859CEB1171}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS_UnitTesting", "OMS_UnitTesting\OMS_UnitTesting.csproj", "{31284186-4DB8-41D1-8F48-318B5E6A61B8}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -23,10 +23,10 @@ Global
 		{E339AFA0-41A0-451A-BF25-EEBC9E313B72}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E339AFA0-41A0-451A-BF25-EEBC9E313B72}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E339AFA0-41A0-451A-BF25-EEBC9E313B72}.Release|Any CPU.Build.0 = Release|Any CPU
-		{FA6652A6-EA10-45AC-ADB1-9A859CEB1171}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{FA6652A6-EA10-45AC-ADB1-9A859CEB1171}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{FA6652A6-EA10-45AC-ADB1-9A859CEB1171}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{FA6652A6-EA10-45AC-ADB1-9A859CEB1171}.Release|Any CPU.Build.0 = Release|Any CPU
+		{31284186-4DB8-41D1-8F48-318B5E6A61B8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{31284186-4DB8-41D1-8F48-318B5E6A61B8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{31284186-4DB8-41D1-8F48-318B5E6A61B8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{31284186-4DB8-41D1-8F48-318B5E6A61B8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
