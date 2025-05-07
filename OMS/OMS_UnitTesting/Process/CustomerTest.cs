@@ -1,6 +1,6 @@
-using OMSAvaloniaApplication.DataTypes;
+using OMS.DataTypes;
 
-namespace UnitTesting.Process;
+namespace OMS_UnitTesting.Process;
 
 [TestFixture]
 [TestOf(typeof(Customer))]

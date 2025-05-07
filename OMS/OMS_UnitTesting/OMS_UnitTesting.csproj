@@ -24,7 +24,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\OMSAvaloniaApplication\OMS.csproj" />
+    <ProjectReference Include="..\OMS\OMS.csproj" />
   </ItemGroup>
 
 </Project>

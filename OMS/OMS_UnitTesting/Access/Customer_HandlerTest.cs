@@ -1,11 +1,11 @@
 using System.Security.Cryptography.X509Certificates;
 using Npgsql;
-using OMSAvaloniaApplication.Access;
-using OMSAvaloniaApplication.Process;
-using OMSAvaloniaApplication.DataTypes;
+using OMS.Access;
+using OMS.Process;
+using OMS.DataTypes;
 using NUnit.Framework;
 
-namespace UnitTesting.Access;
+namespace OMS_UnitTesting.Access;
 
 [TestFixture]
 

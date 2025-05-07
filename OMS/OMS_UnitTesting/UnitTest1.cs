@@ -1,4 +1,4 @@
-namespace UnitTesting
+namespace OMS_UnitTesting
 {
     public class Tests
     {

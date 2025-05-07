@@ -1,4 +1,4 @@
-using OMSAvaloniaApplication.Access;
+using OMS.Access;
 using Org.BouncyCastle.Pqc.Crypto.Lms;
 using System;
 using System.Threading.Tasks;
@@ -6,10 +6,10 @@ using Testcontainers.PostgreSql;
 using Xunit;
 
 
-namespace UnitTesting.Access;
+namespace OMS_UnitTesting.Access;
 
 [TestFixture]
-[TestOf(typeof(OMSAvaloniaApplication.Access.Access))]
+[TestOf(typeof(OMS.Access.Access))]
 public class AccessTest
 {
 

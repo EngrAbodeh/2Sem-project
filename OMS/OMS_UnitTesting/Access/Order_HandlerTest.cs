@@ -1,6 +1,6 @@
-using OMSAvaloniaApplication.Access;
+using OMS.Access;
 
-namespace UnitTesting.Access;
+namespace OMS_UnitTesting.Access;
 
 [TestFixture]
 [TestOf(typeof(Order_Handler))]

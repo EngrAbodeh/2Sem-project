@@ -1,6 +1,6 @@
-//using OMSAvaloniaApplication.Views;
+//using OMS.Views;
 
-//namespace UnitTesting.GUI.Views;
+//namespace OMS_UnitTesting.GUI.Views;
 
 //[TestFixture]
 //[TestOf(typeof(MainWindow))]
