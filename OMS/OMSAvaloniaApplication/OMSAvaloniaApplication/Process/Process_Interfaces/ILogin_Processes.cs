@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OMSAvaloniaApplication.Process
+namespace OMSAvaloniaApplication.Process.Process_Interfaces
 {
-    internal interface ILogin_Process
+    internal interface ILogin_Processes
     {
     }
 }

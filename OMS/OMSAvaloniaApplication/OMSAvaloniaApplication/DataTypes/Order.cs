@@ -17,7 +17,12 @@ namespace OMSAvaloniaApplication.DataTypes
         private readonly int shipping_ID;
 
 
-
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="customer_info"></param>
+        /// <param name="item_List"></param>
+        /// <param name="shipping_info"></param>
         public Order(Customer customer_info, List<Item> item_List, Shipping shipping_info) : base(customer_info, item_List, shipping_info)
         {
             order_ID = -1;
@@ -25,6 +30,31 @@ namespace OMSAvaloniaApplication.DataTypes
             shipping_ID = -1;
         }
 
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="customer_info"></param>
+        /// <param name="item_List"></param>
+        /// <param name="shipping_info"></param>
+        /// <param name="shipping_Address"></param>
+        public Order(Customer customer_info, List<Item> item_List, Shipping shipping_info, Address shipping_Address) : base(customer_info, item_List, shipping_info, shipping_Address)
+        {
+            order_ID = -1;
+            customer_ID = -1;
+            shipping_ID = -1;
+        }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="order_ID"></param>
+        /// <param name="customer_ID"></param>
+        /// <param name="shipping_ID"></param>
+        /// <param name="customer_info"></param>
+        /// <param name="shipping_info"></param>
+        /// <param name="item_List"></param>
         public Order(int order_ID, int customer_ID, int shipping_ID, Customer customer_info, Shipping shipping_info, List<Item> item_List) : base(customer_info, item_List, shipping_info)
         {
             this.order_ID = order_ID;
@@ -32,7 +62,18 @@ namespace OMSAvaloniaApplication.DataTypes
             this.shipping_ID = shipping_ID;
         }
 
-        public Order(int order_ID, int customer_ID, int shipping_ID, Customer customer_info, Shipping shipping_info, List<Item> item_List, Address shipping_Address) : base(customer_info, item_List, shipping_info)
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="order_ID"></param>
+        /// <param name="customer_ID"></param>
+        /// <param name="shipping_ID"></param>
+        /// <param name="customer_info"></param>
+        /// <param name="shipping_info"></param>
+        /// <param name="item_List"></param>
+        /// <param name="shipping_Address"></param>
+        public Order(int order_ID, int customer_ID, int shipping_ID, Customer customer_info, Shipping shipping_info, List<Item> item_List, Address shipping_Address) : base(customer_info, item_List, shipping_info, shipping_Address)
         {
             this.order_ID = order_ID;
             this.customer_ID = customer_ID;
@@ -70,7 +111,7 @@ namespace OMSAvaloniaApplication.DataTypes
             return item_List;
         }
 
-        public Shipping Get_shipping_info(string adress)
+        public Shipping Get_shipping_info()
         {
             return shipping_info;
         }
@@ -259,20 +300,36 @@ namespace OMSAvaloniaApplication.DataTypes
 
 
 
-
-        public override int GetHashCode()
+        public bool Set_Shipping_TrackingNumber(string new_trackingNumber)
         {
-            return base.GetHashCode();
+            this.shipping_info.tracking_number = new_trackingNumber;
         }
 
 
-        public override string ToString(string assign_string = ":")
+
+
+
+
+
+        public static int Compare(Order order_1, Order order_2)
         {
-            return "";
+            return -1;
         }
 
 
-        public override string[] ToStringArray(string assign_string = ":", string seperator_string = "\n")
+        public override string ToString()
+        {
+            return ToString_Custom(":", "\n");
+        }
+
+
+        public override string ToString_Custom(string assign_string = ":", string separator_string = "\n")
+        {
+            return String.Join(separator_string, ToString_Array(assign_string));
+        }
+
+
+        public override string[] ToString_Array(string assign_string = ":")
         {
             string[] stringArray = new string[1];
             stringArray[0] = "";

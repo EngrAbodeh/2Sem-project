@@ -11,7 +11,7 @@ namespace OMSAvaloniaApplication.DataTypes
 
         private int user_ID;
         private string user_name;
-        private Security_Role security_role;
+        private Access_Level security_role;
 
 
 
@@ -20,14 +20,14 @@ namespace OMSAvaloniaApplication.DataTypes
         {
             this.user_ID = -1;
             this.user_name = string.Empty;
-            this.security_role = Security_Role.Customer;
+            this.security_role = Access_Level.Customer;
         }
 
-        public User(int user_ID, string user_name, Security_Role security_role)
+        public User(int user_ID, string user_name, Access_Level security_role)
         {
             this.user_ID = -1;
             this.user_name = string.Empty;
-            this.security_role = Security_Role.Customer;
+            this.security_role = Access_Level.Customer;
         }
 
 
@@ -35,19 +35,25 @@ namespace OMSAvaloniaApplication.DataTypes
 
 
 
-        public override int GetHashCode()
+        public static int Compare(User user_1, User user_2)
         {
-            return base.GetHashCode();
+            return -1;
         }
 
 
-        public string ToString(string assign_string = ":")
+        public override string ToString()
         {
-            return "";
+            return ToString_Custom(":", "\n");
         }
 
 
-        public string[] ToStringArray(string assign_string = ":", string seperator_string = "\n")
+        public string ToString_Custom(string assign_string = ":", string separator_string = "\n")
+        {
+            return String.Join(separator_string, ToString_Array(assign_string));
+        }
+
+
+        public string[] ToString_Array(string assign_string = ":")
         {
             string[] stringArray = new string[1];
             stringArray[0] = "";
@@ -60,7 +66,7 @@ namespace OMSAvaloniaApplication.DataTypes
 
 
 
-    public enum Security_Role
+    public enum Access_Level
     {
         Admin,
         Super_User,

@@ -68,5 +68,9 @@ namespace OMSAvaloniaApplication.DataTypes
 
 
 
+        public bool Set_Shipping_TrackingNumber(string new_trackingNumber);
+
+
+
     }
 }

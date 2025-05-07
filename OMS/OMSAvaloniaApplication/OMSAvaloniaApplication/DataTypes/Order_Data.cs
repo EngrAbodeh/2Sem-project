@@ -59,25 +59,30 @@ namespace OMSAvaloniaApplication.DataTypes
 
 
 
-        public override int GetHashCode()
+        public static int Compare(Order_Data order_data_1, Order_Data order_data_2)
         {
-            return base.GetHashCode();
+            return -1;
         }
 
 
-        public virtual string ToString(string assign_string = ":")
+        public override string ToString()
         {
-            return "";
+            return ToString_Custom(":", "\n");
         }
 
 
-        public virtual string[] ToStringArray(string assign_string = ":", string seperator_string = "\n")
+        public virtual string ToString_Custom(string assign_string = ":", string separator_string = "\n")
+        {
+            return String.Join( separator_string, ToString_Array(assign_string) );
+        }
+
+
+        public virtual string[] ToString_Array(string assign_string = ":")
         {
             string[] stringArray = new string[1];
             stringArray[0] = "";
             return stringArray;
         }
-
 
 
 

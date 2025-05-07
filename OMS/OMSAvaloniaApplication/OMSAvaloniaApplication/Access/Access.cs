@@ -23,7 +23,10 @@ namespace OMSAvaloniaApplication.Access
 
         private Access ()
         {
-
+            this.customer_handler = new Customer_Handler(connString);
+            this.order_handler = new Order_Handler(connString, ref this.customer_handler);
+            this.stock_handler = new Stock_Handler(connString);
+            this.login_handler = new Login_Handler(connString);
         }
 
 
