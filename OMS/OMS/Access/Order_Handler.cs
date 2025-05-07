@@ -55,149 +55,233 @@ namespace OMS.Access
 
         private int InsertOrder(string status, DateTime created_on, decimal total, string shipping_address, decimal delivery_fee, int shipping_option_id, int customer_id, int vat_total)
         {
-            // Create and connect to the database, using the "connString". 
-            const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
-            using var conn = new NpgsqlConnection(connString);
-            conn.Open();
+            try
+            {
+                // Create and connect to the database, using the "connString". 
+                const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
+                using var conn = new NpgsqlConnection(connString);
+                conn.Open();
 
-            // Creates the Quary to be send/executed by the database. 
-            // "RETURNING order_id" returns the ID.
-            using var cmd = new NpgsqlCommand(@"
+                // Creates the Quary to be send/executed by the database. 
+                // "RETURNING order_id" returns the ID.
+                using var cmd = new NpgsqlCommand(@"
             INSERT INTO orders (shipping_option_id, delivery_fee, status, created_on, total, shipping_address, customer_id, vat_total)
             VALUES (@shipping_option_id, @delivery_fee, @status, @created_on, @total, @shipping_address, @customer_id, @vat_total)
             RETURNING order_id", conn);
 
-            // Fills up the quary with the data needed. 
-            cmd.Parameters.AddWithValue("shipping_option_id", shipping_option_id);
-            cmd.Parameters.AddWithValue("delivery_fee", delivery_fee);
-            cmd.Parameters.AddWithValue("status", status);
-            cmd.Parameters.AddWithValue("created_on", created_on);
-            cmd.Parameters.AddWithValue("total", total);
-            cmd.Parameters.AddWithValue("shipping_address", shipping_address);
-            cmd.Parameters.AddWithValue("customer_id", customer_id);
-            cmd.Parameters.AddWithValue("vat_total", vat_total);
+                // Fills up the quary with the data needed. 
+                cmd.Parameters.AddWithValue("shipping_option_id", shipping_option_id);
+                cmd.Parameters.AddWithValue("delivery_fee", delivery_fee);
+                cmd.Parameters.AddWithValue("status", status);
+                cmd.Parameters.AddWithValue("created_on", created_on);
+                cmd.Parameters.AddWithValue("total", total);
+                cmd.Parameters.AddWithValue("shipping_address", shipping_address);
+                cmd.Parameters.AddWithValue("customer_id", customer_id);
+                cmd.Parameters.AddWithValue("vat_total", vat_total);
 
-            // Sends/executer the quary and returns an int value (the ID). 
-            return (int)cmd.ExecuteScalar();
+                // Sends/executer the quary and returns an int value (the ID). 
+                return (int)cmd.ExecuteScalar();
+            }
 
-            //conn.Close();
+            catch (PostgresException ex) when (ex.SqlState == "23505") // Unique violation
+            {
+                Console.WriteLine("Error: Violation of unique constraint.");
+                return -1;
+            }
+            catch (PostgresException ex) when (ex.SqlState == "23503") // Foreign key violation
+            {
+                Console.WriteLine("Error: Foreign key constraint violation.");
+                return -1;
+            }
+            catch (PostgresException ex) when (ex.SqlState == "23502") // Not null violation
+            {
+                Console.WriteLine("Error: Not null constraint violation.");
+                return -1;
+            }
         }
 
 
         public int InsertProduct(string product_name, decimal price, int stock_quantity)
         {
-            // Create and connect to the database, using the "connString". 
-            const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
-            using var conn = new NpgsqlConnection(connString);
-            conn.Open();
+            try
+            {
+                // Create and connect to the database, using the "connString". 
+                const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
+                using var conn = new NpgsqlConnection(connString);
+                conn.Open();
 
-            // Creates the Quary to be send/executed by the database. 
-            // "RETURNING order_id" returns the ID.
-            using var cmd = new NpgsqlCommand(@"
+                // Creates the Quary to be send/executed by the database. 
+                // "RETURNING order_id" returns the ID.
+                using var cmd = new NpgsqlCommand(@"
             INSERT INTO product (name, price, stock_quantity) 
             VALUES (@name, @price, @stock_quantity) 
             RETURNING product_id", conn);
 
-            // Fills up the quary with the data needed. 
-            cmd.Parameters.AddWithValue("name", product_name);
-            cmd.Parameters.AddWithValue("price", price);
-            cmd.Parameters.AddWithValue("stock_quantity", stock_quantity);
+                // Fills up the quary with the data needed. 
+                cmd.Parameters.AddWithValue("name", product_name);
+                cmd.Parameters.AddWithValue("price", price);
+                cmd.Parameters.AddWithValue("stock_quantity", stock_quantity);
 
-            // Sends/executer the quary and returns an int value (the ID). 
-            return (int)cmd.ExecuteScalar();
+                // Sends/executer the quary and returns an int value (the ID). 
+                return (int)cmd.ExecuteScalar();
+            }
 
-            //conn.Close();
+
+            catch (PostgresException ex) when (ex.SqlState == "23505") // Unique violation
+            {
+                Console.WriteLine("Error: Violation of unique constraint.");
+                return -1;
+            }
+            catch (PostgresException ex) when (ex.SqlState == "23503") // Foreign key violation
+            {
+                Console.WriteLine("Error: Foreign key constraint violation.");
+                return -1;
+            }
+            catch (PostgresException ex) when (ex.SqlState == "23502") // Not null violation
+            {
+                Console.WriteLine("Error: Not null constraint violation.");
+                return -1;
+            }
         }
 
         public int InsertItemList(int order_id, int product_id, int quantity, decimal price_per_unit)
         {
-            // Create and connect to the database, using the "connString". 
-            const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
-            using var conn = new NpgsqlConnection(connString);
-            conn.Open();
+            try
+            {
+                // Create and connect to the database, using the "connString". 
+                const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
+                using var conn = new NpgsqlConnection(connString);
+                conn.Open();
 
-            // Creates the Quary to be send/executed by the database. 
-            // "RETURNING order_id" returns the ID.
-            using var cmd = new NpgsqlCommand(@"
+                // Creates the Quary to be send/executed by the database. 
+                // "RETURNING order_id" returns the ID.
+                using var cmd = new NpgsqlCommand(@"
             INSERT INTO item_list (order_id, product_id, quantity, price_per_unit) 
             VALUES (@order_id, @product_id, @quantity, @price_per_unit) 
             RETURNING item_id", conn);
 
-            // Fills up the quary with the data needed. 
-            cmd.Parameters.AddWithValue("order_id", order_id);
-            cmd.Parameters.AddWithValue("product_id", product_id);
-            cmd.Parameters.AddWithValue("quantity", quantity);
-            cmd.Parameters.AddWithValue("price_per_unit", price_per_unit);
+                // Fills up the quary with the data needed. 
+                cmd.Parameters.AddWithValue("order_id", order_id);
+                cmd.Parameters.AddWithValue("product_id", product_id);
+                cmd.Parameters.AddWithValue("quantity", quantity);
+                cmd.Parameters.AddWithValue("price_per_unit", price_per_unit);
 
-            // Sends/executer the quary and returns an int value (the ID). 
-            return (int)cmd.ExecuteScalar();
-
+                // Sends/executer the quary and returns an int value (the ID). 
+                return (int)cmd.ExecuteScalar();
+            }
+            catch (PostgresException ex) when (ex.SqlState == "23505") // Unique violation
+            {
+                Console.WriteLine("Error: Violation of unique constraint.");
+                return -1;
+            }
+            catch (PostgresException ex) when (ex.SqlState == "23503") // Foreign key violation
+            {
+                Console.WriteLine("Error: Foreign key constraint violation.");
+                return -1;
+            }
+            catch (PostgresException ex) when (ex.SqlState == "23502") // Not null violation
+            {
+                Console.WriteLine("Error: Not null constraint violation.");
+                return -1;
+            }
         }
 
         // Create a forign key refrencing the company doing the delivery, and remove the status
         private int InsertShipping(int order_id, string tracking_number, int shipping_options_id)
-        {
-            // Create and connect to the database, using the "connString". 
-            const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
-            using var conn = new NpgsqlConnection(connString);
-            conn.Open();
+        { try
+            {
+                // Create and connect to the database, using the "connString". 
+                const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
+                using var conn = new NpgsqlConnection(connString);
+                conn.Open();
 
-            // Creates the Quary to be send/executed by the database. 
-            // "RETURNING order_id" returns the ID.
-            using var cmd = new NpgsqlCommand(@"
+                // Creates the Quary to be send/executed by the database. 
+                // "RETURNING order_id" returns the ID.
+                using var cmd = new NpgsqlCommand(@"
             INSERT INTO shipping (order_id, tracking_number, shipping_options_id) 
             VALUES (@order_id, @tracking_number, @shipping_options_id) 
             ON CONFLICT (tracking_number) DO NOTHING
             RETURNING shipping_id", conn);
 
-            // Fills up the quary with the data needed. 
-            cmd.Parameters.AddWithValue("order_id", order_id);
-            cmd.Parameters.AddWithValue("tracking_number", tracking_number);
-            cmd.Parameters.AddWithValue("shipping_options_id", shipping_options_id);
+                // Fills up the quary with the data needed. 
+                cmd.Parameters.AddWithValue("order_id", order_id);
+                cmd.Parameters.AddWithValue("tracking_number", tracking_number);
+                cmd.Parameters.AddWithValue("shipping_options_id", shipping_options_id);
 
-            // Sends/executer the quary and returns an int value (the ID). 
-            var result = cmd.ExecuteScalar();
+                // Sends/executer the quary and returns an int value (the ID). 
+                var result = cmd.ExecuteScalar();
 
-            // Check if still works?
-            if (result != null)
-            {
-                return (int)result;
+                // Check if still works?
+                if (result != null)
+                {
+                    return (int)result;
+                }
+
+                // Creates the Quary to be send/executed by the database. 
+                using var fetchCmd = new NpgsqlCommand("SELECT shipping_id FROM shipping WHERE tracking_number = @tracking_number", conn);
+                // Fills up the quary with the data needed. 
+                fetchCmd.Parameters.AddWithValue("tracking_number", tracking_number);
+
+                // Sends/executer the quary and returns an int value (the ID). 
+                return (int)fetchCmd.ExecuteScalar();
             }
-
-            // Creates the Quary to be send/executed by the database. 
-            using var fetchCmd = new NpgsqlCommand("SELECT shipping_id FROM shipping WHERE tracking_number = @tracking_number", conn);
-            // Fills up the quary with the data needed. 
-            fetchCmd.Parameters.AddWithValue("tracking_number", tracking_number);
-
-            // Sends/executer the quary and returns an int value (the ID). 
-            return (int)fetchCmd.ExecuteScalar();
-
-            //conn.Close();
-        }
+             catch (PostgresException ex) when(ex.SqlState == "23505") // Unique violation
+            {
+                    Console.WriteLine("Error: Violation of unique constraint.");
+                    return -1;
+                }
+            catch (PostgresException ex) when(ex.SqlState == "23503") // Foreign key violation
+            {
+                    Console.WriteLine("Error: Foreign key constraint violation.");
+                    return -1;
+                }
+            catch (PostgresException ex) when(ex.SqlState == "23502") // Not null violation
+            {
+                    Console.WriteLine("Error: Not null constraint violation.");
+                    return -1;
+                }
+            }
 
 
         public int InsertShippingOption(string delivery_option, decimal delivery_price, string delivery_company)
         {
-            // Create and connect to the database, using the "connString". 
-            const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
-            using var conn = new NpgsqlConnection(connString);
-            conn.Open();
+            try
+            {
+                // Create and connect to the database, using the "connString". 
+                const string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
+                using var conn = new NpgsqlConnection(connString);
+                conn.Open();
 
-            // Creates the Quary to be send/executed by the database. 
-            // "RETURNING order_id" returns the ID.
-            using var cmd = new NpgsqlCommand(@"
+                // Creates the Quary to be send/executed by the database. 
+                // "RETURNING order_id" returns the ID.
+                using var cmd = new NpgsqlCommand(@"
             INSERT INTO shipping_options (delivery_option, price, delivery_company) 
             VALUES (@delivery_option, @price, @delivery_company) RETURNING id", conn);
 
-            // Fills up the quary with the data needed. 
-            cmd.Parameters.AddWithValue("delivery_option", delivery_option);
-            cmd.Parameters.AddWithValue("price", delivery_price);
-            cmd.Parameters.AddWithValue("delivery_company", delivery_company);
+                // Fills up the quary with the data needed. 
+                cmd.Parameters.AddWithValue("delivery_option", delivery_option);
+                cmd.Parameters.AddWithValue("price", delivery_price);
+                cmd.Parameters.AddWithValue("delivery_company", delivery_company);
 
-            // Sends/executer the quary and returns an int value (the ID). 
-            return (int)cmd.ExecuteScalar();
+                // Sends/executer the quary and returns an int value (the ID). 
+                return (int)cmd.ExecuteScalar();
 
-            //conn.Close();
+            }
+            catch (PostgresException ex) when (ex.SqlState == "23505") // Unique violation
+            {
+                Console.WriteLine("Error: Violation of unique constraint.");
+                return -1;
+            }
+            catch (PostgresException ex) when (ex.SqlState == "23503") // Foreign key violation
+            {
+                Console.WriteLine("Error: Foreign key constraint violation.");
+                return -1;
+            }
+            catch (PostgresException ex) when (ex.SqlState == "23502") // Not null violation
+            {
+                Console.WriteLine("Error: Not null constraint violation.");
+                return -1;
+            }
         }
 
         public int Get_ReturnedItemList(string reason, string return_status, DateTime processed_on, int quantity_returned, int order_id, int item_id)

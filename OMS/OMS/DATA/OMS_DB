@@ -4,10 +4,10 @@ CREATE TABLE zip (
                      zip_code INT NOT NULL,
                      country VARCHAR(59) NOT NULL,
                      city VARCHAR(50) NOT NULL,
-                     UNIQUE (zip_code, city, country) -- Optional: ensure unique combinations
+                     UNIQUE (zip_code, city, country) 
 );
 
--- Customer Table (referencing zip.id instead of zip_code)
+-- Customer Table
 CREATE TABLE customer (
                           customer_id SERIAL PRIMARY KEY,
                           first_name VARCHAR(150) NOT NULL,

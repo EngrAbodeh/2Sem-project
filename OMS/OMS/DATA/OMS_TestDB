@@ -1,13 +1,13 @@
--- ZIP Table
+-- ZIP Table (with surrogate key)
 CREATE TABLE zip (
                      id SERIAL PRIMARY KEY,
                      zip_code INT NOT NULL,
                      country VARCHAR(59) NOT NULL,
                      city VARCHAR(50) NOT NULL,
-                     UNIQUE (zip_code, city, country) -- Optional: ensure unique combinations
+                     UNIQUE (zip_code, city, country) 
 );
 
--- Customer Table (referencing zip.id instead of zip_code)
+-- Customer Table
 CREATE TABLE customer (
                           customer_id SERIAL PRIMARY KEY,
                           first_name VARCHAR(150) NOT NULL,
@@ -49,6 +49,7 @@ CREATE TABLE product (
                          name VARCHAR(255) NOT NULL,
                          price DECIMAL(10,2) NOT NULL CHECK (price > 0),
                          stock_quantity INT NOT NULL CHECK (stock_quantity >= 0),
+                         avaliable_quantity INT NOT NULL
 );
 
 -- Item List Table (Products in an order)
