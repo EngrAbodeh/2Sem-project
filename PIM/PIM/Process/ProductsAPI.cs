@@ -1,11 +1,13 @@
 ﻿using Npgsql;
 using NpgsqlTypes;
+using PIM.Access.Queries;
 using PIM.Data.Queries;
 using PIM.Models;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Data.Common;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -63,6 +65,30 @@ public class ProductsAPI : IProductAPI
         List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query); // Executing the query via (DatabaseConnection) connection
         
         return results;
+
+    }
+
+    public async Task<List<int>> GetAllSku()
+    {
+        if (connection == null)
+        {
+            throw new Exception("Cannot access method \"FindProducts\" without supplying DatabaseConnection first");
+        }
+        if (!connection.isConnected())
+        {
+            throw new Exception("Cannot access method \"FindProducts\" without starting DatabaseConnection first \n(Use method StartAsync)");
+        }
+
+        GetAllSkuQuery query = new GetAllSkuQuery(new Dictionary<string, object?>()); 
+
+        List<int> results = await connection.ExecuteQueryAsync<int>(query); // Executing the query via (DatabaseConnection) connection
+
+        return results;
+    }
+    public async Task<List<string>> GetAllCategories()
+    {
+        Dictionary<string, int> raw =  await GetCategories();
+        return raw.Keys.ToList();
 
     }
 
@@ -172,7 +198,7 @@ public class ProductsAPI : IProductAPI
         return results[0];
     }
 
-    public async Task<Dictionary<string, int>> GetCategories() {
+    internal async Task<Dictionary<string, int>> GetCategories() {
         if (connection == null) {
             throw new Exception("Cannot access method \"GetCategories\" without supplying DatabaseConnection first");
         }
