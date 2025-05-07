@@ -22,6 +22,37 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="GUI\" />
+    <Compile Update="GUI\AddFileView.axaml.cs">
+      <DependentUpon>AddFileView.axaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="GUI\AddProductView.axaml.cs">
+      <DependentUpon>AddProductView.axaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="GUI\DeleteProductView.axaml.cs">
+      <DependentUpon>DeleteProductView.axaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="GUI\LoginView.axaml.cs">
+      <DependentUpon>LoginView.axaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="GUI\PictureIdentifierView.axaml.cs">
+      <DependentUpon>PictureIdentifierView.axaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="GUI\UpdateProductView.axaml.cs">
+      <DependentUpon>UpdateProductView.axaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="GUI\UserManagementView.axaml.cs">
+      <DependentUpon>UserManagementView.axaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="GUI\MainWindow.axaml.cs">
+      <DependentUpon>MainWindow.axaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
   </ItemGroup>
 </Project>
