@@ -11,6 +11,7 @@ public class UserCredentials
         
     public static UserCredentials credentials; // Declaring variable of type UserCredential class, without initialization
     public static string username = "postgres";
+    public static string password = "abodeh";
     public static string ConnectionString; // Declare without initialization
     
     private Dictionary<string, string> _credentials; // Dictionairy der skal indeholde username og passowrd som strings
@@ -27,6 +28,7 @@ public class UserCredentials
         else
         {
             Console.WriteLine("File does not exist");
+            _credentials["postgres"] = "postgres"; // if file does not exist, it will create a new file with username and password ["postgres", "postgres"]
         }
     }
     
