@@ -30,87 +30,91 @@ public partial class UpdateProductView : UserControl
         return connection;
         
     }
-    // Vis produktinformation - Ramin
+    // Show product information
     public async void OnShowcaseInformationClick(object sender, RoutedEventArgs e)
     {
-        //Gï¿½r dem read only
-        this.FindControl<TextBox>("TextBoxShowName").IsReadOnly = true;
-        this.FindControl<TextBox>("TextBoxShowManufacturer").IsReadOnly = true;
-        this.FindControl<TextBox>("TextBoxShowRetailPrice").IsReadOnly = true;
-        this.FindControl<TextBox>("TextBoxShowSalesPriceVAT").IsReadOnly = true;
-        this.FindControl<TextBox>("TextBoxShowSalesPrice").IsReadOnly = true;
-        this.FindControl<TextBox>("TextBoxShowHeight").IsReadOnly = true;
-        this.FindControl<TextBox>("TextBoxShowWidth").IsReadOnly = true;
-        this.FindControl<TextBox>("TextBoxShowDepth").IsReadOnly = true;
-        this.FindControl<TextBox>("TextBoxShowWeight").IsReadOnly = true;
-        this.FindControl<TextBox>("TextBoxShowColor").IsReadOnly = true;
-        this.FindControl<TextBox>("TextBoxShowLongDescription").IsReadOnly = true;
+        
+            //making them read only
+            this.FindControl<TextBox>("TextBoxShowName").IsReadOnly = true;
+            this.FindControl<TextBox>("TextBoxShowManufacturer").IsReadOnly = true;
+            this.FindControl<TextBox>("TextBoxShowRetailPrice").IsReadOnly = true;
+            this.FindControl<TextBox>("TextBoxShowSalesPriceVAT").IsReadOnly = true;
+            this.FindControl<TextBox>("TextBoxShowSalesPrice").IsReadOnly = true;
+            this.FindControl<TextBox>("TextBoxShowHeight").IsReadOnly = true;
+            this.FindControl<TextBox>("TextBoxShowWidth").IsReadOnly = true;
+            this.FindControl<TextBox>("TextBoxShowDepth").IsReadOnly = true;
+            this.FindControl<TextBox>("TextBoxShowWeight").IsReadOnly = true;
+            this.FindControl<TextBox>("TextBoxShowColor").IsReadOnly = true;
+            this.FindControl<TextBox>("TextBoxShowLongDescription").IsReadOnly = true;
 
-        var writeProductIdTextBox = this.FindControl<TextBox>("WriteProductIdTextBox");
-        var sku = writeProductIdTextBox?.Text?.Trim();
-        var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer");
+            var writeProductIdTextBox = this.FindControl<TextBox>("WriteProductIdTextBox");
+            var sku = writeProductIdTextBox?.Text?.Trim();
+            var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer");
+        try{
 
-       // using var connection = await GetConnectionAsync();
+            
 
-        if (string.IsNullOrWhiteSpace(sku))
-        {
-            textBoxMessageDisplayer.Text = "ProductId is required";
-            return;
-        }
-
-        if (int.TryParse(sku, out int productId))
-        {
-            
-            
-            /*
-            using var command = new NpgsqlCommand(@"SELECT name, manufacturer, retail_price, sales_price_vat, sales_price,
-                        height, width, depth, weight, color, long_descr FROM products WHERE sku = @sku", connection);
-            command.Parameters.AddWithValue("@sku", productId);
-            */
-            
-            
-            DatabaseConnection connection = productsAPI.GetConnection();
-            if (connection == null) 
+            if (string.IsNullOrWhiteSpace(sku))
             {
-                throw new Exception("Cannot access method \"FindProducts\" without supplying DatabaseConnection first");
-            }
-            if (!connection.isConnected())
-            {
-                throw new Exception("Cannot access method \"FindProducts\" without starting DatabaseConnection first \n(Use method StartAsync)");
+                textBoxMessageDisplayer.Text = "ProductId is required";
+                return;
             }
 
-            
-            Dictionary<string, object?> param = new Dictionary<string, object?>(){
-                { "@sku", productId} };
-            GetEditableQuery getEditableQuery = new GetEditableQuery(param);
-            List<ProductEditable> productList = await connection.ExecuteQueryAsync<ProductEditable>(getEditableQuery);
-            ProductEditable product = productList[0];
-            
-            
+            if (int.TryParse(sku, out int productId))
+            {
+                DatabaseConnection connection = productsAPI.GetConnection();
+                if (connection == null)
+                {
+                    throw new Exception(
+                        "Cannot access method \"FindProducts\" without supplying DatabaseConnection first");
+                }
 
-            this.FindControl<TextBox>("TextBoxShowName").Text = product.name;
-            this.FindControl<TextBox>("TextBoxShowManufacturer").Text = product.manufacturer;
-            this.FindControl<TextBox>("TextBoxShowRetailPrice").Text = product.retailPrice.ToString();
-            this.FindControl<TextBox>("TextBoxShowSalesPriceVAT").Text = product.priceInclVAT.ToString();
-            this.FindControl<TextBox>("TextBoxShowSalesPrice").Text = product.priceExclVAT.ToString();
-            this.FindControl<TextBox>("TextBoxShowHeight").Text = product.size[0].ToString();
-            this.FindControl<TextBox>("TextBoxShowWidth").Text = product.size[1].ToString();
-            this.FindControl<TextBox>("TextBoxShowDepth").Text = product.size[2].ToString();
-            this.FindControl<TextBox>("TextBoxShowWeight").Text = product.weight.ToString();
-            this.FindControl<TextBox>("TextBoxShowColor").Text = product.color;
-            this.FindControl<TextBox>("TextBoxShowLongDescription").Text = product.desc;
-                
-            
-            
-            textBoxMessageDisplayer.Text = "Information shown";
+                if (!connection.isConnected())
+                {
+                    throw new Exception(
+                        "Cannot access method \"FindProducts\" without starting DatabaseConnection first \n(Use method StartAsync)");
+                }
+
+
+                Dictionary<string, object?> param = new Dictionary<string, object?>()
+                {
+                    { "@sku", productId }
+                };
+                GetEditableQuery getEditableQuery = new GetEditableQuery(param);
+                List<ProductEditable> productList =
+                    await connection.ExecuteQueryAsync<ProductEditable>(getEditableQuery);
+                ProductEditable product = productList[0];
+
+
+
+                this.FindControl<TextBox>("TextBoxShowName").Text = product.name;
+                this.FindControl<TextBox>("TextBoxShowManufacturer").Text = product.manufacturer;
+                this.FindControl<TextBox>("TextBoxShowRetailPrice").Text = product.retailPrice.ToString();
+                this.FindControl<TextBox>("TextBoxShowSalesPriceVAT").Text = product.priceInclVAT.ToString();
+                this.FindControl<TextBox>("TextBoxShowSalesPrice").Text = product.priceExclVAT.ToString();
+                this.FindControl<TextBox>("TextBoxShowHeight").Text = product.size[0].ToString();
+                this.FindControl<TextBox>("TextBoxShowWidth").Text = product.size[1].ToString();
+                this.FindControl<TextBox>("TextBoxShowDepth").Text = product.size[2].ToString();
+                this.FindControl<TextBox>("TextBoxShowWeight").Text = product.weight.ToString();
+                this.FindControl<TextBox>("TextBoxShowColor").Text = product.color;
+                this.FindControl<TextBox>("TextBoxShowLongDescription").Text = product.desc;
+
+
+
+                textBoxMessageDisplayer.Text = "Information shown";
+            }
+            else
+            {
+                textBoxMessageDisplayer.Text = $"Incorrect input format,\nProductId is a number.";
+            }
         }
-        else
+        catch
         {
-            textBoxMessageDisplayer.Text = $"Incorrect input format,\nProductId is a number.";
+            textBoxMessageDisplayer.Text = $"Not a product in the database";
         }
     }
 
-    // Rediger produktinformation - Ramin
+    // Making information editable
     public async void OnUpdateProductClick(object sender, RoutedEventArgs e)
     {
         var textBoxShowName = this.FindControl<TextBox>("TextBoxShowName");
@@ -137,7 +141,7 @@ public partial class UpdateProductView : UserControl
         }
     }
     
-    // Gem redigeret produktinformation - Ramin
+    // Updating product information
     public async void OnSaveProductInformationClick(object sender, RoutedEventArgs e)
     {
         
@@ -191,24 +195,6 @@ public partial class UpdateProductView : UserControl
         UpdateProductQuery UpdateProductQuery = new UpdateProductQuery(param);
         await connection.ExecuteQueryAsync(UpdateProductQuery);
         
-        
-/*
-        command.Parameters.AddWithValue("@sku", sku);
-        command.Parameters.AddWithValue("@name", name);
-        command.Parameters.AddWithValue("@manufacturer", manufacturer);
-        command.Parameters.AddWithValue("@retailPrice", retailPrice);
-        command.Parameters.AddWithValue("@salesPriceVAT", salesPriceVAT);
-        command.Parameters.AddWithValue("@height", height);
-        command.Parameters.AddWithValue("@width", width);
-        command.Parameters.AddWithValue("@depth", depth);
-        command.Parameters.AddWithValue("@weight", weight);
-        command.Parameters.AddWithValue("@color", color);
-        command.Parameters.AddWithValue("@longDescription", longDescription);
-
-        await command.ExecuteNonQueryAsync();
-*/
-
-
         this.FindControl<TextBox>("TextBoxShowName").Text = null;
         this.FindControl<TextBox>("TextBoxShowManufacturer").Text = null;
         this.FindControl<TextBox>("TextBoxShowRetailPrice").Text = null;
