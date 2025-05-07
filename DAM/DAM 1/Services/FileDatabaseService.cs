@@ -6,6 +6,7 @@ using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.Processing;
 using SixLabors.ImageSharp.Formats;
 using NpgsqlTypes;
+using System.Reflection;
 
 
 namespace DAM_1;
@@ -169,12 +170,21 @@ public class FileDatabaseService
                          ((SELECT id FROM products WHERE filename = 'Apple_MacBook_Air_M2'), (SELECT id FROM tags WHERE tagname = 'School')),
                          ((SELECT id FROM products WHERE filename = 'Dell_XPS_13'), (SELECT id FROM tags WHERE tagname = 'School')),
                          ((SELECT id FROM products WHERE filename = 'Lian_Li_O11_Dynamic_EVO'), (SELECT id FROM tags WHERE tagname = 'White')),
-                         ((SELECT id FROM products WHERE filename = 'NZXT_H7_Flow'), (SELECT id FROM tags WHERE tagname = 'Black'));";
+                         ((SELECT id FROM products WHERE filename = 'NZXT_H7_Flow'), (SELECT id FROM tags WHERE tagname = 'Black'));
+                            
+                         ON CONFLICT (product_id, tag_id) DO NOTHING";
 
 
             using (var cmd = new NpgsqlCommand(insertDataInProductTagQuery, conn))
             {
-                cmd.ExecuteNonQuery();
+                try
+                {
+                    cmd.ExecuteNonQuery();
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error {ex.Message}");
+                }
             }
             conn.Close();
         }
@@ -205,62 +215,6 @@ public class FileDatabaseService
     }
 
 
-    //public string GetFilePathById(int id)
-    //{
-    //    using var connection = new NpgsqlConnection(connString);
-    //    return connection.QueryFirstOrDefault<string>(
-    //        "SELECT path FROM products WHERE id = @Id", new { Id = id });
-    //}
-
-    //public void DeleteFile(int id)
-    //{
-    //    string filePath = GetFilePathById(id);
-    //    if (!string.IsNullOrEmpty(filePath) && File.Exists(filePath))
-    //    {
-    //        File.Delete(filePath);
-    //    }
-
-    //    using var connection = new NpgsqlConnection(connString);
-    //    connection.Execute("DELETE FROM products WHERE id = @Id", new { Id = id });
-    //}
-
-    //public void RenameFile(int id, string newFileName)
-    //{
-    //    string oldFilePath = GetFilePathById(id);
-    //    if (!string.IsNullOrEmpty(oldFilePath) && File.Exists(oldFilePath))
-    //    {
-    //        string newFilePath = Path.Combine(_storagePath, newFileName);
-    //        File.Move(oldFilePath, newFilePath);
-
-    //        using var connection = new NpgsqlConnection(connString);
-    //        connection.Execute(@"
-    //        UPDATE products 
-    //        SET filename = @FileName, path = @Path 
-    //        WHERE id = @Id",
-    //            new { FileName = newFileName, Path = newFilePath, Id = id });
-    //    }
-    //}
-
-    //public void MoveFile(int id, string newDirectory)
-    //{
-    //    string oldFilePath = GetFilePathById(id);
-    //    if (!string.IsNullOrEmpty(oldFilePath) && File.Exists(oldFilePath))
-    //    {
-    //        string newDirectoryPath = Path.Combine(_storagePath, newDirectory);
-    //        if (!Directory.Exists(newDirectoryPath))
-    //        {
-    //            Directory.CreateDirectory(newDirectoryPath);
-    //        }
-
-    //        string newFilePath = Path.Combine(newDirectoryPath, Path.GetFileName(oldFilePath));
-    //        File.Move(oldFilePath, newFilePath);
-
-    //        using var connection = new NpgsqlConnection(connString);
-    //        connection.Execute("UPDATE products SET path = @Path WHERE id = @Id",
-    //            new { Path = newFilePath, Id = id });
-    //    }
-    //}
-
     /// <summary>
     /// Funktion that inserts a batch af data in the database
     /// </summary>
@@ -288,7 +242,8 @@ public class FileDatabaseService
 
                 string query = @"
                         INSERT INTO products (filename, dimensionSize, type, path, metadata, transformations)
-                        VALUES (@filename, @dimensionSize, @type, @path, @metadata, @transformations);";
+                        VALUES (@filename, @dimensionSize, @type, @path, @metadata, @transformations)
+                        ON CONFLICT (filename) DO NOTHING;";
 
                 using (var cmd = new NpgsqlCommand(query, conn))
                 {

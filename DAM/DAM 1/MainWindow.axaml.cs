@@ -10,6 +10,7 @@ using Avalonia.Controls; // Gives us access to user interface (UI) components su
 using Avalonia.Controls.Shapes;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
+using DAM_1;
 using HarfBuzzSharp;
 using Npgsql; // Allows us to work with the database
 
@@ -391,6 +392,38 @@ public partial class MainWindow : Window
         Results_List.ItemsSource = new List<string> { $"Asset {assetId} deleted." };
     }
 
+    /// <summary>
+    /// Button haqndler for batch upload
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    private async void OnUploadBatchCliked(object? sender, RoutedEventArgs e)
+    {
+        var topLevel = TopLevel.GetTopLevel(this);
+        if (topLevel == null)
+        {
+            Console.WriteLine("[ERROR] Unable to get top-level window context.");
+            return;
+        }
+
+        var selectedFolder = await topLevel.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
+        {
+            Title = "Select Directory to Upload Files",
+            AllowMultiple = false,
+            
+        });
+
+        if (selectedFolder.Count == 0)
+        {
+            Console.WriteLine("[INFO] No directory selected.");
+            return;
+        }
+
+        var service = new FileDatabaseService(connString);
+
+        var folderPath = selectedFolder[0].Path.LocalPath;
+        service.InsertFilesFromDirectory(folderPath);
+    }
 
 
 
