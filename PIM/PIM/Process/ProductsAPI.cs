@@ -1,11 +1,13 @@
 ﻿using Npgsql;
 using NpgsqlTypes;
+using PIM.Access.Queries;
 using PIM.Data.Queries;
 using PIM.Models;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Data.Common;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -66,6 +68,30 @@ public class ProductsAPI : IProductAPI
 
     }
 
+    public async Task<List<int>> GetAllSku()
+    {
+        if (connection == null)
+        {
+            throw new Exception("Cannot access method \"FindProducts\" without supplying DatabaseConnection first");
+        }
+        if (!connection.isConnected())
+        {
+            throw new Exception("Cannot access method \"FindProducts\" without starting DatabaseConnection first \n(Use method StartAsync)");
+        }
+
+        GetAllSkuQuery query = new GetAllSkuQuery(new Dictionary<string, object?>()); 
+
+        List<int> results = await connection.ExecuteQueryAsync<int>(query); // Executing the query via (DatabaseConnection) connection
+
+        return results;
+    }
+    public async Task<List<string>> GetAllCategories()
+    {
+        Dictionary<string, int> raw =  await GetCategories();
+        return raw.Keys.ToList();
+
+    }
+
     internal async Task<List<ProductDisplay>> DeleteProductById(int sku)
     {
 
@@ -88,16 +114,28 @@ public class ProductsAPI : IProductAPI
         return results;
     }
 
-    internal async Task<List<ProductDisplay>> AddProductsInBulk(AddBulkData addBulkData, int i) {
+    internal async Task<List<ProductDisplay>> AddProducts(List<object> allProductParameters) {
 
         if (connection == null) {
-            throw new Exception("Cannot access method \"AddBulkData\" without supplying DatabaseConnection first");
+            throw new Exception("Cannot access method \"AddProducts\" without supplying DatabaseConnection first");
         }
         if (!connection.isConnected()) {
-            throw new Exception("Cannot access method \"AddBulkData\" without starting DatabaseConnection first \n(Use method StartAsync)");
+            throw new Exception("Cannot access method \"AddProducts\" without starting DatabaseConnection first \n(Use method StartAsync)");
         }
 
-        AddProductsQuery query = new AddProductsQuery(addBulkData.GetProductParameters()[i]);
+        Dictionary<string, object?> param = new Dictionary<string, object?>();
+        param.Add("@name", allProductParameters[0]);
+        param.Add("@manufacturer", allProductParameters[1]);
+        param.Add("@retail_price", allProductParameters[2]);
+        param.Add("@sales_price_vat", allProductParameters[3]);
+        param.Add("@height", allProductParameters[4]);
+        param.Add("@width", allProductParameters[5]);
+        param.Add("@depth", allProductParameters[6]);
+        param.Add("@weight", allProductParameters[7]);
+        param.Add("@color", allProductParameters[8]);
+        param.Add("@long_descr", allProductParameters[9]);
+            
+        AddProductsQuery query = new AddProductsQuery(param);
 
         List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query);
 
@@ -141,6 +179,47 @@ public class ProductsAPI : IProductAPI
         List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query);
 
         return results;
+    }
+    public async Task<int> GetLastSKU() {
+
+        if (connection == null) {
+            throw new Exception("Cannot access method \"GetLastSKU\" without supplying DatabaseConnection first");
+        }
+        if (!connection.isConnected()) {
+            throw new Exception("Cannot access method \"GetLastSKU\" without starting DatabaseConnection first \n(Use method StartAsync)");
+        }
+
+        Dictionary<string, object?> param = new Dictionary<string, object?>();
+
+        GetLastSKUQuery query = new GetLastSKUQuery(param);
+
+        List<int> results = await connection.ExecuteQueryAsync<int>(query);
+
+        return results[0];
+    }
+
+    internal async Task<Dictionary<string, int>> GetCategories() {
+        if (connection == null) {
+            throw new Exception("Cannot access method \"GetCategories\" without supplying DatabaseConnection first");
+        }
+        if (!connection.isConnected()) {
+            throw new Exception("Cannot access method \"GetCategories\" without starting DatabaseConnection first \n(Use method StartAsync)");
+        }
+
+        Dictionary<string, object?> param = new Dictionary<string, object?>();
+
+        GetCategoriesQuery query = new GetCategoriesQuery(param);
+
+        List<(string, int)> results = await connection.ExecuteQueryAsync<(string, int)>(query);
+
+        Dictionary<string, int> categories = new Dictionary<string, int>();
+
+        foreach (var result in results) {
+            (string category, int id) = result;
+            categories.Add(category, id);
+        }
+
+        return categories;
     }
 
     public async Task<ProductFull> GetProduct(int sku)
