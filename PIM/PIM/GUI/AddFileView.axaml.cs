@@ -4,6 +4,7 @@ using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Platform.Storage;
 using PIM.Data;
+using PIM.Process;
 
 namespace PIM;
 
@@ -57,4 +58,10 @@ public partial class AddFileView : UserControl
             displayInformation.Text = $"No products were added, fix the mistakes in your file:\n{addData.GetMistakesInFile()}";
         }
     }
-}
+    public async void ExportFile_Click(object sender, RoutedEventArgs e) {
+        ExportData exportData = new ExportData();
+        await exportData.ExportNow();
+
+        displayInformation.Text = "Find the file in your downloads folder";
+    }
+    }
