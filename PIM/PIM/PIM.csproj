@@ -46,6 +46,9 @@
       <DependentUpon>UpdateProductView.axaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="GUI\ViewAllProducts.axaml.cs">
+      <DependentUpon>ViewAllProducts.axaml</DependentUpon>
+    </Compile>
     <Compile Update="GUI\UserManagementView.axaml.cs">
       <DependentUpon>UserManagementView.axaml</DependentUpon>
       <SubType>Code</SubType>

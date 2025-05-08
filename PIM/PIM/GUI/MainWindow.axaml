@@ -68,6 +68,14 @@
         </TabItem.Header>
         <pim:AddFileView/>
       </TabItem>
+
+	<!-- Veiw all products -->
+	<TabItem>
+		<TabItem.Header>
+			<TextBlock>View product</TextBlock>
+		</TabItem.Header>
+		<pim:ViewAllProducts/>
+	</TabItem>		
       
     </TabControl>
   </Grid>
