@@ -61,9 +61,9 @@
       </TabItem>
       
       <!-- Add File Tab -->
-      <TabItem Name="AddFileTab" IsVisible="False">
+      <TabItem Name="ImportExportTab" IsVisible="False">
         <TabItem.Header>
-          <TextBlock>Add File</TextBlock>
+          <TextBlock>Import/Export</TextBlock>
         </TabItem.Header>
         <pim:AddFileView/>
       </TabItem>
