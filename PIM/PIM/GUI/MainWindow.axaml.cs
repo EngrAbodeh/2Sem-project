@@ -40,6 +40,29 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         connection.StartAsync(); // Not awaited, but shouldnt cause problems
         productsAPI.SetConnection(connection);
     }
+    
+    //Method to make all tabs visible when after log in
+    public void ShowAllTabs()
+    {
+        UserManagementTab.IsVisible = true;
+        DeleteProductTab.IsVisible = true;
+        AddProductTab.IsVisible = true;
+        UpdateProductTab.IsVisible = true;
+        PictureIdentifierTab.IsVisible = true;
+        AddFileTab.IsVisible = true;
+    }
+    
+    public void HideAllTabs()
+    {
+        UserManagementTab.IsVisible = false;
+        DeleteProductTab.IsVisible = false;
+        AddProductTab.IsVisible = false;
+        UpdateProductTab.IsVisible = false;
+        PictureIdentifierTab.IsVisible = false;
+        AddFileTab.IsVisible = false;
+    }
+
+
 }
 
 
