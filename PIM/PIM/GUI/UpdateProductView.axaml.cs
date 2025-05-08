@@ -30,11 +30,15 @@ public partial class UpdateProductView : UserControl
         return connection;
         
     }
-    // Show product information
+    // Show product info
     public async void OnShowcaseInformationClick(object sender, RoutedEventArgs e)
     {
-        
-            //making them read only
+        var writeProductIdTextBox = this.FindControl<TextBox>("WriteProductIdTextBox");
+        var sku = writeProductIdTextBox?.Text?.Trim();
+        var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer");
+        try
+        {
+            //Read Only
             this.FindControl<TextBox>("TextBoxShowName").IsReadOnly = true;
             this.FindControl<TextBox>("TextBoxShowManufacturer").IsReadOnly = true;
             this.FindControl<TextBox>("TextBoxShowRetailPrice").IsReadOnly = true;
@@ -47,10 +51,7 @@ public partial class UpdateProductView : UserControl
             this.FindControl<TextBox>("TextBoxShowColor").IsReadOnly = true;
             this.FindControl<TextBox>("TextBoxShowLongDescription").IsReadOnly = true;
 
-            var writeProductIdTextBox = this.FindControl<TextBox>("WriteProductIdTextBox");
-            var sku = writeProductIdTextBox?.Text?.Trim();
-            var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer");
-        try{
+
 
             
 
@@ -62,6 +63,8 @@ public partial class UpdateProductView : UserControl
 
             if (int.TryParse(sku, out int productId))
             {
+
+
                 DatabaseConnection connection = productsAPI.GetConnection();
                 if (connection == null)
                 {
@@ -110,11 +113,24 @@ public partial class UpdateProductView : UserControl
         }
         catch
         {
-            textBoxMessageDisplayer.Text = $"Not a product in the database";
+
+            this.FindControl<TextBox>("TextBoxShowName").Text = null;
+            this.FindControl<TextBox>("TextBoxShowManufacturer").Text = null;
+            this.FindControl<TextBox>("TextBoxShowRetailPrice").Text = null;
+            this.FindControl<TextBox>("TextBoxShowSalesPriceVAT").Text = null;
+            this.FindControl<TextBox>("TextBoxShowSalesPrice").Text = null;
+            this.FindControl<TextBox>("TextBoxShowWidth").Text = null;
+            this.FindControl<TextBox>("TextBoxShowDepth").Text = null;
+            this.FindControl<TextBox>("TextBoxShowWeight").Text = null;
+            this.FindControl<TextBox>("TextBoxShowColor").Text = null;
+            this.FindControl<TextBox>("TextBoxShowHeight").Text = null;
+            this.FindControl<TextBox>("TextBoxShowLongDescription").Text = null;
+            
+            textBoxMessageDisplayer.Text = "Not a product in database";
         }
     }
 
-    // Making information editable
+    // Abling ability to edit info
     public async void OnUpdateProductClick(object sender, RoutedEventArgs e)
     {
         var textBoxShowName = this.FindControl<TextBox>("TextBoxShowName");
@@ -141,7 +157,7 @@ public partial class UpdateProductView : UserControl
         }
     }
     
-    // Updating product information
+    // Saving and updating the product info
     public async void OnSaveProductInformationClick(object sender, RoutedEventArgs e)
     {
         
@@ -195,6 +211,8 @@ public partial class UpdateProductView : UserControl
         UpdateProductQuery UpdateProductQuery = new UpdateProductQuery(param);
         await connection.ExecuteQueryAsync(UpdateProductQuery);
         
+        
+
         this.FindControl<TextBox>("TextBoxShowName").Text = null;
         this.FindControl<TextBox>("TextBoxShowManufacturer").Text = null;
         this.FindControl<TextBox>("TextBoxShowRetailPrice").Text = null;
