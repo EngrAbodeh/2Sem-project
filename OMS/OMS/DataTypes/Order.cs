@@ -303,6 +303,7 @@ namespace OMS.DataTypes
         public bool Set_Shipping_TrackingNumber(string new_trackingNumber)
         {
             this.shipping_info.tracking_number = new_trackingNumber;
+            return true;
         }
 
 

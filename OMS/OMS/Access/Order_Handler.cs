@@ -79,7 +79,7 @@ namespace OMS.Access
                 cmd.Parameters.AddWithValue("customer_id", customer_id);
                 cmd.Parameters.AddWithValue("vat_total", vat_total);
 
-                // Sends/executer the quary and returns an int value (the ID). 
+                // Sends/executer the quary and returns the ID value
                 return (int)cmd.ExecuteScalar();
             }
 
@@ -225,22 +225,22 @@ namespace OMS.Access
                 // Sends/executer the quary and returns an int value (the ID). 
                 return (int)fetchCmd.ExecuteScalar();
             }
-             catch (PostgresException ex) when(ex.SqlState == "23505") // Unique violation
+            catch (PostgresException ex) when (ex.SqlState == "23505") // Unique violation
             {
-                    Console.WriteLine("Error: Violation of unique constraint.");
-                    return -1;
-                }
-            catch (PostgresException ex) when(ex.SqlState == "23503") // Foreign key violation
-            {
-                    Console.WriteLine("Error: Foreign key constraint violation.");
-                    return -1;
-                }
-            catch (PostgresException ex) when(ex.SqlState == "23502") // Not null violation
-            {
-                    Console.WriteLine("Error: Not null constraint violation.");
-                    return -1;
-                }
+                Console.WriteLine("Error: Violation of unique constraint.");
+                return -1;
             }
+            catch (PostgresException ex) when (ex.SqlState == "23503") // Foreign key violation
+            {
+                Console.WriteLine("Error: Foreign key constraint violation.");
+                return -1;
+            }
+            catch (PostgresException ex) when (ex.SqlState == "23502") // Not null violation
+            {
+                Console.WriteLine("Error: Not null constraint violation.");
+                return -1;
+            }
+        }
 
 
         public int InsertShippingOption(string delivery_option, decimal delivery_price, string delivery_company)
@@ -331,13 +331,15 @@ namespace OMS.Access
                 throw new Exception($"Shipping info for Order ID {order_id} not found.");
 
             var shipping_id = reader.GetInt32(reader.GetOrdinal("shipping_id"));
-            var tracking = reader.GetString(reader.GetOrdinal("tracking_number"));
+            var shipping_option_id = reader.GetInt32(reader.GetOrdinal("shipping_options_id"));
+            var tracking_number = reader.GetString(reader.GetOrdinal("tracking_number"));
             var delivery_option = reader.GetString(reader.GetOrdinal("delivery_option"));
             var price = reader.GetDecimal(reader.GetOrdinal("price"));
             var company = reader.GetString(reader.GetOrdinal("delivery_company"));
 
-            var Option = new Shipping_Option(order_id, (Delivery_option)delivery_option, (double)price, company); 
-            return new Shipping_Option(delivery_option, 5, "UPS"); 
+            Shipping_Option shipping_Option = new Shipping_Option(shipping_option_id, (Delivery_option)Enum.Parse(typeof(Delivery_option), delivery_option), (double)price, company);
+            Shipping shipping = new Shipping(shipping_id, shipping_Option, tracking_number);
+            return shipping;
         }
         public Order GetOrderById(int order_id)
         {
@@ -363,17 +365,44 @@ namespace OMS.Access
 
             // Fetch related entities
             Customer customer = customer_handler.GetCustomerById(customer_id);
-            List<Item> items = GetItemsByOrderId(order_id);
+            List<Item> Product = GetProductByOrderId(order_id);
             Shipping shipping = GetShippingByOrderId(order_id);
 
-            // Instantiate the Order (adapt constructor as needed)
-            var order = new Order(order_id, customerId, shipping.GetId(), customer, shipping, items);
-            order.Set_shipping_Address(new Address(shippingAddress));
-            order.Set_flat_discount(0); 
+            var order = new Order(order_id, customer_id, shipping.shipping_ID, customer, shipping, Product);
+            order.Set_flat_discount(0);
             order.Set_procent_discount(1);
             order.Set_order_status(Enum.Parse<OrderStatus>(status, true));
 
             return order;
+        }
+
+        public List<Item> GetProductByOrderId(int order_id)
+        {
+            var items = new List<Item>();
+
+            using var conn = new NpgsqlConnection(connString);
+            conn.Open();
+
+            using var cmd = new NpgsqlCommand(@"
+        SELECT 
+            i.item_id, i.order_id, i.product_id, i.quantity, i.price_per_unit
+        FROM item_list i
+        WHERE i.order_id = @order_id", conn);
+            cmd.Parameters.AddWithValue("order_id", order_id);
+
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                int item_id = reader.GetInt32(reader.GetOrdinal("item_id"));
+                int product_id = reader.GetInt32(reader.GetOrdinal("product_id"));
+                int quantity = reader.GetInt32(reader.GetOrdinal("quantity"));
+                decimal price_per_unit = reader.GetDecimal(reader.GetOrdinal("price_per_unit"));
+
+                var item = new Item(product_id, (double)price_per_unit, 5);
+                items.Add(item);
+            }
+
+            return items;
         }
 
     }

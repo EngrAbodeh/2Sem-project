@@ -10,7 +10,7 @@ namespace OMS_UnitTesting.Process;
 
 [TestFixture]
 [TestOf(typeof(Order_Data))]
-public class OrderTest
+public class Order_HandlerTest
 {
     [TestFixture]
     public class OrderHandlerTests
@@ -27,7 +27,7 @@ public class OrderTest
         }
 
         [Test]
-        public void InsertProduct_ValidProduct_ReturnsProductId()
+        public void InsertProductValidProductReturnsProductId()
         {
             // Arrange
             string productName = "TestProduct";
@@ -42,7 +42,7 @@ public class OrderTest
         }
 
         [Test]
-        public void InsertShippingOption_ValidData_ReturnsId()
+        public void InsertShippingOptionValidDataReturnsId()
         {
             // Arrange
             string deliveryOption = "Express";
@@ -57,7 +57,7 @@ public class OrderTest
         }
 
         [Test]
-        public void Add_Order_toDatabase_ValidOrder_ReturnsOrderId()
+        public void AddOrderToDatabaseValidOrderReturnsOrderId()
         {
             // Arrange
             var customer = new Customer(0, "Test", "User", "test@example.com", 12345678, "Shipping Street", 5000, "Denmark", "Odense");
