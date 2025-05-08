@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 using Avalonia;
@@ -6,14 +8,19 @@ using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media.Imaging;
 using Npgsql;
+using PIM.Data;
+using PIM.Data.Queries;
+using PIM.Models;
 
 namespace PIM;
 
 public partial class PictureIdentifierView : UserControl
 {
+    ProductsAPI productsAPI;   
     public PictureIdentifierView()
     {
         InitializeComponent();
+        productsAPI = ProductsAPI.GetProductAPI();
     }
     
     public static async Task<NpgsqlConnection> GetConnectionAsync()
@@ -28,71 +35,100 @@ public partial class PictureIdentifierView : UserControl
     
     IDamPictureProvider damPictureProvider = new ImageProvider();
     
-    var writeProductIdPictureTextBox = this.FindControl<TextBox>("TextBoxWriteProductId"); // sku / productId textbox
-    var sku = writeProductIdPictureTextBox?.Text?.Trim(); // Vi laver textbox input om til variabel kaldt sku, ser bedre ud sådan i command, siden den hele code ville se lang ud inde i SQL Commanden vi laver. 
+    var writeProductIdPictureTextBox = this.FindControl<TextBox>("TextBoxWriteProductId"); // SKU / ProductID
+    var sku = writeProductIdPictureTextBox?.Text?.Trim(); // Putting the sku in a variable
     var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayerPicture"); // defining TextBoxMessageDisplayer
-    
-    
-    
-    using var connection = await GetConnectionAsync(); // connection
-    
-    if (string.IsNullOrWhiteSpace(sku)) // ser hvis sku er empty
+
+    try
     {
-        textBoxMessageDisplayer.Text = "ProductId is required"; // display message // den her message kommer ikke frem 
-    }
-    if (int.TryParse(sku, out int productId)) // ser hvis input er forkert format, hvis ikke er et tal.
-    {
-        
-        
-        // Query som fetcher alle product information
-        
-        using var command = new NpgsqlCommand("SELECT name,  sales_price_vat, height, width, depth, weight, color FROM products WHERE sku = @sku", connection);
-        command.Parameters.AddWithValue("@sku", productId);
-        
-        using var reader = await command.ExecuteReaderAsync(); // kører commanden kun read operation
-        
-        if (await reader.ReadAsync())
+        if (string.IsNullOrWhiteSpace(sku)) // Checks if SKU is empty
         {
-                this.FindControl<TextBox>("TextBoxName").Text = reader.GetString(0);
-                this.FindControl<TextBox>("TextBoxPrice").Text = reader.GetDecimal(1).ToString();
-                this.FindControl<TextBox>("TextBoxHeight").Text = reader.GetDecimal(2).ToString();
-                this.FindControl<TextBox>("TextBoxWidth").Text = reader.GetDecimal(3).ToString();
-                this.FindControl<TextBox>("TextBoxDepth").Text = reader.GetDecimal(4).ToString();
-                this.FindControl<TextBox>("TextBoxWeight").Text = reader.GetDecimal(5).ToString();
-                this.FindControl<TextBox>("TextBoxColor").Text = reader.GetString(6);
-                
-                textBoxMessageDisplayer.Text = "Information Shown. Well Done!";
+            textBoxMessageDisplayer.Text = "ProductId is required"; // display message if sku not written
         }
-       
-        
-        byte[] productImage = damPictureProvider.GetPicture(productId); // bruger interface metoden med parameter productId
-        
-        if (productImage != null && productImage.Length > 0)
+
+        if (int.TryParse(sku, out int productId)) // Checks if wrong format, if not numbers
         {
-            using (var ms = new MemoryStream(productImage)) // kører en memorystream, en memory stream er næsten 
+
+
+            // Query that fetches all product information
+
+            DatabaseConnection connection = productsAPI.GetConnection();
+            if (connection == null)
             {
-                ms.Position = 0;
-                
-                Bitmap picture = new Avalonia.Media.Imaging.Bitmap(ms);
-                this.FindControl<Image>("ProductImage").Source = picture; // man sætter image til at være en source
-                
-                textBoxMessageDisplayer.Text += "\nPicture Shown. Well Done!";
+                throw new Exception("Cannot access method \"FindProducts\" without supplying DatabaseConnection first");
+            }
+
+            if (!connection.isConnected())
+            {
+                throw new Exception(
+                    "Cannot access method \"FindProducts\" without starting DatabaseConnection first \n(Use method StartAsync)");
+            }
+
+
+            Dictionary<string, object?> param = new Dictionary<string, object?>()
+            {
+                { "@sku", productId }
+            };
+            GetPictureInfoQuery getEditableQuery = new GetPictureInfoQuery(param);
+            List<ProductPicture> productList = await connection.ExecuteQueryAsync<ProductPicture>(getEditableQuery);
+            ProductPicture product = productList[0];
+
+
+            this.FindControl<TextBox>("TextBoxName").Text = product.name;
+            this.FindControl<TextBox>("TextBoxPrice").Text = product.priceInclVAT.ToString();
+            this.FindControl<TextBox>("TextBoxHeight").Text = product.size[0].ToString();
+            this.FindControl<TextBox>("TextBoxWidth").Text = product.size[1].ToString();
+            this.FindControl<TextBox>("TextBoxDepth").Text = product.size[2].ToString();
+            this.FindControl<TextBox>("TextBoxWeight").Text = product.weight.ToString();
+            this.FindControl<TextBox>("TextBoxColor").Text = product.color;
+
+            textBoxMessageDisplayer.Text = "Information Shown. Well Done!";
+
+
+
+            byte[] productImage =
+                damPictureProvider.GetPicture(productId); // uses interface method with parameter productId
+
+            if (productImage != null && productImage.Length > 0)
+            {
+                using (var ms = new MemoryStream(productImage)) // Runs a memorystream
+                {
+                    ms.Position = 0;
+
+                    Bitmap picture = new Avalonia.Media.Imaging.Bitmap(ms);
+                    this.FindControl<Image>("ProductImage").Source = picture; // Picture is set as the source
+
+                    textBoxMessageDisplayer.Text += "\nPicture Shown. Well Done!";
+
+                }
 
             }
-            
+            else
+            {
+                textBoxMessageDisplayer.Text += "\nNo image found!";
+            }
+
+
         }
-        else
+        else // Display message if wrong format / if not number
         {
-            textBoxMessageDisplayer.Text += "\nNo image found!";
+            textBoxMessageDisplayer.Text = $"Incorrect input format,\nProductId is a number.";
         }
-        
-        
+
     }
-    else // hvis productId / sku er forkert format
+    catch
     {
-        textBoxMessageDisplayer.Text = $"Incorrect input format,\nProductId is a number.";
+        this.FindControl<TextBox>("TextBoxName").Text = " ";
+        this.FindControl<TextBox>("TextBoxPrice").Text = " ";
+        this.FindControl<TextBox>("TextBoxHeight").Text = " ";
+        this.FindControl<TextBox>("TextBoxWidth").Text  = " ";
+        this.FindControl<TextBox>("TextBoxDepth").Text = " ";
+        this.FindControl<TextBox>("TextBoxWeight").Text = " ";
+        this.FindControl<TextBox>("TextBoxColor").Text  = " ";
+
+        this.FindControl<Image>("ProductImage").Source = null;
+        
+        textBoxMessageDisplayer.Text = "Not a product in database";
     }
-    
-    
 }
 }
