@@ -3,6 +3,7 @@ using NpgsqlTypes;
 using PIM.Access.Queries;
 using PIM.Data.Queries;
 using PIM.Models;
+using PIM.Process.Models;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -241,6 +242,21 @@ public class ProductsAPI : IProductAPI
         List<ProductFull> results = await connection.ExecuteQueryAsync<ProductFull>(query);
 
         return results[0];
+    }
+    internal async Task<List<ProductView>> GetAllProductInformation() {
+        if (connection == null) {
+            throw new Exception("Cannot access method \"GetAllProductInformation\" without supplying DatabaseConnection first");
+        }
+        if (!connection.isConnected()) {
+            throw new Exception("Cannot access method \"GetAllProductInformation\" without starting DatabaseConnection first \n(Use method StartAsync)");
+        }
 
+        Dictionary<string, object?> param = new Dictionary<string, object?>();
+
+        GetAllProductInformationQuery query = new GetAllProductInformationQuery(param);
+
+        List<ProductView> results = await connection.ExecuteQueryAsync<ProductView>(query);
+
+        return results;
     }
 }
