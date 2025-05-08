@@ -162,7 +162,8 @@ CREATE VIEW AllDetails_view AS
         products.color,
         products.long_descr,
         products.short_descr,
-        STRING_AGG(categories.category, ', ' order by categories.category) as categories
+        STRING_AGG(categories.category, ', ' order by categories.category) as categories,
+        products.date_added
         --it will put the categories in one string and put them in alfabetical order
 FROM products
 LEFT JOIN types ON products.sku = types.product
