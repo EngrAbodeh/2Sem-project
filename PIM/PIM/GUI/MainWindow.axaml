@@ -6,16 +6,28 @@
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="PIM.MainWindow"
         Title="PIM">
-  <Grid>
+    <!--styles the tabitems-->
+	<Window.Styles>
+		<Style Selector="TextBlock.tab">
+			<Setter Property="FontSize" Value="10"/>
+			<Setter Property="FontWeight" Value="Bold"/>
+		</Style>
+		<Style Selector="TabItem">
+			<Setter Property="Padding" Value="10,10"/>
+		</Style>
+	</Window.Styles>
+
+    <Grid>
     <Grid.RowDefinitions>
       <RowDefinition Height="1*"/>
     </Grid.RowDefinitions>
     
     <TabControl Grid.Row="0">
+				
       <!-- Log in Tab -->
       <TabItem>
         <TabItem.Header>
-          <TextBlock>Log in</TextBlock>
+          <TextBlock Classes="tab">Log in</TextBlock>
         </TabItem.Header>
         <pim:LoginView/>
       </TabItem>
@@ -23,7 +35,7 @@
       <!-- User Management Tab -->
       <TabItem Name="UserManagementTab" IsVisible="False">
         <TabItem.Header>
-          <TextBlock>User Management</TextBlock>
+          <TextBlock Classes="tab">User Management</TextBlock>
         </TabItem.Header>
         <pim:UserManagementView/>
       </TabItem>
@@ -31,7 +43,7 @@
       <!-- Delete Product Tab -->
       <TabItem Name="DeleteProductTab" IsVisible="False">
         <TabItem.Header>
-          <TextBlock>Delete Product</TextBlock>
+          <TextBlock Classes="tab">Delete Product</TextBlock>
         </TabItem.Header>
         <pim:DeleteProductView/>
       </TabItem>
@@ -39,7 +51,7 @@
       <!-- Add Product Tab -->
       <TabItem Name="AddProductTab" IsVisible="False">
         <TabItem.Header>
-          <TextBlock>Add Product</TextBlock>
+          <TextBlock Classes="tab">Add Product</TextBlock>
         </TabItem.Header>
         <pim:AddProductView/>
       </TabItem>
@@ -47,7 +59,7 @@
       <!-- Update Product Tab -->
       <TabItem Name="UpdateProductTab" IsVisible="False">
         <TabItem.Header>
-          <TextBlock>Update Product</TextBlock>
+          <TextBlock Classes="tab">Update Product</TextBlock>
         </TabItem.Header>
         <pim:UpdateProductView/>
       </TabItem>
@@ -55,7 +67,7 @@
       <!-- Picture Identifier Tab -->
       <TabItem Name="PictureIdentifierTab" IsVisible="False">
         <TabItem.Header>
-          <TextBlock>Picture Identifier</TextBlock>
+          <TextBlock Classes="tab">Picture Identifier</TextBlock>
         </TabItem.Header>
         <pim:PictureIdentifierView/>
       </TabItem>
@@ -63,7 +75,7 @@
       <!-- Add File Tab -->
       <TabItem Name="ImportExportTab" IsVisible="False">
         <TabItem.Header>
-          <TextBlock>Import/Export</TextBlock>
+          <TextBlock Classes="tab">Import/Export</TextBlock>
         </TabItem.Header>
         <pim:AddFileView/>
       </TabItem>

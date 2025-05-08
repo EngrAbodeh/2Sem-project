@@ -16,6 +16,7 @@ namespace PIM.Data {
         List<List<string>> CategoriesSortedByProduct;
         HashSet<string> allCategories;
         bool AllInformationAvalible;
+        string mistakesInFile = "";
 
         //Constructor ---------------------------------------------------------------
         public AddData(string filepath) {
@@ -26,6 +27,7 @@ namespace PIM.Data {
             allCategories = addBulkData.GetAllCategories();
             productParameters = addBulkData.GetProductParameters();
             AllInformationAvalible = addBulkData.GetAllInformationAvalible();
+            mistakesInFile = string.Join("\n", addBulkData.GetMistakesInFile())
         }
         public AddData(List<object> productInfo, List<string> categories) {
             productParameters = new List<List<object>>();
@@ -35,6 +37,7 @@ namespace PIM.Data {
             productParameters.Add(productInfo);
             productAmount = 1;
             CategoriesSortedByProduct.Add(categories);
+            mistakesInFile = "You are only adding one product";
 
             foreach (var category in categories) {
                 allCategories.Add(category);
@@ -55,7 +58,7 @@ namespace PIM.Data {
         }
         public bool GetAllInformationAvalible() => AllInformationAvalible;
         public int GetProductAmount() => productAmount;
-        public string GetMistakesInFile() => string.Join("\n", addBulkData.GetMistakesInFile());//Can't be used when no file is added
+        public string GetMistakesInFile() => mistakesInFile;//Can't be used when no file is added
         public async Task<(Dictionary<string, int>, HashSet<string>)> GetCategories(HashSet<string> allCategories = null) {
                     //Makes a dictionary of all the category in the database (including the new categories), the key is the category and the id. Used when adding to the types table.
                     //It also makes a HashSet of the items that has to be added to the database. Used in AddCategory(newCategories) to add the categories to the database :D
