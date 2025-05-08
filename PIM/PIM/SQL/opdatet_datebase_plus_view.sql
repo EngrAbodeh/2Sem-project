@@ -143,9 +143,10 @@ INSERT INTO types (product, category) VALUES
 
 --login--
 INSERT INTO users (username, password) VALUES
-('moha', 'Pakistan4Ever'),
+('moha', 'HerBiji'),
 ('test', 'test'),
-('Amani24', 'Amalie');
+('Amani24', 'Amalie'),
+('KingRJ', 'AfghaniGucci');
 
 --View------------------------------------------------------------------------------------------------------------------
 CREATE VIEW AllDetails_view AS
