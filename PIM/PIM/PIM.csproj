@@ -54,5 +54,16 @@
       <DependentUpon>MainWindow.axaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+		<AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Assets\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\pim_logo_zdj_icon.ico" />
+    <None Remove="Assets\icon.ico" />
+    <Resource Include="Assets\icon.ico" />
   </ItemGroup>
 </Project>

@@ -8,6 +8,7 @@ using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media.Imaging;
 using Npgsql;
+using PIM.Access.Queries;
 using PIM.Data;
 using PIM.Data.Queries;
 using PIM.Models;

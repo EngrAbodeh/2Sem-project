@@ -9,7 +9,6 @@
   <Grid>
     <Grid.RowDefinitions>
       <RowDefinition Height="1*"/>
-      <!--<RowDefinition Height="9*"/>-->
     </Grid.RowDefinitions>
     
     <TabControl Grid.Row="0">
@@ -22,7 +21,7 @@
       </TabItem>
       
       <!-- User Management Tab -->
-      <TabItem>
+      <TabItem Name="UserManagementTab" IsVisible="False">
         <TabItem.Header>
           <TextBlock>User Management</TextBlock>
         </TabItem.Header>
@@ -30,7 +29,7 @@
       </TabItem>
       
       <!-- Delete Product Tab -->
-      <TabItem>
+      <TabItem Name="DeleteProductTab" IsVisible="False">
         <TabItem.Header>
           <TextBlock>Delete Product</TextBlock>
         </TabItem.Header>
@@ -38,7 +37,7 @@
       </TabItem>
       
       <!-- Add Product Tab -->
-      <TabItem>
+      <TabItem Name="AddProductTab" IsVisible="False">
         <TabItem.Header>
           <TextBlock>Add Product</TextBlock>
         </TabItem.Header>
@@ -46,7 +45,7 @@
       </TabItem>
       
       <!-- Update Product Tab -->
-      <TabItem>
+      <TabItem Name="UpdateProductTab" IsVisible="False">
         <TabItem.Header>
           <TextBlock>Update Product</TextBlock>
         </TabItem.Header>
@@ -54,7 +53,7 @@
       </TabItem>
       
       <!-- Picture Identifier Tab -->
-      <TabItem>
+      <TabItem Name="PictureIdentifierTab" IsVisible="False">
         <TabItem.Header>
           <TextBlock>Picture Identifier</TextBlock>
         </TabItem.Header>
@@ -62,7 +61,7 @@
       </TabItem>
       
       <!-- Add File Tab -->
-      <TabItem>
+      <TabItem Name="AddFileTab" IsVisible="False">
         <TabItem.Header>
           <TextBlock>Add File</TextBlock>
         </TabItem.Header>
