@@ -49,7 +49,6 @@ namespace PIM.Data {
             int SKU = await GetSKU();
             (Dictionary<string, int> categoriesInDatebase, HashSet<string> newCategories) = await GetCategories(allCategories);
 
-
             await AddCategory(newCategories);
             await AddProducts(productParameters);
             await AddTypes(SKU, CategoriesSortedByProduct, categoriesInDatebase, productAmount);

@@ -64,4 +64,4 @@ public partial class AddFileView : UserControl
 
         displayInformation.Text = "Find the file in your downloads folder";
     }
-    }
+}
