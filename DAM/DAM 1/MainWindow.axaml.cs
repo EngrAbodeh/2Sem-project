@@ -420,9 +420,11 @@ public partial class MainWindow : Window
         }
 
         var service = new FileDatabaseService(connString);
-
         var folderPath = selectedFolder[0].Path.LocalPath;
         service.InsertFilesFromDirectory(folderPath);
+
+        var folderName = System.IO.Path.GetFileName(folderPath.TrimEnd(System.IO.Path.DirectorySeparatorChar));
+        Results_List.ItemsSource = new List<string> { $"Folder '{folderName}' added." };
     }
 
 
