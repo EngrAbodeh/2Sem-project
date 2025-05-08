@@ -86,8 +86,6 @@ namespace PIM.Data {
         private async Task AddProducts(List<List<object>> allProductParameters) {
             //Adds all the new products to the database
 
-            //int productSKU = await GetLastProductSKU() +1;
-
             for (int i = 0; i < allProductParameters.Count; i++) {
                 await productsAPI.AddProducts(allProductParameters[i]);
             }
