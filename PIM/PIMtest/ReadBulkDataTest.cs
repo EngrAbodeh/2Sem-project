@@ -10,11 +10,11 @@ using System.Reflection;
 
 namespace PIMtest {
     [TestFixture]
-    internal class AddBulkDataTest {
+    internal class ReadBulkDataTest {
         [Test]
         public void ReadFileTest() {
             string pathNoMistake = new FindPath("File\\TestNewProducts.csv").GetPath();
-            AddBulkData noMistakes = new AddBulkData(pathNoMistake);
+            ReadBulkData noMistakes = new ReadBulkData(pathNoMistake);
 
             List <List<object>> data = noMistakes.GetProductParameters();
             List<List<string>> categoryData = noMistakes.GetCategoriesSortedByProduct();
@@ -31,12 +31,12 @@ namespace PIMtest {
         [Test]
         public void AllInformationAvalibleTest() {
             string pathNoMistake = new FindPath("File\\TestNewProducts.csv").GetPath();
-            AddBulkData noMistakes = new AddBulkData(pathNoMistake);
+            ReadBulkData noMistakes = new ReadBulkData(pathNoMistake);
 
             Assert.That(noMistakes.GetAllInformationAvalible, Is.EqualTo(true));
 
             string pathWithMistake = new FindPath("File\\TestNewProductsWithMistakes.csv").GetPath();
-            AddBulkData WithMistakes = new AddBulkData(pathWithMistake);
+            ReadBulkData WithMistakes = new ReadBulkData(pathWithMistake);
 
             Assert.That(WithMistakes.GetAllInformationAvalible, Is.EqualTo(false));
         }
@@ -44,7 +44,7 @@ namespace PIMtest {
         [Test]
         public void GetAmountOfProductsTest() {
             string pathNoMistake = new FindPath("File\\TestNewProducts.csv").GetPath();
-            AddBulkData noMistakes = new AddBulkData(pathNoMistake);
+            ReadBulkData noMistakes = new ReadBulkData(pathNoMistake);
 
             Assert.That(noMistakes.GetAmountOfProducts, Is.EqualTo(6));
         }
@@ -52,7 +52,7 @@ namespace PIMtest {
         [Test]
         public void GetMistakesInFileTest() {
             string pathWithMistake = new FindPath("File\\TestNewProductsWithMistakes.csv").GetPath();
-            AddBulkData WithMistakes = new AddBulkData(pathWithMistake);
+            ReadBulkData WithMistakes = new ReadBulkData(pathWithMistake);
 
             Assert.That(WithMistakes.GetMistakesInFile()[0], Is.EqualTo("Line 1 is missing information"));
             Assert.That(WithMistakes.GetMistakesInFile()[1], Is.EqualTo("Line 2 has incorrect information"));

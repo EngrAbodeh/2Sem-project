@@ -9,7 +9,7 @@ namespace PIM.Data {
         //Atributes ---------------------------------------------------------------------
         ProductsAPI productsAPI = ProductsAPI.GetProductAPI();
 
-        AddBulkData addBulkData;
+        ReadBulkData addBulkData;
 
         List<List<object>> productParameters;
         int productAmount;
@@ -20,7 +20,7 @@ namespace PIM.Data {
 
         //Constructor ---------------------------------------------------------------
         public AddData(string filepath) {
-            addBulkData = new AddBulkData(filepath);
+            addBulkData = new ReadBulkData(filepath);
 
             productAmount = addBulkData.GetAmountOfProducts();
             CategoriesSortedByProduct = addBulkData.GetCategoriesSortedByProduct();
