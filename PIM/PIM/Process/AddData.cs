@@ -27,7 +27,7 @@ namespace PIM.Data {
             allCategories = addBulkData.GetAllCategories();
             productParameters = addBulkData.GetProductParameters();
             AllInformationAvalible = addBulkData.GetAllInformationAvalible();
-            mistakesInFile = string.Join("\n", addBulkData.GetMistakesInFile())
+            mistakesInFile = string.Join("\n", addBulkData.GetMistakesInFile());
         }
         public AddData(List<object> productInfo, List<string> categories) {
             productParameters = new List<List<object>>();
