@@ -9,23 +9,25 @@ namespace PIM.Data {
         //Atributes ---------------------------------------------------------------------
         ProductsAPI productsAPI = ProductsAPI.GetProductAPI();
 
-        AddBulkData addBulkData;
+        ReadBulkData addBulkData;
 
         List<List<object>> productParameters;
         int productAmount;
         List<List<string>> CategoriesSortedByProduct;
         HashSet<string> allCategories;
         bool AllInformationAvalible;
+        string mistakesInFile = "";
 
         //Constructor ---------------------------------------------------------------
         public AddData(string filepath) {
-            addBulkData = new AddBulkData(filepath);
+            addBulkData = new ReadBulkData(filepath);
 
             productAmount = addBulkData.GetAmountOfProducts();
             CategoriesSortedByProduct = addBulkData.GetCategoriesSortedByProduct();
             allCategories = addBulkData.GetAllCategories();
             productParameters = addBulkData.GetProductParameters();
             AllInformationAvalible = addBulkData.GetAllInformationAvalible();
+            mistakesInFile = string.Join("\n", addBulkData.GetMistakesInFile());
         }
         public AddData(List<object> productInfo, List<string> categories) {
             productParameters = new List<List<object>>();
@@ -35,6 +37,7 @@ namespace PIM.Data {
             productParameters.Add(productInfo);
             productAmount = 1;
             CategoriesSortedByProduct.Add(categories);
+            mistakesInFile = "You are only adding one product";
 
             foreach (var category in categories) {
                 allCategories.Add(category);
@@ -49,14 +52,13 @@ namespace PIM.Data {
             int SKU = await GetSKU();
             (Dictionary<string, int> categoriesInDatebase, HashSet<string> newCategories) = await GetCategories(allCategories);
 
-
             await AddCategory(newCategories);
             await AddProducts(productParameters);
             await AddTypes(SKU, CategoriesSortedByProduct, categoriesInDatebase, productAmount);
         }
         public bool GetAllInformationAvalible() => AllInformationAvalible;
         public int GetProductAmount() => productAmount;
-        public string GetMistakesInFile() => string.Join("\n", addBulkData.GetMistakesInFile());//Can't be used when no file is added
+        public string GetMistakesInFile() => mistakesInFile;//Can't be used when no file is added
         public async Task<(Dictionary<string, int>, HashSet<string>)> GetCategories(HashSet<string> allCategories = null) {
                     //Makes a dictionary of all the category in the database (including the new categories), the key is the category and the id. Used when adding to the types table.
                     //It also makes a HashSet of the items that has to be added to the database. Used in AddCategory(newCategories) to add the categories to the database :D
@@ -85,8 +87,6 @@ namespace PIM.Data {
         }
         private async Task AddProducts(List<List<object>> allProductParameters) {
             //Adds all the new products to the database
-
-            //int productSKU = await GetLastProductSKU() +1;
 
             for (int i = 0; i < allProductParameters.Count; i++) {
                 await productsAPI.AddProducts(allProductParameters[i]);
