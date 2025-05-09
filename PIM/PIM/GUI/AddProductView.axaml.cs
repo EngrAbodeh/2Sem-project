@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Data.Common;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
@@ -7,38 +8,69 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Npgsql;
+using PIM.Data;
+using PIM.Data.Queries;
 
 namespace PIM;
 
 public partial class AddProductView : UserControl
 {
+    ProductsAPI productsAPI;
+    
+    private List<string> _availableTags = new();
+    
     public AddProductView()
     {
         InitializeComponent();
         MyComboBox.ItemsSource = _availableTags;
         _ = LoadCategoriesFromDatabase();
+        productsAPI = ProductsAPI.GetProductAPI();
     }
-    
+    /*
     public static async Task<NpgsqlConnection> GetConnectionAsync()
     {
+        
         var connection = new NpgsqlConnection(UserCredentials.ConnectionString);
         await connection.OpenAsync();
         return connection;
-    }
+    }*/
     
     private async Task LoadCategoriesFromDatabase()
-    {
+    {   // connection to Joachims API
+        
+        DatabaseConnection connection = productsAPI.GetConnection();
+        
+        if (connection == null) 
+        {
+            throw new Exception("Cannot access method without supplying DatabaseConnection first");
+        }
+        if (!connection.isConnected())
+        {
+            throw new Exception("Cannot access method without starting DatabaseConnection first \n(Use method StartAsync)");
+        }
+        
+        
         _availableTags.Clear(); // Clear local cache
-
+    
+        /*
         using var connection = await GetConnectionAsync();
         using var command = new NpgsqlCommand("SELECT category FROM categories", connection);
         using var reader = await command.ExecuteReaderAsync();
+        */
+        
+        Dictionary<string, object?> param = new Dictionary<string, object?>(){ };
 
+        GetCategoryNamesQuery query = new GetCategoryNamesQuery(param);
+
+        _availableTags = await connection.ExecuteQueryAsync<string>(query); // Executing the query via (DatabaseConnection) connection
+        
+        /*
         while (await reader.ReadAsync())
         {
             _availableTags.Add(reader.GetString(0));
         }
-
+        */
+        
         MyComboBox.ItemsSource = null;
         MyComboBox.ItemsSource = _availableTags;
     }
@@ -48,12 +80,29 @@ public partial class AddProductView : UserControl
         float height, float width, float depth, float weight, string color, string long_d,
         List<string> categories)
     {
-        using var connection = await GetConnectionAsync();
+        List<object?> param = new List<object?>();
+        param.Add(name);
+        param.Add(manufacturer);
+        param.Add(retail_price);
+        param.Add(sales_price_vat);
+        param.Add(height);
+        param.Add(width);
+        param.Add(depth);
+        param.Add(weight);
+        param.Add(color);
+        param.Add(long_d);
+        
+        AddData data = new AddData(param, categories);
 
+        await data.AddDataNow();
+
+        /*
+        using var connection = await GetConnectionAsync();
+        */ /*
         int newSKU;
         // Insert product
         using (var cmd = new NpgsqlCommand(@"
-        INSERT INTO products (name, manufacturer, retail_price, sales_price_vat, height, width, depth, weight, color, long_descr) 
+        INSERT INTO products (name, manufacturer, retail_price, sales_price_vat, height, width, depth, weight, color, long_descr)
         VALUES (@nam, @manu, @ret_price, @sale_price_var, @hei, @wid, @dep, @wei, @col, @long_d) RETURNING sku;", connection))
         {
             cmd.Parameters.AddWithValue("@nam", name);
@@ -69,8 +118,9 @@ public partial class AddProductView : UserControl
 
             newSKU = (int)(await cmd.ExecuteScalarAsync())!;
         }
-
+        */
         // Map product to categories
+        /*
         foreach (string cat in categories)
         {
             // Get category ID
@@ -84,6 +134,7 @@ public partial class AddProductView : UserControl
             typeCmd.Parameters.AddWithValue("@catid", catId);
             await typeCmd.ExecuteNonQueryAsync();
         }
+        */
     }
     
     public async void Add_Product(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -123,12 +174,13 @@ public partial class AddProductView : UserControl
         
         if (!string.IsNullOrEmpty(newTag))
         {
-            using var connection = await GetConnectionAsync();
+            /* using var connection = await GetConnectionAsync();*/
             try
             {
+                /*
                 var cmd = new NpgsqlCommand("INSERT INTO categories (category) VALUES (@name) ON CONFLICT DO NOTHING", connection);
                 cmd.Parameters.AddWithValue("@name", newTag);
-                await cmd.ExecuteNonQueryAsync();
+                await cmd.ExecuteNonQueryAsync();*/
 
                 await LoadCategoriesFromDatabase(); // Refresh UI
                 NewTagConfirm.Text = $"Created tag: {newTag}";
@@ -153,8 +205,6 @@ public partial class AddProductView : UserControl
         P_color.Text = "";
         P_long_d.Text = "";
     }
-
-    private List<string> _availableTags = new();
 
     private void MyComboBox_SelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
@@ -183,9 +233,10 @@ public partial class AddProductView : UserControl
 
     }
     
-    private void ClearTags_Click(object? sender, RoutedEventArgs e)
+    private async void ClearTags_Click(object? sender, RoutedEventArgs e)
     {
         SelectedBox.Text = "";
+        await LoadCategoriesFromDatabase();
     }
 
     private void AddTagToAvailableTags(string newTag)

@@ -37,7 +37,7 @@
               <TextBox Name="NewTagTextBox" Watermark="New category" />
               <Button Click="NewCategory">Create new category</Button>
               <TextBlock Name="NewTagConfirm"></TextBlock>
-              <Button Content="Clear Categories" Click="ClearTags_Click"/>
+              <Button Content="Clear and Load Categories" Click="ClearTags_Click"/>
             </StackPanel>
           </StackPanel>
         </Grid>
