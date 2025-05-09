@@ -95,21 +95,14 @@ namespace PIM
         // Log out
         private async void LogOutButton_Click(object? sender, RoutedEventArgs e)
         {
-            outputLogIn.Text = "Logged Out Successfully";
-            Supervisor_Code.Text = "";
-            Username_LogIn.Text = "";
-            Password_LogIn.Text = "";
-
-            Button_LogOut.IsEnabled = false;
-            Button_LogIn.IsEnabled = true;
-            
             await Dispatcher.UIThread.InvokeAsync(() =>
             {
-                outputLogIn.Text = "Logged In Successfully";
+                outputLogIn.Text = "Logged Out Successfully";
+                Supervisor_Code.Text = "";
                 Username_LogIn.Text = "";
                 Password_LogIn.Text = "";
-                Button_LogIn.IsEnabled = false;
-                Button_LogOut.IsEnabled = true;
+                Button_LogIn.IsEnabled = true;
+                Button_LogOut.IsEnabled = false;
                 // Access MainWindow and call method
                 var mainWindow = (MainWindow)TopLevel.GetTopLevel(this);
                 mainWindow.HideAllTabs();

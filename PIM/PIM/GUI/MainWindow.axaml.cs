@@ -51,7 +51,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         PictureIdentifierTab.IsVisible = true;
         AddFileTab.IsVisible = true;
     }
-    
+    //Method to make all tabs visible when after log in
     public void HideAllTabs()
     {
         UserManagementTab.IsVisible = false;
