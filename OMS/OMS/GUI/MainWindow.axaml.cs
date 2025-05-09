@@ -1,22 +1,18 @@
 ﻿using Avalonia.Controls;
-using OMS;
+using OMS.Process;
 
-namespace OMS.GUI
+namespace OMSAvaloniaApplication.GUI
 {
-
     public partial class MainWindow : Window
     {
-        private Process.Process process_instance;
+        private Process process_instance;
+            public MainWindow()
+            {
+                InitializeComponent();
 
-        public MainWindow()
-        {
-            InitializeComponent();
-
-            // . 
-            process_instance = Process.Process.GetInstance();
-
-
-        }
+                // . 
+                process_instance = Process.GetInstance();
+            }
 
 
 
