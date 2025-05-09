@@ -4,24 +4,57 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="PIM.ViewAllProducts">
-    <ScrollViewer>
-		<StackPanel>
-			<Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" ShowGridLines="True">
-				<TextBlock Grid.Row="0" Grid.Column="0">sku</TextBlock>
-				<TextBlock Grid.Row="0" Grid.Column="1">Name</TextBlock>
-				<TextBlock Grid.Row="0" Grid.Column="2">Manufacturer</TextBlock>
-				<TextBlock Grid.Row="0" Grid.Column="3">Sales_price_vat</TextBlock>
-				<TextBlock Grid.Row="0" Grid.Column="4">Sales_price</TextBlock>
-				<TextBlock Grid.Row="0" Grid.Column="5">Height</TextBlock>
-				<TextBlock Grid.Row="0" Grid.Column="6">Width</TextBlock>
-				<TextBlock Grid.Row="0" Grid.Column="7">Weight</TextBlock>
-				<TextBlock Grid.Row="0" Grid.Column="8">Color</TextBlock>
-				<TextBlock Grid.Row="0" Grid.Column="9">Long_descr</TextBlock>
-				<TextBlock Grid.Row="0" Grid.Column="10">Short_descr</TextBlock>
-				<TextBlock Grid.Row="0" Grid.Column="11">Categories</TextBlock>
-			
-			
+   
+	<ScrollViewer>
+	    <StackPanel>
+		<Grid ColumnDefinitions="Auto,*" > 
+			<Grid Grid.Column="1" ColumnDefinitions="*,*,*,*" ShowGridLines="True" >
+				
+				<!-- Topic of Product Info -->
+				
+				<Border BorderBrush="Gray" BorderThickness="1" Grid.Row="0" Grid.Column="0" Margin="5">
+					<TextBlock Text="sku" Padding="5" />
+				</Border>
+
+				
+				<Border BorderBrush="Gray" BorderThickness="1" Grid.Row="0" Grid.Column="1" Margin="5" >
+					<TextBlock Text="Name" Padding="5" />
+				</Border>
+				
+				<Border BorderBrush="Gray" BorderThickness="1" Grid.Row="0" Grid.Column="2" Margin="5" >
+					<TextBlock Text="Manufacturer" Padding="5" />
+				</Border>
+				<Border BorderBrush="Gray" BorderThickness="1" Grid.Row="0" Grid.Column="3" Margin="5" >
+					<TextBlock Text="Sales_price_vat" Padding="5" />
+				</Border>
+				
 			</Grid>
-		</StackPanel>
+			
+			<Grid Grid.Column="0" ColumnDefinitions="Auto,Auto" RowDefinitions="Auto"  >
+				
+				<Button Grid.Column="0" Grid.Row="0" FontSize="10" Height="25" Margin="10"  Click="OnClickDeleteBulk" Content="Delete Selected"></Button>
+				
+			</Grid>
+			
+		</Grid>
+		    
+		    <ItemsControl x:Name="ProductList">
+			    <ItemsControl.ItemTemplate>
+				    <DataTemplate>
+					    <Grid ColumnDefinitions="Auto,*,*,*,*" >
+						    <!-- CheckBox -->
+						    <CheckBox IsChecked="{Binding IsSelected}" Grid.Column="0" ></CheckBox>
+							
+						    <TextBlock Text="{Binding Sku}" Grid.Column="1" ></TextBlock>
+						    <TextBlock Text="{Binding Name}" Grid.Column="2" ></TextBlock>
+						    <TextBlock Text="{Binding Manufacturer}" Grid.Column="3" ></TextBlock>
+						    <TextBlock Text="{Binding Salesprice}" Grid.Column="4" ></TextBlock>
+						    
+					    </Grid>
+				    </DataTemplate>
+			    </ItemsControl.ItemTemplate>
+		    </ItemsControl>
+		    
+	    </StackPanel>
 	</ScrollViewer>
 </UserControl>
