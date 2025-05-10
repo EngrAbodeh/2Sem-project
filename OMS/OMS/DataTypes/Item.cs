@@ -118,43 +118,52 @@ namespace OMS.DataTypes
             return stringArray;
         }
 
+        ItemStatus Awaiting = (ItemStatus)Enum.Parse(typeof(ItemStatus), "Awaiting");
+        ItemStatus Ordered = (ItemStatus)Enum.Parse(typeof(ItemStatus), "Ordered");
+        ItemStatus Backorder = (ItemStatus)Enum.Parse(typeof(ItemStatus), "Backorder");
+        ItemStatus Processing = (ItemStatus)Enum.Parse(typeof(ItemStatus), "Processing");
+        ItemStatus Packing = (ItemStatus)Enum.Parse(typeof(ItemStatus), "Packing");
+        ItemStatus Shipped = (ItemStatus)Enum.Parse(typeof(ItemStatus), "Shipped");
+        ItemStatus Delivered = (ItemStatus)Enum.Parse(typeof(ItemStatus), "Delivered");
 
+        /// <summary>
+        /// <c> ItemStatus : </c> <br/>  
+        /// A enum indicating the status of a item in relation to an order. <br/>
+        /// </summary>
+        public enum ItemStatus
+        {
+            Awaiting,
+            Ordered,
+            Backorder,
+            Processing,
+            Packing,
+            Shipped,
+            Delivered
+        }
 
+        ReturnStatus None = (ReturnStatus)Enum.Parse(typeof(ReturnStatus), "None");
+        ReturnStatus Requested = (ReturnStatus)Enum.Parse(typeof(ReturnStatus), "Requested");
+        ReturnStatus Confirmed = (ReturnStatus)Enum.Parse(typeof(ReturnStatus), "Confirmed");
+        ReturnStatus Returned = (ReturnStatus)Enum.Parse(typeof(ReturnStatus), "Returned");
+        ReturnStatus Accepted = (ReturnStatus)Enum.Parse(typeof(ReturnStatus), "Accepted");
+        ReturnStatus Replaced = (ReturnStatus)Enum.Parse(typeof(ReturnStatus), "Replaced");
+        ReturnStatus Refunded = (ReturnStatus)Enum.Parse(typeof(ReturnStatus), "Refunded");
+        ReturnStatus Denied = (ReturnStatus)Enum.Parse(typeof(ReturnStatus), "Denied");
+
+        /// <summary>
+        /// <c> ReturnStatus : </c> <br/>  
+        /// A enum indicating the status of return-request of a item, in relation to an order. <br/>
+        /// </summary>
+        public enum ReturnStatus
+        {
+            None,
+            Requested,
+            Confirmed,
+            Returned,
+            Accepted,
+            Replaced,
+            Refunded,
+            Denied
+        }
     }
-
-
-    /// <summary>
-    /// <c> ItemStatus : </c> <br/>  
-    /// A enum indicating the status of a item in relation to an order. <br/>
-    /// </summary>
-    public enum ItemStatus
-    {
-        Awaiting,
-        Ordered,
-        Backorder,
-        Processing,
-        Packing,
-        Shipped,
-        Delivered
-    }
-
-
-    /// <summary>
-    /// <c> ReturnStatus : </c> <br/>  
-    /// A enum indicating the status of return-request of a item, in relation to an order. <br/>
-    /// </summary>
-    public enum ReturnStatus
-    {
-        None,
-        Requested,
-        Confirmed,
-        Returned,
-        Accepted,
-        Replaced,
-        Refunded,
-        Denied
-    }
-
-
-
 }
