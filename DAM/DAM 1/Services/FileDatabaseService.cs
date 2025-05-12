@@ -170,7 +170,7 @@ public class FileDatabaseService
                          ((SELECT id FROM products WHERE filename = 'Apple_MacBook_Air_M2'), (SELECT id FROM tags WHERE tagname = 'School')),
                          ((SELECT id FROM products WHERE filename = 'Dell_XPS_13'), (SELECT id FROM tags WHERE tagname = 'School')),
                          ((SELECT id FROM products WHERE filename = 'Lian_Li_O11_Dynamic_EVO'), (SELECT id FROM tags WHERE tagname = 'White')),
-                         ((SELECT id FROM products WHERE filename = 'NZXT_H7_Flow'), (SELECT id FROM tags WHERE tagname = 'Black'));
+                         ((SELECT id FROM products WHERE filename = 'NZXT_H7_Flow'), (SELECT id FROM tags WHERE tagname = 'Black'))
                             
                          ON CONFLICT (product_id, tag_id) DO NOTHING";
 
