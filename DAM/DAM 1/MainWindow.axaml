@@ -6,52 +6,57 @@
         x:Class="Search_and_Replace.MainWindow"
         Title="Search_and_Replace">
 
-	<TabControl>
-		<TabItem Header="Search">
-			<StackPanel Margin="1,20">
-				<StackPanel Orientation="Horizontal">
-					<StackPanel Margin="10">
-						<TextBox HorizontalAlignment="Left" Name="SearchBox" Width="650" Watermark="Type to search..." />
-						<Button Content="Search" Click="OnSearchClicked" Width="100" Margin="0 10"/>
-						<ListBox Name="ResultsList" Width="650" Height="200"/>
+	<Grid ColumnDefinitions="*,Auto">
+		<TabControl Grid.Column="0">
+			<TabItem Header="Search">
+				<Grid>
+					<Grid.ColumnDefinitions>*,Auto</Grid.ColumnDefinitions>
+					<Grid.RowDefinitions>Auto,Auto,Auto,Auto,Auto,*</Grid.RowDefinitions>
+					<StackPanel  Grid.Column="0" Grid.Row="0" Grid.RowSpan="6" Margin="1,20">
+						<StackPanel Orientation="Horizontal">
+							<StackPanel Margin="10">
+								<TextBox HorizontalAlignment="Left" Name="SearchBox" Width="650" Watermark="Type to search..." />
+								<Button Content="Search" Click="OnSearchClicked" Width="100" Margin="0 10"/>
+								<ListBox Name="ResultsList" Width="650" Height="200"/>
+								<TextBox Name="DeleteIdInput" Width="200" Watermark="Enter Asset ID to delete..." Margin="0 10"/>
+								<Button Content="Delete Asset" Click="OnDeleteAssetClicked" Width="120" Margin="0 10"/>
+							</StackPanel>
 						</StackPanel>
-				</StackPanel>
 
-				<StackPanel Orientation="Vertical">
-					<StackPanel Margin="10">
-					<TextBox HorizontalAlignment="Left" Name="ContentBox" Height="200" Width="650"/>
+						<StackPanel Orientation="Vertical">
+							<StackPanel Margin="10">
+								<TextBox HorizontalAlignment="Left" Name="ContentBox" Height="200" Width="650"/>
+							</StackPanel>
+						</StackPanel>
+						<StackPanel Margin="10">
+							<StackPanel Orientation="Horizontal" >
+								<Button Click="OpenFile" Margin="250 10 10 10">Open file</Button>
+								<Button Click="SaveFile" Margin="10">Save file</Button>
+							</StackPanel>
+						</StackPanel>
+					</StackPanel>
+					<Border Grid.Column="1" Grid.Row="0" Grid.RowSpan="6" BorderBrush="Black" BorderThickness="1" Margin="10" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+						<Image x:Name="ImageDisplay" Stretch="Uniform"/>
+					</Border>
+				</Grid>
+			</TabItem>
+
+			<TabItem Header="Database Control">
+				<StackPanel Margin="1,20">
+					<StackPanel Orientation="Horizontal">
+						<StackPanel Margin="10">
+							<TextBlock HorizontalAlignment="Left" Margin="0 5" Width="300" Text="Select Media File:"/>
+							<ComboBox Name="FileDropdown"/>
+
+							<TextBlock HorizontalAlignment="Left" Margin="0 5" Width="650" Text="Enter Tags (comma-separated):"/>
+							<TextBox Name="TagInput"/>
+
+							<Button Name="SaveTagsButton" Content="Save Tags" Margin="0 10 0 0" Click="SaveTags"/>
+						</StackPanel>
 					</StackPanel>
 				</StackPanel>
-				<StackPanel Margin="10">
-					<StackPanel Orientation="Horizontal" >
-						<Button Click="OpenFile" Margin="250 10 10 10">Open file</Button>
-						<Button Click="SaveFile" Margin="10">Save file</Button>
-					</StackPanel>
-				</StackPanel>
-			</StackPanel>
-		</TabItem>
-		
-		<TabItem Header="Database Control">
-			<StackPanel Margin="1,20">
-				<StackPanel Orientation="Horizontal">
-					<StackPanel Margin="10">
-						<TextBlock HorizontalAlignment="Left" Margin="0 5" Width="300" Text="Select Media File:"/>
-						<ComboBox Name="FileDropdown"/>
+			</TabItem>
 
-						<TextBlock HorizontalAlignment="Left" Margin="0 5" Width="650" Text="Enter Tags (comma-separated):"/>
-						<TextBox Name="TagInput"/>
-
-						<Button Name="SaveTagsButton" Content="Save Tags" Margin="0 10" Click="SaveTags"/>
-
-						<ListBox Name="Results_List" Width="650" Height="200"/>
-						<TextBox Name="DeleteIdInput" Width="200" Watermark="Enter Asset ID to delete..." Margin="0 10"/>
-						<Button Content="Delete Asset" Click="OnDeleteAssetClicked" Width="120" Margin="0 10"/>
-						<Button Name="BatchUpload" Content="Upload files" Click="OnUploadBatchCliked" Width="100" Margin="0 10"/>
-						
-					</StackPanel>
-				</StackPanel>
-			</StackPanel>
-		</TabItem>
-	
-	</TabControl>
+		</TabControl>
+	</Grid>
 </Window>

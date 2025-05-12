@@ -9,10 +9,14 @@ using Avalonia;
 using Avalonia.Controls; // Gives us access to user interface (UI) components such as buttons, text boxes, and lists.
 using Avalonia.Controls.Shapes;
 using Avalonia.Interactivity;
+using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
-using DAM_1;
 using HarfBuzzSharp;
 using Npgsql; // Allows us to work with the database
+using Avalonia.Utilities; // Added for AssetLoader
+using Avalonia.Platform; // Correct for 
+
+
 
 namespace Search_and_Replace;
 
@@ -21,13 +25,18 @@ public partial class MainWindow : Window
     // The connection to the database
     private readonly string connString = "Host=localhost; Port=5432; Database=2nd_sem-2-DAM; Username=2nd_sem_user; Password=Password";
 
+    private Image _imageDisplay; // Add this line
+
     // Constructor: This function is called when the application starts.
     public MainWindow()
     {
         InitializeComponent(); // This sets up the user interface (UI) using the XAML file.
-        LoadFiles();//  Commented this out since I had problem with database. This needs to be fixed.
+        _imageDisplay = this.FindControl<Image>("ImageDisplay"); // Add this line
+        ResultsList.SelectionChanged += OnResultsListSelectionChanged; // Add this line
+        //LoadFiles();//  Commented this out since I had problem with database. This needs to be fixed.
 
     }
+
 
     /// <summary>
     /// This function is triggered when the search button is clicked.
@@ -61,7 +70,7 @@ public partial class MainWindow : Window
                 SELECT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags
                 FROM products p
                 LEFT JOIN productTag pt ON p.id = pt.product_id
-                LEFT JOIN tags t ON pt.tag_id = t.id
+                LEFT JOIN tags t ON pt.id = t.id
                 WHERE p.id = @id
                 GROUP BY p.id, p.filename;";
 
@@ -78,6 +87,7 @@ public partial class MainWindow : Window
                     string tags = idReader.IsDBNull(2) ? "No tags" : idReader.GetString(2);
                     results.Add($"ID: {id}, Filename: {filename}, Tags: {tags}");
                 }
+                idReader.Close(); //added this
             }
 
             else
@@ -89,7 +99,7 @@ public partial class MainWindow : Window
                 SELECT DISTINCT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags
                 FROM products p
                 LEFT JOIN productTag pt ON p.id = pt.product_id
-                LEFT JOIN tags t ON pt.tag_id = t.id
+                LEFT JOIN tags t ON pt.id = t.id
                 WHERE LOWER(p.filename) LIKE LOWER(@filename)
                 GROUP BY p.id, p.filename; ";
 
@@ -114,7 +124,7 @@ public partial class MainWindow : Window
                 SELECT DISTINCT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags
                 FROM products p
                 LEFT JOIN productTag pt ON p.id = pt.product_id
-                LEFT JOIN tags t ON pt.tag_id = t.id
+                LEFT JOIN tags t ON pt.id = t.id
                 WHERE LOWER(t.tagname) LIKE LOWER(@tag)
                 GROUP BY p.id, p.filename; ";
 
@@ -129,6 +139,7 @@ public partial class MainWindow : Window
                     string tags = tagReader.IsDBNull(2) ? "No tags" : tagReader.GetString(2);
                     results.Add($"ID: {id}, Filename: {filename}, Tags: {tags}");
                 }
+                tagReader.Close(); // added this
             }
 
             if (results.Count == 0)
@@ -213,7 +224,7 @@ public partial class MainWindow : Window
     /// <summary>
     /// findes the filename and displays as a dropdown list
     /// </summary>
-    private void LoadFiles() 
+    private void LoadFiles()
     {
         try
         {
@@ -236,7 +247,7 @@ public partial class MainWindow : Window
                     });
                 }
             }
-            
+
             fileDropdown.ItemsSource = products;
         }
         catch (Exception ex)
@@ -250,7 +261,7 @@ public partial class MainWindow : Window
     /// </summary>
     /// <param name="sender"></param>
     /// <param name="e"></param>
-    private void SaveTags(object? sender, RoutedEventArgs e) 
+    private void SaveTags(object? sender, RoutedEventArgs e)
     {
         var fileDropdown = this.FindControl<ComboBox>("FileDropdown");
         var tagInput = this.FindControl<TextBox>("TagInput");
@@ -268,7 +279,7 @@ public partial class MainWindow : Window
     /// </summary>
     /// <param name="filename"></param>
     /// <param name="newTags"></param>
-    private void AddTagsToMedia(string filename, string[] newTags) 
+    private void AddTagsToMedia(string filename, string[] newTags)
     {
         using var conn = new NpgsqlConnection(connString);
         conn.Open();
@@ -347,7 +358,7 @@ public partial class MainWindow : Window
         }
         else
         {
-            Results_List.ItemsSource = new List<string> { "Please enter a valid ID." };
+            ResultsList.ItemsSource = new List<string> { "Please enter a valid ID." };
         }
     }
 
@@ -367,7 +378,7 @@ public partial class MainWindow : Window
 
         if (filename == null)
         {
-            Results_List.ItemsSource = new List<string> { $"No product found with ID {assetId}." };
+            ResultsList.ItemsSource = new List<string> { $"No product found with ID {assetId}." };
             return;
         }
 
@@ -384,47 +395,12 @@ public partial class MainWindow : Window
         deleteProductCmd.ExecuteNonQuery();
 
         // Delete file from disk
-        if (File.Exists(filename))
+        if (System.IO.File.Exists(filename)) // Changed this line
         {
-            File.Delete(filename);
+            System.IO.File.Delete(filename); // Changed this line
         }
 
-        Results_List.ItemsSource = new List<string> { $"Asset {assetId} deleted." };
-    }
-
-    /// <summary>
-    /// Button haqndler for batch upload
-    /// </summary>
-    /// <param name="sender"></param>
-    /// <param name="e"></param>
-    private async void OnUploadBatchCliked(object? sender, RoutedEventArgs e)
-    {
-        var topLevel = TopLevel.GetTopLevel(this);
-        if (topLevel == null)
-        {
-            Console.WriteLine("[ERROR] Unable to get top-level window context.");
-            return;
-        }
-
-        var selectedFolder = await topLevel.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
-        {
-            Title = "Select Directory to Upload Files",
-            AllowMultiple = false,
-            
-        });
-
-        if (selectedFolder.Count == 0)
-        {
-            Console.WriteLine("[INFO] No directory selected.");
-            return;
-        }
-
-        var service = new FileDatabaseService(connString);
-        var folderPath = selectedFolder[0].Path.LocalPath;
-        service.InsertFilesFromDirectory(folderPath);
-
-        var folderName = System.IO.Path.GetFileName(folderPath.TrimEnd(System.IO.Path.DirectorySeparatorChar));
-        Results_List.ItemsSource = new List<string> { $"Folder '{folderName}' added." };
+        ResultsList.ItemsSource = new List<string> { $"Asset {assetId} deleted." };
     }
 
 
@@ -440,4 +416,95 @@ public partial class MainWindow : Window
         public override string ToString() => Filename;
     }
 
+    private void OnResultsListSelectionChanged(object? sender, SelectionChangedEventArgs e) // Add this method
+    {
+        if (e.AddedItems.Count > 0)
+        {
+            string selectedResult = e.AddedItems[0]?.ToString() ?? ""; // Get the selected item text
+            DisplayImage(selectedResult);
+        }
+    }
+
+    private void DisplayImage(string selectedResult) // Add this method
+    {
+        // Extract the filename from the selected result string.  This is VERY important
+        string filename = ExtractFilename(selectedResult);
+
+        if (string.IsNullOrEmpty(filename))
+        {
+            _imageDisplay.Source = null; // Clear the image if no filename
+            return;
+        }
+
+        // Construct the full image path.  You'll need to adjust this path to where your images are stored.
+        string imagePath = System.IO.Path.Combine(AppContext.BaseDirectory, "DAMDatabase", "Media", filename);
+
+        if (System.IO.File.Exists(imagePath))  // Changed this line
+        {
+            LoadImageFromFile(imagePath);
+        }
+        else
+        {
+            LoadImageFromResource($"avares://YourAssemblyName/Path/To/File.png\n");
+        }
+
+    }
+
+    private string ExtractFilename(string resultString) // Add this method
+    {
+        // This is a ROBUST way to extract.  Assumes "Filename: " is always before the filename.
+        const string filenamePrefix = "Filename: ";
+        int startIndex = resultString.IndexOf(filenamePrefix, StringComparison.OrdinalIgnoreCase);
+        if (startIndex >= 0)
+        {
+            startIndex += filenamePrefix.Length;
+            int endIndex = resultString.IndexOf(",", startIndex, StringComparison.Ordinal); //find comma
+            if (endIndex > startIndex)
+            {
+                return resultString.Substring(startIndex, endIndex - startIndex).Trim();
+            }
+            else
+            {
+                return resultString.Substring(startIndex).Trim();
+            }
+
+        }
+        return string.Empty; // Return empty if not found
+    }
+    private void LoadImageFromFile(string filePath) // Add this method
+    {
+        try
+        {
+            Bitmap bitmap = new Bitmap(filePath);
+            _imageDisplay.Source = bitmap;
+        }
+        catch (Exception ex)
+        {
+            // Handle the error (e.g., display a message to the user)
+            Console.WriteLine($"Error loading image: {ex.Message}");
+            _imageDisplay.Source = null; // Clear the image or set a placeholder
+        }
+    }
+
+    private void LoadImageFromResource(string resourcePath)  // Add this method
+    {
+        var assembly = typeof(MainWindow).Assembly; // Or any class in your assembly
+        using (var stream = AssetLoader.Open(new Uri(resourcePath)))
+        {
+            if (stream != null)
+            {
+                try
+                {
+                    Bitmap bitmap = new Bitmap(stream);
+                    _imageDisplay.Source = bitmap;
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error loading image: {ex.Message}");
+                    _imageDisplay.Source = null;
+                }
+            }
+        }
+    }
 }
+
