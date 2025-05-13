@@ -8,7 +8,7 @@
              x:DataType="vm:ItemsNotFoundDialogViewModel"
              Background="Transparent">
     
-    
+    <Design.DataContext><vm:ItemsNotFoundDialogViewModel></vm:ItemsNotFoundDialogViewModel></Design.DataContext>
     
     
     

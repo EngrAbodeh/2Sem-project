@@ -54,7 +54,7 @@ public partial class NavigationBarViewModel : ViewModelBase
             {
                 var dialogVm = new ItemsNotFoundDialogViewModel($"Item {productName} was not found");
                 
-                await _main.ShowDialogAsync(dialogVm);
+                await _main.ShowDialogAsync();
             }
              
         }
