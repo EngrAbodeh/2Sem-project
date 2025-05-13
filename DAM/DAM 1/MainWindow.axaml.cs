@@ -12,6 +12,7 @@ using Avalonia.Platform.Storage;
 using Npgsql; // Allows us to work with the database
 using Avalonia.Utilities; // Added for AssetLoader
 using Avalonia.Platform; // Correct for 
+using DAM_1;
 
 
 
@@ -397,9 +398,44 @@ public partial class MainWindow : Window
             System.IO.File.Delete(filename); // Changed this line
         }
 
-        Results_List.ItemsSource = new List<string> { $"Asset {assetId} deleted." };
+        Results_List.ItemsSource = new List<string> { $"File {filename} deleted." };
     }
 
+    /// <summary>
+    /// The hander for batch upload
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    private async void OnUploadBatchCliked(object? sender, RoutedEventArgs e)
+    {
+        var topLevel = TopLevel.GetTopLevel(this);
+        if (topLevel == null)
+        {
+            Console.WriteLine("[ERROR] Unable to get top-level window context.");
+            return;
+        }
+
+        var selectedFolder = await topLevel.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
+        {
+            Title = "Select Directory to Upload Files",
+            AllowMultiple = false,
+        });
+
+        if (selectedFolder.Count == 0)
+        {
+            Console.WriteLine("[INFO] No directory selected.");
+            return;
+        }
+
+        var service = new FileDatabaseService(connString);
+        var folderPath = selectedFolder[0].Path.LocalPath;
+        service.InsertFilesFromDirectory(folderPath);
+
+        // Get only the name of the folder (e.g., "Images" from "C:\Projects\Assets\Images")
+        var folderName = System.IO.Path.GetFileName(folderPath.TrimEnd(System.IO.Path.DirectorySeparatorChar));
+
+        Results_List.ItemsSource = new List<string> { $"Folder '{folderName}' added." };
+    }
 
 
     /// <summary>
@@ -430,7 +466,7 @@ public partial class MainWindow : Window
 
 
     /// <summary>
-    /// 
+    /// The method for display image
     /// </summary>
     /// <param name="selectedResult"></param>
     private void DisplayImage(string selectedResult) // Add this method
@@ -460,7 +496,7 @@ public partial class MainWindow : Window
 
 
     /// <summary>
-    /// 
+    /// Extracting the filename
     /// </summary>
     /// <param name="resultString"></param>
     /// <returns></returns>
@@ -502,7 +538,7 @@ public partial class MainWindow : Window
 
 
     /// <summary>
-    /// 
+    /// Loading the image
     /// </summary>
     /// <param name="resourcePath"></param>
     private void LoadImageFromResource(string resourcePath)  // Add this method
