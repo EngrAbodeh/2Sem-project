@@ -34,10 +34,16 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         InitializeComponent();
         UserCredentials.credentials = new UserCredentials(UserCredentials.filePath); // Initialize credentials in constructor
         UserCredentials.ConnectionString =
-            $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.credentials.GetPassword(UserCredentials.username)};Database=postgres";
+            $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.credentials.GetPassword(UserCredentials.username)};Database=pim";
         productsAPI = ProductsAPI.GetProductAPI();
+
+        this.Opened += OnOpened;
+    }
+
+    public async void OnOpened(object? sender, EventArgs e)
+    {
         DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
-        connection.StartAsync(); // Not awaited, but shouldnt cause problems
+        await connection.StartAsync();
         productsAPI.SetConnection(connection);
     }
 }
