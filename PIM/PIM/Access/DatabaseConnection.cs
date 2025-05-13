@@ -1,8 +1,10 @@
 ﻿using Npgsql;
 using PIM.Data.Queries;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Diagnostics.Contracts;
 using System.Threading.Tasks;
 
 namespace PIM.Data;
@@ -61,7 +63,7 @@ public class DatabaseConnection
         {
             throw new Exception($"Type; {typeof(T)} cannot be mapped to by {query.GetType()} \n{e.Message}");
         }
-        connection.CloseAsync(); // Not awaited on purpose
+        await connection.CloseAsync();
         return resultSet;
     }
 
@@ -88,9 +90,50 @@ public class DatabaseConnection
 
 
         int changedRows = await command.ExecuteNonQueryAsync(); // The actual execution of the query
-        connection.CloseAsync(); // Not awaited on purpose
+        await connection.CloseAsync();
 
         return changedRows > 0; // Returns false when no rows were affected by the query.
+    }
+
+    // Used for executing multiple queries that doesn't expect response (rows) from DB.
+    // Practical for batch/bulk INSERTs, DELETEs & UPDATEs
+    // Simply using the QueryBase will not work. Instead; create a class that inherits from QueryBase
+    // ^(See Data/Queries/QueryBase.cs for further instructions)
+    public async Task<bool> ExecuteQueriesAsync(IEnumerable<QueryBase> queries)
+    {
+        NpgsqlConnection connection = await CreateConnection(); // Creating connection
+
+        using NpgsqlTransaction transaction = await connection.BeginTransactionAsync();
+        try
+        {
+            foreach(QueryBase query in queries)
+            {
+                using NpgsqlCommand command = new NpgsqlCommand(query.GetQuery(), connection);
+            
+                // Binds the set query parameters (dictionary) to values in "actual" query (string)
+                // Eg:
+                // Q: SELECT * FROM products WHERE id = @id;
+                // Params dict: {'@id': '42' }
+                // Result Q: SELECT * FROM produts WHERE id = 42; 
+                foreach (var param in query.GetParamaters())
+                {
+                    command.Parameters.AddWithValue(param.Key, param.Value);
+                }
+                
+                await command.ExecuteNonQueryAsync(); // The actual execution of the query
+            }
+        } 
+        catch(Exception)
+        {
+            await transaction.RollbackAsync();
+            return false;
+        }
+
+        await transaction.CommitAsync();
+        await connection.CloseAsync();
+        return true;
+
+
     }
 
 
