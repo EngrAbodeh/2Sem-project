@@ -3,10 +3,6 @@ using System.IO;
 using Dapper;
 using Npgsql;
 using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Processing;
-using SixLabors.ImageSharp.Formats;
-using NpgsqlTypes;
-using System.Reflection;
 
 
 namespace DAM_1;
@@ -17,11 +13,6 @@ public class FileDatabaseService
     /// This is the connection to the database
     /// </summary>
     private readonly string connString;
-    
-    /// <summary>
-    /// Path to the storrage folder
-    /// </summary>
-    private readonly string _storagePath = "*/media";
 
     public FileDatabaseService(string connString)
     {
@@ -304,5 +295,30 @@ public class FileDatabaseService
             ".mp4" => "video/mp4",
             _ => "application/octet-stream"
         };
+    }
+
+    /// <summary>
+    /// Implementing the interface for PIM
+    /// </summary>
+    public class DamPictureProvider : IDamPictureProvider
+    {
+        private readonly string _connString;
+
+        public DamPictureProvider(string connString)
+        {
+            _connString = connString;
+        }
+
+        public byte[] GetPicture(int productId)
+        {
+            using var conn = new NpgsqlConnection(_connString);
+            conn.Open();
+
+            var cmd = new NpgsqlCommand("SELECT image_data FROM products WHERE id = @id;", conn);
+            cmd.Parameters.AddWithValue("@id", productId);
+
+            var result = cmd.ExecuteScalar();
+            return result as byte[] ?? Array.Empty<byte>();
+        }
     }
 }

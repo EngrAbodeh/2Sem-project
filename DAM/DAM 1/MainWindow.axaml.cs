@@ -3,15 +3,12 @@
 using System;
 using System.Collections.Generic; // Allows us to work with lists and collections.
 using System.IO;
-using System.Linq;
-using System.Text.RegularExpressions;
 using Avalonia;
 using Avalonia.Controls; // Gives us access to user interface (UI) components such as buttons, text boxes, and lists.
 using Avalonia.Controls.Shapes;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
-using HarfBuzzSharp;
 using Npgsql; // Allows us to work with the database
 using Avalonia.Utilities; // Added for AssetLoader
 using Avalonia.Platform; // Correct for 
@@ -33,7 +30,7 @@ public partial class MainWindow : Window
         InitializeComponent(); // This sets up the user interface (UI) using the XAML file.
         _imageDisplay = this.FindControl<Image>("ImageDisplay"); // Add this line
         ResultsList.SelectionChanged += OnResultsListSelectionChanged; // Add this line
-        //LoadFiles();//  Commented this out since I had problem with database. This needs to be fixed.
+        LoadFiles();//  Commented this out since I had problem with database. This needs to be fixed.
 
     }
 
@@ -70,7 +67,7 @@ public partial class MainWindow : Window
                 SELECT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags
                 FROM products p
                 LEFT JOIN productTag pt ON p.id = pt.product_id
-                LEFT JOIN tags t ON pt.id = t.id
+                LEFT JOIN tags t ON pt.tag_id = t.id
                 WHERE p.id = @id
                 GROUP BY p.id, p.filename;";
 
@@ -99,7 +96,7 @@ public partial class MainWindow : Window
                 SELECT DISTINCT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags
                 FROM products p
                 LEFT JOIN productTag pt ON p.id = pt.product_id
-                LEFT JOIN tags t ON pt.id = t.id
+                LEFT JOIN tags t ON pt.tag_id = t.id
                 WHERE LOWER(p.filename) LIKE LOWER(@filename)
                 GROUP BY p.id, p.filename; ";
 
@@ -124,7 +121,7 @@ public partial class MainWindow : Window
                 SELECT DISTINCT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags
                 FROM products p
                 LEFT JOIN productTag pt ON p.id = pt.product_id
-                LEFT JOIN tags t ON pt.id = t.id
+                LEFT JOIN tags t ON pt.tag_id = t.id
                 WHERE LOWER(t.tagname) LIKE LOWER(@tag)
                 GROUP BY p.id, p.filename; ";
 
@@ -252,7 +249,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"[ERROR] Failed to load products: {ex.Message}");
+            Results_List.ItemsSource = new List<string> { $"[ERROR] Failed to load products: {ex.Message}" };
         }
     }
 
@@ -297,7 +294,7 @@ public partial class MainWindow : Window
 
             if (productId == null)
             {
-                Console.WriteLine($"Error: No product found with filename '{filename}'");
+                Results_List.ItemsSource = new List<string> { $"Error: No product found with filename '{filename}'" };
                 return;
             }
         }
@@ -341,7 +338,7 @@ public partial class MainWindow : Window
             }
         }
 
-        Console.WriteLine("Tags successfully linked to the product.");
+        Results_List.ItemsSource = new List<string> { "Tags successfully linked to the product." };
     }
 
 
@@ -358,7 +355,7 @@ public partial class MainWindow : Window
         }
         else
         {
-            ResultsList.ItemsSource = new List<string> { "Please enter a valid ID." };
+            Results_List.ItemsSource = new List<string> { "Please enter a valid ID." };
         }
     }
 
@@ -378,7 +375,7 @@ public partial class MainWindow : Window
 
         if (filename == null)
         {
-            ResultsList.ItemsSource = new List<string> { $"No product found with ID {assetId}." };
+            Results_List.ItemsSource = new List<string> { $"No product found with ID {assetId}." };
             return;
         }
 
@@ -400,7 +397,7 @@ public partial class MainWindow : Window
             System.IO.File.Delete(filename); // Changed this line
         }
 
-        ResultsList.ItemsSource = new List<string> { $"Asset {assetId} deleted." };
+        Results_List.ItemsSource = new List<string> { $"Asset {assetId} deleted." };
     }
 
 
@@ -416,6 +413,12 @@ public partial class MainWindow : Window
         public override string ToString() => Filename;
     }
 
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
     private void OnResultsListSelectionChanged(object? sender, SelectionChangedEventArgs e) // Add this method
     {
         if (e.AddedItems.Count > 0)
@@ -425,6 +428,11 @@ public partial class MainWindow : Window
         }
     }
 
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="selectedResult"></param>
     private void DisplayImage(string selectedResult) // Add this method
     {
         // Extract the filename from the selected result string.  This is VERY important
@@ -450,6 +458,12 @@ public partial class MainWindow : Window
 
     }
 
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="resultString"></param>
+    /// <returns></returns>
     private string ExtractFilename(string resultString) // Add this method
     {
         // This is a ROBUST way to extract.  Assumes "Filename: " is always before the filename.
@@ -481,29 +495,42 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             // Handle the error (e.g., display a message to the user)
-            Console.WriteLine($"Error loading image: {ex.Message}");
+            ResultsList.ItemsSource = new List<string> { $"Error loading image: {ex.Message}" };
             _imageDisplay.Source = null; // Clear the image or set a placeholder
         }
     }
 
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="resourcePath"></param>
     private void LoadImageFromResource(string resourcePath)  // Add this method
     {
-        var assembly = typeof(MainWindow).Assembly; // Or any class in your assembly
-        using (var stream = AssetLoader.Open(new Uri(resourcePath)))
+        try
         {
-            if (stream != null)
+            var assembly = typeof(MainWindow).Assembly; // Or any class in your assembly
+            using (var stream = AssetLoader.Open(new Uri(resourcePath)))
             {
-                try
+                if (stream != null)
                 {
-                    Bitmap bitmap = new Bitmap(stream);
-                    _imageDisplay.Source = bitmap;
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine($"Error loading image: {ex.Message}");
-                    _imageDisplay.Source = null;
+                    try
+                    {
+                        Bitmap bitmap = new Bitmap(stream);
+                        _imageDisplay.Source = bitmap;
+                    }
+                    catch (Exception ex)
+                    {
+                        ResultsList.ItemsSource = new List<string> { $"Error loading image: {ex.Message}" };
+                        _imageDisplay.Source = null;
+                    }
                 }
             }
+        }
+        catch (Exception ex)
+        {
+            ResultsList.ItemsSource = new List<string> { $"Exception occurred while loading resource '{resourcePath}': {ex.Message}" };
+            _imageDisplay.Source = null;
         }
     }
 }

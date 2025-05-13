@@ -4,10 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DAM_1.Interfaces
+namespace DAM_1
 {
-    interface ISearch
+    public interface IDamPictureProvider
     {
-
+        byte[] GetPicture(int productId);
     }
 }
