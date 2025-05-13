@@ -12,7 +12,7 @@ public interface ICartService : INotifyPropertyChanged
 
     public void AddItem(ProductModel productModel, int quantity);
 
-    public Task<List<ProductModel>> GetItemsList();
+    public Task<Dictionary<ProductModel, int>> GetItemsList();
 
     public void RemoveItem(int productId);
 

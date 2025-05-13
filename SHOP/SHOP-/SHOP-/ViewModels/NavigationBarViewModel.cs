@@ -14,7 +14,7 @@ namespace SHOP.ViewModels;
 
 public partial class NavigationBarViewModel : ViewModelBase
 {
-    
+    private ProductsAPI productsAPI;
     
     private readonly MainWindowViewModel _main;
     private PageFactory _pageFactory;
@@ -24,6 +24,7 @@ public partial class NavigationBarViewModel : ViewModelBase
     {
         _main = main;
         this.cartService = cartService;
+        productsAPI = ProductsAPI.GetProductAPI();
     }
 
 
@@ -42,7 +43,7 @@ public partial class NavigationBarViewModel : ViewModelBase
     {
         if (!string.IsNullOrEmpty(productName))
         {
-            List<ProductDisplay> product = await ProductsAPI.FindProducts(null, productName);
+            List<ProductDisplay> product = await productsAPI.FindProducts(null, productName);
             if (product.Count > 0)
             {
                 Console.WriteLine(product);

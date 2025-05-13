@@ -22,6 +22,7 @@ namespace SHOP_;
 
 public partial class App : Application
 {
+    private ProductsAPI productsAPI;
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -83,8 +84,12 @@ public partial class App : Application
  
         //var conn = new NpgsqlConnection(connectionString);
         //conn.Open();
-        
-        DatabaseConnection dbConnection = new DatabaseConnection(connectionString);
+
+        productsAPI = ProductsAPI.GetProductAPI();
+        DatabaseConnection? dbConnection = new DatabaseConnection(connectionString);
+        dbConnection.StartAsync();
+        productsAPI.SetConnection(dbConnection);
+
         
        
          bool started =  await dbConnection.StartAsync().ConfigureAwait(false);
@@ -101,7 +106,7 @@ public partial class App : Application
 
        
         // 5. Set Connection in ProductsAPI
-        ProductsAPI.SetConnection(dbConnection);
+        productsAPI.SetConnection(dbConnection);
 
     }
     
