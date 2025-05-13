@@ -15,5 +15,8 @@ public interface ICartService : INotifyPropertyChanged
     public Task<Dictionary<ProductModel, int>> GetItemsList();
 
     public void RemoveItem(int productId);
+    
+    public Task<float> getTotal();
+
 
 }

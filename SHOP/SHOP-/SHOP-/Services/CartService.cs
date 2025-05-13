@@ -88,6 +88,18 @@ public partial class CartService : ObservableObject, ICartService
             ItemCount = _currentCart.GetTotalUnitCount();
         }
 
+        public async Task<float> getTotal()
+        {
+            float total = 0;
+            foreach(var key in _currentCart.Items.Keys)
+            {
+                var product = await productsAPI.GetProduct(key);
+
+                total += product.priceExclVAT * _currentCart.Items[key];
+            }
+            return total;
+        }
+
          
 
        

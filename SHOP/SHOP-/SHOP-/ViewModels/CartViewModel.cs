@@ -1,4 +1,5 @@
-﻿using System.Collections.ObjectModel;
+﻿using System;
+using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -20,6 +21,11 @@ public partial class CartViewModel : PageViewModel
     
     [ObservableProperty] private ObservableCollection<KeyValuePair<ProductModel, int>> _productslist;
     
+    [ObservableProperty] private float totalPrice;
+
+    public string EstimatedDelivery => $"Estimated Delivery: {DateTime.Now.AddDays(1):dd MMMM yyyy}";
+
+    
     //[ObservableProperty]
     //private Customer customer;
     
@@ -40,8 +46,8 @@ public partial class CartViewModel : PageViewModel
     {
         var productsList = await CartService.GetItemsList(); // Await the async method to get the list
         Productslist = new ObservableCollection<KeyValuePair<ProductModel, int>>((IEnumerable<KeyValuePair<ProductModel, int>>)productsList); // Convert List to ObservableCollection
-        
-       
+        var total = await CartService.getTotal();
+        TotalPrice = total;
     }
     
     /*
