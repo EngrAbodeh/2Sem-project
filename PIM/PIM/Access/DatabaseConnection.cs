@@ -2,13 +2,13 @@
 using PIM.Data.Queries;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Threading.Tasks;
 
 namespace PIM.Data;
 public class DatabaseConnection
 {
     string connectionString;
-    NpgsqlConnection? connection;
        
     public DatabaseConnection(string connectionString)
     {
@@ -16,44 +16,13 @@ public class DatabaseConnection
     }
 
     // In charge of establishing a working connection to db
-    async Task<NpgsqlConnection> GetConnectionAsync() 
+    async Task<NpgsqlConnection> CreateConnection() 
     {
         NpgsqlConnection con = new NpgsqlConnection(connectionString); // Create connection
         await con.OpenAsync(); // Activate/Open connection
         return con;
     }
-    public async Task<bool> StartAsync() // Used to start connection after creating DatabaseConnection object
-    {
-        if (connection is not null)
-        {
-            throw new Exception("Already started connected. Stop connection before restarting");
-        }
 
-        connection = await GetConnectionAsync(); // Call to establish connection and save it. 
-
-        return true;
-
-    }
-
-    // Used to safely stop a connection. (Will NOT throw error when no connection is available)
-    public async Task<bool> StopAsync()
-    {
-
-        if (connection is null)
-        {
-            return true;
-        }
-
-        await connection.CloseAsync();
-        connection = null;
-        return true;
-
-    }
-
-    public bool isConnected()
-    {
-        return connection is not null;
-    }
 
     // Used for executing a query and returning response from DB.
     // Simply using the QueryBase will not work. Instead; create a class that inherits from QueryBase
@@ -63,6 +32,8 @@ public class DatabaseConnection
     // The template 'T' should be the same as the return type of the query.MapFromReader(); 
     public async Task<List<T>> ExecuteQueryAsync<T>(QueryBase query)
     {
+        NpgsqlConnection connection = await CreateConnection(); // Creating connection
+
         using NpgsqlCommand command = new NpgsqlCommand(query.GetQuery(), connection);
 
         // Binds the set query paramaters (dictionary) to values in "actual" query (string)
@@ -79,7 +50,6 @@ public class DatabaseConnection
         List<T> resultSet = new List<T>();
         
         using NpgsqlDataReader reader = await command.ExecuteReaderAsync(); // The actual execution of the query
-
         try
         {
             while (await reader.ReadAsync()) // Loops until no more result-rows are available
@@ -91,6 +61,7 @@ public class DatabaseConnection
         {
             throw new Exception($"Type; {typeof(T)} cannot be mapped to by {query.GetType()} \n{e.Message}");
         }
+        connection.CloseAsync(); // Not awaited on purpose
         return resultSet;
     }
 
@@ -101,6 +72,8 @@ public class DatabaseConnection
     // ^(See Data/Queries/QueryBase.cs for further instructions)
     public async Task<bool> ExecuteQueryAsync(QueryBase query)
     {
+        NpgsqlConnection connection = await CreateConnection(); // Creating connection
+
         using NpgsqlCommand command = new NpgsqlCommand(query.GetQuery(), connection);
 
         // Binds the set query parameters (dictionary) to values in "actual" query (string)
@@ -115,6 +88,34 @@ public class DatabaseConnection
 
 
         int changedRows = await command.ExecuteNonQueryAsync(); // The actual execution of the query
+        connection.CloseAsync(); // Not awaited on purpose
+
         return changedRows > 0; // Returns false when no rows were affected by the query.
+    }
+
+
+    // Used to be important, but is no longer, since connections are managed dynamically per query.
+    // Has been kept to ensure backwards compatability among other groups.
+    public async Task<bool> StartAsync()
+    {
+        Console.WriteLine("This method is deprecated. Connections are now automatically managed");
+        return true;
+
+    }
+
+    // Used to be important, but is no longer, since connections are managed dynamically per query.
+    // Has been kept to ensure backwards compatability among other groups.
+    public async Task<bool> StopAsync()
+    {
+        Console.WriteLine("This method is deprecated. Connections are now automatically managed");
+        return true;
+
+    }
+
+    // Used to be important, but is no longer, since connections are managed dynamically per query.
+    // Has been kept to ensure backwards compatability among other groups.
+    public bool isConnected()
+    {
+        return true;
     }
 }
