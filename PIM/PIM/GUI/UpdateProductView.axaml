@@ -10,7 +10,7 @@
         
           <Grid RowDefinitions="Auto" ColumnDefinitions="2*,4*">
             
-            <!-- Venstre side, productId input og buttons. Coloumn 0 -->
+            <!-- Left side, productId input and buttons. Coloumn 0 -->
               <Grid Grid.Column="0" Grid.Row="0"  ColumnDefinitions="*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
               <TextBlock Grid.Row="0" Grid.Column="0" Text="Write ProductID" Width="200" FontSize="20" Margin="5" ></TextBlock>
               <TextBox Grid.Row="1" Grid.Column="0" Height="20" Name="WriteProductIdTextBox" ></TextBox>
@@ -22,7 +22,7 @@
               
             </Grid>
             
-            <!-- H�jre side, tekstblock med product information Emne. Coloumn 1.0 -->
+            <!-- Right Side, Textblock with product information Topics. Coloumn 1.0 -->
            <Grid Grid.Row="0"  Grid.Column="1" ColumnDefinitions="*,2*" RowDefinitions="*,*,*,*,*,*,*,*,*,*,*" >
              <Border Background="Gray"
                      BorderBrush="White"
@@ -102,7 +102,7 @@
                <TextBlock Text="Long Description"></TextBlock>
              </Border>
              
-             <!-- TextBoxe med information. Coloumn 1.1  -->
+             <!-- TextBoxes & information. Coloumn 1.1  -->
              <TextBox Grid.Row="0" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowName" ></TextBox>
              <TextBox Grid.Row="1" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowManufacturer"  ></TextBox>
              <TextBox Grid.Row="2" Grid.Column="1" Margin="4" IsReadOnly="True" Name="TextBoxShowRetailPrice"  ></TextBox>

@@ -1,8 +1,13 @@
+using System;
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using PIM;
-
+using Avalonia.Platform;
+using System.IO;
+using System.Reflection;
+using Avalonia.Media.Imaging;
+using Avalonia.Utilities;
 
 namespace PIM
 {
@@ -17,10 +22,17 @@ namespace PIM
         {
             if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
             {
-                desktop.MainWindow = new MainWindow();
+                var foo = App.Current.Resources;
+                var icon = new WindowIcon("../../../Assets/icon.ico"); 
+                desktop.MainWindow = new MainWindow
+                {
+                    Icon = icon
+                };
             }
 
             base.OnFrameworkInitializationCompleted();
         }
+
     }
 }
+

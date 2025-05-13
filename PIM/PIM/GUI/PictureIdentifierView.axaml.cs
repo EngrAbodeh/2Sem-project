@@ -17,7 +17,7 @@ namespace PIM;
 
 public partial class PictureIdentifierView : UserControl
 {
-    ProductsAPI productsAPI; 
+    ProductsAPI productsAPI;   
     public PictureIdentifierView()
     {
         InitializeComponent();
@@ -36,21 +36,22 @@ public partial class PictureIdentifierView : UserControl
     
     IDamPictureProvider damPictureProvider = new ImageProvider();
     
-    var writeProductIdPictureTextBox = this.FindControl<TextBox>("TextBoxWriteProductId"); // sku / productId textbox
-    var sku = writeProductIdPictureTextBox?.Text?.Trim(); // The input from textbox is put into a variable called sku, is trimmed
+    var writeProductIdPictureTextBox = this.FindControl<TextBox>("TextBoxWriteProductId"); // SKU / ProductID
+    var sku = writeProductIdPictureTextBox?.Text?.Trim(); // Putting the sku in a variable
     var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayerPicture"); // defining TextBoxMessageDisplayer
 
     try
     {
-        
-        if (string.IsNullOrWhiteSpace(sku)) // Checks if sku is empty
+        if (string.IsNullOrWhiteSpace(sku)) // Checks if SKU is empty
         {
-            textBoxMessageDisplayer.Text =
-                "ProductId is required"; // display message if sku is empty
+            textBoxMessageDisplayer.Text = "ProductId is required"; // display message if sku not written
         }
 
-        if (int.TryParse(sku, out int productId)) // checks if input is incorrect format, if its not a number
+        if (int.TryParse(sku, out int productId)) // Checks if wrong format, if not numbers
         {
+
+
+            // Query that fetches all product information
 
             DatabaseConnection connection = productsAPI.GetConnection();
             if (connection == null)
@@ -69,10 +70,10 @@ public partial class PictureIdentifierView : UserControl
             {
                 { "@sku", productId }
             };
-            GetPictureInformationQuery getEditableQuery = new GetPictureInformationQuery(param);
-            List<PictureIdentifier> productList =
-                await connection.ExecuteQueryAsync<PictureIdentifier>(getEditableQuery);
-            PictureIdentifier product = productList[0];
+            GetPictureInfoQuery getEditableQuery = new GetPictureInfoQuery(param);
+            List<ProductPicture> productList = await connection.ExecuteQueryAsync<ProductPicture>(getEditableQuery);
+            ProductPicture product = productList[0];
+
 
             this.FindControl<TextBox>("TextBoxName").Text = product.name;
             this.FindControl<TextBox>("TextBoxPrice").Text = product.priceInclVAT.ToString();
@@ -87,17 +88,16 @@ public partial class PictureIdentifierView : UserControl
 
 
             byte[] productImage =
-                damPictureProvider.GetPicture(productId); // using interface method with parameter productId
-                                                          
+                damPictureProvider.GetPicture(productId); // uses interface method with parameter productId
 
             if (productImage != null && productImage.Length > 0)
             {
-                using (var ms = new MemoryStream(productImage)) // runs a memorystream
+                using (var ms = new MemoryStream(productImage)) // Runs a memorystream
                 {
                     ms.Position = 0;
 
                     Bitmap picture = new Avalonia.Media.Imaging.Bitmap(ms);
-                    this.FindControl<Image>("ProductImage").Source = picture; // setting the picture into a soruce
+                    this.FindControl<Image>("ProductImage").Source = picture; // Picture is set as the source
 
                     textBoxMessageDisplayer.Text += "\nPicture Shown. Well Done!";
 
@@ -111,15 +111,25 @@ public partial class PictureIdentifierView : UserControl
 
 
         }
-        else // hvis productId / sku er forkert format
+        else // Display message if wrong format / if not number
         {
             textBoxMessageDisplayer.Text = $"Incorrect input format,\nProductId is a number.";
         }
+
     }
     catch
     {
-        textBoxMessageDisplayer.Text = $"Not a product in the database";
-    }
+        this.FindControl<TextBox>("TextBoxName").Text = " ";
+        this.FindControl<TextBox>("TextBoxPrice").Text = " ";
+        this.FindControl<TextBox>("TextBoxHeight").Text = " ";
+        this.FindControl<TextBox>("TextBoxWidth").Text  = " ";
+        this.FindControl<TextBox>("TextBoxDepth").Text = " ";
+        this.FindControl<TextBox>("TextBoxWeight").Text = " ";
+        this.FindControl<TextBox>("TextBoxColor").Text  = " ";
 
+        this.FindControl<Image>("ProductImage").Source = null;
+        
+        textBoxMessageDisplayer.Text = "Not a product in database";
+    }
 }
 }

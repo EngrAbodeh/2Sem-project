@@ -4,11 +4,12 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="PIM.AddFileView">
-    <Grid>
-            <StackPanel Margin="15">
-                <Button Click="OpenFileButton_Click" Name="OpenFileButton" HorizontalAlignment="Center">Find file</Button>
-                <TextBox Name="displayInformation" Margin="15" Padding="0,4"></TextBox>
-                <Button Click="AddBulkDataConfirm_Click" Name="AddBulkDataConfirm" HorizontalAlignment="Center" IsEnabled="False">Confirm</Button>
-            </StackPanel>
-    </Grid>
+	<Grid RowDefinitions="Auto,10,*,10,Auto"  Margin="20">
+		<Grid Grid.Row="0" ColumnDefinitions="Auto,5,Auto">
+		    <Button Click="ExportFile_Click" Grid.Column="0">Export products</Button>
+			<Button Click="OpenFileButton_Click" Grid.Column="2">Import products</Button>
+		</Grid>
+		<TextBox Grid.Row="2" Name="displayInformation"></TextBox>
+		<Button Grid.Row="5" Click="AddBulkDataConfirm_Click" Name="AddBulkDataConfirm" HorizontalAlignment="Center" IsEnabled="False">Confirm</Button>
+	</Grid>
 </UserControl>

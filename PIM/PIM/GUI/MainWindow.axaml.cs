@@ -46,6 +46,29 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         await connection.StartAsync();
         productsAPI.SetConnection(connection);
     }
+    
+    //Method to make all tabs visible when after log in
+    public void ShowAllTabs()
+    {
+        UserManagementTab.IsVisible = true;
+        DeleteProductTab.IsVisible = true;
+        AddProductTab.IsVisible = true;
+        UpdateProductTab.IsVisible = true;
+        PictureIdentifierTab.IsVisible = true;
+        ImportExportTab.IsVisible = true;
+    }
+    //Method to make all tabs visible when after log in
+    public void HideAllTabs()
+    {
+        UserManagementTab.IsVisible = false;
+        DeleteProductTab.IsVisible = false;
+        AddProductTab.IsVisible = false;
+        UpdateProductTab.IsVisible = false;
+        PictureIdentifierTab.IsVisible = false;
+        ImportExportTab.IsVisible = false;
+    }
+
+
 }
 
 

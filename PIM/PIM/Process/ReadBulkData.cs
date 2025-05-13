@@ -10,7 +10,7 @@ using Tmds.DBus.Protocol;
 
 
 namespace PIM.Data {
-    public class AddBulkData {
+    public class ReadBulkData {
         //Attributes-------------------------------------------------------------------------------
         List<List<object>> allProductParameters = new List<List<object>>();
         HashSet<string> allCategories = new HashSet<string>();
@@ -20,7 +20,7 @@ namespace PIM.Data {
         bool AllInformationAvalible = true;
 
         //Constructor------------------------------------------------------------------------------
-        public AddBulkData(string filepath) {
+        public ReadBulkData(string filepath) {
             //Adds File to the path, because the files are going to that folder
             ReadFile(filepath);
         }

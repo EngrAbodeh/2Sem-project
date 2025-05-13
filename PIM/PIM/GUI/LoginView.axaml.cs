@@ -38,6 +38,9 @@ namespace PIM
                     Password_LogIn.Text = "";
                     Button_LogIn.IsEnabled = false;
                     Button_LogOut.IsEnabled = true;
+                    // Access MainWindow and call method
+                    var mainWindow = (MainWindow)TopLevel.GetTopLevel(this);
+                    mainWindow.ShowAllTabs();
                 });
             }
             else
@@ -62,6 +65,7 @@ namespace PIM
                 }
             }
         }
+        
 
         // Types wrong 3+ times
         private void SecretCode_Click(object? sender, RoutedEventArgs e)
@@ -89,15 +93,22 @@ namespace PIM
         }
 
         // Log out
-        private void LogOutButton_Click(object? sender, RoutedEventArgs e)
+        private async void LogOutButton_Click(object? sender, RoutedEventArgs e)
         {
-            outputLogIn.Text = "Logged Out Successfully";
-            Supervisor_Code.Text = "";
-            Username_LogIn.Text = "";
-            Password_LogIn.Text = "";
-
-            Button_LogOut.IsEnabled = false;
-            Button_LogIn.IsEnabled = true;
+            await Dispatcher.UIThread.InvokeAsync(() =>
+            {
+                outputLogIn.Text = "Logged Out Successfully";
+                Supervisor_Code.Text = "";
+                Username_LogIn.Text = "";
+                Password_LogIn.Text = "";
+                Button_LogIn.IsEnabled = true;
+                Button_LogOut.IsEnabled = false;
+                // Access MainWindow and call method
+                var mainWindow = (MainWindow)TopLevel.GetTopLevel(this);
+                mainWindow.HideAllTabs();
+            });
+            
         }
+    
     }
 }
