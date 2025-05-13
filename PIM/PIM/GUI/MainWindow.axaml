@@ -80,13 +80,13 @@
         <pim:AddFileView/>
       </TabItem>
 
-	    <!-- Veiw all products -->
-	    <TabItem Name="ViewProductsTab" IsVisible="False"> 
-		    <TabItem.Header>
-			    <TextBlock Classes="tab">View Products</TextBlock>
-		    </TabItem.Header>
-		    <pim:ViewAllProducts/>
-	    </TabItem>		
+	<!-- Veiw all products -->
+	<TabItem>
+		<TabItem.Header>
+			<TextBlock>View product</TextBlock>
+		</TabItem.Header>
+		<pim:ViewAllProducts/>
+	</TabItem>		
       
     </TabControl>
   </Grid>
