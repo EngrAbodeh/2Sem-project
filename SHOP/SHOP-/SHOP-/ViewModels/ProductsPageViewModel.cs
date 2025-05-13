@@ -18,7 +18,7 @@ public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageName
 {
   //  private ProductsModel _productsModel;
    
-    
+    private ProductsAPI productsAPI;
         
 
     [ObservableProperty] private ObservableCollection<ProductModel> _productslist;
@@ -38,6 +38,7 @@ public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageName
         _main = main;
         Category = category;
         CartService = cartService;
+        productsAPI = ProductsAPI.GetProductAPI();
     }
     
     [RelayCommand]
@@ -54,7 +55,7 @@ public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageName
     
     public async Task LoadProductsAsync()
     {
-        var products = await ProductsAPI.FindProducts(Category);
+        var products = await productsAPI.FindProducts(Category);
 
         _productslist = new ObservableCollection<ProductModel>();
 
@@ -80,7 +81,7 @@ public partial class ProductsPageViewModel() : PageViewModel(ApplicationPageName
     private async Task AddItemToCartTask(int sku)
     {
         
-        var product = await ProductsAPI.GetProduct(sku);
+        var product = await productsAPI.GetProduct(sku);
          
         ProductModel productM = new ProductModel(product.sku, product.name,product.manufacturer,product.priceExclVAT, product.priceInclVAT, product.color,product.shortDesc, product.desc, product.size,
             product.weight);

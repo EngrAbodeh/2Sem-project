@@ -22,9 +22,7 @@ public partial class CategoryViewModel() : PageViewModel(ApplicationPageNames.Ca
 
     [ObservableProperty]
     private ObservableCollection<string> _categories; // todo: change the type <string> --> too <CategoryModel>
-
-
-
+    
     // Constructor
     public CategoryViewModel(MainWindowViewModel mainViewModel) : this()
     {
