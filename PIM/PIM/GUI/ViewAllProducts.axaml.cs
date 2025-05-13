@@ -15,6 +15,9 @@ public partial class ViewAllProducts : UserControl
     ProductsAPI productsAPI;
     ObservableCollection<ProductInternalDisplay> displayedProducts = new(); // The collection that holds all products to be shown
     ItemsControl productsItemControl; // The actual AXAML obejct
+
+    HashSet<ProductInternalDisplay> selectedProducts = new();
+
     public ViewAllProducts()
     {
         InitializeComponent();
@@ -41,5 +44,33 @@ public partial class ViewAllProducts : UserControl
             displayedProducts.Add( (ProductInternalDisplay) p);
         }
 
+    }
+
+    private async void DeleteSelected(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        foreach(ProductInternalDisplay product in selectedProducts)
+        {
+            await productsAPI.DeleteProductById(product.Sku);
+            displayedProducts.Remove(product);
+        }
+    }
+
+    private void CheckboxClicked(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        CheckBox checkbox = (CheckBox)sender!;
+        ProductInternalDisplay product = (ProductInternalDisplay)(checkbox).DataContext!;
+        bool? isChecked = checkbox.IsChecked;
+
+        if (isChecked == null)
+        {
+            return;
+        } 
+        else if (isChecked == true)
+        {
+            selectedProducts.Add(product);
+        } else
+        {
+            selectedProducts.Remove(product);
+        }
     }
 }
