@@ -73,7 +73,6 @@ public partial class ViewAllProducts : UserControl
             displayedProducts.Remove(product);
         }
         selectedProducts.Clear();
-        return;
     }
 
     private void CheckboxClicked(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
