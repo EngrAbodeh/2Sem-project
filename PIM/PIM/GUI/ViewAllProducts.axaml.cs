@@ -3,10 +3,12 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using PIM.Data;
+using PIM.Data.Queries;
 using PIM.Models;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace PIM;
 
@@ -29,6 +31,7 @@ public partial class ViewAllProducts : UserControl
 
     private async void SearchButtonClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
+        displayedProducts.Clear();
         string? searchTerm = SearchBar.Text;
 
         List<ProductDisplay> products = await productsAPI.FindProducts(null, searchTerm, null, null); // Fetch products        
@@ -37,8 +40,6 @@ public partial class ViewAllProducts : UserControl
 
     private void RefillCollection(List<ProductDisplay> list)
     {
-        displayedProducts.Clear();
-
         foreach (ProductDisplay p in list)
         {
             displayedProducts.Add( (ProductInternalDisplay) p);
@@ -48,11 +49,31 @@ public partial class ViewAllProducts : UserControl
 
     private async void DeleteSelected(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
+
+        List<DeleteSingleQuery> queries = new();
+
         foreach(ProductInternalDisplay product in selectedProducts)
         {
-            await productsAPI.DeleteProductById(product.Sku);
+            Dictionary<string, object?> param = new Dictionary<string, object?>();
+            param.Add("@id", product.Sku);
+            queries.Add(new DeleteSingleQuery(param));
+
+        }
+       
+        DatabaseConnection connection = productsAPI.GetConnection();
+        bool querySucces = await connection.ExecuteQueriesAsync(queries);
+
+        if (!querySucces)
+        {
+            return;
+        }
+
+        foreach(ProductInternalDisplay product in selectedProducts)
+        {
             displayedProducts.Remove(product);
         }
+        selectedProducts.Clear();
+        return;
     }
 
     private void CheckboxClicked(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
