@@ -56,6 +56,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         UpdateProductTab.IsVisible = true;
         PictureIdentifierTab.IsVisible = true;
         ImportExportTab.IsVisible = true;
+        ViewProductsTab.IsVisible = true;
     }
     //Method to make all tabs visible when after log in
     public void HideAllTabs()
@@ -66,6 +67,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         UpdateProductTab.IsVisible = false;
         PictureIdentifierTab.IsVisible = false;
         ImportExportTab.IsVisible = false;
+        ViewProductsTab.IsVisible = false;
     }
 
 

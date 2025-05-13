@@ -81,7 +81,7 @@
       </TabItem>
 
 	<!-- Veiw all products -->
-	<TabItem>
+	<TabItem Name="ViewProductsTab" IsVisible="False">
 		<TabItem.Header>
 			<TextBlock>View product</TextBlock>
 		</TabItem.Header>
