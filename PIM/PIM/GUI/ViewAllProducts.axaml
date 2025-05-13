@@ -2,59 +2,45 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:models="clr-namespace:PIM.Models;assembly=PIM"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="PIM.ViewAllProducts">
-   
-	<ScrollViewer>
-	    <StackPanel>
-		<Grid ColumnDefinitions="Auto,*" > 
-			<Grid Grid.Column="1" ColumnDefinitions="*,*,*,*" ShowGridLines="True" >
-				
-				<!-- Topic of Product Info -->
-				
-				<Border BorderBrush="Gray" BorderThickness="1" Grid.Row="0" Grid.Column="0" Margin="5">
-					<TextBlock Text="sku" Padding="5" />
-				</Border>
 
-				
-				<Border BorderBrush="Gray" BorderThickness="1" Grid.Row="0" Grid.Column="1" Margin="5" >
-					<TextBlock Text="Name" Padding="5" />
-				</Border>
-				
-				<Border BorderBrush="Gray" BorderThickness="1" Grid.Row="0" Grid.Column="2" Margin="5" >
-					<TextBlock Text="Manufacturer" Padding="5" />
-				</Border>
-				<Border BorderBrush="Gray" BorderThickness="1" Grid.Row="0" Grid.Column="3" Margin="5" >
-					<TextBlock Text="Sales_price_vat" Padding="5" />
-				</Border>
-				
-			</Grid>
-			
-			<Grid Grid.Column="0" ColumnDefinitions="Auto,Auto" RowDefinitions="Auto"  >
-				
-				<Button Grid.Column="0" Grid.Row="0" FontSize="10" Height="25" Margin="10"  Click="OnClickDeleteBulk" Content="Delete Selected"></Button>
-				
-			</Grid>
-			
-		</Grid>
-		    
-		    <ItemsControl x:Name="ProductList">
-			    <ItemsControl.ItemTemplate>
-				    <DataTemplate>
-					    <Grid ColumnDefinitions="Auto,*,*,*,*" >
-						    <!-- CheckBox -->
-						    <CheckBox IsChecked="{Binding IsSelected}" Grid.Column="0" ></CheckBox>
-							
-						    <TextBlock Text="{Binding Sku}" Grid.Column="1" ></TextBlock>
-						    <TextBlock Text="{Binding Name}" Grid.Column="2" ></TextBlock>
-						    <TextBlock Text="{Binding Manufacturer}" Grid.Column="3" ></TextBlock>
-						    <TextBlock Text="{Binding Salesprice}" Grid.Column="4" ></TextBlock>
-						    
-					    </Grid>
-				    </DataTemplate>
-			    </ItemsControl.ItemTemplate>
-		    </ItemsControl>
-		    
-	    </StackPanel>
-	</ScrollViewer>
+
+  <Grid>
+    
+    <Grid.RowDefinitions>
+      <RowDefinition Height="1*"/> <!-- Seacrch button and bar-->
+      <RowDefinition Height="9*"/> <!--Search Results-->
+    </Grid.RowDefinitions>
+
+    <!--Search Button and bar--> 
+    <Grid Grid.Row="0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      
+      <Button Click="SearchButtonClick" Grid.Column="0" Margin="5,5,0,5">Search</Button>
+      <TextBox Name="SearchBar" Watermark="Search..." Grid.Column="1" Margin="5"></TextBox>
+    </Grid>
+
+    <!--Search Results-->
+    <ItemsControl Name="ProductsItemControl" Grid.Row="0">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <StackPanel Orientation="Vertical" Grid.Row="1" Margin="5,10,5,5"/>
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+
+      <ItemsControl.ItemTemplate>
+        <DataTemplate DataType="models:ProductInternalDisplay">
+          <TextBlock Text="{Binding Name}" Margin="5"/>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    
+  </Grid>
+  
 </UserControl>
