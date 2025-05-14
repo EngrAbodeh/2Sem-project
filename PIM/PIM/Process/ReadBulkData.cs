@@ -1,15 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.IO;
-using PIM.Models;
-using System.Collections;
-using Tmds.DBus.Protocol;
 
 
-namespace PIM.Data {
+namespace PIM.Data
+{
     public class ReadBulkData {
         //Attributes-------------------------------------------------------------------------------
         List<List<object>> allProductParameters = new List<List<object>>();

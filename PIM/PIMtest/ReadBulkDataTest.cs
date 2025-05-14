@@ -1,14 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.IO;
-using NUnit.Framework;
-using PIM.Data;
-using System.Reflection;
+﻿using PIM.Data;
 
-namespace PIMtest {
+namespace PIMtest
+{
     [TestFixture]
     internal class ReadBulkDataTest {
         [Test]

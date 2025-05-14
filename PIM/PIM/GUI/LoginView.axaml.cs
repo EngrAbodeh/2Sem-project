@@ -2,9 +2,6 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using PIM.Data;
-using System.Threading.Tasks;
 
 namespace PIM
 {

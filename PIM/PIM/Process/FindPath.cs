@@ -1,11 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace PIM.Data {
+namespace PIM.Data
+{
     public class FindPath {
         //Used like this:
         //string filePath = new FindPath("filename").GetPath();

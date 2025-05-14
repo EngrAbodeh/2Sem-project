@@ -1,5 +1,4 @@
 using System;
-using Npgsql;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using PIM.Access.Queries;

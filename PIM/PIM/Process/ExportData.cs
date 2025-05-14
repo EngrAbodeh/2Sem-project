@@ -1,15 +1,12 @@
-﻿using Avalonia.OpenGL;
-using Microsoft.VisualBasic.FileIO;
-using PIM.Data;
+﻿using PIM.Data;
 using PIM.Process.Models;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
-namespace PIM.Process {
+namespace PIM.Process
+{
     public class ExportData {
         //Atributes ---------------------------------------------------------------------
         ProductsAPI productsAPI = ProductsAPI.GetProductAPI();

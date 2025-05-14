@@ -1,14 +1,11 @@
 ﻿using Npgsql;
 using PIM.Data.Queries;
-using PIM.Models;
 using PIM.Process.Models;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace PIM.Access.Queries {
+namespace PIM.Access.Queries
+{
     internal class GetAllProductInformationQuery : QueryBase {
         public GetAllProductInformationQuery(Dictionary<string, object?> parameters) : base(parameters) {
             base.query = "select * FROM AllDetails_view;";

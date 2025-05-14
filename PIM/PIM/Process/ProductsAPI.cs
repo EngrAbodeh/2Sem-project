@@ -1,19 +1,11 @@
-﻿using Npgsql;
-using NpgsqlTypes;
-using PIM.Access.Queries;
+﻿using PIM.Access.Queries;
 using PIM.Data.Queries;
 using PIM.Models;
 using PIM.Process.Models;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Data.Common;
-using System.Globalization;
 using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
 using System.Threading.Tasks;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace PIM.Data;
 public class ProductsAPI : IProductAPI

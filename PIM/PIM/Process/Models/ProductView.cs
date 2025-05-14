@@ -1,10 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace PIM.Process.Models {
+namespace PIM.Process.Models
+{
     internal class ProductView {
         public int sku;
         public string name;

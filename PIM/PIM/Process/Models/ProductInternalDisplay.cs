@@ -1,7 +1,3 @@
-using PIM.Access.Queries;
-using System;
-using System.Collections.Generic;
-
 namespace PIM.Models;
 
 public class ProductInternalDisplay
