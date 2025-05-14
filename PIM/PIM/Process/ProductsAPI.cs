@@ -93,7 +93,7 @@ public class ProductsAPI : IProductAPI
 
     }
 
-    internal async Task<List<ProductDisplay>> DeleteProductById(int sku)
+    internal async Task<bool> DeleteProductById(int sku)
     {
 
         if (connection == null) 
@@ -110,9 +110,9 @@ public class ProductsAPI : IProductAPI
 
         DeleteSingleQuery query = new DeleteSingleQuery(param);
         
-        List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query);
+         bool succes = await connection.ExecuteQueryAsync(query);
         
-        return results;
+        return succes;
     }
 
     internal async Task<List<ProductDisplay>> AddProducts(List<object> allProductParameters) {
