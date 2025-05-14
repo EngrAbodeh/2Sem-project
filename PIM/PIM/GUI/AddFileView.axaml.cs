@@ -50,7 +50,7 @@ public partial class AddFileView : UserControl
         AddData addData = new AddData(filepath);
 
         if (addData.GetAllInformationAvalible()) {
-            addData.AddDataNow();
+            await addData.AddDataNow();
             displayInformation.Text = $"{addData.GetProductAmount()} products were added";
             AddBulkDataConfirm.IsEnabled = false;
         }

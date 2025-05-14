@@ -131,7 +131,7 @@ public partial class UpdateProductView : UserControl
     }
 
     // Abling ability to edit info
-    public async void OnUpdateProductClick(object sender, RoutedEventArgs e)
+    public void OnUpdateProductClick(object sender, RoutedEventArgs e)
     {
         var textBoxShowName = this.FindControl<TextBox>("TextBoxShowName");
         var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer");
