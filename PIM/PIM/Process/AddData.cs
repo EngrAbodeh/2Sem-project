@@ -13,7 +13,7 @@ namespace PIM.Data {
         List<List<object>> productInfo;
         List<List<string>> categoriesSortedByProduct;
         HashSet<string> categories;
-        bool allInformationAvalible;
+        bool allInformationAvailable;
         string mistakesInFile = "";
 
         //Constructor ---------------------------------------------------------------
@@ -24,7 +24,7 @@ namespace PIM.Data {
             productInfo = readBulkData.GetProductParameters();
             categoriesSortedByProduct = readBulkData.GetCategoriesSortedByProduct();
             categories = readBulkData.GetAllCategories();
-            allInformationAvalible = readBulkData.GetAllInformationAvalible();
+            allInformationAvailable = readBulkData.GetAllInformationAvalible();
             mistakesInFile = string.Join("\n", readBulkData.GetMistakesInFile());
         }
         public AddData(List<object> productInfo, List<string> categories) {
@@ -39,20 +39,20 @@ namespace PIM.Data {
                 this.categories.Add(category);
             }
             mistakesInFile = "This is not a file";
-            if (productInfo.Count == 10) { allInformationAvalible = true; }
-            else { allInformationAvalible = false; }
+            if (productInfo.Count == 10) { allInformationAvailable = true; }
+            else { allInformationAvailable = false; }
         }
 
-        //Methodes -------------------------------------------------------------------------
+        //Methods -------------------------------------------------------------------------
         public async Task AddDataNow() {
             int SKU = await GetSKU();
-            (Dictionary<string, int> categoriesInDatebase, HashSet<string> newCategories) = await GetCategories(categories);
+            (Dictionary<string, int> categoriesInDatabase, HashSet<string> newCategories) = await GetCategories(categories);
             
             await AddProduct(productInfo);
             await AddCategory(newCategories);
-            await AddTypes(SKU, categoriesSortedByProduct, categoriesInDatebase, productAmount);
+            await AddTypes(SKU, categoriesSortedByProduct, categoriesInDatabase, productAmount);
         }
-        public bool GetAllInformationAvalible() => allInformationAvalible;
+        public bool GetAllInformationAvailable() => allInformationAvailable;
         public int GetProductAmount() => productAmount;
         public string GetMistakesInFile() => mistakesInFile;
         public async Task<(Dictionary<string, int>, HashSet<string>)> GetCategories(HashSet<string> allCategories = null) {
@@ -94,12 +94,12 @@ namespace PIM.Data {
             //Adds multiple new categories to the database
             else { await productsAPI.AddCategories(newCategories); }
         }
-        private async Task AddTypes(int productSKU, List<List<string>> CategoriesSortedByProduct, Dictionary<string, int> categoriesInDatebase, int productAmount = 1) {
+        private async Task AddTypes(int productSKU, List<List<string>> CategoriesSortedByProduct, Dictionary<string, int> categoriesInDatabase, int productAmount = 1) {
             List<(int, int)> links = new();
             
             for (int i = 0; i < productAmount; i++) {
                 for (int j = 0; j < CategoriesSortedByProduct[i].Count; j++) {
-                    links.Add((productSKU, categoriesInDatebase[CategoriesSortedByProduct[i][j]]));
+                    links.Add((productSKU, categoriesInDatabase[CategoriesSortedByProduct[i][j]]));
                     //i is the product number, so 0 would be the first product from the document
                     //j is the category number for that specific product
                     //categories[2][0] would be "Monitor" for NewProducts.csv, because that is category number 0 for product number 2

@@ -47,7 +47,7 @@ public partial class AddFileView : UserControl
     public async void AddBulkDataConfirm_Click(object sender, RoutedEventArgs e) {
         AddData addData = new AddData(filepath);
 
-        if (addData.GetAllInformationAvalible()) {
+        if (addData.GetAllInformationAvailable()) {
             await addData.AddDataNow();
             displayInformation.Text = $"{addData.GetProductAmount()} products were added";
             AddBulkDataConfirm.IsEnabled = false;
