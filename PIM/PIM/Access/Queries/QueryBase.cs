@@ -12,7 +12,7 @@ public abstract class QueryBase
 {
     protected string query; // The SQL query (If the format of the query string changes from query to query; see method GetQuery()
     Dictionary<string, object> parameters; // Dictionary holding paramaters for the SQL query. (See DatabaseConnection.cs for example)
-    protected QueryBase(Dictionary<string, object?> parameters)
+    protected QueryBase(Dictionary<string, object> parameters)
     {
         this.parameters = parameters;
         // Variable 'query' is unset on purpose, since it will be different for each sub-class
