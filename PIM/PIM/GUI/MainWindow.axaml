@@ -83,7 +83,7 @@
 	<!-- Veiw all products -->
 	<TabItem Name="ViewProductsTab" IsVisible="False">
 		<TabItem.Header>
-			<TextBlock>View product</TextBlock>
+			<TextBlock Classes="tab">View product</TextBlock>
 		</TabItem.Header>
 		<pim:ViewAllProducts/>
 	</TabItem>		

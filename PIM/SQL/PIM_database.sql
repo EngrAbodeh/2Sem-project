@@ -213,7 +213,7 @@ BEGIN
     LEFT JOIN types ON products.sku = types.product
     LEFT JOIN categories ON types.category = categories.id
     WHERE (categoryTerm IS NULL OR categories.category = categoryTerm)
-    AND (searchTerm IS NULL OR products.name LIKE '%' || searchTerm || '%')
+    AND (searchTerm IS NULL OR products.name ILIKE '%' || searchTerm || '%')
     ORDER BY products.sku,
         CASE WHEN sortBy = 'name' THEN products.name END ASC,
         CASE WHEN sortBy = 'sales_price_vat' THEN products.sales_price_vat END ASC,
