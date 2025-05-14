@@ -107,7 +107,8 @@ public class ProductsAPI : IProductAPI
         return succes;
     }
 
-    internal async Task AddProduct(List<object> allProductParameters) {
+
+    internal async Task AddProduct(List<object> productInfo) {
 
         if (connection == null) {
             throw new Exception("Cannot access method \"AddProducts\" without supplying DatabaseConnection first");
@@ -117,22 +118,22 @@ public class ProductsAPI : IProductAPI
         }
 
         Dictionary<string, object?> param = new Dictionary<string, object?>();
-        param.Add("@name", allProductParameters[0]);
-        param.Add("@manufacturer", allProductParameters[1]);
-        param.Add("@retail_price", allProductParameters[2]);
-        param.Add("@sales_price_vat", allProductParameters[3]);
-        param.Add("@height", allProductParameters[4]);
-        param.Add("@width", allProductParameters[5]);
-        param.Add("@depth", allProductParameters[6]);
-        param.Add("@weight", allProductParameters[7]);
-        param.Add("@color", allProductParameters[8]);
-        param.Add("@long_descr", allProductParameters[9]);
+        param.Add("@name", productInfo[0]);
+        param.Add("@manufacturer", productInfo[1]);
+        param.Add("@retail_price", productInfo[2]);
+        param.Add("@sales_price_vat", productInfo[3]);
+        param.Add("@height", productInfo[4]);
+        param.Add("@width", productInfo[5]);
+        param.Add("@depth", productInfo[6]);
+        param.Add("@weight", productInfo[7]);
+        param.Add("@color", productInfo[8]);
+        param.Add("@long_descr", productInfo[9]);
             
         AddProductsQuery query = new AddProductsQuery(param);
 
         await connection.ExecuteQueryAsync(query);
     }
-    internal async Task AddProducts(List<List<object>> allProductParameters) {
+    internal async Task AddProducts(List<List<object>> productInfo) {
 
         if (connection == null) {
             throw new Exception("Cannot access method \"AddProducts\" without supplying DatabaseConnection first");
@@ -143,7 +144,7 @@ public class ProductsAPI : IProductAPI
         
         List<AddProductsQuery> queries = new List<AddProductsQuery>();
 
-        foreach (List<object> product in allProductParameters) {
+        foreach (List<object> product in productInfo) {
             Dictionary<string, object?> param = new Dictionary<string, object?>();
 
             param.Add("@name", product[0]);
@@ -162,7 +163,6 @@ public class ProductsAPI : IProductAPI
 
         await connection.ExecuteQueriesAsync(queries);
     }
-
     internal async Task AddCategory(string category) {
 
         if (connection == null) {
@@ -179,7 +179,6 @@ public class ProductsAPI : IProductAPI
 
         await connection.ExecuteQueryAsync(query);
     }
-
     internal async Task AddCategories(IEnumerable<string> categories) {
 
         if (connection == null) {
@@ -201,7 +200,6 @@ public class ProductsAPI : IProductAPI
 
         await connection.ExecuteQueriesAsync(queries);
     }
-
     internal async Task AddType(int product, int category) {
 
         if (connection == null) {
@@ -241,7 +239,6 @@ public class ProductsAPI : IProductAPI
 
         await connection.ExecuteQueriesAsync(queries);
     }
-
     public async Task<int> GetLastSKU() {
 
         if (connection == null) {
@@ -259,7 +256,6 @@ public class ProductsAPI : IProductAPI
 
         return results[0];
     }
-
     internal async Task<Dictionary<string, int>> GetCategories() {
         if (connection == null) {
             throw new Exception("Cannot access method \"GetCategories\" without supplying DatabaseConnection first");

@@ -22,8 +22,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Update="GUI\AddFileView.axaml.cs">
-      <DependentUpon>AddFileView.axaml</DependentUpon>
+    <Compile Update="GUI\ImportExportView.axaml.cs">
+      <DependentUpon>ImportExportView.axaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="GUI\AddProductView.axaml.cs">

@@ -72,12 +72,12 @@
         <pim:PictureIdentifierView/>
       </TabItem>
       
-      <!-- Add File Tab -->
+      <!-- Import / Export Tab -->
       <TabItem Name="ImportExportTab" IsVisible="False">
         <TabItem.Header>
           <TextBlock Classes="tab">Import/Export</TextBlock>
         </TabItem.Header>
-        <pim:AddFileView/>
+	   <pim:ImportExportView/>
       </TabItem>
 
 	<!-- Veiw all products -->
