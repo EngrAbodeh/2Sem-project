@@ -10,9 +10,9 @@ namespace PIM.Data {
         ProductsAPI productsAPI = ProductsAPI.GetProductAPI();
         
         int productAmount;
-        List<List<object>> productParameters;
+        List<List<object>> productInfo;
         List<List<string>> categoriesSortedByProduct;
-        HashSet<string> allCategories;
+        HashSet<string> categories;
         bool allInformationAvalible;
         string mistakesInFile = "";
 
@@ -21,26 +21,24 @@ namespace PIM.Data {
             ReadBulkData readBulkData = new ReadBulkData(filepath);
 
             productAmount = readBulkData.GetAmountOfProducts();
+            productInfo = readBulkData.GetProductParameters();
             categoriesSortedByProduct = readBulkData.GetCategoriesSortedByProduct();
-            allCategories = readBulkData.GetAllCategories();
-            productParameters = readBulkData.GetProductParameters();
+            categories = readBulkData.GetAllCategories();
             allInformationAvalible = readBulkData.GetAllInformationAvalible();
             mistakesInFile = string.Join("\n", readBulkData.GetMistakesInFile());
         }
         public AddData(List<object> productInfo, List<string> categories) {
-            productParameters = new List<List<object>>();
+            this.productInfo = new List<List<object>>();
             categoriesSortedByProduct = new List<List<string>>();
-            allCategories = new HashSet<string>();
+            this.categories = new HashSet<string>();
             
             productAmount = 1;
-            productParameters.Add(productInfo);
+            this.productInfo.Add(productInfo);
             categoriesSortedByProduct.Add(categories);
-            mistakesInFile = "You are only adding one product";
-
             foreach (var category in categories) {
-                allCategories.Add(category);
+                this.categories.Add(category);
             }
-
+            mistakesInFile = "This is not a file";
             if (productInfo.Count == 10) { allInformationAvalible = true; }
             else { allInformationAvalible = false; }
         }
@@ -48,9 +46,9 @@ namespace PIM.Data {
         //Methodes -------------------------------------------------------------------------
         public async Task AddDataNow() {
             int SKU = await GetSKU();
-            (Dictionary<string, int> categoriesInDatebase, HashSet<string> newCategories) = await GetCategories(allCategories);
+            (Dictionary<string, int> categoriesInDatebase, HashSet<string> newCategories) = await GetCategories(categories);
             
-            await AddProduct(productParameters);
+            await AddProduct(productInfo);
             await AddCategory(newCategories);
             await AddTypes(SKU, categoriesSortedByProduct, categoriesInDatebase, productAmount);
         }
