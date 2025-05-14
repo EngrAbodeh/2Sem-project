@@ -8,23 +8,22 @@ namespace PIM.Data
 {
     public class ReadBulkData {
         //Attributes-------------------------------------------------------------------------------
-        List<List<object>> allProductParameters = new List<List<object>>();
-        HashSet<string> allCategories = new HashSet<string>();
+        List<List<object>> productInfo = new List<List<object>>();
+        HashSet<string> categories = new HashSet<string>();
         List<List<string>> categoriesSortedByProduct = new List<List<string>>();
+        bool AllInformationAvailable = true;
         List<string> mistakesInFile = new List<string>();
 
-        bool AllInformationAvalible = true;
-
         //Constructor------------------------------------------------------------------------------
-        public ReadBulkData(string filepath) {
+        public ReadBulkData(string filePath) {
             //Adds File to the path, because the files are going to that folder
-            ReadFile(filepath);
+            ReadFile(filePath);
         }
 
         //Methodes---------------------------------------------------------------------------------
-        private void ReadFile(string filepath) {
+        private void ReadFile(string filePath) {
             //Find and open readable file
-            using StreamReader reader = new StreamReader(filepath);
+            using StreamReader reader = new StreamReader(filePath);
 
             List<object> productParameters;
             List<string> categoriesForProduct;
@@ -53,7 +52,7 @@ namespace PIM.Data
                     productParameters.Add(lineSplit[8]);
                     productParameters.Add(lineSplit[9]);
                     
-                    allProductParameters.Add(productParameters);
+                    productInfo.Add(productParameters);
 
                     string categoryLine = lineSplit[10];
                     lineSplit = categoryLine.Split(",");
@@ -65,7 +64,7 @@ namespace PIM.Data
                         categoriesForProduct.Add(category);
                         
                         //Adds categories so it's easy to check if the category is in the database, or needs to be added
-                        allCategories.Add(category);
+                        categories.Add(category);
                     }
                     categoriesSortedByProduct.Add(categoriesForProduct);
                 }
@@ -73,24 +72,25 @@ namespace PIM.Data
                     string message = $"Line {productNumber} has incorrect information";
                     mistakesInFile.Add(message);
                     Console.WriteLine(message);
-                    AllInformationAvalible = false;
+                    AllInformationAvailable = false;
                 }
                 catch {
                     string message = $"Line {productNumber} is missing information";
                     mistakesInFile.Add(message);
                     Console.WriteLine(message);
-                    AllInformationAvalible = false;
+                    AllInformationAvailable = false;
                 }
             }
             reader.Close();
         }
 
-        public List<List<object>> GetProductParameters() => allProductParameters;
+        public List<List<object>> GetProductInfo() => productInfo;
         public List<List<string>> GetCategoriesSortedByProduct() => categoriesSortedByProduct;
-        public HashSet<string> GetAllCategories() => allCategories;
-        public bool GetAllInformationAvalible() => AllInformationAvalible;
-        public int GetAmountOfProducts() => allProductParameters.Count();
+        public HashSet<string> GetCategories() => categories;
+        public bool GetAllInformationAvailable() => AllInformationAvailable;
         public List<string> GetMistakesInFile() => mistakesInFile;
+        public int GetProductsAmount() => productInfo.Count();
+
     }
 }
 

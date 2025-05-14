@@ -107,7 +107,7 @@ public class ProductsAPI : IProductAPI
         return succes;
     }
 
-    internal async Task<bool> AddProduct(List<object> allProductParameters) {
+    internal async Task AddProduct(List<object> allProductParameters) {
 
         if (connection == null) {
             throw new Exception("Cannot access method \"AddProducts\" without supplying DatabaseConnection first");
@@ -130,9 +130,7 @@ public class ProductsAPI : IProductAPI
             
         AddProductsQuery query = new AddProductsQuery(param);
 
-        bool results = await connection.ExecuteQueryAsync(query);
-
-        return results;
+        await connection.ExecuteQueryAsync(query);
     }
     internal async Task AddProducts(List<List<object>> allProductParameters) {
 
@@ -165,7 +163,7 @@ public class ProductsAPI : IProductAPI
         await connection.ExecuteQueriesAsync(queries);
     }
 
-    internal async Task<bool> AddCategory(string category) {
+    internal async Task AddCategory(string category) {
 
         if (connection == null) {
             throw new Exception("Cannot access method \"AddCategory\" without supplying DatabaseConnection first");
@@ -179,9 +177,7 @@ public class ProductsAPI : IProductAPI
 
         AddCategoriesQuery query = new AddCategoriesQuery(param);
 
-        bool results = await connection.ExecuteQueryAsync(query);
-
-        return results;
+        await connection.ExecuteQueryAsync(query);
     }
 
     internal async Task AddCategories(IEnumerable<string> categories) {

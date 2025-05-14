@@ -9,7 +9,7 @@ namespace PIMtest
             string pathNoMistake = new FindPath("File\\TestNewProducts.csv").GetPath();
             ReadBulkData noMistakes = new ReadBulkData(pathNoMistake);
 
-            List <List<object>> data = noMistakes.GetProductParameters();
+            List <List<object>> data = noMistakes.GetProductInfo();
             List<List<string>> categoryData = noMistakes.GetCategoriesSortedByProduct();
 
             Assert.That(data[0][1], Is.EqualTo("SteelSeries"));//name
@@ -26,12 +26,12 @@ namespace PIMtest
             string pathNoMistake = new FindPath("File\\TestNewProducts.csv").GetPath();
             ReadBulkData noMistakes = new ReadBulkData(pathNoMistake);
 
-            Assert.That(noMistakes.GetAllInformationAvalible, Is.EqualTo(true));
+            Assert.That(noMistakes.GetAllInformationAvailable, Is.EqualTo(true));
 
             string pathWithMistake = new FindPath("File\\TestNewProductsWithMistakes.csv").GetPath();
             ReadBulkData WithMistakes = new ReadBulkData(pathWithMistake);
 
-            Assert.That(WithMistakes.GetAllInformationAvalible, Is.EqualTo(false));
+            Assert.That(WithMistakes.GetAllInformationAvailable, Is.EqualTo(false));
         }
 
         [Test]
@@ -39,7 +39,7 @@ namespace PIMtest
             string pathNoMistake = new FindPath("File\\TestNewProducts.csv").GetPath();
             ReadBulkData noMistakes = new ReadBulkData(pathNoMistake);
 
-            Assert.That(noMistakes.GetAmountOfProducts, Is.EqualTo(6));
+            Assert.That(noMistakes.GetProductsAmount, Is.EqualTo(6));
         }
 
         [Test]

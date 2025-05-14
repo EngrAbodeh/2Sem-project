@@ -20,11 +20,11 @@ namespace PIM.Data {
         public AddData(string filePath) {
             ReadBulkData readBulkData = new ReadBulkData(filePath);
 
-            productAmount = readBulkData.GetAmountOfProducts();
-            productInfo = readBulkData.GetProductParameters();
+            productAmount = readBulkData.GetProductsAmount();
+            productInfo = readBulkData.GetProductInfo();
             categoriesSortedByProduct = readBulkData.GetCategoriesSortedByProduct();
-            categories = readBulkData.GetAllCategories();
-            allInformationAvailable = readBulkData.GetAllInformationAvalible();
+            categories = readBulkData.GetCategories();
+            allInformationAvailable = readBulkData.GetAllInformationAvailable();
             mistakesInFile = string.Join("\n", readBulkData.GetMistakesInFile());
         }
         public AddData(List<object> productInfo, List<string> categories) {
