@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace PIM.Data {
     public class AddData {
-        //Atributes ---------------------------------------------------------------------
+        //Attributes ---------------------------------------------------------------------
         ProductsAPI productsAPI = ProductsAPI.GetProductAPI();
         
         int productAmount;
@@ -17,8 +17,8 @@ namespace PIM.Data {
         string mistakesInFile = "";
 
         //Constructor ---------------------------------------------------------------
-        public AddData(string filepath) {
-            ReadBulkData readBulkData = new ReadBulkData(filepath);
+        public AddData(string filePath) {
+            ReadBulkData readBulkData = new ReadBulkData(filePath);
 
             productAmount = readBulkData.GetAmountOfProducts();
             productInfo = readBulkData.GetProductParameters();
@@ -52,10 +52,7 @@ namespace PIM.Data {
             await AddCategory(newCategories);
             await AddTypes(SKU, categoriesSortedByProduct, categoriesInDatabase, productAmount);
         }
-        public bool GetAllInformationAvailable() => allInformationAvailable;
-        public int GetProductAmount() => productAmount;
-        public string GetMistakesInFile() => mistakesInFile;
-        public async Task<(Dictionary<string, int>, HashSet<string>)> GetCategories(HashSet<string> allCategories = null) {
+        private async Task<(Dictionary<string, int>, HashSet<string>)> GetCategories(HashSet<string> allCategories = null) {
                     //Makes a dictionary of all the category in the database (including the new categories), the key is the category and the id. Used when adding to the types table.
                     //It also makes a HashSet of the items that has to be added to the database. Used in AddCategory(newCategories) to add the categories to the database :D
 
@@ -73,8 +70,6 @@ namespace PIM.Data {
                     }
                     return (categories, newCategories);
                 }
-
-
         private async Task<int> GetSKU() {
             int lastSKU = await productsAPI.GetLastSKU() + 1;
 
@@ -112,5 +107,10 @@ namespace PIM.Data {
             //Adds multiple new rows in types
             else { await productsAPI.AddTypes(links); }
         }
+
+        //Getters
+        public bool GetAllInformationAvailable() => allInformationAvailable;
+        public int GetProductAmount() => productAmount;
+        public string GetMistakesInFile() => mistakesInFile;
     }
 }
