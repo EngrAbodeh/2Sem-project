@@ -51,9 +51,9 @@ namespace PIM.Data {
         public async Task AddDataNow() {
             int SKU = await GetSKU();
             (Dictionary<string, int> categoriesInDatebase, HashSet<string> newCategories) = await GetCategories(allCategories);
-
+            
+            await AddProduct(productParameters);
             await AddCategory(newCategories);
-            await AddProducts(productParameters);
             await AddTypes(SKU, CategoriesSortedByProduct, categoriesInDatebase, productAmount);
         }
         public bool GetAllInformationAvalible() => AllInformationAvalible;
@@ -85,30 +85,37 @@ namespace PIM.Data {
 
             return lastSKU;
         }
-        private async Task AddProducts(List<List<object>> allProductParameters) {
-            //Adds all the new products to the database
-
-            for (int i = 0; i < allProductParameters.Count; i++) {
-                await productsAPI.AddProducts(allProductParameters[i]);
-            }
+        private async Task AddProduct(List<List<object>> allProductParameters) {
+            //Adds one new product to the database
+            if (allProductParameters.Count == 1) { await productsAPI.AddProduct(allProductParameters[0]); }
+            
+            //Adds multiple new products to the database
+            else { await productsAPI.AddProducts(allProductParameters); }      
         }
         private async Task AddCategory(HashSet<string> newCategories) {
-            //Adds all the new categories to the database and return all the categories and there id
-
-            foreach (string category in newCategories) {
-                await productsAPI.AddCategory(category);
-            }
+            //Adds one new categories to the database
+            if (newCategories.Count == 1) { await productsAPI.AddCategory(newCategories.First()); }
+            
+            //Adds multiple new categories to the database
+            else { await productsAPI.AddCategories(newCategories); }
         }
         private async Task AddTypes(int productSKU, List<List<string>> CategoriesSortedByProduct, Dictionary<string, int> categoriesInDatebase, int productAmount = 1) {
+            List<(int, int)> links = new();
+            
             for (int i = 0; i < productAmount; i++) {
                 for (int j = 0; j < CategoriesSortedByProduct[i].Count; j++) {
-                    await productsAPI.AddTypes(productSKU, categoriesInDatebase[CategoriesSortedByProduct[i][j]]);
+
+                    links.Add((productSKU, categoriesInDatebase[CategoriesSortedByProduct[i][j]]));
+
                     //i is the product number, so 0 would be the first product from the document
                     //j is the category number for that specific product
                     //categories[2][0] would be "Monitor" for NewProducts.csv, because that is category number 0 for product number 2
                 }
                 productSKU++;
             }
+            
+            if(links.Count == 1) { await productsAPI.AddType(links[0].Item1, links[0].Item2); }
+            else { await productsAPI.AddTypes(links); }
         }
     }
 }
