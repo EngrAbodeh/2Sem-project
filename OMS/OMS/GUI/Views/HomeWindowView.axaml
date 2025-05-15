@@ -1,0 +1,17 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="824" d:DesignHeight="600"
+             Width="824" Height="600"
+             x:Class="OMS_GUI.Views.HomeWindowView"
+             xmlns:vm="clr-namespace:OMS_GUI.ViewModels"
+             x:DataType="vm:MainWindowViewModel">
+    
+    <Border Padding="90">
+        <StackPanel Spacing="10">
+            <TabItem Header="Home" HorizontalAlignment="Center" FontWeight="Bold" Foreground="Black"></TabItem>
+            <Label HorizontalAlignment="Center" Content="Welcome, admin!" FontSize="15"/>
+        </StackPanel>
+    </Border>
+</UserControl>

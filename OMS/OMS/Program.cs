@@ -1,15 +1,9 @@
 ﻿using System;
 using Avalonia;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using OMS.GUI;
 
-
-namespace OMS
+namespace OMS_GUI
 {
-    public class Program
+    internal sealed class Program
     {
         // Initialization code. Don't use any Avalonia, third-party APIs or any
         // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
