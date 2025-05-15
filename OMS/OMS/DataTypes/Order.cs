@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Tmds.DBus.Protocol;
 
 namespace OMS.DataTypes
 {
@@ -303,6 +304,7 @@ namespace OMS.DataTypes
         public bool Set_Shipping_TrackingNumber(string new_trackingNumber)
         {
             this.shipping_info.tracking_number = new_trackingNumber;
+            return true;
         }
 
 
@@ -313,7 +315,9 @@ namespace OMS.DataTypes
 
         public static int Compare(Order order_1, Order order_2)
         {
-            return -1;
+
+
+            return 0;
         }
 
 
@@ -331,8 +335,18 @@ namespace OMS.DataTypes
 
         public override string[] ToString_Array(string assign_string = ":")
         {
-            string[] stringArray = new string[1];
-            stringArray[0] = "";
+            string[] temp_string_1 = new string[3];
+
+            string[] temp_string_2 = base.ToString_Array(assign_string);
+
+            string[] stringArray = new string[temp_string_1.Length + temp_string_2.Length];
+
+            temp_string_1[0] = "Order ID " + assign_string + " " + this.order_ID;
+            temp_string_1[1] = "Customer ID " + assign_string + " " + this.customer_ID;
+            temp_string_1[2] = "Shipping ID " + assign_string + " " + this.shipping_ID;
+
+            stringArray = temp_string_1.Concat(temp_string_2).ToArray();
+
             return stringArray;
         }
 

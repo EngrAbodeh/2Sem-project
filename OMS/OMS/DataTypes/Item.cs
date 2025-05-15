@@ -95,7 +95,9 @@ namespace OMS.DataTypes
 
         public static int Compare(Item item_1, Item item_2)
         {
-            return -1;
+
+
+            return 0;
         }
 
 
@@ -113,8 +115,23 @@ namespace OMS.DataTypes
 
         public string[] ToString_Array(string assign_string = ":")
         {
-            string[] stringArray = new string[1];
-            stringArray[0] = "";
+            string[] temp_string_1 = new string[10];
+
+            string[] stringArray = new string[temp_string_1.Length];
+
+            temp_string_1[0] = "Product ID " + assign_string + " " + this.product_ID;
+            temp_string_1[1] = "Product Name " + assign_string + " " + this.name;
+            temp_string_1[2] = "Price per " + assign_string + " " + this.price_per_unit;
+            temp_string_1[3] = "Discount % " + assign_string + " " + this.procent_discount;
+            temp_string_1[4] = "Discount flat " + assign_string + " " + this.flat_discount;
+            temp_string_1[5] = "VAT % " + assign_string + " " + this.vat_procent;
+            temp_string_1[6] = "Quantity " + assign_string + " " + this.quantity;
+            temp_string_1[7] = "Status " + assign_string + " " + this.status.ToString();
+            temp_string_1[8] = "Quantity returned " + assign_string + " " + this.returned_quantity;
+            temp_string_1[9] = "Return status " + assign_string + " " + this.returned_status.ToString();
+
+            stringArray = temp_string_1;
+
             return stringArray;
         }
 

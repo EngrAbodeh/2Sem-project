@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace OMS.Process
 {
-    internal class Stock_Processor : IStock_Processes
+    internal class Stock_Processor /*: IStock_Processes*/
     {
         
         private OMS.Access.Access access_instance;
@@ -16,13 +16,13 @@ namespace OMS.Process
 
 
 
-        public Stock_Processor()
+        public Stock_Processor(string connString)
         {
-            this.access_instance = OMS.Access.Access.GetInstance();
+            this.access_instance = OMS.Access.Access.GetInstance(connString);
         }
 
 
-
+        /*
 
         // Create
         public int Create_Product(int product_ID, string product_name, int avalible_quantity, int stock_quantity)
@@ -84,6 +84,6 @@ namespace OMS.Process
 
         }
 
-
+        */
     }
 }

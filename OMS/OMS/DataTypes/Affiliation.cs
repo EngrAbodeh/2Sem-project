@@ -14,7 +14,7 @@ namespace OMS.DataTypes
     /// <c> Addiliation : </c> <br/>  
     /// A class that contains the informations related to an affiliation like instituts, companies or groups. <br/>
     /// </summary>
-    public class Affiliation
+    public class Affiliation : IComparable<Affiliation>
     {
         public int CVR;
         public string name;
@@ -37,9 +37,24 @@ namespace OMS.DataTypes
 
 
 
-        public static int Compare(Affiliation affiliation_1, Affiliation affiliation_2)
+        public int CompareTo(Affiliation? affiliation_1)
         {
-            return -1;
+            if (affiliation_1 == null) return 1;
+
+            if ((this.CVR - affiliation_1.CVR) != 0)
+            {
+                return this.CVR - affiliation_1.CVR;
+            }
+            else if (string.Compare(this.name, affiliation_1.name) != 0)
+            {
+                return string.Compare(this.name, affiliation_1.name);
+            }
+            else if (address.CompareTo(affiliation_1.address) != 0)
+            {
+                return address.CompareTo(affiliation_1.address);
+            }
+
+            return 0;
         }
 
 
@@ -57,8 +72,17 @@ namespace OMS.DataTypes
 
         public string[] ToString_Array(string assign_string = ":")
         {
-            string[] stringArray = new string[1];
-            stringArray[0] = "";
+            string[] temp_string_1 = new string[2];
+
+            string[] temp_string_2 = address.ToString_Array(assign_string);
+
+            string[] stringArray = new string[temp_string_1.Length + temp_string_2.Length];
+
+            temp_string_1[0] = "CVR " + assign_string + " " + this.CVR;
+            temp_string_1[1] = "name " + assign_string + " " + this.name;
+
+            stringArray = temp_string_1.Concat(temp_string_2).ToArray();
+
             return stringArray;
         }
 

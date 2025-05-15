@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace OMS.Process
 {
-    internal class Customer_Processor : ICustomer_Processes
+    internal class Customer_Processor /*: ICustomer_Processes*/
     {
 
         private OMS.Access.Access access_instance;
@@ -16,14 +16,14 @@ namespace OMS.Process
 
 
 
-        public Customer_Processor()
+        public Customer_Processor(string connString)
         {
-            this.access_instance = OMS.Access.Access.GetInstance();
+            this.access_instance = OMS.Access.Access.GetInstance(connString);
         }
 
 
 
-
+        /*
 
         // Create 
 
@@ -171,7 +171,7 @@ namespace OMS.Process
         {
 
         }
-
+        */
 
     }
 }

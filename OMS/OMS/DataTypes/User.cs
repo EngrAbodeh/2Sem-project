@@ -37,7 +37,9 @@ namespace OMS.DataTypes
 
         public static int Compare(User user_1, User user_2)
         {
-            return -1;
+
+
+            return 0;
         }
 
 
@@ -55,8 +57,16 @@ namespace OMS.DataTypes
 
         public string[] ToString_Array(string assign_string = ":")
         {
-            string[] stringArray = new string[1];
-            stringArray[0] = "";
+            string[] temp_string_1 = new string[3];
+
+            string[] stringArray = new string[temp_string_1.Length];
+
+            temp_string_1[0] = "User ID " + assign_string + " " + this.user_ID;
+            temp_string_1[1] = "User name " + assign_string + " " + this.user_name;
+            temp_string_1[2] = "Security role " + assign_string + " " + this.security_role.ToString();
+
+            stringArray = temp_string_1;
+
             return stringArray;
         }
 

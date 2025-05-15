@@ -1,8 +1,10 @@
-﻿using System;
+﻿using DynamicData;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Tmds.DBus.Protocol;
 
 namespace OMS.DataTypes
 {
@@ -61,7 +63,9 @@ namespace OMS.DataTypes
 
         public static int Compare(Order_Data order_data_1, Order_Data order_data_2)
         {
-            return -1;
+
+
+            return 0;
         }
 
 
@@ -79,9 +83,53 @@ namespace OMS.DataTypes
 
         public virtual string[] ToString_Array(string assign_string = ":")
         {
-            string[] stringArray = new string[1];
-            stringArray[0] = "";
+            string[] temp_string_1 = new string[5];
+
+            string[] temp_string_2 = customer_info.ToString_Array(assign_string);
+
+            string[] temp_string_3 = shipping_info.ToString_Array(assign_string);
+
+            string[] temp_string_4 = shipping_Address.ToString_Array(assign_string);
+
+            string[] temp_string_5 = Item_List_ToString_Array(assign_string);
+
+            string[] stringArray;
+
+
+            temp_string_1[0] = "Order stats " + assign_string + " " + this.status.ToString();
+            temp_string_1[1] = "Order discount % " + assign_string + " " + this.procent_discount;
+            temp_string_1[2] = "Order discount flat " + assign_string + " " + this.flat_discount;
+            temp_string_1[3] = "Total price " + assign_string + " " + this.price_Total;
+            temp_string_1[4] = "Total VAT " + assign_string + " " + this.vat_Total;
+
+
+            stringArray = new string[temp_string_1.Length + temp_string_2.Length + temp_string_3.Length];
+
+            stringArray = temp_string_1.Concat(temp_string_2).Concat(temp_string_3).Concat(temp_string_4).Concat(temp_string_5).ToArray();
+
             return stringArray;
+        }
+
+
+
+        private string[] Item_List_ToString_Array(string assign_string = ":")
+        {
+            List<string> temp_itemList_String = new List<string>();
+
+            // .  
+            foreach (Item item in item_List)
+            {
+                string[] temp_item_array = item.ToString_Array(assign_string);
+
+                // . 
+                foreach(string single_string in temp_item_array)
+                {
+                    temp_itemList_String.Add(single_string);
+                }
+            }
+
+            return temp_itemList_String.ToArray();
+
         }
 
 

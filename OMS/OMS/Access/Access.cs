@@ -21,20 +21,21 @@ namespace OMS.Access
 
 
 
-        private Access ()
+        private Access (string connString)
         {
-            this.customer_handler = new Customer_Handler(connString);
-            this.order_handler = new Order_Handler(connString, ref this.customer_handler);
-            this.stock_handler = new Stock_Handler(connString);
-            this.login_handler = new Login_Handler(connString);
+            this.connString = connString;
+            this.customer_handler = new Customer_Handler(this.connString);
+            this.order_handler = new Order_Handler(this.connString, ref this.customer_handler);
+            this.stock_handler = new Stock_Handler(this.connString);
+            this.login_handler = new Login_Handler(this.connString);
         }
 
 
-        public static Access GetInstance()
+        public static Access GetInstance(string connString)
         {
             if (access_instance == null)
             {
-                access_instance = new Access();
+                access_instance = new Access(connString);
             }
             return access_instance;
         }

@@ -12,7 +12,7 @@ namespace OMS.DataTypes
     /// <c> Customer : </c> <br/>  
     /// A class that contains the informations related to an specific customer, such as customer, address and affiliation. <br/>  
     /// </summary>
-    public class Customer
+    public class Customer : IComparable<Customer>
     {
         public CustomerType customer_type;
         public string first_name;
@@ -21,6 +21,8 @@ namespace OMS.DataTypes
         public int phone_number;
         public Address address;
         public Affiliation? affiliation;
+
+
 
         public Customer(CustomerType customer_type, string first_name, string last_name, string email, int phone_number, string road, int zip, string country, string city)
         {
@@ -67,9 +69,11 @@ namespace OMS.DataTypes
 
 
 
-        public static int Compare(Customer customer_1, Customer customer_2)
+        public int CompareTo(Customer? customer_1)
         {
-            return -1;
+            
+
+            return 0;
         }
 
 
@@ -87,8 +91,35 @@ namespace OMS.DataTypes
 
         public string[] ToString_Array(string assign_string = ":")
         {
-            string[] stringArray = new string[1];
-            stringArray[0] = "";
+            string[] temp_string_1 = new string[5];
+
+            string[] temp_string_2 = address.ToString_Array(assign_string);
+
+            string[] stringArray;
+
+
+            temp_string_1[0] = "Customer type " + assign_string + " " + this.customer_type.ToString();
+            temp_string_1[1] = "First name " + assign_string + " " + this.first_name;
+            temp_string_1[2] = "Last name " + assign_string + " " + this.last_name;
+            temp_string_1[3] = "Email " + assign_string + " " + this.email;
+            temp_string_1[4] = "Phone number " + assign_string + " " + this.phone_number;
+
+
+            if (affiliation != null)
+            {
+                string[] temp_string_3 = affiliation.ToString_Array(assign_string);
+
+                stringArray = new string[temp_string_1.Length + temp_string_2.Length + temp_string_3.Length];
+
+                stringArray = temp_string_1.Concat(temp_string_2).Concat(temp_string_3).ToArray();
+            }
+            else
+            {
+                stringArray = new string[temp_string_1.Length + temp_string_2.Length];
+
+                stringArray = temp_string_1.Concat(temp_string_2).ToArray();
+            }
+
             return stringArray;
         }
 

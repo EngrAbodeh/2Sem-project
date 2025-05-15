@@ -115,15 +115,6 @@ namespace OMS.Process.Process_Interfaces
         /// 
         /// </summary>
         /// <param name="order_id"></param>
-        /// <param name="customer_id"></param>
-        /// <returns></returns>
-        public bool Update_Order_Customer(int order_id, int customer_id);
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="order_id"></param>
         /// <param name="shipping_address"></param>
         /// <returns></returns>
         public bool Update_Order_Address(int order_id, Address shipping_address);

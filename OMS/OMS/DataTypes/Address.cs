@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Tmds.DBus.Protocol;
 
 namespace OMS.DataTypes
 {
@@ -10,7 +11,7 @@ namespace OMS.DataTypes
     /// <c> Address : </c> <br/>  
     /// A class that contains the informations related to an specific address. <br/>  
     /// </summary>
-    public class Address
+    public class Address : IComparable<Address>
     {
         public string road;
         public int zip;
@@ -37,9 +38,28 @@ namespace OMS.DataTypes
 
 
 
-        public static int Compare(Address address_1, Address address_2)
+        public int CompareTo(Address? address_1)
         {
-            return -1;
+            if (address_1 == null) return 1;
+
+            if ( (this.zip - address_1.zip) != 0 )
+            {
+                return this.zip - address_1.zip;
+            }
+            else if ( string.Compare(this.country, address_1.country) != 0 )
+            {
+                return string.Compare(this.country, address_1.country);
+            }
+            else if (string.Compare(this.city, address_1.city) != 0)
+            {
+                return string.Compare(this.city, address_1.city);
+            }
+            else if (string.Compare(this.road, address_1.road) != 0)
+            {
+                return string.Compare(this.road, address_1.road);
+            }
+            
+            return 0;
         }
 
 
@@ -57,8 +77,17 @@ namespace OMS.DataTypes
 
         public string[] ToString_Array(string assign_string = ":")
         {
-            string[] stringArray = new string[1];
-            stringArray[0] = "";
+            string[] temp_string_1 = new string[4];
+
+            string[] stringArray = new string[temp_string_1.Length];
+
+            temp_string_1[0] = "Road " + assign_string + " " + this.road;
+            temp_string_1[1] = "ZIP " + assign_string + " " + this.zip;
+            temp_string_1[2] = "City " + assign_string + " " + this.city;
+            temp_string_1[3] = "Country " + assign_string + " " + this.country;
+
+            stringArray = temp_string_1;
+
             return stringArray;
         }
 

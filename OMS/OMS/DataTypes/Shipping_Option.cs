@@ -35,7 +35,9 @@ namespace OMS.DataTypes
 
         public static int Compare(Shipping_Option shipping_option_1, Shipping_Option shipping_option_2)
         {
-            return -1;
+
+
+            return 0;
         }
 
 
@@ -53,8 +55,17 @@ namespace OMS.DataTypes
 
         public string[] ToString_Array(string assign_string = ":")
         {
-            string[] stringArray = new string[1];
-            stringArray[0] = "";
+            string[] temp_string_1 = new string[4];
+
+            string[] stringArray = new string[temp_string_1.Length];
+
+            temp_string_1[0] = "Shipping option " + assign_string + " " + this.shipping_option_ID;
+            temp_string_1[1] = "Delivery option " + assign_string + " " + this.delivery_option.ToString();
+            temp_string_1[2] = "Shipping price " + assign_string + " " + this.shipping_price;
+            temp_string_1[3] = "Company name " + assign_string + " " + this.company_name;
+
+            stringArray = temp_string_1;
+
             return stringArray;
         }
 
