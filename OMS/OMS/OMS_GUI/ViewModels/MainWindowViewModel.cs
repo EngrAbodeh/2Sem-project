@@ -2,11 +2,18 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using OMS_GUI.Views;
+using OMS.Process;
+using PIM;
+using PIM.Data;
 
 namespace OMS_GUI.ViewModels
 {
     public partial class MainWindowViewModel : ViewModelBase
     {
+		private Process processInstance;
+		private ProductsAPI productsAPI;
+		private readonly string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
+		
         [ObservableProperty]
         private ViewModelBase _currentWindow;
 
@@ -21,6 +28,16 @@ namespace OMS_GUI.ViewModels
         public MainWindowViewModel()
         {
             CurrentWindow = _homeWindow;
+
+            processInstance = Process.GetInstance(connString);
+
+            productsAPI = ProductsAPI.GetProductAPI();
+
+            DatabaseConnection? connection = new DatabaseConnection(connString);
+
+            connection.StartAsync();
+
+            productsAPI.SetConnection(connection);
         }
 
         [RelayCommand]
@@ -64,5 +81,7 @@ namespace OMS_GUI.ViewModels
         {
             CurrentWindow = _stockUpdateWindow;
         }
+		
+		
     }
 }
