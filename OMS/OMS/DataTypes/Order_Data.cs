@@ -151,6 +151,6 @@ namespace OMS.DataTypes
             Shipped,
             Delivered
         }
-    }
+    
 }
 

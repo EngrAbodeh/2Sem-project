@@ -8,11 +8,13 @@ namespace OMS.DataTypes
 {
     public class Shipping
     {
+        public int shipping_ID;
         public Shipping_Option shipping_option;
         public string? tracking_number;
 
         public Shipping(Shipping_Option shipping_option)
         {
+            this.shipping_ID = -1;
             this.shipping_option = shipping_option;
             this.tracking_number = string.Empty;
         }
@@ -20,6 +22,7 @@ namespace OMS.DataTypes
 
         public Shipping(int shipping_ID, Shipping_Option shipping_option, string tracking_number)
         {
+            this.shipping_ID = shipping_ID;
             this.shipping_option = shipping_option;
             this.tracking_number = tracking_number;
         }
