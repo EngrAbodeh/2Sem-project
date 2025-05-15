@@ -35,7 +35,14 @@ namespace OMS_GUI.ViewModels
 
             DatabaseConnection? connection = new DatabaseConnection(connString);
 
-            connection.StartAsync();
+            try
+            {
+                connection.StartAsync();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
 
             productsAPI.SetConnection(connection);
         }
