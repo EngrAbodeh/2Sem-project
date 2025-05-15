@@ -23,10 +23,10 @@
         <!-- **** REMOVED Grid.Styles block from here **** -->
 
         <!-- Column 0: App Brand Name -->
-        <Button Grid.Column="0" Content="🛍️ ARNE" FontSize="22" FontWeight="Bold"
+        <Button Grid.Column="0" Content="ARNE" FontSize="22" FontWeight="Bold"
                    Foreground="{StaticResource NavBarForegroundBrush}"
                    Margin="15,0" VerticalAlignment="Center"
-                   Command="{Binding GoHomeezezezCommand}"
+                   Command="{Binding GoBackHomeCommand}"
                    />
 
         
@@ -67,17 +67,17 @@
                          Classes="IconButton"
                          HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                          Command="{Binding GoToCartCommand}"/>
-                 <!--
+                 
                  <Border Background="{StaticResource NavBarBadgeBackgroundBrush}"
                          Width="20" Height="20" CornerRadius="10"
                          HorizontalAlignment="Right" VerticalAlignment="Top"
                          Margin="0,-2,-2,0"
-                         IsVisible="{Binding IsCartBadgeVisible}">
-                     <TextBlock Text="{Binding CartItemCount}"
+                         IsVisible="{Binding }">
+                     <TextBlock Text="{Binding }"
                                 Foreground="{StaticResource NavBarBadgeForegroundBrush}"
                                 HorizontalAlignment="Center" VerticalAlignment="Center"
                                 FontSize="11" FontWeight="SemiBold"/>
-                 </Border-->
+                 </Border>
              </Grid>
             
         </StackPanel>

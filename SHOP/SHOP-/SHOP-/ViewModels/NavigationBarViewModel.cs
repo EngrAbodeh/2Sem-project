@@ -31,7 +31,7 @@ public partial class NavigationBarViewModel : ViewModelBase
 
 
     [RelayCommand]
-    private void GoHomeezezez() => _main.GoToHomeCommand.Execute(null);
+    private void GoBackHome() => _main.GoToHomeCommand.Execute(null);
 
     
 

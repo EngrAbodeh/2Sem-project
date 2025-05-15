@@ -12,16 +12,19 @@
     
 
      <!-- Resources assumed global -->
-
     <Grid ColumnDefinitions="*, 1.5*" Margin="20">
+        
 
         <!-- == Image Area (Column 0) == -->
         <Border Grid.Column="0" CornerRadius="8" Margin="0,0,20,0" ClipToBounds="True"
                 BorderThickness="1" BorderBrush="{StaticResource BorderBrush}">
             <!-- Bind Image Source -->
-            <Image Source="{Binding Product.ImageUrl}" Stretch="Uniform"
-                   HorizontalAlignment="Center" VerticalAlignment="Top" MinHeight="300"/>
-             <!-- TODO: Add better placeholder/fallback if ImageUrl is null -->
+            <Image Source="/Assets/Media/Logo.png" Stretch="Uniform"
+                   HorizontalAlignment="Center" VerticalAlignment="Top"/> <!-- TODO: FIX BINDING AFTERWARDS-->
+            
+            
+            
+        
         </Border>
 
 
@@ -90,10 +93,7 @@
                    
                 </StackPanel>
 
-                 <!-- Additional Info Tabs/Sections (Placeholder) -->
-                 <Border Background="#DEE2E6" Height="1" Margin="0,25,0,15" />
-                 <TextBlock Text="Specifications | Reviews | Shipping Info"
-                            Foreground="{StaticResource InfoAccentBrush}" FontSize="14" FontWeight="SemiBold"/>
+                 
 
             </StackPanel>
         </ScrollViewer>

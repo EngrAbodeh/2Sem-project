@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Avalonia.Data.Converters;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PIM.Data;
 using SHOP.Data;
 using SHOP.Factories;
 using SHOP.Interfaces;
@@ -20,6 +21,9 @@ public partial class MainWindowViewModel: ViewModelBase
     private PageFactory _pageFactory;
 
     public ICartService _cartService;
+    
+    public IShopDbService _shopDbService;
+
     
     public NavigationBarViewModel NavigationBarVm { get; } // Public property
     
@@ -42,13 +46,14 @@ public partial class MainWindowViewModel: ViewModelBase
         OnPropertyChanged(nameof(CurrentDialog));
     }
 
-    public MainWindowViewModel(PageFactory pageFactory, ICartService cartService)
+    public MainWindowViewModel(PageFactory pageFactory, ICartService cartService, IShopDbService shopDbService)
     {
         _pageFactory= pageFactory;
         NavigationBarVm = new NavigationBarViewModel(this, cartService);
-        CurrentPage = new HomePageViewModel(this);
+        var homeVm = new HomePageViewModel(this);
+        CurrentPage = homeVm;
         _cartService = cartService;
-
+        _shopDbService = shopDbService;
     }
     
     public async Task NavigateToCart() 
@@ -59,6 +64,13 @@ public partial class MainWindowViewModel: ViewModelBase
         
     }
     
+    [RelayCommand]
+    public async Task NavigateToContent(string contentName) 
+    {
+        var vm  = new ContentPageViewModel(this, contentName, _shopDbService);
+        await vm.LoadContentAsync();
+        CurrentPage = vm;
+    }
     
     [RelayCommand]
     public async Task NavigateToProduct(int productId) 

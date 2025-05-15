@@ -110,7 +110,10 @@
                                   <StackPanel>
                                       <Border Height="170" CornerRadius="8,8,0,0" ClipToBounds="True" Background="{StaticResource CardBackgroundBrush}">
                                            <!-- Bind to ImageUrl -->
-                                           
+                                           <Image Source="/Assets/Media/Logo.png"
+                                                  
+                                                  HorizontalAlignment="Stretch"
+                                                  VerticalAlignment="Stretch"/>
                                            <!-- Added FallbackValue -->
                                       </Border>
                                       <StackPanel Spacing="6" Margin="12">

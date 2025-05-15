@@ -43,9 +43,8 @@
                     <StackPanel>
                         <!-- Product Image -->
                         <Border Height="100" CornerRadius="8,8,0,0" ClipToBounds="True">
-                            <Image Source="{Binding Key.ImageUrl}" 
-                                   Height="160"
-                                   Stretch="UniformToFill"/>
+                            <Image Source="/Assets/Media/Razer DeathAdder V3 Pro.png" Stretch="Uniform"
+                                   HorizontalAlignment="Center" VerticalAlignment="Top"/> <!-- TODO: BIND THIS SHIT-->
                         </Border>
 
                         <!-- Product Info -->

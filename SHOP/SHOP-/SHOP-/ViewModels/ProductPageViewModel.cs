@@ -38,7 +38,7 @@ public partial class ProductPageViewModel() : PageViewModel(ApplicationPageNames
     {
      var product = await productsAPI.GetProduct(productId);
      
-      _product = new ProductModel(product.sku, product.name,product.manufacturer,product.priceExclVAT, product.priceInclVAT, product.color,product.shortDesc, product.desc, product.size,
+      Product = new ProductModel(product.sku, product.name,product.manufacturer,product.priceExclVAT, product.priceInclVAT, product.color,product.shortDesc, product.desc, product.size,
        product.weight);
       
     }
