@@ -52,7 +52,7 @@
                                    Foreground="ForestGreen"
                                    IsVisible="False"
                                    TextWrapping="Wrap"
-                                   FontWeight="Bold"/>
+                                   FontWeight="Bold" />
                     </StackPanel>
                 </StackPanel>
 </UserControl>

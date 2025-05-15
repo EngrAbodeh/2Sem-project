@@ -29,13 +29,13 @@ namespace OMS.Process
         /// <summary>
         /// 
         /// </summary>
-        private Process() 
+        private Process(string connString) 
         {
-            this.access_instance = Access.Access.GetInstance();
-            this.order_processor = new Order_Processor();
-            this.customer_processor = new Customer_Processor();
-            this.stock_processor = new Stock_Processor();
-            this.login_processor = new Login_Processor();
+            this.access_instance = Access.Access.GetInstance(connString);
+            this.order_processor = new Order_Processor(connString);
+            this.customer_processor = new Customer_Processor(connString);
+            this.stock_processor = new Stock_Processor(connString);
+            this.login_processor = new Login_Processor(connString);
         }
 
 
@@ -47,7 +47,7 @@ namespace OMS.Process
         {
             if (process_instance == null)
             {
-                process_instance = new Process();
+                process_instance = new Process(connString);
             }
             return process_instance;
         }
