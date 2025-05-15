@@ -1,27 +1,42 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using OMS.Access;
-using OMS.DataTypes;
 using OMS.Process.Process_Interfaces;
+using PIM;
+using PIM.Data;
 
 namespace OMS.Process
 {
+    // To make sure the right reference to the datatypes are used.
+    using OMS.DataTypes;
+
+
 
     /// <summary>
     /// 
     /// </summary>
-    public class Process : IOrder_Processes, ICustomer_Processes, IItem_Processes, IStock_Processes, ILogin_Processes
+    public class Process : IOrder_Processes, ICustomer_Processes, IItem_Processes, IShippingOptions_Processes, IStock_Processes, ILogin_Processes
     {
-
+        // . 
         private static Process process_instance;
+
+        // . 
         private Access.Access access_instance;
+
+        // . 
+        private ProductsAPI productsAPI;
+
+        // . 
         private Order_Processor order_processor;
         private Customer_Processor customer_processor;
+        private Shipping_Processor shipping_processor;
         private Stock_Processor stock_processor;
         private Login_Processor login_processor;
+
+        // .  
+        private readonly string connString;
 
 
 
@@ -29,25 +44,35 @@ namespace OMS.Process
         /// <summary>
         /// 
         /// </summary>
-        private Process(string connString) 
+        private Process(string connString, ProductsAPI productsAPI) 
         {
+            // Load order = 1.  (Allows the other process to get the right instance.)
             this.access_instance = Access.Access.GetInstance(connString);
-            this.order_processor = new Order_Processor(connString);
-            this.customer_processor = new Customer_Processor(connString);
-            this.stock_processor = new Stock_Processor(connString);
-            this.login_processor = new Login_Processor(connString);
+            this.connString = connString;
+
+            // Load order = 2.
+            this.productsAPI = productsAPI;
+
+            // Load order = 3.
+            this.order_processor = new Order_Processor(this.access_instance);
+            this.customer_processor = new Customer_Processor(this.access_instance);
+            this.shipping_processor = new Shipping_Processor(this.access_instance);
+            this.stock_processor = new Stock_Processor(this.access_instance);
+            this.login_processor = new Login_Processor(this.access_instance);
         }
 
 
         /// <summary>
         /// 
         /// </summary>
+        /// <param name="new_connString"></param>
+        /// <param name="new_productsAPI"></param>
         /// <returns></returns>
-        public static Process GetInstance(string connString)
+        public static Process GetInstance(string new_connString, ProductsAPI new_productsAPI)
         {
             if (process_instance == null)
             {
-                process_instance = new Process(connString);
+                process_instance = new Process(new_connString, new_productsAPI);
             }
             return process_instance;
         }
@@ -86,16 +111,9 @@ namespace OMS.Process
 
 
 
-        public int Create_Shipping(Shipping_Option shipping_option, string tracking_number)
+        public int Create_Shipping_Option(Delivery_option delivery_option, double shipping_price, string company_name)
         {
-            return order_processor.Create_Shipping(shipping_option, tracking_number);
-        }
-
-
-
-        public int Create_Shipping_Options(Delivery_option delivery_option, double shipping_price, string company_name)
-        {
-            return order_processor.Create_Shipping_Options(delivery_option, shipping_price, company_name);
+            return shipping_processor.Create_Shipping_Option(delivery_option, shipping_price, company_name);
         }
 
 
@@ -220,6 +238,21 @@ namespace OMS.Process
 
 
 
+
+        public Shipping_Option Get_Shipping_Option(int shippingOption_ID)
+        {
+            return shipping_processor.Get_Shipping_Option(shippingOption_ID);
+        }
+
+
+        public Shipping_Option[] Get_All_Shipping_Options()
+        {
+            return shipping_processor.Get_All_Shipping_Options();
+        }
+
+
+
+
         public Product Get_Product(int product_id)
         {
             return stock_processor.Get_Product(product_id);
@@ -242,7 +275,7 @@ namespace OMS.Process
 
 
 
-        public int Get_Affiliation(int CVR)
+        public Affiliation Get_Affiliation(int CVR)
         {
             return customer_processor.Get_Affiliation(CVR);
         }
@@ -332,6 +365,13 @@ namespace OMS.Process
 
 
 
+        public bool Update_Shipping_Option(int shippingOption_ID, Shipping_Option updated_ShippingOption)
+        {
+            return shipping_processor.Update_Shipping_Option(shippingOption_ID, updated_ShippingOption);
+        }
+
+
+
         public bool Update_Product_Name(int product_id, string new_name)
         {
             return stock_processor.Update_Product_Name(product_id, new_name);
@@ -389,19 +429,19 @@ namespace OMS.Process
             return customer_processor.Delete_Customer(customer_id);
         }
 
+        public int Delete_Shipping_Option(int shippingOption_ID)
+        {
+            return shipping_processor.Delete_Shipping_Option(shippingOption_ID);
+        }
+
         public bool Delete_Product(int product_id)
         {
             return stock_processor.Delete_Product(product_id);
         }
 
-        public bool Delete_ZIP(int zip)
+        public bool Delete_Affiliation(int affiliation_ID)
         {
-            return customer_processor.Delete_ZIP(zip);
-        }
-
-        public bool Delete_Affiliation(int cvr)
-        {
-            return customer_processor.Delete_Affiliation(cvr);
+            return customer_processor.Delete_Affiliation(affiliation_ID);
         }
 
         public bool Delete_OrderItem(int order_id, int item_id)

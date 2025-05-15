@@ -69,16 +69,19 @@ namespace OMS.DataTypes
             return stringArray;
         }
 
-
-        Delivery_option Nearest_postbox = (Delivery_option)Enum.Parse(typeof(Delivery_option), "Nearest_postbox");
-        Delivery_option At_home = (Delivery_option)Enum.Parse(typeof(Delivery_option), "At_home");
-
     }
 
+
+
+    /// <summary>
+    /// 
+    /// </summary>
     public enum Delivery_option
     {
         Nearest_postbox,
         At_home
     }
+
+
 }
     

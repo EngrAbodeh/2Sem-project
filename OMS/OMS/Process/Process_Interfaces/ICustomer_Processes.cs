@@ -123,9 +123,9 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="CVR"></param>
+        /// <param name="affiliation_ID"></param>
         /// <returns></returns>
-        public int Get_Affiliation(int CVR);
+        public Affiliation Get_Affiliation(int affiliation_ID);
 
 
 
@@ -212,17 +212,9 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="zip"></param>
+        /// <param name="affiliation_ID"></param>
         /// <returns></returns>
-        public bool Delete_ZIP(int zip);
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="cvr"></param>
-        /// <returns></returns>
-        public bool Delete_Affiliation(int cvr);
+        public bool Delete_Affiliation(int affiliation_ID);
 
 
 

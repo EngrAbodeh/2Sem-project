@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static OMS.DataTypes.Item;
 
 namespace OMS.DataTypes
 {
@@ -71,18 +70,22 @@ namespace OMS.DataTypes
             return stringArray;
         }
 
-        Access_Level Admin = (Access_Level)Enum.Parse(typeof(Access_Level), "Admin");
-        Access_Level Super_User = (Access_Level)Enum.Parse(typeof(Access_Level), "Super_User");
-        Access_Level Basic_User = (Access_Level)Enum.Parse(typeof(Access_Level), "Basic_User");
-        Access_Level Customer = (Access_Level)Enum.Parse(typeof(Access_Level), "Customer");
-
-
-        public enum Access_Level
-        {
-            Admin,
-            Super_User,
-            Basic_User,
-            Customer
-        }
     }
+
+
+
+
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public enum Access_Level
+    {
+        Admin,
+        Super_User,
+        Basic_User,
+        Customer
+    }
+
+
 }

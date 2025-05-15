@@ -35,16 +35,6 @@ namespace OMS.Process.Process_Interfaces
 
 
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="delivery_option"></param>
-        /// <param name="shipping_price"></param>
-        /// <param name="company_name"></param>
-        /// <returns></returns>
-        public int Create_Shipping_Options(Delivery_option delivery_option, double shipping_price, string company_name);
-
-
 
 
 

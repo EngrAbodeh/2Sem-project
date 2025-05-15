@@ -33,6 +33,61 @@ namespace OMS.DataTypes
 
 
 
+
+        public int Get_Product_ID()
+        {
+            return this.product_ID;
+        }
+
+
+        public string Get_Name()
+        { 
+            return this.product_name;
+        }
+
+
+        public int Get_Avaliable_Quantity()
+        {
+            return this.avalible_quantity;
+        }
+
+
+        public int Get_Stock_Quantity()
+        {
+            return this.stock_quantity;
+        }
+
+
+
+
+        public string Set_Product_Name(string new_Product_Name)
+        {
+            this.product_name = new_Product_Name;
+            return this.product_name;
+        }
+
+
+        public int Set_Avaliable_Quantity(int new_avaliable_quantity)
+        {
+            this.avalible_quantity = new_avaliable_quantity;
+            return this.avalible_quantity;
+        }
+
+
+        public int Set_Stock_Quantity(int new_stock_quantity)
+        {
+            this.stock_quantity = new_stock_quantity;
+            return this.stock_quantity;
+        }
+
+
+
+
+
+
+
+
+
         public static int Compare(Product product_1, Product product_2)
         {
 
@@ -69,7 +124,8 @@ namespace OMS.DataTypes
             return stringArray;
         }
 
-
-
     }
+
+
+
 }

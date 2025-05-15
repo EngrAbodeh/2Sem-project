@@ -88,9 +88,9 @@ namespace OMS.Process.Process_Interfaces
         /// 
         /// </summary>
         /// <param name="product_id"></param>
-        /// <param name="new_instock"></param>
+        /// <param name="new_avaliable"></param>
         /// <returns></returns>
-        public bool Update_Product_Avaliable(int product_id, int new_instock);
+        public bool Update_Product_Avaliable(int product_id, int new_avaliable);
 
 
 

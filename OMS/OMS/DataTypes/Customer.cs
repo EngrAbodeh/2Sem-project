@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.ConstrainedExecution;
 using System.Text;
 using System.Threading.Tasks;
-using System.Xml.Linq;
 
 namespace OMS.DataTypes
 {
@@ -123,20 +122,15 @@ namespace OMS.DataTypes
             return stringArray;
         }
 
-
-
-
-        /// <summary>
-        /// <c> CustomerType : </c> <br/>  
-        /// A enum indicating the type of customer. <br/>
-        /// </summary>
-        /// 
-
-        CustomerType Private = (CustomerType)Enum.Parse(typeof(CustomerType), "Private");
-        CustomerType Buisness = (CustomerType)Enum.Parse(typeof(CustomerType), "Business");
-        CustomerType Public = (CustomerType)Enum.Parse(typeof(CustomerType), "Public");
     }
 
+
+
+    /// <summary>
+    /// <c> CustomerType : </c> <br/>  
+    /// A enum indicating the type of customer. <br/>
+    /// </summary>
+    /// 
     public enum CustomerType
     {
         Private,

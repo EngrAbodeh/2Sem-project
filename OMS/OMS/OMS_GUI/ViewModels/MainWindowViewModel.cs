@@ -29,9 +29,9 @@ namespace OMS_GUI.ViewModels
         {
             CurrentWindow = _homeWindow;
 
-            processInstance = Process.GetInstance(connString);
-
             productsAPI = ProductsAPI.GetProductAPI();
+
+            processInstance = Process.GetInstance(connString, productsAPI);
 
             DatabaseConnection? connection = new DatabaseConnection(connString);
 

@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static OMS.DataTypes.Item;
 
 namespace OMS.DataTypes
 {
@@ -129,28 +128,26 @@ namespace OMS.DataTypes
             }
 
             return temp_itemList_String.ToArray();
-
         }
-
-
 
     }
 
 
 
-        /// <summary>
-        /// <c> OrderStatus : </c> <br/>  
-        /// A enum indicating the overall status of a order. <br/>
-        /// </summary>
-        public enum OrderStatus
-        {
-            Awaiting,
-            Ordered,
-            Processing,
-            Packing,
-            Shipped,
-            Delivered
-        }
+
+    /// <summary>
+    /// <c> OrderStatus : </c> <br/>  
+    /// A enum indicating the overall status of a order. <br/>
+    /// </summary>
+    public enum OrderStatus
+    {
+        Awaiting,
+        Ordered,
+        Processing,
+        Packing,
+        Shipped,
+        Delivered
+    }
     
 }
 
