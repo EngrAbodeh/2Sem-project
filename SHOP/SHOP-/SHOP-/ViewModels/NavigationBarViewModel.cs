@@ -14,7 +14,7 @@ namespace SHOP.ViewModels;
 
 public partial class NavigationBarViewModel : ViewModelBase
 {
-    
+    private ProductsAPI productsAPI;
     
     private readonly MainWindowViewModel _main;
     private PageFactory _pageFactory;
@@ -24,13 +24,14 @@ public partial class NavigationBarViewModel : ViewModelBase
     {
         _main = main;
         this.cartService = cartService;
+        productsAPI = ProductsAPI.GetProductAPI();
     }
 
 
 
 
     [RelayCommand]
-    private void GoHomeezezez() => _main.GoToHomeCommand.Execute(null);
+    private void GoBackHome() => _main.GoToHomeCommand.Execute(null);
 
     
 
@@ -42,7 +43,7 @@ public partial class NavigationBarViewModel : ViewModelBase
     {
         if (!string.IsNullOrEmpty(productName))
         {
-            List<ProductDisplay> product = await ProductsAPI.FindProducts(null, productName);
+            List<ProductDisplay> product = await productsAPI.FindProducts(null, productName);
             if (product.Count > 0)
             {
                 Console.WriteLine(product);
@@ -54,7 +55,7 @@ public partial class NavigationBarViewModel : ViewModelBase
             {
                 var dialogVm = new ItemsNotFoundDialogViewModel($"Item {productName} was not found");
                 
-                await _main.ShowDialogAsync(dialogVm);
+                await _main.ShowDialogAsync();
             }
              
         }

@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -22,13 +23,17 @@ namespace SHOP_;
 
 public partial class App : Application
 {
+    private ProductsAPI productsAPI;
+    
+    private ShopDbService _shopDbService;
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
     }
 
     public override void OnFrameworkInitializationCompleted()
-    {
+    { 
         InitializeAsync();
        
         
@@ -42,6 +47,9 @@ public partial class App : Application
         collection.AddSingleton<CategoryViewModel>();
         collection.AddSingleton<ICartService, CartService>();
         collection.AddSingleton<CartViewModel>();
+        collection.AddSingleton<IShopDbService, ShopDbService>();
+
+
         
         collection.AddSingleton<PageFactory>();
 
@@ -75,16 +83,22 @@ public partial class App : Application
     private async void InitializeAsync()
     {
         // Perform your async initialization here
+        
+        
       
-        // database connection:
-#warning I want to use some credentials provided from PIM team to connect to their database instead of the local clone!
+        // database PIM connection:
+
         string connectionString = $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.password};Database=PIM Clone";
         // string connectionString = $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.password};Database=Pim Clone"; // database laptop
  
         //var conn = new NpgsqlConnection(connectionString);
         //conn.Open();
-        
-        DatabaseConnection dbConnection = new DatabaseConnection(connectionString);
+
+        productsAPI = ProductsAPI.GetProductAPI();
+        DatabaseConnection? dbConnection = new DatabaseConnection(connectionString);
+        dbConnection.StartAsync();
+        productsAPI.SetConnection(dbConnection);
+
         
        
          bool started =  await dbConnection.StartAsync().ConfigureAwait(false);
@@ -96,13 +110,10 @@ public partial class App : Application
             // Optionally throw an exception or handle gracefully
             throw new Exception("Database connection could not be established.");
         }
-        Console.WriteLine("Database connection started successfully.");
-
-
-       
+        Console.WriteLine("PIM Database connection started successfully.");
+        
         // 5. Set Connection in ProductsAPI
-        ProductsAPI.SetConnection(dbConnection);
-
+        productsAPI.SetConnection(dbConnection);
     }
     
     private void DisableAvaloniaDataAnnotationValidation()

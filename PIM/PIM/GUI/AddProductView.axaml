@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="PIM.AddProductView">
+    <Grid>
+        <Grid ColumnDefinitions="2*,*" >
+          <StackPanel Margin="0 ,50,0,0" Grid.Column="0" HorizontalAlignment="Center">
+                    <Label>Add product</Label>
+                    <TextBox Name="P_name" Watermark="Product name"></TextBox>
+                    <TextBox Name="P_manu" Watermark="Product manufacturer"></TextBox> 
+                    <TextBox Name="P_retprice" Watermark="Product retail price in DKK"></TextBox> 
+                    <TextBox Name="P_saleprice_vat" Watermark="Product sales price before vat in DKK"></TextBox>
+                    <TextBox Name="P_height" Watermark="Product height in CM"></TextBox>
+                    <TextBox Name="P_width" Watermark="Product width in CM"></TextBox>
+                    <TextBox Name="P_depth" Watermark="Product depth in CM"></TextBox>
+                    <TextBox Name="P_weight" Watermark="Product weight in KG"></TextBox>
+                    <TextBox Name="P_color" Watermark="Product color"></TextBox>
+                    <TextBox MaxWidth="400" TextWrapping="Wrap" Name="P_long_d" Watermark="Product long description"></TextBox>
+			       
+			        <StackPanel Orientation="Horizontal">
+						
+                      <Button Click="Add_Product">Add Product</Button>
+                      <Button Click="ClearHandler">Clear</Button>
+                    </StackPanel>
+                    <StackPanel HorizontalAlignment="Center">
+                      <TextBlock Padding="20" Name="Results"></TextBlock>
+                    </StackPanel>
+                  </StackPanel>
+          <StackPanel Margin="0, 50,0, 0" Grid.Column="1" HorizontalAlignment="Left">
+            <StackPanel HorizontalAlignment="Center">
+              <TextBlock Margin="0 5" >Selected categories for new product</TextBlock>
+              <TextBox Name="SelectedBox" Height="30"></TextBox>
+              <ComboBox Margin="0 0 0 50" PlaceholderText="Select a category" Name="MyComboBox" SelectionChanged="MyComboBox_SelectionChanged" MaxDropDownHeight="100" />    
+              <TextBlock Margin="0 30 0 0" >Create new category</TextBlock>
+              <TextBox Name="NewTagTextBox" Watermark="New category" />
+              <Button Click="NewCategory">Create new category</Button>
+              <TextBlock Name="NewTagConfirm"></TextBlock>
+              <Button Content="Clear and Load Categories" Click="ClearTags_Click"/>
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

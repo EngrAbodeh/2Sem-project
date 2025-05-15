@@ -9,7 +9,8 @@
         MinWidth="950"
         x:Class="SHOP.Views.MainWindowView" 
         x:DataType="vm:MainWindowViewModel"
-        Title="SHOP">
+        Title="SHOP"
+        WindowStartupLocation="CenterScreen">
     
    
    
@@ -36,9 +37,8 @@
 
         <!-- Layer 1: Dialog Overlay Container -->
         <!-- This Grid covers the entire window and is only visible when a dialog is open -->
-        <Grid Background="#80000000" 
-              IsVisible="{Binding IsDialogOverlayVisible}" 
-              ZIndex="100"> <!-- Ensure it's visually on top -->
+        <Grid Grid.Column="0" Grid.ColumnSpan="2" IsVisible="{Binding CurrentDialog.IsDialogOpen}"> <!-- Ensure it's visually on top -->
+            <Border Background="black" Opacity="0.5"></Border> <!-- Ensure it's visually on top -->
 
             <!-- ContentControl to host the actual dialog view -->
             <!-- Centered within the overlay -->

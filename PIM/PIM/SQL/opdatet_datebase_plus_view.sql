@@ -1,12 +1,16 @@
-DROP VIEW AllDetails_view;
-DROP TABLE types;
-DROP TABLE categories;
-DROP TABLE products;
+DROP VIEW IF EXISTS
+    AllDetails_view;
+
+DROP TABLE IF EXISTS
+    types,
+    categories,
+    products,
+    users;
 
 --Tables----------------------------------------------------------------------------------------------------------------
 CREATE TABLE categories(
     id serial PRIMARY KEY,
-    category varchar (30) NOT NULL
+    category varchar (30) NOT NULL UNIQUE
 );
 
 CREATE TABLE products(
@@ -31,23 +35,29 @@ CREATE TABLE types(
     category integer NOT NULL REFERENCES categories(id)
 );
 
+--Login--
+CREATE TABLE IF NOT EXISTS users (
+    username VARCHAR(50) PRIMARY KEY,
+    password VARCHAR(100) NOT NULL
+);
+
 --Insert----------------------------------------------------------------------------------------------------------------
-INSERT INTO categories (id, category) VALUES
-(1, 'Desktop'),
-(2, 'Mouse'),
-(3, 'Keyboard'),
-(4, 'Laptop'),
-(5, 'Gaming'),
-(6, 'School'),
-(7, 'Monitor'),
-(8, 'Component'),
-(9, 'Graphics card'),
-(10, 'Processor'),
-(11, 'RAM'),
-(12, 'Motherboard'),
-(13, 'Cases'),
-(14, 'TV'),
-(15, 'Smart');
+INSERT INTO categories (category) VALUES
+('Desktop'),
+('Mouse'),
+('Keyboard'),
+('Laptop'),
+('Gaming'),
+('School'),
+('Monitor'),
+('Component'),
+('Graphics card'),
+('Processor'),
+('RAM'),
+('Motherboard'),
+('Cases'),
+('TV'),
+('Smart');
 
 
 INSERT INTO products (name, manufacturer, retail_price, sales_price_vat, height, width, depth, weight, color, long_descr) VALUES
@@ -111,7 +121,7 @@ INSERT INTO types (product, category) VALUES
 (13, 14),
 (13, 15),
 (14, 14),
-(14,15),
+(14, 15),
 (15, 8),
 (15, 10),
 (16, 8),
@@ -131,6 +141,12 @@ INSERT INTO types (product, category) VALUES
 (24, 1),
 (24, 5);
 
+--login--
+INSERT INTO users (username, password) VALUES
+('moha', 'HerBiji'),
+('test', 'test'),
+('Amani24', 'Amalie'),
+('KingRJ', 'AfghaniGucci');
 
 --View------------------------------------------------------------------------------------------------------------------
 CREATE VIEW AllDetails_view AS
@@ -155,3 +171,53 @@ LEFT JOIN categories ON categories.id = types.category
 GROUP BY products.sku;
 
 select * FROM AllDetails_view;
+
+--Function------------------------------------------------------------------------------------------------------------------
+
+-- *** How the function works ***
+-- Each parameter is explained below.
+-- Filters products by category if categoryTerm is provided.
+-- Filters products by name if searchTerm is provided.
+-- Sorts results by name, price, or date added.
+
+-- *** Examples of the function ***
+-- Retrieve all products sorted by name : SELECT * FROM FindProductsBySorting();
+-- Retrieve all products in the category "Gaming": SELECT * FROM FindProductsBySorting('Gaming');
+-- Retrieve alle products including "laptop" in their name: SELECT * FROM FindProductsBySorting(NULL, 'Laptop');
+-- Retrieve all products in the category "gaming" and sort it by price: SELECT * FROM FindProductsBySorting('Gaming', NULL, 'retail_price', 'ASC');
+
+CREATE OR REPLACE FUNCTION FindProducts(
+    categoryTerm VARCHAR(50) DEFAULT NULL, -- category
+    searchTerm VARCHAR(50) DEFAULT NULL, -- name
+    sortBy VARCHAR(50) DEFAULT 'name', -- attribute to sort by
+    sortOrder VARCHAR(4) DEFAULT 'ASC' -- ASC = low to high : DESC = high to low
+)
+RETURNS TABLE (
+    sku INT,
+    name VARCHAR,
+    sales_price_vat DECIMAL,
+    height INT,
+    width INT,
+    depth INT,
+    weight DECIMAL,
+    color VARCHAR,
+    short_descr TEXT
+)
+AS $$
+BEGIN
+    RETURN QUERY
+    SELECT products.sku, products.name, products.sales_price_vat, products.height, products.width,
+           products.depth, products.weight, products.color,products.short_descr
+    FROM products
+    LEFT JOIN types ON products.sku = types.product
+    LEFT JOIN categories ON types.category = categories.id
+    WHERE (categoryTerm IS NULL OR categories.category = categoryTerm)
+    AND (searchTerm IS NULL OR products.name LIKE '%' || searchTerm || '%')
+    ORDER BY
+        CASE WHEN sortBy = 'name' THEN products.name END ASC,
+        CASE WHEN sortBy = 'sales_price_vat' THEN products.sales_price_vat END ASC,
+        CASE WHEN sortBy = 'date_added' THEN products.date_added END ASC;
+END;
+$$ LANGUAGE plpgsql;
+
+SELECT * FROM FindProducts('Gaming', 'Pro', 'sales_price_vat', 'DESC');

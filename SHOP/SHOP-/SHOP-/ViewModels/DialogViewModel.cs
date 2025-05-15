@@ -13,7 +13,7 @@ public partial class DialogViewModel : ViewModelBase
     
     // this will determine the dialog state whereas it is opened/closed.
     [ObservableProperty]
-    private bool _isDialogOpen;
+    private bool _isDialogOpen = false;
     
     
     protected TaskCompletionSource closeTask = new TaskCompletionSource();

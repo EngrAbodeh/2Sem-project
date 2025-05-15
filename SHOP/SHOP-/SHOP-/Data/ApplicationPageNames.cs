@@ -6,5 +6,7 @@ public enum ApplicationPageNames
     Products,
     Product,
     Cart,
-    Category
+    Category,
+    ContentPage,
+    Content,
 }

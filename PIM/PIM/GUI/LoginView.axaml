@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             x:Class="PIM.LoginView">
+    <Grid>
+        <Border Grid.Column="0" Width="300" Height="300" Background="Beige"
+                CornerRadius="10"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Padding="20">
+            <StackPanel Spacing="10">
+                <TextBlock Foreground="Black" Text="Log In" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" />
+                <TextBox Name="Username_LogIn" Watermark="Username"/>
+                <TextBox Name="Password_LogIn" PasswordChar="*" Watermark="Password" Margin="0,5,0,0"/>
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                    <Button Foreground="Black" Name="Button_LogIn" Click="LoginButton_Click"
+                            HorizontalContentAlignment="Center" VerticalAlignment="Center"
+                            Background="White" Height="40" CornerRadius="5" HorizontalAlignment="Stretch">
+                        Log In
+                    </Button>
+                    <Button Margin="15,0,15,0" Foreground="Black" Name="Button_LogOut" Click="LogOutButton_Click" IsEnabled="False"
+                            HorizontalContentAlignment="Center" VerticalAlignment="Center"
+                            Background="White" Height="40" CornerRadius="5" HorizontalAlignment="Stretch">
+                        Log Out
+                    </Button>
+                </StackPanel>
+                
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button Margin="15,0,15,0" Foreground="Black" Name="SecretCodeApply" Click="SecretCode_Click" IsEnabled="False"
+                            HorizontalContentAlignment="Center" VerticalAlignment="Center"
+                            Background="White" Height="40" CornerRadius="5" HorizontalAlignment="Stretch">
+                        Apply
+                    </Button>
+                    <TextBox PasswordChar="*" Name="Supervisor_Code" Watermark="Admin Code" IsEnabled="False"/>
+                </StackPanel>
+                <TextBox Foreground="Black" Name="outputLogIn" Height="50" Width="260" IsReadOnly="True"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

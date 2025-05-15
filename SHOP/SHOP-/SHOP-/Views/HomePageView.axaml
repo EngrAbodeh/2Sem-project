@@ -11,53 +11,19 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Spacing="40">
 
-            <!-- == 1. Hero Section == -->
-            <Border Height="350" CornerRadius="8" ClipToBounds="True" Margin="20,20,20,0"
-                    Background="{StaticResource NavBarBackgroundBrush}">
-                <Grid>
-                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" Margin="50,0,0,0" Spacing="15">
-                        <TextBlock Text="Latest Tech Deals" FontSize="36" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" MaxWidth="500"/>
-                        <TextBlock Text="Explore top offers on PC components, laptops, and more." FontSize="18" Foreground="#E9ECEF" TextWrapping="Wrap" MaxWidth="450"/>
-                        <Button Content="Shop Now" Classes="primary" Padding="20,10" Margin="0,10,0,0"
-                                Command="{Binding }"/>
-                    </StackPanel>
-                </Grid>
-            </Border>
+            
 
             <!-- == 2. Key Category Highlights == -->
             <StackPanel Margin="20,0,20,0">
                 <TextBlock Text="Shop by Category" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,15" Foreground="{StaticResource PrimaryTextBrush}"/>
 
                 <!-- Put your Top Categories here -->
-                <ItemsControl ItemsSource="{Binding }">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <WrapPanel Orientation="Horizontal" ItemWidth="180" ItemHeight="100" />
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="x:String">
-                            <Border Background="{StaticResource CardBackgroundBrush}" CornerRadius="6" Padding="15" Margin="0,0,15,15"
-                                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Cursor="Hand">
-                                <StackPanel Spacing="8" VerticalAlignment="Center">
-                                    <TextBlock Text="⚙️" FontSize="24" HorizontalAlignment="Center" Foreground="{StaticResource PrimaryTextBrush}"/>
-                                    <TextBlock Text="{Binding}" FontWeight="Medium" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Foreground="{StaticResource PrimaryTextBrush}"/>
-                                </StackPanel>
-                                <Border.Styles>
-                                    <Style Selector="Border:pointerover">
-                                        <Setter Property="Background" Value="{StaticResource ColorGray200}"/>
-                                    </Style>
-                                </Border.Styles>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                
             </StackPanel>
 
             <!-- == 3. Full Categories Section (New) == -->
             
-            <views:CategoryView DataContext="{Binding CategoryVm}" />            
+            <views:CategoryView DataContext="{Binding CategoryVm}" />   
 
             <!-- == 4. Why Shop With Us? Section == -->
             <Border Background="{StaticResource CardBackgroundBrush}" Padding="30,40" Margin="20,0,20,0" CornerRadius="8">
@@ -91,6 +57,13 @@
             </Border>
 
             <!-- == Final spacing before footer == -->
+            <Border Background="{StaticResource CardBackgroundBrush}" Padding="30,40" Margin="20,0,20,0" CornerRadius="8">
+                <StackPanel Spacing="20">
+                    <TextBlock Text="Guides &amp; Tips" FontSize="24" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                    <views:ContentPagesView DataContext="{Binding ContentVm}" />            
+
+                </StackPanel>
+            </Border>
             <Panel Height="40"/>
         </StackPanel>
     </ScrollViewer>

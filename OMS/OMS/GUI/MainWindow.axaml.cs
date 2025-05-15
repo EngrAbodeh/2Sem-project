@@ -5,7 +5,6 @@ using PIM.Data;
 
 namespace OMS.GUI
 {
-
     public partial class MainWindow : Window
     {
         private Process.Process process_instance;

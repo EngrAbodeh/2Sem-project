@@ -15,7 +15,7 @@ namespace SHOP.ViewModels;
 public partial class ProductPageViewModel() : PageViewModel(ApplicationPageNames.Product)
 {
     // shows one product! (item details)
-    
+    private ProductsAPI productsAPI;
    
     private readonly MainWindowViewModel _main;
      
@@ -31,13 +31,14 @@ public partial class ProductPageViewModel() : PageViewModel(ApplicationPageNames
     {
         _main = main;
         _cartService = cartService;
+        productsAPI = ProductsAPI.GetProductAPI();
         
     }
     public async Task LoadProductAsync(int productId)
     {
-     var product = await ProductsAPI.GetProduct(productId);
+     var product = await productsAPI.GetProduct(productId);
      
-      _product = new ProductModel(product.sku, product.name,product.manufacturer,product.priceExclVAT, product.priceInclVAT, product.color,product.shortDesc, product.desc, product.size,
+      Product = new ProductModel(product.sku, product.name,product.manufacturer,product.priceExclVAT, product.priceInclVAT, product.color,product.shortDesc, product.desc, product.size,
        product.weight);
       
     }

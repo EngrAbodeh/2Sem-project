@@ -35,10 +35,21 @@ public class CategoryModel
     public List<string> GetSampleCategories()
     {
         List<string> L = new List<string>();
-        L.Add("Monitor");
+        L.Add("Desktop");
+        L.Add("Mouse");
         L.Add("Laptop");
+        L.Add("Gaming");
+        L.Add("School");
+        L.Add("Monitor");
         L.Add("Component");
-
+        L.Add("Graphics card");
+        L.Add("Processor");
+        L.Add("RAM");
+        L.Add("Motherboard");
+        L.Add("Cases");
         return L;
     }
 }
+
+
+

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Tmds.DBus.Protocol;
+using static OMS.DataTypes.Item;
 
 namespace OMS.DataTypes
 {
@@ -77,7 +77,7 @@ namespace OMS.DataTypes
 
         public virtual string ToString_Custom(string assign_string = ":", string separator_string = "\n")
         {
-            return String.Join( separator_string, ToString_Array(assign_string) );
+            return String.Join(separator_string, ToString_Array(assign_string));
         }
 
 
@@ -138,18 +138,19 @@ namespace OMS.DataTypes
 
 
 
-    /// <summary>
-    /// <c> OrderStatus : </c> <br/>  
-    /// A enum indicating the overall status of a order. <br/>
-    /// </summary>
-    public enum OrderStatus
-    {
-        Awaiting,
-        Ordered,
-        Processing,
-        Packing,
-        Shipped,
-        Delivered
+        /// <summary>
+        /// <c> OrderStatus : </c> <br/>  
+        /// A enum indicating the overall status of a order. <br/>
+        /// </summary>
+        public enum OrderStatus
+        {
+            Awaiting,
+            Ordered,
+            Processing,
+            Packing,
+            Shipped,
+            Delivered
+        }
     }
 }
 

@@ -1,0 +1,114 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace PIM.Data {
+    public class AddData {
+        //Atributes ---------------------------------------------------------------------
+        ProductsAPI productsAPI = ProductsAPI.GetProductAPI();
+
+        AddBulkData addBulkData;
+
+        List<List<object>> productParameters;
+        int productAmount;
+        List<List<string>> CategoriesSortedByProduct;
+        HashSet<string> allCategories;
+        bool AllInformationAvalible;
+
+        //Constructor ---------------------------------------------------------------
+        public AddData(string filepath) {
+            addBulkData = new AddBulkData(filepath);
+
+            productAmount = addBulkData.GetAmountOfProducts();
+            CategoriesSortedByProduct = addBulkData.GetCategoriesSortedByProduct();
+            allCategories = addBulkData.GetAllCategories();
+            productParameters = addBulkData.GetProductParameters();
+            AllInformationAvalible = addBulkData.GetAllInformationAvalible();
+        }
+        public AddData(List<object> productInfo, List<string> categories) {
+            productParameters = new List<List<object>>();
+            CategoriesSortedByProduct = new List<List<string>>();
+            allCategories = new HashSet<string>();
+
+            productParameters.Add(productInfo);
+            productAmount = 1;
+            CategoriesSortedByProduct.Add(categories);
+
+            foreach (var category in categories) {
+                allCategories.Add(category);
+            }
+
+            if (productInfo.Count == 10) { AllInformationAvalible = true; }
+            else { AllInformationAvalible = false; }
+        }
+
+        //Methodes -------------------------------------------------------------------------
+        public async Task AddDataNow() {
+            int SKU = await GetSKU();
+            (Dictionary<string, int> categoriesInDatebase, HashSet<string> newCategories) = await GetCategories(allCategories);
+
+
+            await AddCategory(newCategories);
+            await AddProducts(productParameters);
+            await AddTypes(SKU, CategoriesSortedByProduct, categoriesInDatebase, productAmount);
+        }
+        public bool GetAllInformationAvalible() => AllInformationAvalible;
+        public int GetProductAmount() => productAmount;
+        public string GetMistakesInFile() => string.Join("\n", addBulkData.GetMistakesInFile());//Can't be used when no file is added
+        public async Task<(Dictionary<string, int>, HashSet<string>)> GetCategories(HashSet<string> allCategories = null) {
+                    //Makes a dictionary of all the category in the database (including the new categories), the key is the category and the id. Used when adding to the types table.
+                    //It also makes a HashSet of the items that has to be added to the database. Used in AddCategory(newCategories) to add the categories to the database :D
+
+                    HashSet<string> newCategories = new HashSet<string>();
+                    Dictionary<string, int> categories = await productsAPI.GetCategories();
+
+                    if (allCategories != null) {
+                        foreach (string category in allCategories) {
+                            bool containsCategory = categories.ContainsKey(category);
+                            if (containsCategory == false) {
+                                categories.Add(category, categories.Count + 1);
+                                newCategories.Add(category);
+                            }
+                        }
+                    }
+                    return (categories, newCategories);
+                }
+
+
+        private async Task<int> GetSKU() {
+
+            int lastSKU = await productsAPI.GetLastSKU() + 1;
+
+            return lastSKU;
+        }
+        private async Task AddProducts(List<List<object>> allProductParameters) {
+            //Adds all the new products to the database
+
+            //int productSKU = await GetLastProductSKU() +1;
+
+            for (int i = 0; i < allProductParameters.Count; i++) {
+                await productsAPI.AddProducts(allProductParameters[i]);
+            }
+        }
+        private async Task AddCategory(HashSet<string> newCategories) {
+            //Adds all the new categories to the database and return all the categories and there id
+
+            foreach (string category in newCategories) {
+                await productsAPI.AddCategory(category);
+            }
+        }
+        private async Task AddTypes(int productSKU, List<List<string>> CategoriesSortedByProduct, Dictionary<string, int> categoriesInDatebase, int productAmount = 1) {
+            for (int i = 0; i < productAmount; i++) {
+                for (int j = 0; j < CategoriesSortedByProduct[i].Count; j++) {
+                    await productsAPI.AddTypes(productSKU, categoriesInDatebase[CategoriesSortedByProduct[i][j]]);
+                    //i is the product number, so 0 would be the first product from the document
+                    //j is the category number for that specific product
+                    //categories[2][0] would be "Monitor" for NewProducts.csv, because that is category number 0 for product number 2
+                }
+                productSKU++;
+            }
+        }
+    }
+}

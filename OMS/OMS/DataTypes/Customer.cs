@@ -123,20 +123,24 @@ namespace OMS.DataTypes
             return stringArray;
         }
 
+
+
+
+        /// <summary>
+        /// <c> CustomerType : </c> <br/>  
+        /// A enum indicating the type of customer. <br/>
+        /// </summary>
+        /// 
+
+        CustomerType Private = (CustomerType)Enum.Parse(typeof(CustomerType), "Private");
+        CustomerType Buisness = (CustomerType)Enum.Parse(typeof(CustomerType), "Business");
+        CustomerType Public = (CustomerType)Enum.Parse(typeof(CustomerType), "Public");
     }
 
-
-    /// <summary>
-    /// <c> CustomerType : </c> <br/>  
-    /// A enum indicating the type of customer. <br/>
-    /// </summary>
     public enum CustomerType
     {
         Private,
         Business,
         Public
     }
-
-
-
 }

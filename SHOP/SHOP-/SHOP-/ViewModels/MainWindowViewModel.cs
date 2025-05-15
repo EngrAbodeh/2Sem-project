@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Avalonia.Data.Converters;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PIM.Data;
 using SHOP.Data;
 using SHOP.Factories;
 using SHOP.Interfaces;
@@ -21,6 +22,9 @@ public partial class MainWindowViewModel: ViewModelBase
 
     public ICartService _cartService;
     
+    public IShopDbService _shopDbService;
+
+    
     public NavigationBarViewModel NavigationBarVm { get; } // Public property
     
   
@@ -29,43 +33,44 @@ public partial class MainWindowViewModel: ViewModelBase
      * the dialog stuff:
      */
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsDialogActive))]
-    private bool _isDialogOverlayVisible;
+    private DialogViewModel _currentDialog = new ItemsNotFoundDialogViewModel { IsDialogOpen = false };
 
-    public bool IsDialogActive => IsDialogOverlayVisible && CurrentDialog != null;
     
-    [ObservableProperty]
-    private DialogViewModel _currentDialog;
+   
 
 
-    public async Task ShowDialogAsync(DialogViewModel dialogVm)
+    public async Task ShowDialogAsync()
     {
-        CurrentDialog = dialogVm;
-        IsDialogOverlayVisible = true;
-
-        if (CurrentDialog != null)
-        {
-            await CurrentDialog.WaitAsync(); // Wait for dialog completion
-        }
+        CurrentDialog.IsDialogOpen = true;
+        await CurrentDialog.WaitAsync(); // Wait for dialog completion
+        OnPropertyChanged(nameof(CurrentDialog));
     }
 
-    public MainWindowViewModel(PageFactory pageFactory, ICartService cartService)
+    public MainWindowViewModel(PageFactory pageFactory, ICartService cartService, IShopDbService shopDbService)
     {
         _pageFactory= pageFactory;
         NavigationBarVm = new NavigationBarViewModel(this, cartService);
-        CurrentPage = new HomePageViewModel(this);
+        var homeVm = new HomePageViewModel(this);
+        CurrentPage = homeVm;
         _cartService = cartService;
-
+        _shopDbService = shopDbService;
     }
     
     public async Task NavigateToCart() 
     {
         var vm = new CartViewModel(this, _cartService);
         await vm.LoadProductsAsync();        
-        CurrentPage = new CartViewModel(this, _cartService);
+        CurrentPage = vm;
         
     }
     
+    [RelayCommand]
+    public async Task NavigateToContent(string contentName) 
+    {
+        var vm  = new ContentPageViewModel(this, contentName, _shopDbService);
+        await vm.LoadContentAsync();
+        CurrentPage = vm;
+    }
     
     [RelayCommand]
     public async Task NavigateToProduct(int productId) 

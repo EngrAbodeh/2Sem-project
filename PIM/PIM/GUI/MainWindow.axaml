@@ -1,0 +1,73 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:pim="clr-namespace:PIM"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="PIM.MainWindow"
+        Title="PIM">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="1*"/>
+    </Grid.RowDefinitions>
+    
+    <TabControl Grid.Row="0">
+      <!-- Log in Tab -->
+      <TabItem>
+        <TabItem.Header>
+          <TextBlock>Log in</TextBlock>
+        </TabItem.Header>
+        <pim:LoginView/>
+      </TabItem>
+      
+      <!-- User Management Tab -->
+      <TabItem Name="UserManagementTab" IsVisible="False">
+        <TabItem.Header>
+          <TextBlock>User Management</TextBlock>
+        </TabItem.Header>
+        <pim:UserManagementView/>
+      </TabItem>
+      
+      <!-- Delete Product Tab -->
+      <TabItem Name="DeleteProductTab" IsVisible="False">
+        <TabItem.Header>
+          <TextBlock>Delete Product</TextBlock>
+        </TabItem.Header>
+        <pim:DeleteProductView/>
+      </TabItem>
+      
+      <!-- Add Product Tab -->
+      <TabItem Name="AddProductTab" IsVisible="False">
+        <TabItem.Header>
+          <TextBlock>Add Product</TextBlock>
+        </TabItem.Header>
+        <pim:AddProductView/>
+      </TabItem>
+      
+      <!-- Update Product Tab -->
+      <TabItem Name="UpdateProductTab" IsVisible="False">
+        <TabItem.Header>
+          <TextBlock>Update Product</TextBlock>
+        </TabItem.Header>
+        <pim:UpdateProductView/>
+      </TabItem>
+      
+      <!-- Picture Identifier Tab -->
+      <TabItem Name="PictureIdentifierTab" IsVisible="False">
+        <TabItem.Header>
+          <TextBlock>Picture Identifier</TextBlock>
+        </TabItem.Header>
+        <pim:PictureIdentifierView/>
+      </TabItem>
+      
+      <!-- Add File Tab -->
+      <TabItem Name="AddFileTab" IsVisible="False">
+        <TabItem.Header>
+          <TextBlock>Add File</TextBlock>
+        </TabItem.Header>
+        <pim:AddFileView/>
+      </TabItem>
+      
+    </TabControl>
+  </Grid>
+</Window>
