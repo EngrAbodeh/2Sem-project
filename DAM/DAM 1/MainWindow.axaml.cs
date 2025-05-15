@@ -13,6 +13,7 @@ using Npgsql; // Allows us to work with the database
 using Avalonia.Utilities; // Added for AssetLoader
 using Avalonia.Platform; // Correct for 
 using DAM_1;
+using System.Diagnostics;
 
 
 
@@ -29,6 +30,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent(); // This sets up the user interface (UI) using the XAML file.
+        Title = "DAM";
         _imageDisplay = this.FindControl<Image>("ImageDisplay"); // Add this line
         ResultsList.SelectionChanged += OnResultsListSelectionChanged; // Add this line
         LoadFiles();//  Commented this out since I had problem with database. This needs to be fixed.
@@ -154,67 +156,6 @@ public partial class MainWindow : Window
             ResultsList.ItemsSource = new List<string> { $"Error: {ex.Message}" };
         }
 
-    }
-
-    /// <summary>
-    /// This function is triggered when the "Open File" button is clicked.
-    /// </summary>
-    /// <param name="sender"></param>
-    /// <param name="e"></param>
-    private async void OpenFile(object? sender, RoutedEventArgs e)
-    {
-        // Get the top-level window to display the file picker dialog.
-        var topLevel = TopLevel.GetTopLevel(this);
-
-        // Open the file picker dialog for the user to choose a file.
-        var files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
-        {
-            Title = "Open Text File", // The title of the dialog window.
-            AllowMultiple = false // The user can only select one file at a time.
-        });
-
-        // If at least one file was selected:
-        if (files.Count >= 1)
-        {
-            // Open the first selected file for reading.
-            await using var stream = await files[0].OpenReadAsync();
-            using var streamReader = new StreamReader(stream);
-
-            // Read the content of the file into a string.
-            var fileContent = await streamReader.ReadToEndAsync();
-
-            // Display the file content in the text box.
-            if (ContentBox != null)
-            {
-                ContentBox.Text = fileContent;
-            }
-        }
-    }
-
-    /// <summary>
-    /// This function is triggered when the "Save File" button is clicked.
-    /// </summary>
-    /// <param name="sender"></param>
-    /// <param name="e"></param>
-    private async void SaveFile(object? sender, RoutedEventArgs e)
-    {
-        // Get the top-level window to display the save file dialog.
-        var topLevel = this.VisualRoot as TopLevel;
-
-        // Open the save file dialog for the user to choose a location.
-        var file = await topLevel.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
-        {
-            Title = "Save Text File" // The title of the dialog window.
-        });
-
-        if (file is not null)
-        {
-            // Open writing stream from the file.
-            await using var stream = await file.OpenWriteAsync();
-            using var streamWriter = new StreamWriter(stream);
-            // Write some content to the file.
-            await streamWriter.WriteLineAsync(ContentBox.Text);
-        }
     }
 
     // for the Tags
@@ -471,26 +412,42 @@ public partial class MainWindow : Window
     /// <param name="selectedResult"></param>
     private void DisplayImage(string selectedResult) // Add this method
     {
-        // Extract the filename from the selected result string.  This is VERY important
-        string filename = ExtractFilename(selectedResult);
 
-        if (string.IsNullOrEmpty(filename))
+        string filename = ExtractFilename(selectedResult);
+        Debug.WriteLine($"Extracted filename: {filename}");
+
+        string imagePath = System.IO.Path.Combine(AppContext.BaseDirectory, "DAMDatabase", "Media", filename);
+        Debug.WriteLine($"Resolved image path: {imagePath}");
+        ResultsList.ItemsSource = new List<string> { $"Resolved image path: {imagePath}" };
+
+        if (!System.IO.File.Exists(imagePath))
         {
-            _imageDisplay.Source = null; // Clear the image if no filename
+            Debug.WriteLine("File does NOT exist at resolved path.");
+            ResultsList.ItemsSource = new List<string> { $"File not found: {imagePath}" };
             return;
         }
 
-        // Construct the full image path.  You'll need to adjust this path to where your images are stored.
-        string imagePath = System.IO.Path.Combine(AppContext.BaseDirectory, "DAMDatabase", "Media", filename);
 
-        if (System.IO.File.Exists(imagePath))  // Changed this line
-        {
-            LoadImageFromFile(imagePath);
-        }
-        else
-        {
-            LoadImageFromResource($"avares://YourAssemblyName/Path/To/File.png\n");
-        }
+        //// Extract the filename from the selected result string.  This is VERY important
+        //string filename = ExtractFilename(selectedResult);
+
+        //if (string.IsNullOrEmpty(filename))
+        //{
+        //    ImageDisplay.Source = null; // Clear the image if no filename
+        //    return;
+        //}
+
+        //// Construct the full image path.  You'll need to adjust this path to where your images are stored.
+        //string imagePath = System.IO.Path.Combine(AppContext.BaseDirectory, "DAMDatabase", "Media", filename);
+
+        //if (System.IO.File.Exists(imagePath))  // Changed this line
+        //{
+        //    LoadImageFromFile(imagePath);
+        //}
+        //else
+        //{
+        //    LoadImageFromResource($"avares://YourAssemblyName/Path/To/File.png");
+        //}
 
     }
 
@@ -526,13 +483,13 @@ public partial class MainWindow : Window
         try
         {
             Bitmap bitmap = new Bitmap(filePath);
-            _imageDisplay.Source = bitmap;
+            ImageDisplay.Source = bitmap;
         }
         catch (Exception ex)
         {
             // Handle the error (e.g., display a message to the user)
             ResultsList.ItemsSource = new List<string> { $"Error loading image: {ex.Message}" };
-            _imageDisplay.Source = null; // Clear the image or set a placeholder
+            ImageDisplay.Source = null; // Clear the image or set a placeholder
         }
     }
 
@@ -553,12 +510,12 @@ public partial class MainWindow : Window
                     try
                     {
                         Bitmap bitmap = new Bitmap(stream);
-                        _imageDisplay.Source = bitmap;
+                        ImageDisplay.Source = bitmap;
                     }
                     catch (Exception ex)
                     {
                         ResultsList.ItemsSource = new List<string> { $"Error loading image: {ex.Message}" };
-                        _imageDisplay.Source = null;
+                        ImageDisplay.Source = null;
                     }
                 }
             }
@@ -566,7 +523,7 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             ResultsList.ItemsSource = new List<string> { $"Exception occurred while loading resource '{resourcePath}': {ex.Message}" };
-            _imageDisplay.Source = null;
+            ImageDisplay.Source = null;
         }
     }
 }
