@@ -22,10 +22,10 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     public void ShowAllTabs()
     {
         UserManagementTab.IsVisible = true;
-        DeleteProductTab.IsVisible = true;
-        AddProductTab.IsVisible = true;
-        UpdateProductTab.IsVisible = true;
-        PictureIdentifierTab.IsVisible = true;
+        //DeleteProductTab.IsVisible = true;
+        //AddProductTab.IsVisible = true;
+        //UpdateProductTab.IsVisible = true;
+        //PictureIdentifierTab.IsVisible = true;
         ImportExportTab.IsVisible = true;
         ViewProductsTab.IsVisible = true;
     }
@@ -33,10 +33,10 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     public void HideAllTabs()
     {
         UserManagementTab.IsVisible = false;
-        DeleteProductTab.IsVisible = false;
-        AddProductTab.IsVisible = false;
-        UpdateProductTab.IsVisible = false;
-        PictureIdentifierTab.IsVisible = false;
+        //DeleteProductTab.IsVisible = false;
+        //AddProductTab.IsVisible = false;
+        //UpdateProductTab.IsVisible = false;
+        //PictureIdentifierTab.IsVisible = false;
         ImportExportTab.IsVisible = false;
         ViewProductsTab.IsVisible = false;
     }
