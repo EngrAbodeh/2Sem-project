@@ -13,7 +13,14 @@ namespace PIM
         {
             InitializeComponent();
         }
-
+        
+        private void UserManagementButton(object? sender, RoutedEventArgs e)
+        {
+            var mainWindow = (MainWindow)TopLevel.GetTopLevel(this);
+            var tabControl = mainWindow.FindControl<TabControl>("MainTabs");
+            tabControl.SelectedIndex = 1; // Index of the User Management tab
+        }
+        
         // Log in
         private async void LoginButton_Click(object? sender, RoutedEventArgs e)
         {
@@ -35,6 +42,7 @@ namespace PIM
                     Password_LogIn.Text = "";
                     Button_LogIn.IsEnabled = false;
                     Button_LogOut.IsEnabled = true;
+                    UserButton.IsEnabled = true;
                     // Access MainWindow and call method
                     var mainWindow = (MainWindow)TopLevel.GetTopLevel(this);
                     mainWindow.ShowAllTabs();
@@ -75,6 +83,7 @@ namespace PIM
                 Username_LogIn.IsEnabled = true;
                 Supervisor_Code.IsEnabled = false;
                 SecretCodeApply.IsEnabled = false;
+                UserButton.IsEnabled = true;
 
                 Supervisor_Code.Text = "";
                 Username_LogIn.Text = "";
@@ -100,6 +109,7 @@ namespace PIM
                 Password_LogIn.Text = "";
                 Button_LogIn.IsEnabled = true;
                 Button_LogOut.IsEnabled = false;
+                UserButton.IsEnabled = false;
                 // Access MainWindow and call method
                 var mainWindow = (MainWindow)TopLevel.GetTopLevel(this);
                 mainWindow.HideAllTabs();

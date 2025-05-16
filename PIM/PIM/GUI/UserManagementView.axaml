@@ -6,6 +6,13 @@
              x:Class="PIM.UserManagementView">
     
     <Grid Background="White">
+        <Button Grid.Row="0"
+                Click="BackButton"
+                Background="SteelBlue"
+                Foreground="White"
+                CornerRadius="6"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top">← Back</Button>
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="20" Orientation="Horizontal">
             <!-- Add User -->
             <Border Width="300" Background="White" BorderBrush="SteelBlue" BorderThickness="1"

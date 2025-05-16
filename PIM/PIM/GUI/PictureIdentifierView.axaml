@@ -5,14 +5,18 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="PIM.PictureIdentifierView">
 
-    <Grid Background="white" Margin="20">
-
-        <!-- Main layout: 2-column grid -->
-        <Grid ColumnDefinitions="1*,1*" RowDefinitions="30, 1*" VerticalAlignment="Center" HorizontalAlignment="Center">
-
-          <Button Click="BackButton">Back</Button>
-          
-            <!-- Left side: form + information -->
+    <Grid RowDefinitions="Auto, *" Background="White">
+        <!-- Back Button in Row 0 -->
+        <Button Grid.Row="0"
+                Click="BackButton"
+                Background="SteelBlue"
+                Foreground="White"
+                CornerRadius="6"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top">← Back</Button>
+        
+        <Grid Grid.Row="1" ColumnDefinitions="1*,1*" RowDefinitions="30, 1*" VerticalAlignment="Center" HorizontalAlignment="Center">
+            
             <Border Grid.Column="0"
                     Grid.Row="1"
                     Width="450"
@@ -26,14 +30,7 @@
 
                     <!--Title-->
                     <TextBlock Text="Picture Identifier" FontSize="20" FontWeight="Bold" Foreground="SteelBlue" HorizontalAlignment="Center"/>
-
-                    <!--Product ID input-->
-                    <!--<TextBlock Text="Write ProductId" FontSize="14"/>
-                    <TextBox Name="TextBoxWriteProductId"/>
-
-                    --><!--Button to show--><!--
-                    <Button Content="Show Picture"
-                            Background="SteelBlue" Foreground="White" CornerRadius="5" Width="120" HorizontalAlignment="Left" />-->
+                    
 
                     <!-- Info grid-->
                     <Grid ColumnDefinitions="Auto,*" RowDefinitions="*,*,*,*,*,*,*,*">

@@ -7,7 +7,13 @@
 
     <Grid Background="White" ColumnDefinitions="*,*" RowDefinitions="30, 1*" >
 
-        <Button Click="BackButton">Back</Button>
+        <Button Grid.Row="0"
+                Click="BackButton"
+                Background="SteelBlue"
+                Foreground="White"
+                CornerRadius="6"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top">← Back</Button>
       
         <!-- Add Product Form -->
         <Border BorderBrush="SteelBlue" BorderThickness="1" Grid.Column="0" Grid.Row="1" 
@@ -79,27 +85,30 @@
                           MaxDropDownHeight="100"/>
 
                 <!-- Create new category -->
-                <TextBlock Text="Create new category" FontWeight="Bold" Margin="0,10,0,0"/>
+                <TextBlock Text="Create New Category" FontWeight="Bold" Margin="0,10,0,0"/>
                 <TextBox Name="NewTagTextBox" Watermark="New category"/>
-                <Button Content="Create new category" Click="NewCategory"
-                        Background="SteelBlue"
-                        Foreground="White"
-                        Height="35"
-                        Width="200"
-                        CornerRadius="6"
-                        HorizontalContentAlignment="Center" VerticalAlignment="Center"/>
+                <StackPanel HorizontalAlignment="Center">
+                    <Button Content="Create New Category" Click="NewCategory"
+                            Background="SteelBlue"
+                            Foreground="White"
+                            Height="35"
+                            Width="200"
+                            CornerRadius="6"
+                            HorizontalContentAlignment="Center" VerticalAlignment="Center"/>
 
-                <!-- Confirm text -->
-                <TextBlock Name="NewTagConfirm"/>
+                    <!-- Confirm text -->
+                    <TextBlock Name="NewTagConfirm"/>
 
-                <!-- Clear Categories -->
-                <Button Content="Clear and Load Categories" Click="ClearTags_Click"
-                        Background="SteelBlue"
-                        Foreground="White"
-                        Height="35"
-                        Width="200"
-                        CornerRadius="6"
-                        HorizontalContentAlignment="Center" VerticalAlignment="Center"/>
+                    <!-- Clear Categories -->
+                    <Button Content="Clear and Load Categories" Click="ClearTags_Click"
+                            Background="SteelBlue"
+                            Foreground="White"
+                            Height="35"
+                            Width="200"
+                            CornerRadius="6"
+                            HorizontalContentAlignment="Center" VerticalAlignment="Center"/>
+                </StackPanel>
+                
             </StackPanel>
         </Border>
     </Grid>

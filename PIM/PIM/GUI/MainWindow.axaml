@@ -23,17 +23,17 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="1*"/>
         </Grid.RowDefinitions>
-        <TabControl Grid.Row="0">
+        <TabControl x:Name="MainTabs" Grid.Row="0">
 
-            <!-- Log in Tab -->
+            <!-- Home -->
             <TabItem>
                 <TabItem.Header>
-                    <TextBlock Classes="tab">LOG IN</TextBlock>
+                    <TextBlock Classes="tab">HOME</TextBlock>
                 </TabItem.Header>
                 <pim:LoginView/>
             </TabItem>
-
-            <!-- User Management Tab -->
+            
+            <!-- User Management  -->
             <TabItem Name="UserManagementTab" IsVisible="False">
                 <TabItem.Header>
                     <TextBlock Classes="tab">USER MANAGEMENT</TextBlock>
@@ -41,13 +41,16 @@
                 <pim:UserManagementView/>
             </TabItem>
 
+            
             <!-- View all products -->
             <TabItem Name="ViewProductsTab" IsVisible="False">
                 <TabItem.Header>
-                    <TextBlock Classes="tab">VIEW PRODUCT</TextBlock>
+                    <TextBlock Classes="tab">MANAGE PRODUCTS</TextBlock>
                 </TabItem.Header>
                 <pim:ViewAllProducts/>
             </TabItem>
+            
+            
 
 
             <!-- Import / Export Tab -->

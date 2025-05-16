@@ -21,14 +21,12 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     //Method to make all tabs visible when after log in
     public void ShowAllTabs()
     {
-        UserManagementTab.IsVisible = true;
         ImportExportTab.IsVisible = true;
         ViewProductsTab.IsVisible = true;
     }
     //Method to make all tabs visible when after log in
     public void HideAllTabs()
     {
-        UserManagementTab.IsVisible = false;
         ImportExportTab.IsVisible = false;
         ViewProductsTab.IsVisible = false;
     }
