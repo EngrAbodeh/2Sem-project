@@ -15,7 +15,7 @@
                 HorizontalAlignment="Left"
                 VerticalAlignment="Top">← Back</Button>
       
-        <!-- Add Product Form -->
+       
         <Border BorderBrush="SteelBlue" BorderThickness="1" Grid.Column="0" Grid.Row="1" 
                 Background="White"
                 CornerRadius="8"
@@ -27,7 +27,7 @@
                 
                 <TextBlock Text="Add Product" FontSize="18" FontWeight="Bold" Foreground="SteelBlue" HorizontalAlignment="Center"/>
 
-                <!-- Product Info Fields -->
+                
                 <TextBox Name="P_name" Watermark="Product name"/>
                 <TextBox Name="P_manu" Watermark="Product manufacturer"/>
                 <TextBox Name="P_retprice" Watermark="Product retail price in DKK"/>
@@ -39,7 +39,7 @@
                 <TextBox Name="P_color" Watermark="Product color"/>
                 <TextBox Name="P_long_d" Watermark="Product long description" TextWrapping="Wrap" AcceptsReturn="True" Height="60"/>
 
-                <!-- Buttons -->
+           
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
                     <Button Content="Add Product" Click="Add_Product"
                             Background="SteelBlue"
@@ -57,13 +57,13 @@
                             HorizontalContentAlignment="Center" VerticalAlignment="Center"/>
                 </StackPanel>
 
-                <!-- Output Box -->
+            
                 <TextBlock Name="Results" Foreground="Black" TextAlignment="Center" Padding="10"/>
             </StackPanel>
         </Border>
 
         
-        <!-- Category Box -->
+      
         <Border BorderBrush="SteelBlue" BorderThickness="1" Margin="50,0,0,0" Grid.Column="1" Grid.Row="1"
                 Background="White"
                 CornerRadius="8"
@@ -72,19 +72,17 @@
                 HorizontalAlignment="Left"
                 VerticalAlignment="Center">
             <StackPanel Spacing="10">
-                <!-- Title -->
+            
                 <TextBlock Text="Selected categories for new product" FontWeight="Bold"/>
-
-                <!-- Selected Category Display -->
+                
                 <TextBox Name="SelectedBox" Height="30"/>
-
-                <!-- Dropdown for existing categories -->
+                
                 <ComboBox Name="MyComboBox"
                           PlaceholderText="Select a category"
                           SelectionChanged="MyComboBox_SelectionChanged"
                           MaxDropDownHeight="100"/>
 
-                <!-- Create new category -->
+                
                 <TextBlock Text="Create New Category" FontWeight="Bold" Margin="0,10,0,0"/>
                 <TextBox Name="NewTagTextBox" Watermark="New category"/>
                 <StackPanel HorizontalAlignment="Center">
@@ -96,10 +94,10 @@
                             CornerRadius="6"
                             HorizontalContentAlignment="Center" VerticalAlignment="Center"/>
 
-                    <!-- Confirm text -->
+                    
                     <TextBlock Name="NewTagConfirm"/>
 
-                    <!-- Clear Categories -->
+                    
                     <Button Content="Clear and Load Categories" Click="ClearTags_Click"
                             Background="SteelBlue"
                             Foreground="White"

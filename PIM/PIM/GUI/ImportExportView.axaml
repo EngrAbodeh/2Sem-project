@@ -6,7 +6,7 @@
              x:Class="PIM.ImportExportView">
 	
 		<Grid Background="White" >
-        <!-- Add Product Form -->
+        
         <Border BorderBrush="SteelBlue" BorderThickness="1" Grid.Column="0" 
                 Background="White"
                 CornerRadius="8"
