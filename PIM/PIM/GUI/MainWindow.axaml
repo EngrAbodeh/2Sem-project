@@ -14,14 +14,8 @@
         <Style Selector="TextBlock.tab">
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Foreground" Value="SteelBlue"/>
             <Setter Property="Margin" Value="12,6"/>
-        </Style>
-        <Style Selector="TabItem">
-            <Setter Property="Padding" Value="12,8"/>
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
         </Style>
     </Window.Styles>
 
@@ -29,12 +23,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="1*"/>
         </Grid.RowDefinitions>
-        <TabControl Grid.Row="0"
-                    Background="White"
-                    Margin="0"
-                    Padding="0"
-                    BorderBrush="LightBlue"
-                    BorderThickness="0">
+        <TabControl Grid.Row="0">
 
             <!-- Log in Tab -->
             <TabItem>
