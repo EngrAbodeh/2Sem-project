@@ -9,21 +9,14 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     ProductsAPI productsAPI;
     public MainWindow()
     {
-        InitializeComponent();
         UserCredentials.credentials = new UserCredentials(UserCredentials.filePath); // Initialize credentials in constructor
         UserCredentials.ConnectionString =
             $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.credentials.GetPassword(UserCredentials.username)};Database=postgres";
         productsAPI = ProductsAPI.GetProductAPI();
-
-        this.Opened += OnOpened;
+        productsAPI.SetConnection( new DatabaseConnection(UserCredentials.ConnectionString));
+        InitializeComponent();
     }
 
-    public async void OnOpened(object? sender, EventArgs e)
-    {
-        DatabaseConnection? connection = new DatabaseConnection(UserCredentials.ConnectionString);
-        await connection.StartAsync();
-        productsAPI.SetConnection(connection);
-    }
     
     //Method to make all tabs visible when after log in
     public void ShowAllTabs()

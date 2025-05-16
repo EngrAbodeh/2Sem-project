@@ -22,7 +22,7 @@ public partial class AddProductView : UserControl
         InitializeComponent();
         MyComboBox.ItemsSource = _availableTags;
         productsAPI = ProductsAPI.GetProductAPI();
-        _ = LoadCategoriesFromDatabase();
+        LoadCategoriesFromDatabase();
     }
     /*
     public static async Task<NpgsqlConnection> GetConnectionAsync()
