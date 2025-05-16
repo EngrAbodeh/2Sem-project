@@ -11,7 +11,7 @@ namespace OMS.DataTypes
     /// <c> Order_Data : </c> <br/>  
     /// A class that contains the informations related to an specific order, such as customer informations, items and shipping address. <br/>  
     /// </summary>
-    public class Order_Data
+    public class Order_Data : IComparable<Order_Data>
     {
 
         protected Customer customer_info;
@@ -60,9 +60,64 @@ namespace OMS.DataTypes
 
 
 
-        public static int Compare(Order_Data order_data_1, Order_Data order_data_2)
+        public int CompareTo(Order_Data? order_data_1)
         {
+            if (order_data_1 == null) return 1;
 
+            if ( (this.customer_info.CompareTo( ((Order)order_data_1).Get_customer_info() )) != 0)
+            {
+                return this.customer_info.CompareTo( ((Order)order_data_1).Get_customer_info() );
+            }
+
+            List<Item> temp_item_List = ((Order)order_data_1).Get_item_List();
+
+            if ((this.item_List.Count - temp_item_List.Count) != 0)
+            {
+                return this.item_List.Count - temp_item_List.Count;
+            }
+
+            for (int i = 0; i < this.item_List.Count; i++)
+            {
+                if ( ( ((Item) (this.item_List[i])).CompareTo(temp_item_List[i])) != 0)
+                {
+                    return ((Item) (this.item_List[i])).CompareTo(temp_item_List[i]);
+                }
+            }
+
+            if ((this.shipping_info.CompareTo(((Order)order_data_1).Get_shipping_info())) != 0)
+            {
+                return this.shipping_info.CompareTo(((Order)order_data_1).Get_shipping_info());
+            }
+
+            if ((this.shipping_Address.CompareTo(((Order)order_data_1).Get_shipping_Address())) != 0)
+            {
+                return this.shipping_Address.CompareTo(((Order)order_data_1).Get_shipping_Address());
+            }
+
+            if ((this.status - ((Order)order_data_1).Get_order_status()) != 0)
+            {
+                return this.status - ((Order)order_data_1).Get_order_status();
+            }
+
+            if ((this.procent_discount - ((Order)order_data_1).Get_procent_discount()) != 0.0D)
+            {
+                return (int)(this.procent_discount - ((Order)order_data_1).Get_procent_discount());
+            }
+
+            if ((this.flat_discount - ((Order)order_data_1).Get_flat_discount()) != 0.0D)
+            {
+                return (int)(this.flat_discount - ((Order)order_data_1).Get_flat_discount());
+            }
+
+            if ((this.price_Total - ((Order)order_data_1).Get_price_Total()) != 0.0D)
+            {
+                return (int)(this.price_Total - ((Order)order_data_1).Get_price_Total());
+            }
+
+            if ((this.vat_Total - ((Order)order_data_1).Get_vat_Total()) != 0.0D)
+            {
+                return (int)(this.vat_Total - ((Order)order_data_1).Get_vat_Total());
+            }
 
             return 0;
         }
@@ -76,58 +131,60 @@ namespace OMS.DataTypes
 
         public virtual string ToString_Custom(string assign_string = ":", string separator_string = "\n")
         {
-            return String.Join(separator_string, ToString_Array(assign_string));
+            return String.Join(separator_string, ToString_List(assign_string));
         }
 
 
-        public virtual string[] ToString_Array(string assign_string = ":")
+        public virtual List<string> ToString_List(string assign_string = ":")
         {
-            string[] temp_string_1 = new string[5];
+            List<string> temp_string_1 = new List<string>();
 
-            string[] temp_string_2 = customer_info.ToString_Array(assign_string);
+            List<string> temp_string_2 = customer_info.ToString_Array(assign_string);
 
-            string[] temp_string_3 = shipping_info.ToString_Array(assign_string);
+            List<string> temp_string_3 = shipping_info.ToString_List(assign_string);
 
-            string[] temp_string_4 = shipping_Address.ToString_Array(assign_string);
+            List<string> temp_string_4 = shipping_Address.ToString_List(assign_string);
 
-            string[] temp_string_5 = Item_List_ToString_Array(assign_string);
+            List<string> temp_string_5 = Item_List_ToString_List(assign_string);
 
-            string[] stringArray;
-
-
-            temp_string_1[0] = "Order stats " + assign_string + " " + this.status.ToString();
-            temp_string_1[1] = "Order discount % " + assign_string + " " + this.procent_discount;
-            temp_string_1[2] = "Order discount flat " + assign_string + " " + this.flat_discount;
-            temp_string_1[3] = "Total price " + assign_string + " " + this.price_Total;
-            temp_string_1[4] = "Total VAT " + assign_string + " " + this.vat_Total;
+            List<string> stringList = new List<string>();
 
 
-            stringArray = new string[temp_string_1.Length + temp_string_2.Length + temp_string_3.Length];
+            temp_string_1.Add( "Order stats " + assign_string + " " + this.status.ToString() );
+            temp_string_1.Add( "Order discount % " + assign_string + " " + this.procent_discount );
+            temp_string_1.Add( "Order discount flat " + assign_string + " " + this.flat_discount );
+            temp_string_1.Add( "Total price " + assign_string + " " + this.price_Total );
+            temp_string_1.Add( "Total VAT " + assign_string + " " + this.vat_Total );
 
-            stringArray = temp_string_1.Concat(temp_string_2).Concat(temp_string_3).Concat(temp_string_4).Concat(temp_string_5).ToArray();
 
-            return stringArray;
+            stringList.AddRange(temp_string_1);
+            stringList.AddRange(temp_string_2);
+            stringList.AddRange(temp_string_3);
+            stringList.AddRange(temp_string_4);
+            stringList.AddRange(temp_string_5);
+
+            return stringList;
         }
 
 
 
-        private string[] Item_List_ToString_Array(string assign_string = ":")
+        public List<string> Item_List_ToString_List(string assign_string = ":")
         {
             List<string> temp_itemList_String = new List<string>();
 
             // .  
             foreach (Item item in item_List)
             {
-                string[] temp_item_array = item.ToString_Array(assign_string);
+                List<string> temp_item_List = item.ToString_List(assign_string);
 
                 // . 
-                foreach(string single_string in temp_item_array)
+                foreach(string single_string in temp_item_List)
                 {
                     temp_itemList_String.Add(single_string);
                 }
             }
 
-            return temp_itemList_String.ToArray();
+            return temp_itemList_String;
         }
 
     }

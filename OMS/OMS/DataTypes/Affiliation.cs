@@ -44,11 +44,13 @@ namespace OMS.DataTypes
             {
                 return this.CVR - affiliation_1.CVR;
             }
-            else if (string.Compare(this.name, affiliation_1.name) != 0)
+
+            if (string.Compare(this.name, affiliation_1.name) != 0)
             {
                 return string.Compare(this.name, affiliation_1.name);
             }
-            else if (address.CompareTo(affiliation_1.address) != 0)
+
+            if (address.CompareTo(affiliation_1.address) != 0)
             {
                 return address.CompareTo(affiliation_1.address);
             }
@@ -65,24 +67,25 @@ namespace OMS.DataTypes
 
         public string ToString_Custom(string assign_string = ":", string separator_string = "\n")
         {
-            return String.Join(separator_string, ToString_Array(assign_string));
+            return String.Join(separator_string, ToString_List(assign_string));
         }
 
 
-        public string[] ToString_Array(string assign_string = ":")
+        public List<string> ToString_List(string assign_string = ":")
         {
-            string[] temp_string_1 = new string[2];
+            List<string> temp_string_1 = new List<string>();
 
-            string[] temp_string_2 = address.ToString_Array(assign_string);
+            List<string> temp_string_2 = address.ToString_List(assign_string);
 
-            string[] stringArray = new string[temp_string_1.Length + temp_string_2.Length];
+            List<string> stringList = new List<string>();
 
-            temp_string_1[0] = "CVR " + assign_string + " " + this.CVR;
-            temp_string_1[1] = "name " + assign_string + " " + this.name;
+            temp_string_1.Add( "CVR " + assign_string + " " + this.CVR );
+            temp_string_1.Add( "name " + assign_string + " " + this.name );
 
-            stringArray = temp_string_1.Concat(temp_string_2).ToArray();
+            stringList.AddRange(temp_string_1);
+            stringList.AddRange(temp_string_2);
 
-            return stringArray;
+            return stringList;
         }
 
     }

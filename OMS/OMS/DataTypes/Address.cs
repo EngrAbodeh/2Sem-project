@@ -45,15 +45,18 @@ namespace OMS.DataTypes
             {
                 return this.zip - address_1.zip;
             }
-            else if ( string.Compare(this.country, address_1.country) != 0 )
+
+            if ( string.Compare(this.country, address_1.country) != 0 )
             {
                 return string.Compare(this.country, address_1.country);
             }
-            else if (string.Compare(this.city, address_1.city) != 0)
+            
+            if (string.Compare(this.city, address_1.city) != 0)
             {
                 return string.Compare(this.city, address_1.city);
             }
-            else if (string.Compare(this.road, address_1.road) != 0)
+            
+            if (string.Compare(this.road, address_1.road) != 0)
             {
                 return string.Compare(this.road, address_1.road);
             }
@@ -70,24 +73,24 @@ namespace OMS.DataTypes
 
         public string ToString_Custom(string assign_string = ":", string separator_string = "\n")
         {
-            return String.Join(separator_string, ToString_Array(assign_string));
+            return String.Join(separator_string, ToString_List(assign_string));
         }
 
 
-        public string[] ToString_Array(string assign_string = ":")
+        public List<string> ToString_List(string assign_string = ":")
         {
-            string[] temp_string_1 = new string[4];
+            List<string> temp_string_1 = new List<string>();
 
-            string[] stringArray = new string[temp_string_1.Length];
+            List<string> stringList = new List<string>();
 
-            temp_string_1[0] = "Road " + assign_string + " " + this.road;
-            temp_string_1[1] = "ZIP " + assign_string + " " + this.zip;
-            temp_string_1[2] = "City " + assign_string + " " + this.city;
-            temp_string_1[3] = "Country " + assign_string + " " + this.country;
+            temp_string_1.Add( "Road " + assign_string + " " + this.road );
+            temp_string_1.Add( "ZIP " + assign_string + " " + this.zip );
+            temp_string_1.Add( "City " + assign_string + " " + this.city );
+            temp_string_1.Add( "Country " + assign_string + " " + this.country );
 
-            stringArray = temp_string_1;
+            stringList.AddRange(temp_string_1);
 
-            return stringArray;
+            return stringList;
         }
 
     }

@@ -70,7 +70,53 @@ namespace OMS.DataTypes
 
         public int CompareTo(Customer? customer_1)
         {
-            
+            if (customer_1 == null) return 1;
+
+            if((this.customer_type - customer_1.customer_type) != 0)
+            {
+                return this.customer_type - customer_1.customer_type;
+            }
+
+            if (this.first_name.CompareTo(customer_1.first_name) != 0)
+            {
+                return this.first_name.CompareTo(customer_1.first_name);
+            }
+
+            if (this.last_name.CompareTo(customer_1.last_name) != 0)
+            {
+                return this.last_name.CompareTo(customer_1.last_name);
+            }
+
+            if (this.email.CompareTo(customer_1.email) != 0)
+            {
+                return this.email.CompareTo(customer_1.email);
+            }
+
+            if ((this.phone_number - customer_1.phone_number) != 0)
+            {
+                return this.phone_number - customer_1.phone_number;
+            }
+
+            if (address.CompareTo(customer_1.address) != 0)
+            {
+                return address.CompareTo(customer_1.address);
+            }
+
+            if( (this.affiliation != null) && (customer_1.affiliation != null) )
+            {
+                if (affiliation.CompareTo(customer_1.affiliation) != 0)
+                {
+                    return affiliation.CompareTo(customer_1.affiliation);
+                }
+            }
+            else if( (this.affiliation == null) && (customer_1.affiliation != null) )
+            {
+                return -1;
+            }
+            else if( (this.affiliation != null) && (customer_1.affiliation == null) )
+            {
+                return 1;
+            }
 
             return 0;
         }
@@ -88,38 +134,32 @@ namespace OMS.DataTypes
         }
 
 
-        public string[] ToString_Array(string assign_string = ":")
+        public List<string> ToString_Array(string assign_string = ":")
         {
-            string[] temp_string_1 = new string[5];
+            List<string> temp_string_1 = new List<string>();
 
-            string[] temp_string_2 = address.ToString_Array(assign_string);
+            List<string> temp_string_2 = address.ToString_List(assign_string);
 
-            string[] stringArray;
+            List<string> stringList = new List<string>();
 
 
-            temp_string_1[0] = "Customer type " + assign_string + " " + this.customer_type.ToString();
-            temp_string_1[1] = "First name " + assign_string + " " + this.first_name;
-            temp_string_1[2] = "Last name " + assign_string + " " + this.last_name;
-            temp_string_1[3] = "Email " + assign_string + " " + this.email;
-            temp_string_1[4] = "Phone number " + assign_string + " " + this.phone_number;
+            temp_string_1.Add( "Customer type " + assign_string + " " + this.customer_type.ToString() );
+            temp_string_1.Add( "First name " + assign_string + " " + this.first_name );
+            temp_string_1.Add( "Last name " + assign_string + " " + this.last_name );
+            temp_string_1.Add( "Email " + assign_string + " " + this.email );
+            temp_string_1.Add( "Phone number " + assign_string + " " + this.phone_number );
+
+            stringList.AddRange(temp_string_1);
+            stringList.AddRange(temp_string_2);
 
 
             if (affiliation != null)
             {
-                string[] temp_string_3 = affiliation.ToString_Array(assign_string);
-
-                stringArray = new string[temp_string_1.Length + temp_string_2.Length + temp_string_3.Length];
-
-                stringArray = temp_string_1.Concat(temp_string_2).Concat(temp_string_3).ToArray();
-            }
-            else
-            {
-                stringArray = new string[temp_string_1.Length + temp_string_2.Length];
-
-                stringArray = temp_string_1.Concat(temp_string_2).ToArray();
+                List<string> temp_string_3 = affiliation.ToString_List(assign_string);
+                stringList.AddRange(temp_string_3);
             }
 
-            return stringArray;
+            return stringList;
         }
 
     }

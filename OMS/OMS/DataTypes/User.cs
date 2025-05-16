@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace OMS.DataTypes
 {
-    internal class User
+    internal class User : IComparable<User>
     {
 
         private int user_ID;
@@ -35,9 +35,24 @@ namespace OMS.DataTypes
 
 
 
-        public static int Compare(User user_1, User user_2)
+        public int CompareTo(User? user_1)
         {
+            if (user_1 == null) return 1;
 
+            if ((this.user_ID - user_1.user_ID) != 0)
+            {
+                return this.user_ID - user_1.user_ID;
+            }
+
+            if (this.user_name.CompareTo(user_1.user_name) != 0)
+            {
+                return this.user_name.CompareTo(user_1.user_name);
+            }
+
+            if ((this.security_role - user_1.security_role) != 0)
+            {
+                return this.security_role - user_1.security_role;
+            }
 
             return 0;
         }
@@ -51,23 +66,23 @@ namespace OMS.DataTypes
 
         public string ToString_Custom(string assign_string = ":", string separator_string = "\n")
         {
-            return String.Join(separator_string, ToString_Array(assign_string));
+            return String.Join(separator_string, ToString_List(assign_string));
         }
 
 
-        public string[] ToString_Array(string assign_string = ":")
+        public List<string> ToString_List(string assign_string = ":")
         {
-            string[] temp_string_1 = new string[3];
+            List<string> temp_string_1 = new List<string>();
 
-            string[] stringArray = new string[temp_string_1.Length];
+            List<string> stringList = new List<string>();
 
-            temp_string_1[0] = "User ID " + assign_string + " " + this.user_ID;
-            temp_string_1[1] = "User name " + assign_string + " " + this.user_name;
-            temp_string_1[2] = "Security role " + assign_string + " " + this.security_role.ToString();
+            temp_string_1.Add( "User ID " + assign_string + " " + this.user_ID );
+            temp_string_1.Add( "User name " + assign_string + " " + this.user_name );
+            temp_string_1.Add( "Security role " + assign_string + " " + this.security_role.ToString() );
 
-            stringArray = temp_string_1;
+            stringList.AddRange(temp_string_1);
 
-            return stringArray;
+            return stringList;
         }
 
     }

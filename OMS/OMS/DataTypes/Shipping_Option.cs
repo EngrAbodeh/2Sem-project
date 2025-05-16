@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace OMS.DataTypes
 {
-    public class Shipping_Option
+    public class Shipping_Option : IComparable<Shipping_Option>
     {
         public int shipping_option_ID;
         public Delivery_option delivery_option;
@@ -33,9 +33,29 @@ namespace OMS.DataTypes
 
 
 
-        public static int Compare(Shipping_Option shipping_option_1, Shipping_Option shipping_option_2)
+        public int CompareTo(Shipping_Option? shipping_option_1)
         {
+            if (shipping_option_1 == null) return 1;
 
+            if ((this.shipping_option_ID - shipping_option_1.shipping_option_ID) != 0)
+            {
+                return this.shipping_option_ID - shipping_option_1.shipping_option_ID;
+            }
+
+            if ((this.delivery_option - shipping_option_1.delivery_option) != 0)
+            {
+                return this.delivery_option - shipping_option_1.delivery_option;
+            }
+
+            if ((this.shipping_price - shipping_option_1.shipping_price) != 0.0D)
+            {
+                return (int)(this.shipping_price - shipping_option_1.shipping_price);
+            }
+
+            if (this.company_name.CompareTo(shipping_option_1.company_name) != 0)
+            {
+                return this.company_name.CompareTo(shipping_option_1.company_name);
+            }
 
             return 0;
         }
@@ -49,24 +69,24 @@ namespace OMS.DataTypes
 
         public string ToString_Custom(string assign_string = ":", string separator_string = "\n")
         {
-            return String.Join(separator_string, ToString_Array(assign_string));
+            return String.Join(separator_string, ToString_List(assign_string));
         }
 
 
-        public string[] ToString_Array(string assign_string = ":")
+        public List<string> ToString_List(string assign_string = ":")
         {
-            string[] temp_string_1 = new string[4];
+            List<string> temp_string_1 = new List<string>();
 
-            string[] stringArray = new string[temp_string_1.Length];
+            List<string> stringList = new List<string>();
 
-            temp_string_1[0] = "Shipping option " + assign_string + " " + this.shipping_option_ID;
-            temp_string_1[1] = "Delivery option " + assign_string + " " + this.delivery_option.ToString();
-            temp_string_1[2] = "Shipping price " + assign_string + " " + this.shipping_price;
-            temp_string_1[3] = "Company name " + assign_string + " " + this.company_name;
+            temp_string_1.Add( "Shipping option " + assign_string + " " + this.shipping_option_ID );
+            temp_string_1.Add( "Delivery option " + assign_string + " " + this.delivery_option.ToString() );
+            temp_string_1.Add( "Shipping price " + assign_string + " " + this.shipping_price );
+            temp_string_1.Add( "Company name " + assign_string + " " + this.company_name );
 
-            stringArray = temp_string_1;
+            stringList.AddRange(temp_string_1);
 
-            return stringArray;
+            return stringList;
         }
 
     }

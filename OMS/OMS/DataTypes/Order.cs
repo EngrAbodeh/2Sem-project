@@ -10,7 +10,7 @@ namespace OMS.DataTypes
     /// <c> Order : </c> <br/>  
     /// A class that represent a specific order in the OMS system. <br/>  
     /// </summary>
-    public class Order : Order_Data, IOrder
+    public class Order : Order_Data, IOrder, IComparable<Order>
     {
         private readonly int order_ID;
         private readonly int customer_ID;
@@ -323,8 +323,34 @@ namespace OMS.DataTypes
 
 
 
-        public static int Compare(Order order_1, Order order_2)
+        public int CompareTo(Order? order_1)
         {
+            if (order_1 == null) return 1;
+
+            if ((this.order_ID - order_1.order_ID) != 0)
+            {
+                return this.order_ID - order_1.order_ID;
+            }
+
+            if ((this.customer_ID - order_1.customer_ID) != 0)
+            {
+                return this.customer_ID - order_1.customer_ID;
+            }
+
+            if ((this.shipping_ID - order_1.shipping_ID) != 0)
+            {
+                return this.shipping_ID - order_1.shipping_ID;
+            }
+
+            if (DateTime.Compare(this.created_on, order_1.created_on) != 0)
+            {
+                return DateTime.Compare(this.created_on, order_1.created_on);
+            }
+
+            if (base.CompareTo( (Order_Data) order_1 ) != 0)
+            {
+                return base.CompareTo((Order_Data)order_1);
+            }
 
 
             return 0;
@@ -339,25 +365,26 @@ namespace OMS.DataTypes
 
         public override string ToString_Custom(string assign_string = ":", string separator_string = "\n")
         {
-            return String.Join(separator_string, ToString_Array(assign_string));
+            return String.Join(separator_string, ToString_List(assign_string));
         }
 
 
-        public override string[] ToString_Array(string assign_string = ":")
+        public override List<string> ToString_List(string assign_string = ":")
         {
-            string[] temp_string_1 = new string[3];
+            List<string> temp_string_1 = new List<string>();
 
-            string[] temp_string_2 = base.ToString_Array(assign_string);
+            List<string> temp_string_2 = base.ToString_List(assign_string);
 
-            string[] stringArray = new string[temp_string_1.Length + temp_string_2.Length];
+            List<string> stringList = new List<string>();
 
-            temp_string_1[0] = "Order ID " + assign_string + " " + this.order_ID;
-            temp_string_1[1] = "Customer ID " + assign_string + " " + this.customer_ID;
-            temp_string_1[2] = "Shipping ID " + assign_string + " " + this.shipping_ID;
+            temp_string_1.Add( "Order ID " + assign_string + " " + this.order_ID );
+            temp_string_1.Add( "Customer ID " + assign_string + " " + this.customer_ID );
+            temp_string_1.Add( "Shipping ID " + assign_string + " " + this.shipping_ID );
 
-            stringArray = temp_string_1.Concat(temp_string_2).ToArray();
+            stringList.AddRange(temp_string_1);
+            stringList.AddRange(temp_string_2);
 
-            return stringArray;
+            return stringList;
         }
 
     }

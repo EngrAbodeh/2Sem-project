@@ -145,7 +145,7 @@ namespace OMS.Process
 
         public List<string> Get_Order_Info_StrList(int order_id)
         {
-            return order_processor.Get_Order_Info_StrArray(order_id);
+            return order_processor.Get_Order_Info_StrList(order_id);
         }
 
 
@@ -162,7 +162,7 @@ namespace OMS.Process
 
         public List<string> Get_CustomerOrders_List_StrList(int customer_id)
         {
-            return customer_processor.Get_CustomerOrders_List_StrArray(customer_id);
+            return customer_processor.Get_CustomerOrders_List_StrList(customer_id);
         }
 
 
@@ -233,7 +233,7 @@ namespace OMS.Process
 
         public List<string> Get_Customer_Info_StrList(int customer_id)
         {
-            return customer_processor.Get_Customer_Info_StrArray(customer_id);
+            return customer_processor.Get_Customer_Info_StrList(customer_id);
         }
 
 

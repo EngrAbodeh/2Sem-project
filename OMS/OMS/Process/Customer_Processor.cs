@@ -259,9 +259,9 @@ namespace OMS.Process
         public List<string> Get_CustomerOrders_List_StrList(int customer_id)
         {
             List<Order> temp_OrderList = Get_CustomerOrders_List(customer_id);
-            List<string> combined_string = new List<string>(temp_OrderList.Count);
+            List<string> combined_string = new List<string>();
 
-            for (int i = 0; i < combined_string.Length; i++)
+            for (int i = 0; i < temp_OrderList.Count; i++)
             {
                 combined_string[i] = temp_OrderList[i].ToString();
             }

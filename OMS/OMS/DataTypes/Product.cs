@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace OMS.DataTypes
 {
-    public class Product
+    public class Product : IComparable<Product>
     {
 
         private int product_ID;
@@ -88,9 +88,29 @@ namespace OMS.DataTypes
 
 
 
-        public static int Compare(Product product_1, Product product_2)
+        public int CompareTo(Product? product_1)
         {
+            if (product_1 == null) return 1;
 
+            if ((this.product_ID - product_1.Get_Product_ID() ) != 0)
+            {
+                return this.product_ID - product_1.Get_Product_ID();
+            }
+
+            if (string.Compare(this.product_name, product_1.Get_Name()) != 0)
+            {
+                return string.Compare(this.product_name, product_1.Get_Name());
+            }
+
+            if ((this.avalible_quantity - product_1.Get_Avaliable_Quantity()) != 0)
+            {
+                return this.avalible_quantity - product_1.Get_Avaliable_Quantity();
+            }
+
+            if ((this.stock_quantity - product_1.Get_Stock_Quantity()) != 0)
+            {
+                return this.stock_quantity - product_1.Get_Stock_Quantity();
+            }
 
             return 0;
         }
@@ -104,24 +124,24 @@ namespace OMS.DataTypes
 
         public string ToString_Custom(string assign_string = ":", string separator_string = "\n")
         {
-            return String.Join(separator_string, ToString_Array(assign_string));
+            return String.Join(separator_string, ToString_List(assign_string));
         }
 
 
-        public string[] ToString_Array(string assign_string = ":")
+        public List<string> ToString_List(string assign_string = ":")
         {
-            string[] temp_string_1 = new string[4];
+            List<string> temp_string_1 = new List<string>();
 
-            string[] stringArray = new string[temp_string_1.Length];
+            List<string> stringList = new List<string>();
 
-            temp_string_1[0] = "Product ID " + assign_string + " " + this.product_ID;
-            temp_string_1[1] = "Product Name " + assign_string + " " + this.product_name;
-            temp_string_1[2] = "Avalible " + assign_string + " " + this.avalible_quantity;
-            temp_string_1[3] = "In stock " + assign_string + " " + this.stock_quantity;
+            temp_string_1.Add( "Product ID " + assign_string + " " + this.product_ID );
+            temp_string_1.Add( "Product Name " + assign_string + " " + this.product_name );
+            temp_string_1.Add( "Avalible " + assign_string + " " + this.avalible_quantity );
+            temp_string_1.Add( "In stock " + assign_string + " " + this.stock_quantity );
 
-            stringArray = temp_string_1;
+            stringList.AddRange(temp_string_1);
 
-            return stringArray;
+            return stringList;
         }
 
     }
