@@ -7,9 +7,7 @@
     <Grid>
         <Grid ColumnDefinitions="*,2*">
           <Grid Grid.Column="0" RowDefinitions="Auto,Auto,Auto,*" >
-            <Label Grid.Row="0" Content="Write ProductId" FontSize="22" Margin="5" ></Label>
-            <TextBox Grid.Row="1" Name="TextBoxWriteProductId" ></TextBox>
-            <Button Grid.Row="2" Content="Show Picture" Margin="10"  Click="ClickHandlerShowPicture" ></Button>
+            <Button Click="BackButton">Back</Button>
             <Grid Grid.Row="4" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="*,2*" >
               <Border Grid.Column="0" Grid.Row="0" Background="Gray"
                       BorderBrush="White"
