@@ -41,7 +41,7 @@ namespace OMS.Process.Process_Interfaces
         /// 
         /// </summary>
         /// <returns></returns>
-        public Shipping_Option[] Get_All_Shipping_Options();
+        public List<Shipping_Option> Get_All_Shipping_Options();
 
 
 
@@ -67,7 +67,7 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="shippingOption_ID"></param>
         /// <returns></returns>
-        public int Delete_Shipping_Option(int shippingOption_ID);
+        public bool Delete_Shipping_Option(int shippingOption_ID);
 
 
 

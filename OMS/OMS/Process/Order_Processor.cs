@@ -143,7 +143,7 @@ namespace OMS.Process
         }
 
 
-        public string[] Get_Order_Info_StrArray(int order_id)
+        public List<string> Get_Order_Info_StrList(int order_id)
         {
             return (Get_Order_Info(order_id)).ToString_Array();
         }
@@ -164,7 +164,7 @@ namespace OMS.Process
         }
 
 
-        public string[] Get_Order_ShippingAddress_StrArray(int order_id)
+        public List<string> Get_Order_ShippingAddress_StrList(int order_id)
         {
             return (Get_Order_ShippingAddress(order_id)).ToString_Array();
         }

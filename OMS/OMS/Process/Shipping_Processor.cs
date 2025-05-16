@@ -118,7 +118,7 @@ namespace OMS.Process
 
 
 
-        public Shipping_Option[] Get_All_Shipping_Options()
+        public List<Shipping_Option> Get_All_Shipping_Options()
         {
             try
             {

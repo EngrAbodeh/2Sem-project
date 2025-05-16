@@ -128,4 +128,17 @@ namespace OMS.DataTypes
 
 
 
+
+    public enum TimeStamp_Duration
+    {
+        Day,
+        Week,
+        Month,
+        Quarter,
+        Half_year,
+        Year
+    }
+
+
+
 }

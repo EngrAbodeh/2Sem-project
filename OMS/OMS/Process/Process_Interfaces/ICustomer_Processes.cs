@@ -90,7 +90,7 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="customer_id"></param>
         /// <returns></returns>
-        public string[] Get_Customer_Info_StrArray(int customer_id);
+        public List<string> Get_Customer_Info_StrList(int customer_id);
 
 
 
@@ -116,7 +116,7 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="customer_id"></param>
         /// <returns></returns>
-        public string[] Get_CustomerOrders_List_StrArray(int customer_id);
+        public List<string> Get_CustomerOrders_List_StrList(int customer_id);
 
 
 

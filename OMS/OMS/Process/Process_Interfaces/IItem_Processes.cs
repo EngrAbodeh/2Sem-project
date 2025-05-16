@@ -137,6 +137,35 @@ namespace OMS.Process.Process_Interfaces
 
 
 
+
+
+        // Search
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="order_ID"></param>
+        /// <returns></returns>
+        public List<Item> Search_forOrderItem_OrderID(int order_ID);
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="order_ID"></param>
+        /// <param name="product_ID"></param>
+        /// <returns></returns>
+        public List<Item> Search_forOrderItem_ProductID(int order_ID, int product_ID);
+
+
+
+
+
+
+
+
+
+
         // Delete 
 
         /// <summary>

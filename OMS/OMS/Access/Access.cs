@@ -140,7 +140,7 @@ namespace OMS.Access
         }
 
 
-        public Affiliation[] Fetch_All_Affiliation_Database()
+        public List<Affiliation> Fetch_All_Affiliation_Database()
         {
 
         }
@@ -181,7 +181,7 @@ namespace OMS.Access
         }
 
 
-        public Shipping_Option[] Fetch_All_ShippingOptions_Database()
+        public List<Shipping_Option> Fetch_All_ShippingOptions_Database()
         {
 
         }

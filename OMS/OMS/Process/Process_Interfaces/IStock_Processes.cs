@@ -28,6 +28,29 @@ namespace OMS.Process.Process_Interfaces
         /// <returns></returns>
         public int Create_Product(int product_ID, string product_name, int avalible_quantity, int stock_quantity);
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public string Generate_SalesReport();
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public List<string> Generate_SalesReport_List();
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public Dictionary<int, string> Generate_SalesReport_Dict();
+
+
+
+
+
+
 
 
 
@@ -65,6 +88,9 @@ namespace OMS.Process.Process_Interfaces
 
 
 
+
+
+
         // Update 
 
 
@@ -91,6 +117,53 @@ namespace OMS.Process.Process_Interfaces
         /// <param name="new_avaliable"></param>
         /// <returns></returns>
         public bool Update_Product_Avaliable(int product_id, int new_avaliable);
+
+
+
+
+
+
+
+        // Search
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="product_name"></param>
+        /// <returns></returns>
+        public List<Product> Search_forProduct_Name(string product_name);
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="product_minPrice"></param>
+        /// <param name="product_maxPrice"></param>
+        /// <returns></returns>
+        public List<Product> Search_forProduct_Price(double product_minPrice, double product_maxPrice);
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="product_ID"></param>
+        /// <param name="soldOn_Date"></param>
+        /// <param name="time_period"></param>
+        /// <returns></returns>
+        public List<Order> Search_forOrders_Product_Date(int product_ID, DateTime soldOn_Date, TimeStamp_Duration time_period = TimeStamp_Duration.Day);
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="product_ID"></param>
+        /// <param name="soldOn_Date"></param>
+        /// <param name="time_period"></param>
+        /// <returns></returns>
+        public int Search_forSold_Product_Date(int product_ID, DateTime soldOn_Date, TimeStamp_Duration time_period = TimeStamp_Duration.Day);
+
+
+
 
 
 

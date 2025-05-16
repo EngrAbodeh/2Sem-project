@@ -141,7 +141,7 @@ namespace OMS.DataTypes
     /// </summary>
     public enum OrderStatus
     {
-        Awaiting,
+        Awaiting, 
         Ordered,
         Processing,
         Packing,

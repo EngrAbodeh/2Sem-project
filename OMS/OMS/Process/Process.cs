@@ -143,7 +143,7 @@ namespace OMS.Process
             return order_processor.Get_Order_Info_Str(order_id);
         }
 
-        public string[] Get_Order_Info_StrArray(int order_id)
+        public List<string> Get_Order_Info_StrList(int order_id)
         {
             return order_processor.Get_Order_Info_StrArray(order_id);
         }
@@ -160,7 +160,7 @@ namespace OMS.Process
             return customer_processor.Get_CustomerOrders_List_Str(customer_id);
         }
 
-        public string[] Get_CustomerOrders_List_StrArray(int customer_id)
+        public List<string> Get_CustomerOrders_List_StrList(int customer_id)
         {
             return customer_processor.Get_CustomerOrders_List_StrArray(customer_id);
         }
@@ -214,9 +214,9 @@ namespace OMS.Process
             return order_processor.Get_Order_ShippingAddress_Str(order_id);
         }
 
-        public string[] Get_Order_ShippingAddress_StrArray(int order_id)
+        public List<string> Get_Order_ShippingAddress_StrList(int order_id)
         {
-            return order_processor.Get_Order_ShippingAddress_StrArray(order_id);
+            return order_processor.Get_Order_ShippingAddress_StrList(order_id);
         }
 
 
@@ -231,7 +231,7 @@ namespace OMS.Process
             return customer_processor.Get_Customer_Info_Str(customer_id);
         }
 
-        public string[] Get_Customer_Info_StrArray(int customer_id)
+        public List<string> Get_Customer_Info_StrList(int customer_id)
         {
             return customer_processor.Get_Customer_Info_StrArray(customer_id);
         }
@@ -245,7 +245,7 @@ namespace OMS.Process
         }
 
 
-        public Shipping_Option[] Get_All_Shipping_Options()
+        public List<Shipping_Option> Get_All_Shipping_Options()
         {
             return shipping_processor.Get_All_Shipping_Options();
         }

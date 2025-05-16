@@ -200,7 +200,7 @@ namespace OMS.Process
         }
 
 
-        public string[] Get_Customer_Info_StrArray(int customer_id)
+        public List<string> Get_Customer_Info_StrList(int customer_id)
         {
             return (Get_Customer_Info(customer_id)).ToString_Array();
         }
@@ -256,10 +256,10 @@ namespace OMS.Process
         }
 
 
-        public string[] Get_CustomerOrders_List_StrArray(int customer_id)
+        public List<string> Get_CustomerOrders_List_StrList(int customer_id)
         {
             List<Order> temp_OrderList = Get_CustomerOrders_List(customer_id);
-            string[] combined_string = new string[temp_OrderList.Count];
+            List<string> combined_string = new List<string>(temp_OrderList.Count);
 
             for (int i = 0; i < combined_string.Length; i++)
             {

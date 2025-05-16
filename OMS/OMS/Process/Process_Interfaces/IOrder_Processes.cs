@@ -64,7 +64,7 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="order_id"></param>
         /// <returns></returns>
-        public string[] Get_Order_Info_StrArray(int order_id);
+        public List<string> Get_Order_Info_StrList(int order_id);
 
 
 
@@ -91,7 +91,7 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="order_id"></param>
         /// <returns></returns>
-        public string[] Get_Order_ShippingAddress_StrArray(int order_id);
+        public List<string> Get_Order_ShippingAddress_StrList(int order_id);
 
 
 
@@ -201,9 +201,9 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="name"></param>
+        /// <param name="created_on"></param>
         /// <returns></returns>
-        public List<Order> Search_forOrder_Name(string name);
+        public List<Order> Search_forOrder_Date(DateTime created_on);
 
 
 

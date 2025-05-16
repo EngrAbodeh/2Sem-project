@@ -34,7 +34,7 @@ namespace OMS.Access.Access_Interfaces
         /// 
         /// </summary>
         /// <returns></returns>
-        public Shipping_Option[] Fetch_All_ShippingOptions_Database();
+        public List<Shipping_Option> Fetch_All_ShippingOptions_Database();
 
 
 
