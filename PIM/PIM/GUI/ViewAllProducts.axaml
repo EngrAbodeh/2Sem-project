@@ -59,54 +59,93 @@
 
       <!--Search Results-->
       <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
-        <Border BorderBrush="Black" BorderThickness="0,1,0,0" Margin="5,5,20,5"> 
+        <Grid RowDefinitions="38, 1*">
+          <Grid Height="38">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="45"/>
+              <ColumnDefinition Width="3.5*"/>
+              <ColumnDefinition Width="34.9*"/>
+              <ColumnDefinition Width="15*"/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!--<Border Grid.Column="0" BorderBrush="Black" BorderThickness="1,0,0,1">
+              <CheckBox HorizontalAlignment="Center" Margin="2"/>
+            </Border>-->
+
+            <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1,0,0,0">
+              <TextBlock Margin="2" VerticalAlignment="Center" Text="Sku"/>
+            </Border>
+
+            <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1,0,0,0">
+              <TextBlock Margin="2" VerticalAlignment="Center" Text="Name"/>
+            </Border>
+
+            <Border Grid.Column="3" BorderBrush="Black" BorderThickness="1,0,0,0">
+              <TextBlock Margin="2" VerticalAlignment="Center" Text="Price"/>
+            </Border>
+
+            <!--<Border Grid.Column="4" BorderBrush="Black" BorderThickness="1,0,0,1">
+              <Button Click="EditClick">Edit</Button>
+            </Border>-->
+
+            <!--<Border Grid.Column="5" BorderBrush="Black" BorderThickness="1,0,1,1">
+              <Button Click="ImageClick">Image</Button>
+            </Border>-->
+
+
+          </Grid>
+        
+          <Border Grid.Row="1" BorderBrush="Black" BorderThickness="0,1,0,0" Margin="5,5,20,5"> 
       
-          <ItemsControl Name="ProductsItemControl" VerticalAlignment="Stretch">
+            <ItemsControl Name="ProductsItemControl" VerticalAlignment="Stretch">
 
-            <ItemsControl.ItemTemplate>
-              <DataTemplate DataType="models:ProductInternalDisplay">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="models:ProductInternalDisplay">
           
-                <Grid Height="38">
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="40"/>
-                    <ColumnDefinition Width="5*"/>
-                    <ColumnDefinition Width="50*"/>
-                    <ColumnDefinition Width="15*"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                  </Grid.ColumnDefinitions>
+                  <Grid Height="38">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="40"/>
+                      <ColumnDefinition Width="5*"/>
+                      <ColumnDefinition Width="50*"/>
+                      <ColumnDefinition Width="15*"/>
+                      <ColumnDefinition Width="Auto"/>
+                      <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
 
-                  <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1,0,0,1">
-                    <CheckBox HorizontalAlignment="Center" Margin="2" Click="CheckboxClicked"/>
-                  </Border>
+                    <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1,0,0,1">
+                      <CheckBox HorizontalAlignment="Center" Margin="2" Click="CheckboxClicked"/>
+                    </Border>
                 
-                  <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1,0,0,1">
-                    <TextBlock Margin="2" VerticalAlignment="Center" Text="{Binding Sku}"/>
-                  </Border>
+                    <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1,0,0,1">
+                      <TextBlock Margin="2" VerticalAlignment="Center" Text="{Binding Sku}"/>
+                    </Border>
 
-                  <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1,0,0,1">
-                    <TextBlock Margin="2" VerticalAlignment="Center" Text="{Binding Name}"/>
-                  </Border>
+                    <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1,0,0,1">
+                      <TextBlock Margin="2" VerticalAlignment="Center" Text="{Binding Name}"/>
+                    </Border>
 
-                  <Border Grid.Column="3" BorderBrush="Black" BorderThickness="1,0,0,1">
-                    <TextBlock Margin="2" VerticalAlignment="Center" Text="{Binding PriceInclVAT}"/>
-                  </Border>
+                    <Border Grid.Column="3" BorderBrush="Black" BorderThickness="1,0,0,1">
+                      <TextBlock Margin="2" VerticalAlignment="Center" Text="{Binding PriceInclVAT}"/>
+                    </Border>
                 
-                  <Border Grid.Column="4" BorderBrush="Black" BorderThickness="1,0,0,1">
-                    <Button Click="EditClick">Edit</Button>
-                  </Border>
+                    <Border Grid.Column="4" BorderBrush="Black" BorderThickness="1,0,0,1">
+                      <Button Click="EditClick">Edit</Button>
+                    </Border>
                   
-                  <Border Grid.Column="5" BorderBrush="Black" BorderThickness="1,0,1,1">
-                    <Button Click="ImageClick">Image</Button>
-                  </Border>
+                    <Border Grid.Column="5" BorderBrush="Black" BorderThickness="1,0,1,1">
+                      <Button Click="ImageClick">Image</Button>
+                    </Border>
 
 
-                </Grid>
+                  </Grid>
           
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
-        </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Border>
+        </Grid>
       </ScrollViewer>
     
     

@@ -11,10 +11,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     {
         UserCredentials.credentials = new UserCredentials(UserCredentials.filePath); // Initialize credentials in constructor
         UserCredentials.ConnectionString =
-            $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.credentials.GetPassword(UserCredentials.username)};Database=postgres";
+            $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.credentials.GetPassword(UserCredentials.username)};Database=pim";
         productsAPI = ProductsAPI.GetProductAPI();
         productsAPI.SetConnection( new DatabaseConnection(UserCredentials.ConnectionString));
         InitializeComponent();
+        ShowAllTabs();
     }
 
     
@@ -22,10 +23,6 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     public void ShowAllTabs()
     {
         UserManagementTab.IsVisible = true;
-        //DeleteProductTab.IsVisible = true;
-        //AddProductTab.IsVisible = true;
-        //UpdateProductTab.IsVisible = true;
-        //PictureIdentifierTab.IsVisible = true;
         ImportExportTab.IsVisible = true;
         ViewProductsTab.IsVisible = true;
     }
@@ -33,10 +30,6 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     public void HideAllTabs()
     {
         UserManagementTab.IsVisible = false;
-        //DeleteProductTab.IsVisible = false;
-        //AddProductTab.IsVisible = false;
-        //UpdateProductTab.IsVisible = false;
-        //PictureIdentifierTab.IsVisible = false;
         ImportExportTab.IsVisible = false;
         ViewProductsTab.IsVisible = false;
     }

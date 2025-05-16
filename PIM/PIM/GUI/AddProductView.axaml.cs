@@ -24,14 +24,6 @@ public partial class AddProductView : UserControl
         productsAPI = ProductsAPI.GetProductAPI();
         LoadCategoriesFromDatabase();
     }
-    /*
-    public static async Task<NpgsqlConnection> GetConnectionAsync()
-    {
-        
-        var connection = new NpgsqlConnection(UserCredentials.ConnectionString);
-        await connection.OpenAsync();
-        return connection;
-    }*/
     
     private async Task LoadCategoriesFromDatabase()
     {   // connection to API
@@ -49,25 +41,13 @@ public partial class AddProductView : UserControl
         
         
         _availableTags.Clear(); // Clear local cache
-    
-        /*
-        using var connection = await GetConnectionAsync();
-        using var command = new NpgsqlCommand("SELECT category FROM categories", connection);
-        using var reader = await command.ExecuteReaderAsync();
-        */
+        
         
         Dictionary<string, object?> param = new Dictionary<string, object?>(){ };
 
         GetCategoryNamesQuery query = new GetCategoryNamesQuery(param);
 
         _availableTags = await connection.ExecuteQueryAsync<string>(query); // Executing the query via (DatabaseConnection) connection
-        
-        /*
-        while (await reader.ReadAsync())
-        {
-            _availableTags.Add(reader.GetString(0));
-        }
-        */
         
         MyComboBox.ItemsSource = null;
         MyComboBox.ItemsSource = _availableTags;
@@ -172,14 +152,8 @@ public partial class AddProductView : UserControl
         
         if (!string.IsNullOrEmpty(newTag))
         {
-            /* using var connection = await GetConnectionAsync();*/
             try
             {
-                /*
-                var cmd = new NpgsqlCommand("INSERT INTO categories (category) VALUES (@name) ON CONFLICT DO NOTHING", connection);
-                cmd.Parameters.AddWithValue("@name", newTag);
-                await cmd.ExecuteNonQueryAsync();*/
-
                 await LoadCategoriesFromDatabase(); // Refresh UI
                 NewTagConfirm.Text = $"Created tag: {newTag}";
             }
@@ -189,6 +163,8 @@ public partial class AddProductView : UserControl
             }
         }
     }
+    
+    
 
     private void ClearHandler(object? sender, RoutedEventArgs e)
     {
