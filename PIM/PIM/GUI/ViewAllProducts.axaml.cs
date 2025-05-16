@@ -17,6 +17,10 @@ public partial class ViewAllProducts : UserControl
 
     HashSet<ProductInternalDisplay> selectedProducts = new();
 
+    static int selectedFilterIndex = 0;
+    static int selectedSortIndex = 0;
+    static int selectedSortOrderIndex = 0;
+
     bool manualSelectionDisabled = false;
     public ViewAllProducts()
     {
@@ -34,7 +38,7 @@ public partial class ViewAllProducts : UserControl
         List<Category> categories = Category.FromDictionary(await productsAPI.GetCategories());
         categories.Insert(0, new Category(-1, "None"));
         CategoryCombo.ItemsSource = categories;
-        CategoryCombo.SelectedIndex = 0;
+        CategoryCombo.SelectedIndex = selectedFilterIndex;
 
         List<string> sortByOptions = new List<string>()
         {
@@ -43,14 +47,14 @@ public partial class ViewAllProducts : UserControl
             "Price",
         };
         SortCombo.ItemsSource = sortByOptions;
-        SortCombo.SelectedIndex = 0;
+        SortCombo.SelectedIndex = selectedSortIndex;
 
         SortOrderCombo.ItemsSource = new List<string>()
         {
             "Ascending",
             "Descending"
         };
-        SortOrderCombo.SelectedIndex = 0;
+        SortOrderCombo.SelectedIndex = selectedSortOrderIndex;
         manualSelectionDisabled = false;
         SearchButtonClick(null, null);
     }
@@ -134,9 +138,44 @@ public partial class ViewAllProducts : UserControl
 
     }
 
-    private void EditClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    private async void EditClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
         ProductInternalDisplay product = (ProductInternalDisplay)((Button)sender!).DataContext!; // Casting to get actual product
-        ProductsContent.Content = new UpdateProductView(product.Sku);
+        UpdateProductView updateView =  new UpdateProductView(product.Sku);
+        ProductsContent.Content = updateView;
+        await updateView.ShowcaseInformation();
+        updateView.OnUpdateProductClick();
+    }
+
+    private async void ImageClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        ProductInternalDisplay product = (ProductInternalDisplay)((Button)sender!).DataContext!; // Casting to get actual product
+        PictureIdentifierView pictureIdentifierView = new PictureIdentifierView(product.Sku);
+        ProductsContent.Content = pictureIdentifierView;
+        await pictureIdentifierView.ClickHandlerShowPicture();
+    }
+
+    private void NewProductButton(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        AddProductView addProductView = new AddProductView();
+        ProductsContent.Content = addProductView;
+    }
+
+    private void FilterChanged(object? sender, Avalonia.Controls.SelectionChangedEventArgs e)
+    {
+        selectedFilterIndex = ((ComboBox)sender!).SelectedIndex;
+        SearchOptionsChanged(sender, e);
+    }
+
+    private void SortChanged(object? sender, Avalonia.Controls.SelectionChangedEventArgs e)
+    {
+        selectedSortIndex = ((ComboBox)sender!).SelectedIndex;
+        SearchOptionsChanged(sender, e);
+    }
+
+    private void SortOrderChanged(object? sender, Avalonia.Controls.SelectionChangedEventArgs e)
+    {
+        selectedSortOrderIndex = ((ComboBox)sender!).SelectedIndex;
+        SearchOptionsChanged(sender, e);
     }
 }

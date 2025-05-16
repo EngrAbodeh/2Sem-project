@@ -25,7 +25,8 @@
       
         <Button Click="SearchButtonClick" Grid.Column="0" Margin="5,5,0,5">Search</Button>
         <TextBox Name="SearchBar" Watermark="Search..." Grid.Column="1" Margin="5"></TextBox>
-        <Button Grid.Column="2" Margin="5,5,5,5" HorizontalAlignment="Right">New</Button>
+        
+        <Button Grid.Column="2" Click="NewProductButton" Margin="5,5,5,5" HorizontalAlignment="Right">New</Button>
       </Grid>
 
       <!--Second bar-->
@@ -46,13 +47,13 @@
         <Button Grid.Row="1" Grid.Column="0" Margin="5,0,5,5" Click="DeleteSelected">Delete</Button>
 
         <TextBlock Grid.Row="0" Grid.Column="1" Margin="5,0,0,0" FontSize="10">Filter by:</TextBlock>
-        <ComboBox Grid.Row="1" Grid.Column="1" Margin="5,0,5,5" Name="CategoryCombo" SelectionChanged="SearchOptionsChanged" />
+        <ComboBox Grid.Row="1" Grid.Column="1" Margin="5,0,5,5" Name="CategoryCombo" SelectionChanged="FilterChanged" />
       
         <TextBlock Grid.Row="0" Grid.Column="2" Margin="5,0,0,0" FontSize="10">Sort by:</TextBlock>
-        <ComboBox Grid.Row="1" Grid.Column="2" Margin="5,0,5,5" Name="SortCombo" SelectionChanged="SearchOptionsChanged"/>
+        <ComboBox Grid.Row="1" Grid.Column="2" Margin="5,0,5,5" Name="SortCombo" SelectionChanged="SortChanged"/>
       
         <TextBlock Grid.Row="0" Grid.Column="3" Margin="5,0,0,0" FontSize="10">Order by:</TextBlock>
-        <ComboBox Grid.Row="1" Grid.Column="3" Margin="5,0,5,5" Name="SortOrderCombo" SelectionChanged="SearchOptionsChanged"/>
+        <ComboBox Grid.Row="1" Grid.Column="3" Margin="5,0,5,5" Name="SortOrderCombo" SelectionChanged="SortOrderChanged"/>
 
       </Grid>
 
@@ -72,6 +73,7 @@
                     <ColumnDefinition Width="50*"/>
                     <ColumnDefinition Width="15*"/>
                     <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
                   </Grid.ColumnDefinitions>
 
                   <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1,0,0,1">
@@ -90,8 +92,12 @@
                     <TextBlock Margin="2" VerticalAlignment="Center" Text="{Binding PriceInclVAT}"/>
                   </Border>
                 
-                  <Border Grid.Column="4" BorderBrush="Black" BorderThickness="1,0,1,1">
+                  <Border Grid.Column="4" BorderBrush="Black" BorderThickness="1,0,0,1">
                     <Button Click="EditClick">Edit</Button>
+                  </Border>
+                  
+                  <Border Grid.Column="5" BorderBrush="Black" BorderThickness="1,0,1,1">
+                    <Button Click="ImageClick">Image</Button>
                   </Border>
 
 
