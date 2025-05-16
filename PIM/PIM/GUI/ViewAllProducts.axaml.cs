@@ -134,4 +134,9 @@ public partial class ViewAllProducts : UserControl
 
     }
 
+    private void EditClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        ProductInternalDisplay product = (ProductInternalDisplay)((Button)sender!).DataContext!; // Casting to get actual product
+        ProductsContent.Content = new UpdateProductView(product.Sku);
+    }
 }
