@@ -30,6 +30,13 @@ namespace OMS.DataTypes
         public int Get_Shipping_ID();
 
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        public DateTime Get_CreatedOn_TimeStamp();
+
+
 
 
 

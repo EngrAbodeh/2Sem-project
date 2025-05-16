@@ -291,7 +291,7 @@ namespace OMS.Process
                 Order temp_Order_Info = access_instance.Fetch_Order_Database(order_id);
 
                 // . 
-                Order Updated_Order_Info = new Order(temp_Order_Info.Get_Order_ID(), customer_id, temp_Order_Info.Get_Shipping_ID(), temp_Customer_Info, temp_Order_Info.Get_shipping_info(), temp_Order_Info.Get_item_List(), temp_Order_Info.Get_shipping_Address());
+                Order Updated_Order_Info = new Order(temp_Order_Info.Get_Order_ID(), customer_id, temp_Order_Info.Get_Shipping_ID(), temp_Order_Info.Get_CreatedOn_TimeStamp(), temp_Customer_Info, temp_Order_Info.Get_shipping_info(), temp_Order_Info.Get_item_List(), temp_Order_Info.Get_shipping_Address());
 
 
                 // . 
@@ -1129,15 +1129,8 @@ namespace OMS.Process
             return true ; // add function call to the datebase, if the product_ID exists. 
         }
 
-    
-
-
-
-
-
-
-
-
 
     }
+
+
 }
