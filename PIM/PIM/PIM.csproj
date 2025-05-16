@@ -30,10 +30,6 @@
       <DependentUpon>AddProductView.axaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="GUI\DeleteProductView.axaml.cs">
-      <DependentUpon>DeleteProductView.axaml</DependentUpon>
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Update="GUI\LoginView.axaml.cs">
       <DependentUpon>LoginView.axaml</DependentUpon>
       <SubType>Code</SubType>
