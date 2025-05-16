@@ -1,6 +1,5 @@
 ﻿using Avalonia;
-using Search_and_Replace;
-using DAM_1;
+using DAM;
 using System;
 
 namespace DAM_1;

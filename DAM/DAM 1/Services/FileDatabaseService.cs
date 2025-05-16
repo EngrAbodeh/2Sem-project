@@ -3,10 +3,7 @@ using System.IO;
 using Dapper;
 using Npgsql;
 using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Processing;
-using SixLabors.ImageSharp.Formats;
-using NpgsqlTypes;
-
+using DAM;
 
 namespace DAM_1;
 
@@ -16,11 +13,6 @@ public class FileDatabaseService
     /// This is the connection to the database
     /// </summary>
     private readonly string connString;
-    
-    /// <summary>
-    /// Path to the storrage folder
-    /// </summary>
-    private readonly string _storagePath = "*/media";
 
     public FileDatabaseService(string connString)
     {
@@ -72,7 +64,7 @@ public class FileDatabaseService
                         ('Logitech_G_Pro_X_Superlight', '600x600', 'image/png', '/media/Logitech_G_Pro_X_Superlight.png', '{}'),
                         ('Razer_DeathAdder_V3_Pro', '600x600', 'image/png', '/media/Razer_DeathAdder_V3_Pro.png', '{}'),
                         ('SteelSeries_Apex_Pro_TKL', '350x286', 'image/png', '/media/SteelSeries_Apex_Pro_TKL.png', '{}'),
-                        ('Corsair_K70_RGB_MK.2', '1024x1024', 'image/png', '/media/Corsair_K70_RGB_MK.2.png', '{}'),
+                        ('Corsair_K70_RGB_MK2', '1024x1024', 'image/png', '/media/Corsair_K70_RGB_MK2.png', '{}'),
                         ('ASUS_ROG_Swift_PG259QN', '284x284', 'image/png', '/media/ASUS_ROG_Swift_PG259QN.png', '{}'),
                         ('LG_UltraGear_27GN950', '400x500', 'image/png', '/media/LG_UltraGear_27GN950.png', '{}'),
                         ('NVIDIA_GeForce_RTX_4090', '1788x1610', 'image/png', '/media/NVIDIA_GeForce_RTX_4090.png', '{}'),
@@ -83,11 +75,11 @@ public class FileDatabaseService
                         ('Dell_XPS_13', '541x320', 'image/png', '/media/Dell_XPS_13.png', '{}'),
                         ('Samsung_QN90C_Neo_QLED', '600x600', 'image/png', '/media/Samsung_QN90C_Neo_QLED.png', '{}'),
                         ('LG_OLED_C3', '600x600', 'image/png', '/media/LG_OLED_C3.png', '{}'),
-                        ('Intel_Core_i9-13900K', '700x700', 'image/png', '/media/Intel_Core_i9-13900K.png', '{}'),
+                        ('Intel_Core_i9_13900K', '700x700', 'image/png', '/media/Intel_Core_i9_13900K.png', '{}'),
                         ('AMD_Ryzen_9_7950X', '828x534', 'image/png', '/media/AMD_Ryzen_9_7950X.png', '{}'),
                         ('Corsair_Vengeance_32GB_DDR5', '828x828', 'image/png', '/media/Corsair_Vengeance_32GB_DDR5.png', '{}'),
-                        ('G.Skill_Trident_Z5_RGB_32GB', '828x444', 'image/png', '/media/G.Skill_Trident_Z5_RGB_32GB.png', '{}'),
-                        ('ASUS_ROG_Strix_Z790-E', '2000x2000', 'image/png', '/media/ASUS_ROG_Strix_Z790-E.png', '{}'),
+                        ('G_Skill_Trident_Z5_RGB_32GB', '828x444', 'image/png', '/media/G_Skill_Trident_Z5_RGB_32GB.png', '{}'),
+                        ('ASUS_ROG_Strix_Z790E', '2000x2000', 'image/png', '/media/ASUS_ROG_Strix_Z790E.png', '{}'),
                         ('MSI_MEG_X670E_Ace', '550x619', 'image/png', '/media/MSI_MEG_X670E_Ace.png', '{}'),
                         ('Lian_Li_O11_Dynamic_EVO', '794x726', 'image/png', '/media/Lian_Li_O11_Dynamic_EVO.png', '{}'),
                         ('NZXT_H7_Flow', '828x828', 'image/png', '/media/NZXT_H7_Flow.png', '{}'),
@@ -100,6 +92,8 @@ public class FileDatabaseService
                         metadata = EXCLUDED.metadata,
                         transformations = EXCLUDED.transformations;";
 
+
+
             using (var cmd = new NpgsqlCommand(insertDataInProductsQuery, conn))
             {
                 cmd.ExecuteNonQuery();
@@ -108,7 +102,7 @@ public class FileDatabaseService
             string insertDataInTagsQuery = @"
                     INSERT INTO tags (tagname) VALUES
                         ('Desktop'), ('Mouse'), ('Keyboard'), ('Laptop'), ('Gaming'),
-                        ('School'), ('Monitor'), ('Component'), ('Graphics card'),
+                        ('School'), ('Monitor'), ('Component'), ('Graphics card'), ('Smart TV'),
                         ('Processor'), ('RAM'), ('Motherboard'), ('Cases'), ('White'), ('Black')
                     ON CONFLICT (tagname) DO NOTHING;";
 
@@ -118,7 +112,6 @@ public class FileDatabaseService
             }
 
             string insertDataInProductTagQuery = @"
-
                     INSERT INTO productTag (product_id, tag_id) VALUES
                          -- Mice
                          ((SELECT id FROM products WHERE filename = 'Logitech_G_Pro_X_Superlight'), (SELECT id FROM tags WHERE tagname = 'Mouse')),
@@ -126,7 +119,7 @@ public class FileDatabaseService
 
                          -- Keyboards
                          ((SELECT id FROM products WHERE filename = 'SteelSeries_Apex_Pro_TKL'), (SELECT id FROM tags WHERE tagname = 'Keyboard')),
-                         ((SELECT id FROM products WHERE filename = 'Corsair_K70_RGB_MK.2'), (SELECT id FROM tags WHERE tagname = 'Keyboard')),
+                         ((SELECT id FROM products WHERE filename = 'Corsair_K70_RGB_MK2'), (SELECT id FROM tags WHERE tagname = 'Keyboard')),
 
                          -- Monitors
                          ((SELECT id FROM products WHERE filename = 'ASUS_ROG_Swift_PG259QN'), (SELECT id FROM tags WHERE tagname = 'Monitor')),
@@ -142,16 +135,20 @@ public class FileDatabaseService
                          ((SELECT id FROM products WHERE filename = 'Apple_MacBook_Air_M2'), (SELECT id FROM tags WHERE tagname = 'Laptop')),
                          ((SELECT id FROM products WHERE filename = 'Dell_XPS_13'), (SELECT id FROM tags WHERE tagname = 'Laptop')),
     
+                         -- Smart TV
+                         ((SELECT id FROM products WHERE filename = 'Samsung_QN90C_Neo_QLED'), (SELECT id FROM tags WHERE tagname = 'Smart TV')),
+                         ((SELECT id FROM products WHERE filename = 'LG_OLED_C3'), (SELECT id FROM tags WHERE tagname = 'Smart TV')),
+
                          -- Processors
-                         ((SELECT id FROM products WHERE filename = 'Intel_Core_i9-13900K'), (SELECT id FROM tags WHERE tagname = 'Processor')),
+                         ((SELECT id FROM products WHERE filename = 'Intel_Core_i9_13900K'), (SELECT id FROM tags WHERE tagname = 'Processor')),
                          ((SELECT id FROM products WHERE filename = 'AMD_Ryzen_9_7950X'), (SELECT id FROM tags WHERE tagname = 'Processor')),
 
                          -- RAM
                          ((SELECT id FROM products WHERE filename = 'Corsair_Vengeance_32GB_DDR5'), (SELECT id FROM tags WHERE tagname = 'RAM')),
-                         ((SELECT id FROM products WHERE filename = 'G.Skill_Trident_Z5_RGB_32GB'), (SELECT id FROM tags WHERE tagname = 'RAM')),
+                         ((SELECT id FROM products WHERE filename = 'G_Skill_Trident_Z5_RGB_32GB'), (SELECT id FROM tags WHERE tagname = 'RAM')),
 
                          -- Motherboards
-                         ((SELECT id FROM products WHERE filename = 'ASUS_ROG_Strix_Z790-E'), (SELECT id FROM tags WHERE tagname = 'Motherboard')),
+                         ((SELECT id FROM products WHERE filename = 'ASUS_ROG_Strix_Z790E'), (SELECT id FROM tags WHERE tagname = 'Motherboard')),
                          ((SELECT id FROM products WHERE filename = 'MSI_MEG_X670E_Ace'), (SELECT id FROM tags WHERE tagname = 'Motherboard')),
 
                          -- PC Cases
@@ -164,17 +161,18 @@ public class FileDatabaseService
 
                          -- Additional Tags (Gaming, School, Color)
                          ((SELECT id FROM products WHERE filename = 'Logitech_G_Pro_X_Superlight'), (SELECT id FROM tags WHERE tagname = 'Gaming')),
-                         ((SELECT id FROM products WHERE filename = 'Corsair_K70_RGB_MK.2'), (SELECT id FROM tags WHERE tagname = 'Gaming')),
+                         ((SELECT id FROM products WHERE filename = 'Corsair_K70_RGB_MK2'), (SELECT id FROM tags WHERE tagname = 'Gaming')),
                          ((SELECT id FROM products WHERE filename = 'ASUS_ROG_Swift_PG259QN'), (SELECT id FROM tags WHERE tagname = 'Gaming')),
                          ((SELECT id FROM products WHERE filename = 'Apple_MacBook_Air_M2'), (SELECT id FROM tags WHERE tagname = 'School')),
                          ((SELECT id FROM products WHERE filename = 'Dell_XPS_13'), (SELECT id FROM tags WHERE tagname = 'School')),
                          ((SELECT id FROM products WHERE filename = 'Lian_Li_O11_Dynamic_EVO'), (SELECT id FROM tags WHERE tagname = 'White')),
-                         ((SELECT id FROM products WHERE filename = 'NZXT_H7_Flow'), (SELECT id FROM tags WHERE tagname = 'Black'));";
-
+                         ((SELECT id FROM products WHERE filename = 'NZXT_H7_Flow'), (SELECT id FROM tags WHERE tagname = 'Black'))
+            
+                    ON CONFLICT (product_id, tag_id) DO NOTHING;";
 
             using (var cmd = new NpgsqlCommand(insertDataInProductTagQuery, conn))
             {
-                cmd.ExecuteNonQuery();
+                    cmd.ExecuteNonQuery();
             }
             conn.Close();
         }
@@ -205,62 +203,6 @@ public class FileDatabaseService
     }
 
 
-    //public string GetFilePathById(int id)
-    //{
-    //    using var connection = new NpgsqlConnection(connString);
-    //    return connection.QueryFirstOrDefault<string>(
-    //        "SELECT path FROM products WHERE id = @Id", new { Id = id });
-    //}
-
-    //public void DeleteFile(int id)
-    //{
-    //    string filePath = GetFilePathById(id);
-    //    if (!string.IsNullOrEmpty(filePath) && File.Exists(filePath))
-    //    {
-    //        File.Delete(filePath);
-    //    }
-
-    //    using var connection = new NpgsqlConnection(connString);
-    //    connection.Execute("DELETE FROM products WHERE id = @Id", new { Id = id });
-    //}
-
-    //public void RenameFile(int id, string newFileName)
-    //{
-    //    string oldFilePath = GetFilePathById(id);
-    //    if (!string.IsNullOrEmpty(oldFilePath) && File.Exists(oldFilePath))
-    //    {
-    //        string newFilePath = Path.Combine(_storagePath, newFileName);
-    //        File.Move(oldFilePath, newFilePath);
-
-    //        using var connection = new NpgsqlConnection(connString);
-    //        connection.Execute(@"
-    //        UPDATE products 
-    //        SET filename = @FileName, path = @Path 
-    //        WHERE id = @Id",
-    //            new { FileName = newFileName, Path = newFilePath, Id = id });
-    //    }
-    //}
-
-    //public void MoveFile(int id, string newDirectory)
-    //{
-    //    string oldFilePath = GetFilePathById(id);
-    //    if (!string.IsNullOrEmpty(oldFilePath) && File.Exists(oldFilePath))
-    //    {
-    //        string newDirectoryPath = Path.Combine(_storagePath, newDirectory);
-    //        if (!Directory.Exists(newDirectoryPath))
-    //        {
-    //            Directory.CreateDirectory(newDirectoryPath);
-    //        }
-
-    //        string newFilePath = Path.Combine(newDirectoryPath, Path.GetFileName(oldFilePath));
-    //        File.Move(oldFilePath, newFilePath);
-
-    //        using var connection = new NpgsqlConnection(connString);
-    //        connection.Execute("UPDATE products SET path = @Path WHERE id = @Id",
-    //            new { Path = newFilePath, Id = id });
-    //    }
-    //}
-
     /// <summary>
     /// Funktion that inserts a batch af data in the database
     /// </summary>
@@ -288,7 +230,8 @@ public class FileDatabaseService
 
                 string query = @"
                         INSERT INTO products (filename, dimensionSize, type, path, metadata, transformations)
-                        VALUES (@filename, @dimensionSize, @type, @path, @metadata, @transformations);";
+                        VALUES (@filename, @dimensionSize, @type, @path, @metadata, @transformations)
+                        ON CONFLICT (filename) DO NOTHING;";
 
                 using (var cmd = new NpgsqlCommand(query, conn))
                 {
@@ -320,18 +263,13 @@ public class FileDatabaseService
     /// <returns></returns>
     private string GetImageDimensions(string filePath)
     {
-        try
-        {
+        
+        
             using (Image image = Image.Load(filePath))
             {
-                return $"{image.Width}x{image.Height}"; // e.g., "1920x1080"
+                return $"{image.Width}x{image.Height}";
             }
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Error reading image: {ex.Message}");
-            return "UNKNOWN"; // Fallback value if an error occurs
-        }
+        
     }
 
 
@@ -349,5 +287,30 @@ public class FileDatabaseService
             ".mp4" => "video/mp4",
             _ => "application/octet-stream"
         };
+    }
+
+    /// <summary>
+    /// Implementing the interface
+    /// </summary>
+    public class DamPictureProvider : IDamPictureProvider
+    {
+        private readonly string _connString;
+
+        public DamPictureProvider(string connString)
+        {
+            _connString = connString;
+        }
+
+        public byte[] GetPicture(int productId)
+        {
+            using var conn = new NpgsqlConnection(_connString);
+            conn.Open();
+
+            var cmd = new NpgsqlCommand("SELECT image_data FROM products WHERE id = @id;", conn);
+            cmd.Parameters.AddWithValue("@id", productId);
+
+            var result = cmd.ExecuteScalar();
+            return result as byte[] ?? Array.Empty<byte>();
+        }
     }
 }
