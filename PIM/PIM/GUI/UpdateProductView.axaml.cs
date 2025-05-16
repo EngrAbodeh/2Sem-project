@@ -13,11 +13,13 @@ namespace PIM;
 
 public partial class UpdateProductView : UserControl
 {
-    ProductsAPI productsAPI;    
-    public UpdateProductView()
+    ProductsAPI productsAPI;
+    int selectedSKu;
+    public UpdateProductView(int sku)
     {
-        InitializeComponent();
         productsAPI = ProductsAPI.GetProductAPI();
+        selectedSKu = sku;
+        InitializeComponent();
     }
     
     
@@ -29,10 +31,9 @@ public partial class UpdateProductView : UserControl
         
     }
     // Show product info
-    public async void OnShowcaseInformationClick(object sender, RoutedEventArgs e)
+    public async Task ShowcaseInformation()
     {
-        var writeProductIdTextBox = this.FindControl<TextBox>("WriteProductIdTextBox");
-        var sku = writeProductIdTextBox?.Text?.Trim();
+        var sku = $"{selectedSKu}";
         var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer");
         try
         {
@@ -129,7 +130,7 @@ public partial class UpdateProductView : UserControl
     }
 
     // Abling ability to edit info
-    public void OnUpdateProductClick(object sender, RoutedEventArgs e)
+    public void OnUpdateProductClick()
     {
         var textBoxShowName = this.FindControl<TextBox>("TextBoxShowName");
         var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer");
@@ -158,9 +159,6 @@ public partial class UpdateProductView : UserControl
     // Saving and updating the product info
     public async void OnSaveProductInformationClick(object sender, RoutedEventArgs e)
     {
-        
-
-        var productId = this.FindControl<TextBox>("WriteProductIdTextBox").Text;
         var name = this.FindControl<TextBox>("TextBoxShowName").Text;
         var manufacturer = this.FindControl<TextBox>("TextBoxShowManufacturer").Text;
         var retailPriceTextBox = this.FindControl<TextBox>("TextBoxShowRetailPrice").Text;
@@ -175,7 +173,7 @@ public partial class UpdateProductView : UserControl
         
         
         
-        int.TryParse(productId, out int sku);
+        
         decimal.TryParse(retailPriceTextBox, out decimal retailPrice);
         decimal.TryParse(salesPriceVATTextBox, out decimal salesPriceVAT);
         int.TryParse(heightTextBox, out int height);
@@ -195,7 +193,7 @@ public partial class UpdateProductView : UserControl
 
             
         Dictionary<string, object?> param = new Dictionary<string, object?>(){
-            { "@sku", sku}, 
+            { "@sku", selectedSKu}, 
             { "@name", name}, 
             { "@manufacturer", manufacturer}, 
             { "@retailPrice", retailPrice}, 
@@ -224,6 +222,19 @@ public partial class UpdateProductView : UserControl
         this.FindControl<TextBox>("TextBoxShowLongDescription").Text = null;
 
         var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer");
-        textBoxMessageDisplayer.Text = $"Product:{productId} is updated.";
+        textBoxMessageDisplayer.Text = $"Product:{selectedSKu} is updated.";
+
+        ShowcaseInformation();
+        OnUpdateProductClick();
+    }
+
+    private void BackButton(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        MainWindow main = (MainWindow)this.VisualRoot;
+        TabItem productsTab = main.FindControl<TabItem>("ViewProductsTab");
+        if (productsTab.Content is ViewAllProducts viewAllProducts)
+        {
+            viewAllProducts.ProductsContent.Content = new ViewAllProducts();
+        }
     }
 }

@@ -6,16 +6,18 @@
              x:Class="PIM.UpdateProductView">
     <Grid>
         <StackPanel>
-        <TextBlock  HorizontalAlignment="Center" FontSize="35"  Text="Update Product Information" ></TextBlock>  
+          <Grid ColumnDefinitions="Auto,1*">
+            
+
+            <Button Margin="1" VerticalAlignment="Top" Grid.Column="0" Click="BackButton">Back</Button>
+            <TextBlock Grid.Column="1" HorizontalAlignment="Center" FontSize="35"  Text="Update Product Information"></TextBlock>  
+          </Grid> 
         
           <Grid RowDefinitions="Auto" ColumnDefinitions="2*,4*">
             
             <!-- Left side, productId input and buttons. Coloumn 0 -->
               <Grid Grid.Column="0" Grid.Row="0"  ColumnDefinitions="*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
-              <TextBlock Grid.Row="0" Grid.Column="0" Text="Write ProductID" Width="200" FontSize="20" Margin="5" ></TextBlock>
-              <TextBox Grid.Row="1" Grid.Column="0" Height="20" Name="WriteProductIdTextBox" ></TextBox>
-              <Button Grid.Row="2" Grid.Column="0" FontSize="22" Content="Show Information"  Name="ButtonShowcaseInformation" Click="OnShowcaseInformationClick" Margin="15" ></Button>
-              <Button Grid.Row="3" Grid.Column="0" FontSize="22" Content="Update Product"  Name="ButtonUpdateProduct" Click="OnUpdateProductClick" Margin="15" ></Button>
+
               <Button Grid.Row="4" Grid.Column="0" FontSize="22" Content="Save Product Information" Click="OnSaveProductInformationClick" Margin="15"></Button>
               <TextBlock Grid.Row="5" Text="MessageDisplayer" ></TextBlock>
                 <TextBox Grid.Row="6" IsReadOnly="True" FontSize="22" Name="TextBoxMessageDisplayer" ></TextBox>
