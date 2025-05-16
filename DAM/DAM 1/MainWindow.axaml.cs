@@ -410,86 +410,82 @@ public partial class MainWindow : Window
     /// The method for display image
     /// </summary>
     /// <param name="selectedResult"></param>
-    private void DisplayImage(string selectedResult) // Add this method
+    private void DisplayImage(string selectedResult)
     {
-
         string filename = ExtractFilename(selectedResult);
-        Debug.WriteLine($"Extracted filename: {filename}");
-
-        string imagePath = System.IO.Path.Combine(AppContext.BaseDirectory, "DAMDatabase", "Media", filename);
-        Debug.WriteLine($"Resolved image path: {imagePath}");
-        ResultsList.ItemsSource = new List<string> { $"Resolved image path: {imagePath}" };
-
-        if (!System.IO.File.Exists(imagePath))
+        if (string.IsNullOrEmpty(filename))
         {
-            Debug.WriteLine("File does NOT exist at resolved path.");
-            ResultsList.ItemsSource = new List<string> { $"File not found: {imagePath}" };
+            _imageDisplay.Source = null;
             return;
         }
 
+        string projectRoot = System.IO.Path.GetFullPath(System.IO.Path.Combine(Directory.GetCurrentDirectory(), "..", "..", ".."));
+        string imagePath = System.IO.Path.Combine(projectRoot, "DAMDatabase", "Media", filename);
+        Debug.WriteLine($"Filename: {filename}");
+        Debug.WriteLine($"Expected file path: {imagePath}");
 
-        //// Extract the filename from the selected result string.  This is VERY important
-        //string filename = ExtractFilename(selectedResult);
+        var files = Directory.GetFiles(System.IO.Path.Combine(projectRoot, "DAMDatabase", "Media"));
+        foreach (var file in files)
+        {
+            Debug.WriteLine($"Found file: {file}");
+        }
 
-        //if (string.IsNullOrEmpty(filename))
-        //{
-        //    ImageDisplay.Source = null; // Clear the image if no filename
-        //    return;
-        //}
 
-        //// Construct the full image path.  You'll need to adjust this path to where your images are stored.
-        //string imagePath = System.IO.Path.Combine(AppContext.BaseDirectory, "DAMDatabase", "Media", filename);
+        Debug.WriteLine($"Resolved image path: {imagePath}"); // Debug output
 
-        //if (System.IO.File.Exists(imagePath))  // Changed this line
-        //{
-        //    LoadImageFromFile(imagePath);
-        //}
-        //else
-        //{
-        //    LoadImageFromResource($"avares://YourAssemblyName/Path/To/File.png");
-        //}
+        if (!File.Exists(imagePath))
+        {
+            ResultsList.ItemsSource = new List<string> { $"File not found: {imagePath}" };
+            _imageDisplay.Source = null;
+            return;
+        }
 
+        LoadImageFromFile(imagePath);
+        LoadImageFromResource(imagePath);
     }
+
 
 
     /// <summary>
     /// Extracting the filename
     /// </summary>
-    /// <param name="resultString"></param>
+    /// <param name="selectedResult"></param>
     /// <returns></returns>
-    private string ExtractFilename(string resultString) // Add this method
+    private string ExtractFilename(string selectedResult) // Add this method
     {
         // This is a ROBUST way to extract.  Assumes "Filename: " is always before the filename.
         const string filenamePrefix = "Filename: ";
-        int startIndex = resultString.IndexOf(filenamePrefix, StringComparison.OrdinalIgnoreCase);
+        int startIndex = selectedResult.IndexOf(filenamePrefix, StringComparison.OrdinalIgnoreCase);
         if (startIndex >= 0)
         {
             startIndex += filenamePrefix.Length;
-            int endIndex = resultString.IndexOf(",", startIndex, StringComparison.Ordinal); //find comma
+            int endIndex = selectedResult.IndexOf(",", startIndex, StringComparison.Ordinal); //find comma
             if (endIndex > startIndex)
             {
-                return resultString.Substring(startIndex, endIndex - startIndex).Trim();
+                return selectedResult.Substring(startIndex, endIndex - startIndex).Trim();
             }
             else
             {
-                return resultString.Substring(startIndex).Trim();
+                return selectedResult.Substring(startIndex).Trim();
             }
 
         }
         return string.Empty; // Return empty if not found
     }
+
+
     private void LoadImageFromFile(string filePath) // Add this method
     {
         try
         {
             Bitmap bitmap = new Bitmap(filePath);
-            ImageDisplay.Source = bitmap;
+            _imageDisplay.Source = bitmap;
         }
         catch (Exception ex)
         {
             // Handle the error (e.g., display a message to the user)
             ResultsList.ItemsSource = new List<string> { $"Error loading image: {ex.Message}" };
-            ImageDisplay.Source = null; // Clear the image or set a placeholder
+            _imageDisplay.Source = null; // Clear the image or set a placeholder
         }
     }
 
@@ -510,12 +506,12 @@ public partial class MainWindow : Window
                     try
                     {
                         Bitmap bitmap = new Bitmap(stream);
-                        ImageDisplay.Source = bitmap;
+                        _imageDisplay.Source = bitmap;
                     }
                     catch (Exception ex)
                     {
                         ResultsList.ItemsSource = new List<string> { $"Error loading image: {ex.Message}" };
-                        ImageDisplay.Source = null;
+                        _imageDisplay.Source = null;
                     }
                 }
             }
@@ -523,7 +519,7 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             ResultsList.ItemsSource = new List<string> { $"Exception occurred while loading resource '{resourcePath}': {ex.Message}" };
-            ImageDisplay.Source = null;
+            _imageDisplay.Source = null;
         }
     }
 }

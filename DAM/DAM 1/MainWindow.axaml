@@ -34,7 +34,7 @@
 						
 					</StackPanel>
 					<Border Grid.Column="1" Grid.Row="0" Grid.RowSpan="6" BorderBrush="Black" BorderThickness="1" Margin="10" VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
-						<Image x:Name="ImageDisplay" Width="600" Height="300" Stretch="Uniform"/>
+						<Image x:Name="ImageDisplay" Width="350" Height="300" Stretch="Uniform"/>
 					</Border>
 				</Grid>
 			</TabItem>
