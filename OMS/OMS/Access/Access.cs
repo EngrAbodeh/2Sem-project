@@ -81,14 +81,41 @@ namespace OMS.Access
 
         public int Update_Order_Database(int order_ID, Order updated_Order)
         {
-
+            return 
         }
 
 
         public int Delete_Order_Database(int order_ID)
         {
-
+            return
         }
+
+
+        public List<Order> Search_forOrder_CustomerID(int customer_ID)
+        {
+            return
+        }
+
+
+        public List<Order> Search_forOrder_ProductID(int product_ID)
+        {
+            return
+        }
+
+
+        public List<Order> Search_forOrder_Email(string email)
+        {
+            return
+        }
+
+
+        public List<Order> Search_forOrder_Date(DateTime created_on)
+        {
+            return
+        }
+
+
+
 
 
 
@@ -109,20 +136,48 @@ namespace OMS.Access
 
         public List<Order> Fetch_CustomerOrders_Database(int customer_ID)
         {
-
+            return
         }
 
 
         public int Update_Customer_Database(int customer_ID, Customer updated_Customer)
         {
-
+            return
         }
 
 
         public int Delete_Customer_Database(int customer_ID)
         {
-
+            return
         }
+
+
+        public List<Customer> Search_forCustomer_OrderID(int order_ID)
+        {
+            return
+        }
+
+
+        public List<Customer> Search_forCustomer_ProductID(int product_ID)
+        {
+            return
+        }
+
+
+        public List<Customer> Search_forCustomer_Email(string email)
+        {
+            return
+        }
+
+
+        public List<Customer> Search_forCustomer_Name(string name)
+        {
+            return
+        }
+
+
+
+
 
 
 
@@ -130,31 +185,31 @@ namespace OMS.Access
 
         public int Create_Affiliation_Database(Affiliation new_Affiliation)
         {
-
+            return
         }
 
 
         public Affiliation Fetch_Affiliation_Database(int affiliation_ID)
         {
-
+            return
         }
 
 
         public List<Affiliation> Fetch_All_Affiliation_Database()
         {
-
+            return
         }
 
 
         public int Update_Affiliation_Database(int affiliation_ID, Affiliation updated_Customer)
         {
-
+            return
         }
 
 
         public int Delete_Affiliation_Database(int affiliation_ID)
         {
-
+            return
         }
 
 
@@ -171,31 +226,31 @@ namespace OMS.Access
 
         public int Create_ShippingOption_Database(Shipping_Option new_ShippingOption)
         {
-
+            return
         }
 
 
         public Shipping_Option Fetch_ShippingOption_Database(int shippingOption_ID)
         {
-
+            return
         }
 
 
         public List<Shipping_Option> Fetch_All_ShippingOptions_Database()
         {
-
+            return
         }
 
 
         public int Update_ShippingOption_Database(int shippingOption_ID, Shipping_Option updated_ShippingOption)
         {
-
+            return
         }
 
 
         public int Delete_ShippingOption_Database(int shippingOption_ID)
         {
-
+            return
         }
 
 
@@ -209,32 +264,47 @@ namespace OMS.Access
 
         public int Create_Product_Database(Product new_Product)
         {
-
+            return
         }
 
 
         public Product Fetch_Product_Database(int product_ID)
         {
-
+            return
         }
 
 
         public List<Product> Fetch_All_Products_Database()
         {
-
+            return
         }
 
 
 
         public int Update_Product_Database(int product_ID, Product updated_Product)
         {
+            return
+        }
 
+
+        public List<Product> Search_forProduct_Name(string product_name);
+
+
+        public List<Product> Search_forProduct_Price(double product_minPrice, double product_maxPrice)
+        {
+            return
+        }
+
+
+        public List<Order> Search_forOrders_Product_Date(int product_ID, DateTime soldOn_Date, TimeStamp_Duration time_period)
+        {
+            return
         }
 
 
         public int Delete_Product_Database(int product_ID)
         {
-
+            return
         }
 
 

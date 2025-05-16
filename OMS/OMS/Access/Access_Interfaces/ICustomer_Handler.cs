@@ -126,7 +126,7 @@ namespace OMS.Access.Access_Interfaces
         /// 
         /// </summary>
         /// <returns></returns>
-        public Affiliation[] Fetch_All_Affiliation_Database();
+        public List<Affiliation> Fetch_All_Affiliation_Database();
 
 
 

@@ -120,7 +120,6 @@ namespace OMS.Process
                 }
 
 
-
                 // . 
                 return access_instance.Fetch_Order_Database(order_id);
             }
@@ -977,6 +976,196 @@ namespace OMS.Process
                 throw;
             }
         }
+
+
+
+
+
+
+
+
+
+
+
+        // Search
+
+        public List<Order> Search_forOrder_CustomerID(int customer_ID)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (customer_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // .  
+                if (customer_ID < 0)
+                {
+                    throw new ArgumentException("Customer ID can't be below zero.");
+                }
+
+
+                // . 
+                return access_instance.Search_forOrder_CustomerID(customer_ID);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+        public List<Order> Search_forOrder_ProductID(int product_ID)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (product_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // .  
+                if (product_ID < 0)
+                {
+                    throw new ArgumentException("Product ID can't be below zero.");
+                }
+
+
+                // . 
+                return access_instance.Search_forOrder_ProductID(product_ID);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+        public List<Order> Search_forOrder_Email(string email)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (email == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // . 
+                return access_instance.Search_forOrder_Email(email);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+        public List<Order> Search_forOrder_Date(DateTime created_on)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (created_on == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // . 
+                return access_instance.Search_forOrder_Date(created_on);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+        public List<Item> Search_forOrderItem_ProductID(int order_ID, int product_ID)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null || product_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("Order ID can't be below zero.");
+                }
+                if (product_ID < 0)
+                {
+                    throw new ArgumentException("Product ID can't be below zero.");
+                }
+
+                // .  
+                List<Item> sorted_OrderItem_List = new List<Item>();
+                List<Item> temp_OrderItem_List = Get_OrderItem_List(order_ID);
+
+                // .  
+                foreach (Item item in temp_OrderItem_List)
+                {
+                    if ( item.product_ID == product_ID )
+                    {
+                        sorted_OrderItem_List.Add(item);
+                    }
+                }
+
+                // .  
+                return sorted_OrderItem_List;
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+
+
 
 
 

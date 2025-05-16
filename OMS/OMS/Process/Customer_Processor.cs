@@ -642,6 +642,148 @@ namespace OMS.Process
 
 
 
+
+
+        // Search
+
+        public List<Customer> Search_forCustomer_OrderID(int order_ID)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("Order ID can't be below zero.");
+                }
+
+
+                // . 
+                return access_instance.Search_forCustomer_OrderID(order_ID);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+        public List<Customer> Search_forCustomer_ProductID(int product_ID)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (product_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // .  
+                if (product_ID < 0)
+                {
+                    throw new ArgumentException("Product ID can't be below zero.");
+                }
+
+
+                // . 
+                return access_instance.Search_forCustomer_ProductID(product_ID);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+        public List<Customer> Search_forCustomer_Email(string email)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (email == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // . 
+                return access_instance.Search_forCustomer_Email(email);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+        public List<Customer> Search_forCustomer_Name(string name)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (name == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // . 
+                return access_instance.Search_forCustomer_Name(name);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         // Delete 
 
         public bool Delete_Customer(int customer_id)

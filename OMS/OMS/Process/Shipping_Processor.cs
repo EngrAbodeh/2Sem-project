@@ -120,22 +120,8 @@ namespace OMS.Process
 
         public List<Shipping_Option> Get_All_Shipping_Options()
         {
-            try
-            {
-                // 
-                return access_instance.Fetch_All_ShippingOptions_Database();
-
-            }
-            catch (ArgumentNullException e)
-            {
-                Console.WriteLine(e.Message);
-                throw;
-            }
-            catch (ArgumentException e)
-            {
-                Console.WriteLine(e.Message);
-                throw;
-            }
+            // 
+            return access_instance.Fetch_All_ShippingOptions_Database();
         }
 
 
@@ -187,7 +173,9 @@ namespace OMS.Process
 
 
 
-        public int Delete_Shipping_Option(int shippingOption_ID)
+
+
+        public bool Delete_Shipping_Option(int shippingOption_ID)
         {
             try
             {
@@ -206,17 +194,24 @@ namespace OMS.Process
 
 
                 // 
-                return access_instance.Delete_ShippingOption_Database(shippingOption_ID);
+                if (access_instance.Delete_ShippingOption_Database(shippingOption_ID) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
             }
             catch (ArgumentNullException e)
             {
                 Console.WriteLine(e.Message);
-                return -10;
+                throw;
             }
             catch (ArgumentException e)
             {
                 Console.WriteLine(e.Message);
-                return -20;
+                throw;
             }
         }
 

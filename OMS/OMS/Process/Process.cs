@@ -130,6 +130,29 @@ namespace OMS.Process
 
 
 
+        public string Generate_SalesReport()
+        {
+            return stock_processor.Generate_SalesReport();
+        }
+
+
+        public List<string> Generate_SalesReport_List()
+        {
+            return stock_processor.Generate_SalesReport_List();
+        }
+
+
+        public Dictionary<int, string> Generate_SalesReport_Dict()
+        {
+            return stock_processor.Generate_SalesReport_Dict();
+        }
+
+
+
+
+
+
+
 
 
         // Get methods.
@@ -418,6 +441,118 @@ namespace OMS.Process
 
 
 
+
+
+
+        // Search
+
+        public List<Order> Search_forOrder_CustomerID(int customer_ID)
+        {
+            return order_processor.Search_forOrder_CustomerID(customer_ID);
+        }
+
+
+        public List<Order> Search_forOrder_ProductID(int product_ID)
+        {
+            return order_processor.Search_forOrder_ProductID(product_ID);
+        }
+
+
+        public List<Order> Search_forOrder_Email(string email)
+        {
+            return order_processor.Search_forOrder_Email(email);
+        }
+
+
+        public List<Order> Search_forOrder_Date(DateTime created_on)
+        {
+            return order_processor.Search_forOrder_Date(created_on);
+        }
+
+
+
+
+
+
+        public List<Customer> Search_forCustomer_OrderID(int order_ID)
+        {
+            return customer_processor.Search_forCustomer_OrderID(order_ID);
+        }
+
+
+
+        public List<Customer> Search_forCustomer_ProductID(int product_ID)
+        {
+            return customer_processor.Search_forCustomer_ProductID(product_ID);
+        }
+
+
+
+        public List<Customer> Search_forCustomer_Email(string email)
+        {
+            return customer_processor.Search_forCustomer_Email(email);
+        }
+
+
+
+        public List<Customer> Search_forCustomer_Name(string name)
+        {
+            return customer_processor.Search_forCustomer_Name(name);
+        }
+
+
+
+
+        public List<Item> Search_forOrderItem_OrderID(int order_ID)
+        {
+            return order_processor.Search_forOrderItem_OrderID(order_ID);
+        }
+
+
+
+        public List<Item> Search_forOrderItem_ProductID(int order_ID, int product_ID)
+        {
+            return order_processor.Search_forOrderItem_ProductID(order_ID, product_ID);
+        }
+
+
+
+        public List<Product> Search_forProduct_Name(string product_name)
+        {
+            return stock_processor.Search_forProduct_Name(product_name);
+        }
+
+
+
+        public List<Product> Search_forProduct_Price(double product_minPrice, double product_maxPrice)
+        {
+            return stock_processor.Search_forProduct_Price(product_minPrice, product_maxPrice);
+        }
+
+
+
+        public List<Order> Search_forOrders_Product_Date(int product_ID, DateTime soldOn_Date, TimeStamp_Duration time_period = TimeStamp_Duration.Day)
+        {
+            return stock_processor.Search_forOrders_Product_Date(product_ID, soldOn_Date, time_period);
+        }
+
+
+
+        public int Search_forSold_Product_Date(int product_ID, DateTime soldOn_Date, TimeStamp_Duration time_period = TimeStamp_Duration.Day)
+        {
+            return stock_processor.Search_forSold_Product_Date(product_ID,soldOn_Date, time_period);    
+        }
+
+
+
+
+
+
+
+
+
+
+
         // Delete methods.
         public bool Delete_Order(int order_id)
         {
@@ -429,7 +564,7 @@ namespace OMS.Process
             return customer_processor.Delete_Customer(customer_id);
         }
 
-        public int Delete_Shipping_Option(int shippingOption_ID)
+        public bool Delete_Shipping_Option(int shippingOption_ID)
         {
             return shipping_processor.Delete_Shipping_Option(shippingOption_ID);
         }

@@ -71,6 +71,33 @@ namespace OMS.Process
         }
 
 
+        
+        public string Generate_SalesReport()
+        {
+            return  
+        }
+
+
+
+        public List<string> Generate_SalesReport_List()
+        {
+            return  
+        }
+
+
+
+        public Dictionary<int, string> Generate_SalesReport_Dict()
+        {
+            return  
+        }
+
+
+
+
+
+
+
+
 
 
         // Get 
@@ -346,6 +373,156 @@ namespace OMS.Process
                 throw;
             }
         }
+
+
+
+
+
+
+
+        // Search
+
+        public List<Product> Search_forProduct_Name(string product_name)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (product_name == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // . 
+                return access_instance.Search_forProduct_Name(product_name);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+        public List<Product> Search_forProduct_Price(double product_minPrice, double product_maxPrice)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (product_minPrice == null || product_maxPrice == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // .  
+                if ( !(product_minPrice <= product_maxPrice) )
+                {
+                    throw new ArgumentException("product_minPrice was greater then product_maxPrice.");
+                }
+
+
+                // . 
+                return access_instance.Search_forProduct_Price(product_minPrice, product_maxPrice);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+        public List<Order> Search_forOrders_Product_Date(int product_ID, DateTime soldOn_Date, TimeStamp_Duration time_period = TimeStamp_Duration.Day)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (product_ID == null || soldOn_Date == null || time_period == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // .  
+                if (product_ID < 0)
+                {
+                    throw new ArgumentException("Product ID can't be below zero.");
+                }
+
+
+                // . 
+                return access_instance.Search_forOrders_Product_Date(product_ID, soldOn_Date, time_period);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+        public int Search_forSold_Product_Date(int product_ID, DateTime soldOn_Date, TimeStamp_Duration time_period = TimeStamp_Duration.Day)
+        {
+            try
+            {
+                // .  
+                List<Order> temp_Order_List = Search_forOrders_Product_Date(product_ID, soldOn_Date, time_period);
+
+                int productsSold_Counter = 0;
+
+                // . 
+                foreach (Order order in temp_Order_List)
+                {
+                    List<Item> temp_Item_List = order.Get_item_List();
+
+                    // .  
+                    foreach (Item item in temp_Item_List)
+                    {
+                        if (item.product_ID == product_ID)
+                        {
+                            productsSold_Counter += item.quantity; 
+                        }
+                    }
+                }
+
+                return productsSold_Counter;
+
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+
+
 
 
 
