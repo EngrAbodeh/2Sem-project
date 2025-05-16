@@ -6,7 +6,11 @@ using System.Threading.Tasks;
 
 namespace OMS_GUI.ViewModels
 {
-    internal partial class HomeWindowViewModel : ViewModelBase
+    public class HomeWindowViewModel : ViewModelBase
     {
+        public HomeWindowViewModel()
+        {
+
+        }
     }
 }
