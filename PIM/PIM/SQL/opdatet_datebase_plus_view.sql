@@ -189,9 +189,7 @@ select * FROM AllDetails_view;
 
 CREATE OR REPLACE FUNCTION FindProducts(
     categoryTerm VARCHAR(50) DEFAULT NULL, -- category
-    searchTerm VARCHAR(50) DEFAULT NULL, -- name
-    sortBy VARCHAR(50) DEFAULT 'name', -- attribute to sort by
-    sortOrder VARCHAR(4) DEFAULT 'ASC' -- ASC = low to high : DESC = high to low
+    searchTerm VARCHAR(50) DEFAULT NULL -- name
 )
 RETURNS TABLE (
     sku INT,
@@ -214,13 +212,9 @@ BEGIN
     LEFT JOIN types ON products.sku = types.product
     LEFT JOIN categories ON types.category = categories.id
     WHERE (categoryTerm IS NULL OR categories.category = categoryTerm)
-    AND (searchTerm IS NULL OR products.name ILIKE '%' || searchTerm || '%')
-    ORDER BY products.sku,
-        CASE WHEN sortBy = 'name' THEN products.name END ASC,
-        CASE WHEN sortBy = 'sales_price_vat' THEN products.sales_price_vat END ASC,
-        CASE WHEN sortBy = 'date_added' THEN products.date_added END ASC;
+    AND (searchTerm IS NULL OR products.name ILIKE '%' || searchTerm || '%');
 END;
 $$ LANGUAGE plpgsql;
 
-SELECT * FROM FindProducts(NULL, 'Pro', Null, NULL); -- Test
+SELECT * FROM FindProducts(NULL, NULL); -- Test
 SELECT * FROM products;

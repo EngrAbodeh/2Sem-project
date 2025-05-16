@@ -4,6 +4,7 @@ using PIM.Models;
 using PIM.Process.Models;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -48,15 +49,32 @@ public class ProductsAPI : IProductAPI
         // Used for inserting the parameters into the SQL query later
         Dictionary<string, object?> param = new Dictionary<string, object?>(){
         { "@filterTerm", filterTerm ?? (object)DBNull.Value},
-        {"@searchTerm", searchTerm ?? (object)DBNull.Value},
-        {"@sortBy", sortBy ?? (object)DBNull.Value},
-        {"@sortOrder", sortOrder ?? (object)DBNull.Value}
+        {"@searchTerm", searchTerm ?? (object)DBNull.Value}
         };
 
         FindProductsQuery query = new FindProductsQuery(param); // Creating the query with the relevant paramaters
 
-        List<ProductDisplay> results = await connection.ExecuteQueryAsync<ProductDisplay>(query); // Executing the query via (DatabaseConnection) connection
-        
+        List<ProductDisplay> rawResults = await connection.ExecuteQueryAsync<ProductDisplay>(query); // Executing the query via (DatabaseConnection) connection
+
+        List<ProductDisplay> results;
+        switch (sortBy)
+        {
+            case "name":
+                results = rawResults.OrderBy(p => p.name).ToList();
+                break;
+            case "price":
+                results = rawResults.OrderBy(p => p.priceInclVAT).ToList();
+                break;
+            default:
+                results = rawResults.OrderBy(p => p.sku).ToList();
+                break;
+
+        }
+        if (sortOrder == "DESC")
+        {
+            results.Reverse();
+        }
+
         return results;
 
     }

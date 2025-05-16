@@ -10,7 +10,7 @@ namespace PIM.Data.Queries
         public FindProductsQuery(Dictionary<string, object?> parameters) : base(parameters)
         {
             //base.query = "SELECT * FROM products;";
-            base.query = "SELECT * FROM FindProducts(@filterTerm, @searchTerm, @sortBy, @sortOrder);";
+            base.query = "SELECT * FROM FindProducts(@filterTerm, @searchTerm);";
         }
         
 
