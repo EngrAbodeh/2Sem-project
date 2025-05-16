@@ -21,8 +21,8 @@ public partial class AddProductView : UserControl
     {
         InitializeComponent();
         MyComboBox.ItemsSource = _availableTags;
-        _ = LoadCategoriesFromDatabase();
         productsAPI = ProductsAPI.GetProductAPI();
+        _ = LoadCategoriesFromDatabase();
     }
     /*
     public static async Task<NpgsqlConnection> GetConnectionAsync()
@@ -34,7 +34,7 @@ public partial class AddProductView : UserControl
     }*/
     
     private async Task LoadCategoriesFromDatabase()
-    {   // connection to Joachims API
+    {   // connection to API
         
         DatabaseConnection connection = productsAPI.GetConnection();
         
