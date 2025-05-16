@@ -5,8 +5,14 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="PIM.AddProductView">
     <Grid>
-        <Grid ColumnDefinitions="2*,*" >
-          <StackPanel Margin="0 ,50,0,0" Grid.Column="0" HorizontalAlignment="Center">
+        <Grid ColumnDefinitions="2*,*">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="1*"/>
+          </Grid.RowDefinitions>
+          <Button Click="BackButton" Margin="1">Back</Button>
+          
+          <StackPanel Grid.Column="0" Grid.Row="1" HorizontalAlignment="Center">
                     <Label>Add product</Label>
                     <TextBox Name="P_name" Watermark="Product name"></TextBox>
                     <TextBox Name="P_manu" Watermark="Product manufacturer"></TextBox> 
@@ -28,7 +34,7 @@
                       <TextBlock Padding="20" Name="Results"></TextBlock>
                     </StackPanel>
                   </StackPanel>
-          <StackPanel Margin="0, 50,0, 0" Grid.Column="1" HorizontalAlignment="Left">
+          <StackPanel  Grid.Column="1" Grid.Row="1" HorizontalAlignment="Left">
             <StackPanel HorizontalAlignment="Center">
               <TextBlock Margin="0 5" >Selected categories for new product</TextBlock>
               <TextBox Name="SelectedBox" Height="30"></TextBox>

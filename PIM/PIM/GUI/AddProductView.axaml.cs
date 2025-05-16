@@ -249,4 +249,13 @@ public partial class AddProductView : UserControl
         }
     }
 
+    private void BackButton(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        MainWindow main = (MainWindow)this.VisualRoot;
+        TabItem productsTab = main.FindControl<TabItem>("ViewProductsTab");
+        if (productsTab.Content is ViewAllProducts viewAllProducts)
+        {
+            viewAllProducts.ProductsContent.Content = new ViewAllProducts();
+        }
+    }
 }
