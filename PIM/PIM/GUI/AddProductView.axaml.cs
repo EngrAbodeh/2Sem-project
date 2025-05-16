@@ -148,7 +148,13 @@ public partial class AddProductView : UserControl
     
     private async void NewCategory(object? sender, RoutedEventArgs e)
     {
-        string newTag = NewTagTextBox.Text.Trim();
+        string? newTag = NewTagTextBox?.Text?.Trim();
+
+        if (string.IsNullOrEmpty(newTag))
+        {
+            NewTagConfirm.Text = "Please enter a valid tag";
+            return;
+        }
         
         if (!string.IsNullOrEmpty(newTag))
         {

@@ -97,7 +97,6 @@
                         Width="200"
                         CornerRadius="6"
                         HorizontalContentAlignment="Center" VerticalAlignment="Center"/>
-                
             </StackPanel>
         </Border>
     </Grid>
