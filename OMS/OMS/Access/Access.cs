@@ -75,7 +75,7 @@ namespace OMS.Access
 
         public Order Fetch_Order_Database(int order_ID)
         {
-            return order_handler.GetOrderById(order_ID);
+            return order_handler.GetOrderById(order_ID, reader);
         }
 
 

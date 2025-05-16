@@ -7,6 +7,9 @@ using System.Threading.Tasks;
 using Avalonia;
 using System.Diagnostics;
 using OMS.DataTypes;
+using System.ComponentModel.DataAnnotations;
+using NuGet.Packaging.Signing;
+using System.Data;
 
 namespace OMS.Access
 {
@@ -347,7 +350,7 @@ namespace OMS.Access
             conn.Open();
 
             using var cmd = new NpgsqlCommand(@"
-        SELECT order_id, customer_id, shipping_option_id, shipping_address, status, total, vat_total
+        SELECT order_id, customer_id, created_on, shipping_option_id, shipping_address, status, total, vat_total
         FROM orders
         WHERE order_id = @order_id", conn);
 
@@ -358,6 +361,7 @@ namespace OMS.Access
                 throw new Exception($"Order with ID {order_id} not found.");
 
             int customer_id = reader.GetInt32(reader.GetOrdinal("customer_id"));
+            DateTime created_on = reader.GetDateTime("created_on");
             string status = reader.GetString(reader.GetOrdinal("status"));
             string shippingAddress = reader.GetString(reader.GetOrdinal("shipping_address"));
             double total = (double)reader.GetDecimal(reader.GetOrdinal("total"));
