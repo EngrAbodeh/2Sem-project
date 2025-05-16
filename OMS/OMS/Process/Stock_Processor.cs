@@ -394,4 +394,30 @@ namespace OMS.Process
 
         
     }
+
+
+
+    public enum SalesReport_Duration
+    {
+        Week,
+        Month, 
+        Quarter,
+        Half_year,
+        Year
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

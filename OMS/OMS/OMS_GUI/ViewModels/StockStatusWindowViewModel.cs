@@ -2,5 +2,8 @@
 
 public class StockStatusWindowViewModel : ViewModelBase
 {
-    
+    public StockStatusWindowViewModel()
+    {
+
+    }
 }

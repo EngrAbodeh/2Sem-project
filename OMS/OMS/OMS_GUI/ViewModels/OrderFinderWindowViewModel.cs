@@ -2,5 +2,8 @@
 
 public class OrderFinderWindowViewModel : ViewModelBase
 {
-    
+    public OrderFinderWindowViewModel()
+    {
+
+    }
 }
