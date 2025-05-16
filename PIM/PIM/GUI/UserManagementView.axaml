@@ -4,51 +4,57 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="PIM.UserManagementView">
-    <Grid>
-        <Grid ColumnDefinitions="*,*">
-          
-          <!-- Add user -->
-          <Border Grid.Column="0" Width="300" Height="300" Background="Beige"
-                  CornerRadius="10"
-                  HorizontalAlignment="Center"
-                  VerticalAlignment="Center"
-                  Padding="20">
-            <StackPanel Spacing="10">
-              <TextBlock Foreground="Black" Text="Add User" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
-              <TextBox Name="Username_Add" Watermark="Username"/>
-              <TextBox Name="Password_Add" PasswordChar="*" Watermark="Password" Margin="0,5,0,0"/>
-              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <TextBox PasswordChar="*" Name="SupervisorCode" Watermark="Admin Code"/>
-                <Button Margin="15,0,0,0" Foreground="Black" Click="Button_Add_User" Name="Button_AddUser"
-                        HorizontalContentAlignment="Center" VerticalAlignment="Center" 
-                        Background="White" Height="40" CornerRadius="5" HorizontalAlignment="Stretch">
-                  Apply
-                </Button>
-              </StackPanel>
-              <TextBox Foreground="Black" Name="outputAdd" Height="100" Width="260" IsReadOnly="True"/>
-            </StackPanel>
-          </Border>
-          
-          <!-- Delete User -->
-          <Border Grid.Column="1" Width="300" Height="300" Background="Beige"
-                  CornerRadius="10"
-                  HorizontalAlignment="Center"
-                  VerticalAlignment="Center"
-                  Padding="20">
-            <StackPanel Spacing="10">
-              <TextBlock Foreground="Black" Text="Delete User" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
-              <TextBox Name="Username_Delete" Watermark="Username"/>
-              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                <TextBox PasswordChar="*" Name="SupervisorCode_Delete" Watermark="Admin Code"/>
-                <Button Margin="15,0,0,0" Foreground="Black" Click="Button_Delete_User" Name="Button_DeleteUser"
-                        HorizontalContentAlignment="Center" VerticalAlignment="Center" 
-                        Background="White" Height="40" CornerRadius="5" HorizontalAlignment="Stretch">
-                  Apply
-                </Button>
-              </StackPanel>
-              <TextBox Foreground="Black" Name="outputAdd_Delete" Height="100" Width="260" IsReadOnly="True"/>
-            </StackPanel>
-          </Border>
-        </Grid>
+    
+    <Grid Background="White">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="20" Orientation="Horizontal">
+            <!-- Add User -->
+            <Border Width="300" Background="White" BorderBrush="SteelBlue" BorderThickness="1"
+                    CornerRadius="10" Padding="20">
+                <StackPanel Spacing="10">
+                    <TextBlock Foreground="SteelBlue" Text="Add User" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBox Name="Username_Add" Watermark="Username"/>
+                    <TextBox Name="Password_Add" PasswordChar="*" Watermark="Password"/>
+                    
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+                        <TextBox PasswordChar="*" Name="SupervisorCode" Watermark="Admin Code" Width="130"/>
+                        <Button  Click="Button_Add_User" Name="Button_AddUser"
+                                HorizontalContentAlignment="Center" VerticalAlignment="Center"
+                                Background="SteelBlue"
+                                Foreground="White"
+                                Height="35"
+                                Width="100"
+                                CornerRadius="6">
+                            Apply
+                        </Button>
+                    </StackPanel>
+                    
+                    <TextBox Foreground="Black" Name="outputAdd" Height="50" Width="260" IsReadOnly="True"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Delete User -->
+            <Border Margin="50,0,0,0" Width="300" Background="White" BorderBrush="SteelBlue" BorderThickness="1"
+                    CornerRadius="10" Padding="20">
+                <StackPanel Spacing="10">
+                    <TextBlock Foreground="SteelBlue" Text="Delete User" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBox Name="Username_Delete" Watermark="Username"/>
+                    
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+                        <TextBox PasswordChar="*" Name="SupervisorCode_Delete" Watermark="Admin Code" Width="130"/>
+                        <Button Click="Button_Delete_User" Name="Button_DeleteUser"
+                                HorizontalContentAlignment="Center" VerticalAlignment="Center"
+                                Background="SteelBlue"
+                                Foreground="White"
+                                Height="35"
+                                Width="100"
+                                CornerRadius="6">
+                            Apply
+                        </Button>
+                    </StackPanel>
+                    
+                    <TextBox Foreground="Black" Name="outputAdd_Delete" Height="50" Width="260" IsReadOnly="True"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
     </Grid>
 </UserControl>

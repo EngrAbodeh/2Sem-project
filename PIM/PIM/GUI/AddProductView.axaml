@@ -4,42 +4,101 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="PIM.AddProductView">
-    <Grid>
-        <Grid ColumnDefinitions="2*,*" >
-          <StackPanel Margin="0 ,50,0,0" Grid.Column="0" HorizontalAlignment="Center">
-                    <Label>Add product</Label>
-                    <TextBox Name="P_name" Watermark="Product name"></TextBox>
-                    <TextBox Name="P_manu" Watermark="Product manufacturer"></TextBox> 
-                    <TextBox Name="P_retprice" Watermark="Product retail price in DKK"></TextBox> 
-                    <TextBox Name="P_saleprice_vat" Watermark="Product sales price before vat in DKK"></TextBox>
-                    <TextBox Name="P_height" Watermark="Product height in CM"></TextBox>
-                    <TextBox Name="P_width" Watermark="Product width in CM"></TextBox>
-                    <TextBox Name="P_depth" Watermark="Product depth in CM"></TextBox>
-                    <TextBox Name="P_weight" Watermark="Product weight in KG"></TextBox>
-                    <TextBox Name="P_color" Watermark="Product color"></TextBox>
-                    <TextBox MaxWidth="400" TextWrapping="Wrap" Name="P_long_d" Watermark="Product long description"></TextBox>
-			       
-			        <StackPanel Orientation="Horizontal">
-						
-                      <Button Click="Add_Product">Add Product</Button>
-                      <Button Click="ClearHandler">Clear</Button>
-                    </StackPanel>
-                    <StackPanel HorizontalAlignment="Center">
-                      <TextBlock Padding="20" Name="Results"></TextBlock>
-                    </StackPanel>
-                  </StackPanel>
-          <StackPanel Margin="0, 50,0, 0" Grid.Column="1" HorizontalAlignment="Left">
-            <StackPanel HorizontalAlignment="Center">
-              <TextBlock Margin="0 5" >Selected categories for new product</TextBlock>
-              <TextBox Name="SelectedBox" Height="30"></TextBox>
-              <ComboBox Margin="0 0 0 50" PlaceholderText="Select a category" Name="MyComboBox" SelectionChanged="MyComboBox_SelectionChanged" MaxDropDownHeight="100" />    
-              <TextBlock Margin="0 30 0 0" >Create new category</TextBlock>
-              <TextBox Name="NewTagTextBox" Watermark="New category" />
-              <Button Click="NewCategory">Create new category</Button>
-              <TextBlock Name="NewTagConfirm"></TextBlock>
-              <Button Content="Clear and Load Categories" Click="ClearTags_Click"/>
+
+    <Grid Background="White" ColumnDefinitions="*,*" >
+        <!-- Add Product Form -->
+        <Border BorderBrush="SteelBlue" BorderThickness="1" Grid.Column="0" 
+                Background="White"
+                CornerRadius="8"
+                Padding="20"
+                Width="400"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center">
+            <StackPanel Spacing="10">
+                
+                <TextBlock Text="Add Product" FontSize="18" FontWeight="Bold" Foreground="SteelBlue" HorizontalAlignment="Center"/>
+
+                <!-- Product Info Fields -->
+                <TextBox Name="P_name" Watermark="Product name"/>
+                <TextBox Name="P_manu" Watermark="Product manufacturer"/>
+                <TextBox Name="P_retprice" Watermark="Product retail price in DKK"/>
+                <TextBox Name="P_saleprice_vat" Watermark="Product sales price before VAT in DKK"/>
+                <TextBox Name="P_height" Watermark="Product height in CM"/>
+                <TextBox Name="P_width" Watermark="Product width in CM"/>
+                <TextBox Name="P_depth" Watermark="Product depth in CM"/>
+                <TextBox Name="P_weight" Watermark="Product weight in KG"/>
+                <TextBox Name="P_color" Watermark="Product color"/>
+                <TextBox Name="P_long_d" Watermark="Product long description" TextWrapping="Wrap" AcceptsReturn="True" Height="60"/>
+
+                <!-- Buttons -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+                    <Button Content="Add Product" Click="Add_Product"
+                            Background="SteelBlue"
+                            Foreground="White"
+                            Height="35"
+                            Width="100"
+                            CornerRadius="6"
+                            HorizontalContentAlignment="Center" VerticalAlignment="Center"/>
+                    <Button Content="Clear" Click="ClearHandler"
+                            Background="SteelBlue"
+                            Foreground="White"
+                            Height="35"
+                            Width="100"
+                            CornerRadius="6"
+                            HorizontalContentAlignment="Center" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Output Box -->
+                <TextBlock Name="Results" Foreground="Black" TextAlignment="Center" Padding="10"/>
             </StackPanel>
-          </StackPanel>
-        </Grid>
+        </Border>
+
+        
+        <!-- Category Box -->
+        <Border BorderBrush="SteelBlue" BorderThickness="1" Margin="50,0,0,0" Grid.Column="1"
+                Background="White"
+                CornerRadius="8"
+                Padding="20"
+                Width="350"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center">
+            <StackPanel Spacing="10">
+                <!-- Title -->
+                <TextBlock Text="Selected categories for new product" FontWeight="Bold"/>
+
+                <!-- Selected Category Display -->
+                <TextBox Name="SelectedBox" Height="30"/>
+
+                <!-- Dropdown for existing categories -->
+                <ComboBox Name="MyComboBox"
+                          PlaceholderText="Select a category"
+                          SelectionChanged="MyComboBox_SelectionChanged"
+                          MaxDropDownHeight="100"/>
+
+                <!-- Create new category -->
+                <TextBlock Text="Create new category" FontWeight="Bold" Margin="0,10,0,0"/>
+                <TextBox Name="NewTagTextBox" Watermark="New category"/>
+                <Button Content="Create new category" Click="NewCategory"
+                        Background="SteelBlue"
+                        Foreground="White"
+                        Height="35"
+                        Width="200"
+                        CornerRadius="6"
+                        HorizontalContentAlignment="Center" VerticalAlignment="Center"/>
+
+                <!-- Confirm text -->
+                <TextBlock Name="NewTagConfirm"/>
+
+                <!-- Clear Categories -->
+                <Button Content="Clear and Load Categories" Click="ClearTags_Click"
+                        Background="SteelBlue"
+                        Foreground="White"
+                        Height="35"
+                        Width="200"
+                        CornerRadius="6"
+                        HorizontalContentAlignment="Center" VerticalAlignment="Center"/>
+                
+            </StackPanel>
+        </Border>
     </Grid>
 </UserControl>
