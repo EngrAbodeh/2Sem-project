@@ -40,37 +40,14 @@
         <pim:UserManagementView/>
       </TabItem>
       
-      <!-- Delete Product Tab -->
-      <TabItem Name="DeleteProductTab" IsVisible="False">
-        <TabItem.Header>
-          <TextBlock Classes="tab">Delete Product</TextBlock>
-        </TabItem.Header>
-        <pim:DeleteProductView/>
-      </TabItem>
+	    <!-- Veiw all products -->
+	    <TabItem Name="ViewProductsTab" IsVisible="False">
+		    <TabItem.Header>
+			    <TextBlock Classes="tab">View product</TextBlock>
+		    </TabItem.Header>
+		    <pim:ViewAllProducts/>
+	    </TabItem>		
       
-      <!-- Add Product Tab -->
-      <TabItem Name="AddProductTab" IsVisible="False">
-        <TabItem.Header>
-          <TextBlock Classes="tab">Add Product</TextBlock>
-        </TabItem.Header>
-        <pim:AddProductView/>
-      </TabItem>
-      
-      <!-- Update Product Tab -->
-      <TabItem Name="UpdateProductTab" IsVisible="False">
-        <TabItem.Header>
-          <TextBlock Classes="tab">Update Product</TextBlock>
-        </TabItem.Header>
-        <pim:UpdateProductView/>
-      </TabItem>
-      
-      <!-- Picture Identifier Tab -->
-      <TabItem Name="PictureIdentifierTab" IsVisible="False">
-        <TabItem.Header>
-          <TextBlock Classes="tab">Picture Identifier</TextBlock>
-        </TabItem.Header>
-        <pim:PictureIdentifierView/>
-      </TabItem>
       
       <!-- Import / Export Tab -->
       <TabItem Name="ImportExportTab" IsVisible="False">
@@ -80,13 +57,37 @@
 	   <pim:ImportExportView/>
       </TabItem>
 
-	<!-- Veiw all products -->
-	<TabItem Name="ViewProductsTab" IsVisible="False">
-		<TabItem.Header>
-			<TextBlock Classes="tab">View product</TextBlock>
-		</TabItem.Header>
-		<pim:ViewAllProducts/>
-	</TabItem>		
+      <!-- Delete Product Tab --><!--
+      <TabItem Name="DeleteProductTab" IsVisible="False">
+        <TabItem.Header>
+          <TextBlock Classes="tab">Delete Product</TextBlock>
+        </TabItem.Header>
+        <pim:DeleteProductView/>
+      </TabItem>-->
+      
+      <!-- Add Product Tab --><!--
+      <TabItem Name="AddProductTab" IsVisible="False">
+        <TabItem.Header>
+          <TextBlock Classes="tab">Add Product</TextBlock>
+        </TabItem.Header>
+        <pim:AddProductView/>
+      </TabItem>-->
+      
+      <!-- Update Product Tab --><!--
+      <TabItem Name="UpdateProductTab" IsVisible="False">
+        <TabItem.Header>
+          <TextBlock Classes="tab">Update Product</TextBlock>
+        </TabItem.Header>
+        <pim:UpdateProductView/>
+      </TabItem>-->
+      
+      <!-- Picture Identifier Tab --><!--
+      <TabItem Name="PictureIdentifierTab" IsVisible="False">
+        <TabItem.Header>
+          <TextBlock Classes="tab">Picture Identifier</TextBlock>
+        </TabItem.Header>
+        <pim:PictureIdentifierView/>
+      </TabItem>-->
       
     </TabControl>
   </Grid>
