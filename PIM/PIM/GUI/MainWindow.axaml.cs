@@ -11,11 +11,10 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     {
         UserCredentials.credentials = new UserCredentials(UserCredentials.filePath); // Initialize credentials in constructor
         UserCredentials.ConnectionString =
-            $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.credentials.GetPassword(UserCredentials.username)};Database=pim";
+            $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.credentials.GetPassword(UserCredentials.username)};Database=postgres";
         productsAPI = ProductsAPI.GetProductAPI();
         productsAPI.SetConnection( new DatabaseConnection(UserCredentials.ConnectionString));
         InitializeComponent();
-        ShowAllTabs();
     }
 
     
