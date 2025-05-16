@@ -372,7 +372,7 @@ namespace OMS.Access
             List<Item> Product = GetProductByOrderId(order_id);
             Shipping shipping = GetShippingByOrderId(order_id);
 
-            var order = new Order(order_id, customer_id, shipping.shipping_ID, customer, shipping, Product);
+            var order = new Order(order_id, customer_id, shipping.shipping_ID, created_on, customer, shipping, Product);
             order.Set_flat_discount(0);
             order.Set_procent_discount(1);
             order.Set_order_status(Enum.Parse<OrderStatus>(status, true));
