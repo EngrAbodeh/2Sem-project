@@ -11,6 +11,7 @@
     
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" MaxHeight="45"/> <!-- Top bar-->
+      <RowDefinition Height="Auto" MaxHeight="45"/> <!-- Second bar-->
       <RowDefinition Height="*"/> <!--Search Results-->
     </Grid.RowDefinitions>
 
@@ -24,13 +25,39 @@
       
       <Button Click="SearchButtonClick" Grid.Column="0" Margin="5,5,0,5">Search</Button>
       <TextBox Name="SearchBar" Watermark="Search..." Grid.Column="1" Margin="5"></TextBox>
-      <Button Click="DeleteSelected" Grid.Column="2" Margin="5,5,5,5" HorizontalAlignment="Right">Delete</Button>
-    
-    
+      <Button Grid.Column="2" Margin="5,5,5,5" HorizontalAlignment="Right">New</Button>
+    </Grid>
+
+    <!--Second bar-->
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="Auto"/>
+      </Grid.ColumnDefinitions>
+
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" MaxHeight="15"/>
+        <RowDefinition Height="Auto" MaxHeight="45"/>
+      </Grid.RowDefinitions>
+
+      <Button Grid.Row="1" Grid.Column="0" Margin="5,0,5,5" Click="DeleteSelected">Delete</Button>
+
+      <TextBlock Grid.Row="0" Grid.Column="1" Margin="5,0,0,0" FontSize="10">Filter by:</TextBlock>
+      <ComboBox Grid.Row="1" Grid.Column="1" Margin="5,0,5,5" Name="CategoryCombo" SelectionChanged="SearchOptionsChanged" />
+      
+      <TextBlock Grid.Row="0" Grid.Column="2" Margin="5,0,0,0" FontSize="10">Sort by:</TextBlock>
+      <ComboBox Grid.Row="1" Grid.Column="2" Margin="5,0,5,5" Name="SortCombo" SelectionChanged="SearchOptionsChanged"/>
+      
+      <TextBlock Grid.Row="0" Grid.Column="3" Margin="5,0,0,0" FontSize="10">Order by:</TextBlock>
+      <ComboBox Grid.Row="1" Grid.Column="3" Margin="5,0,5,5" Name="SortOrderCombo" SelectionChanged="SearchOptionsChanged"/>
+
     </Grid>
 
     <!--Search Results-->
-    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
       <Border BorderBrush="Black" BorderThickness="0,1,0,0" Margin="5,5,20,5"> 
       
         <ItemsControl Name="ProductsItemControl" VerticalAlignment="Stretch">
