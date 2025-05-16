@@ -1,0 +1,131 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace OMS.DataTypes
+{
+    public class Product
+    {
+
+        private int product_ID;
+        private string product_name;
+        private int avalible_quantity;
+        private int stock_quantity;
+
+
+        public Product() 
+        {
+            this.product_ID = -1;
+            this.product_name = string.Empty;
+            this.avalible_quantity = 0;
+            this.stock_quantity = 0;
+        }
+
+        public Product(int product_ID, string product_name, int avalible_quantity, int stock_quantity)
+        {
+            this.product_ID = product_ID;
+            this.product_name = product_name;
+            this.avalible_quantity = avalible_quantity;
+            this.stock_quantity = stock_quantity;
+        }
+
+
+
+
+        public int Get_Product_ID()
+        {
+            return this.product_ID;
+        }
+
+
+        public string Get_Name()
+        { 
+            return this.product_name;
+        }
+
+
+        public int Get_Avaliable_Quantity()
+        {
+            return this.avalible_quantity;
+        }
+
+
+        public int Get_Stock_Quantity()
+        {
+            return this.stock_quantity;
+        }
+
+
+
+
+        public string Set_Product_Name(string new_Product_Name)
+        {
+            this.product_name = new_Product_Name;
+            return this.product_name;
+        }
+
+
+        public int Set_Avaliable_Quantity(int new_avaliable_quantity)
+        {
+            this.avalible_quantity = new_avaliable_quantity;
+            return this.avalible_quantity;
+        }
+
+
+        public int Set_Stock_Quantity(int new_stock_quantity)
+        {
+            this.stock_quantity = new_stock_quantity;
+            return this.stock_quantity;
+        }
+
+
+
+
+
+
+
+
+
+        public static int Compare(Product product_1, Product product_2)
+        {
+
+
+            return 0;
+        }
+
+
+        public override string ToString()
+        {
+            return ToString_Custom(":", "\n");
+        }
+
+
+        public string ToString_Custom(string assign_string = ":", string separator_string = "\n")
+        {
+            return String.Join(separator_string, ToString_Array(assign_string));
+        }
+
+
+        public string[] ToString_Array(string assign_string = ":")
+        {
+            string[] temp_string_1 = new string[4];
+
+            string[] stringArray = new string[temp_string_1.Length];
+
+            temp_string_1[0] = "Product ID " + assign_string + " " + this.product_ID;
+            temp_string_1[1] = "Product Name " + assign_string + " " + this.product_name;
+            temp_string_1[2] = "Avalible " + assign_string + " " + this.avalible_quantity;
+            temp_string_1[3] = "In stock " + assign_string + " " + this.stock_quantity;
+
+            stringArray = temp_string_1;
+
+            return stringArray;
+        }
+
+    }
+
+
+
+}

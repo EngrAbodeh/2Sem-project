@@ -45,7 +45,7 @@ public class ProductsAPI : IProductAPI
             throw new Exception("Cannot access method \"FindProducts\" without starting DatabaseConnection first \n(Use method StartAsync)");
         }
         
-        // Used for inserting the paramaters into the sql query later
+        // Used for inserting the parameters into the SQL query later
         Dictionary<string, object?> param = new Dictionary<string, object?>(){
         { "@filterTerm", filterTerm ?? (object)DBNull.Value},
         {"@searchTerm", searchTerm ?? (object)DBNull.Value},

@@ -15,6 +15,7 @@ public  class ProductFull
     public string desc;
     public string shortDesc;
     public DateTime dateAdded;
+    
 
     public ProductFull(int sku, 
                        string name, 
