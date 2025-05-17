@@ -12,12 +12,12 @@ namespace PIM.Process
         ProductsAPI productsAPI = ProductsAPI.GetProductAPI();
 
         //Methodes -------------------------------------------------------------------------
-        public async Task ExportNow() {
-            List<List<object>> data = await GetData();
+        public async Task ExportNow(string? categoryTerm = null, string? searchTerm = null) {
+            List<List<object>> data = await GetData(categoryTerm, searchTerm);
             MakeFile(data);
         }
-        private async Task<List<List<object>>> GetData(string categoryTerm = null, string searchTerm = null) {
-            List<ProductView> data = await productsAPI.GetAllProductInformation();
+        private async Task<List<List<object>>> GetData(string? categoryTerm = null, string? searchTerm = null) {
+            List<ProductView> data = await productsAPI.GetAllProductInformation(categoryTerm, searchTerm);
             List<List<object>> datalist = new List<List<object>>();
 
             foreach (var item in data) {
