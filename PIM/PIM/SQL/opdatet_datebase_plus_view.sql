@@ -1,5 +1,9 @@
 DROP VIEW IF EXISTS
-    AllDetails_view;
+    export_view;
+
+DROP FUNCTION IF EXISTS
+    FindProducts,
+    exportSearch;
 
 DROP TABLE IF EXISTS
     types,
@@ -143,37 +147,81 @@ INSERT INTO types (product, category) VALUES
 
 --login--
 INSERT INTO users (username, password) VALUES
-('moha', 'HerBiji'),
+('moha', 'Pakistan4Ever'),
 ('test', 'test'),
-('Amani24', 'Amalie'),
-('KingRJ', 'AfghaniGucci');
+('Amalie', 'Amalie');
 
 --View------------------------------------------------------------------------------------------------------------------
-CREATE VIEW AllDetails_view AS
+CREATE VIEW export_view AS
     SELECT
-        products.sku,
         products.name,
         products.manufacturer,
+        products.retail_price,
         products.sales_price_vat,
-        products.sales_price,
         products.height,
         products.width,
         products.depth,
         products.weight,
         products.color,
         products.long_descr,
-        products.short_descr,
-        STRING_AGG(categories.category, ', ' order by categories.category) as categories,
-        products.date_added
+        STRING_AGG(categories.category, ',' order by categories.category) as categories
         --it will put the categories in one string and put them in alfabetical order
 FROM products
-LEFT JOIN types ON products.sku = types.product
-LEFT JOIN categories ON categories.id = types.category
+INNER JOIN types ON products.sku = types.product
+INNER JOIN categories ON categories.id = types.category
 GROUP BY products.sku;
 
-select * FROM AllDetails_view;
+select * FROM export_view;
 
---Function------------------------------------------------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION exportSearch(
+    categoryTerm VARCHAR(50) DEFAULT NULL, -- category
+    searchTerm VARCHAR(50) DEFAULT NULL -- name
+)
+RETURNS TABLE (
+    name VARCHAR,
+    manufacturer VARCHAR,
+    retail_price DECIMAL,
+    sales_price_vat DECIMAL,
+    height INT,
+    width INT,
+    depth INT,
+    weight DECIMAL,
+    color VARCHAR,
+    long_descr TEXT,
+    categories TEXT
+)
+AS $$
+    BEGIN
+    RETURN QUERY SELECT
+        products.name,
+        products.manufacturer,
+        products.retail_price,
+        products.sales_price_vat,
+        products.height,
+        products.width,
+        products.depth,
+        products.weight,
+        products.color,
+        products.long_descr,
+        STRING_AGG(categories.category, ',' order by categories.category) --as categories
+        --it will put the categories in one string and put them in alfabetical order
+
+    FROM products
+    INNER JOIN types ON products.sku = types.product
+    INNER JOIN categories ON categories.id = types.category
+    WHERE
+        (searchTerm IS NULL OR products.name ILIKE '%' || searchTerm || '%')
+        AND (
+        categoryTerm IS NULL OR EXISTS (
+        SELECT * FROM types
+        INNER JOIN categories on categories.id = types.category
+        Where types.product = products.sku AND categories.category = categoryTerm)
+        )
+    GROUP BY products.sku;
+END;
+$$ LANGUAGE plpgsql;
+
+select * FROM exportSearch('Gaming','Pro');
 
 -- *** How the function works ***
 -- Each parameter is explained below.
@@ -189,7 +237,9 @@ select * FROM AllDetails_view;
 
 CREATE OR REPLACE FUNCTION FindProducts(
     categoryTerm VARCHAR(50) DEFAULT NULL, -- category
-    searchTerm VARCHAR(50) DEFAULT NULL -- name
+    searchTerm VARCHAR(50) DEFAULT NULL, -- name
+    sortBy VARCHAR(50) DEFAULT 'name', -- attribute to sort by
+    sortOrder VARCHAR(4) DEFAULT 'ASC' -- ASC = low to high : DESC = high to low
 )
 RETURNS TABLE (
     sku INT,
@@ -205,16 +255,19 @@ RETURNS TABLE (
 AS $$
 BEGIN
     RETURN QUERY
-    SELECT DISTINCT ON (products.sku) 
-	    products.sku, products.name, products.sales_price_vat, products.height, products.width,
-	    products.depth, products.weight, products.color,products.short_descr
+    SELECT products.sku, products.name, products.sales_price_vat, products.height, products.width,
+           products.depth, products.weight, products.color,products.short_descr
     FROM products
     LEFT JOIN types ON products.sku = types.product
     LEFT JOIN categories ON types.category = categories.id
     WHERE (categoryTerm IS NULL OR categories.category = categoryTerm)
-    AND (searchTerm IS NULL OR products.name ILIKE '%' || searchTerm || '%');
+    AND (searchTerm IS NULL OR products.name LIKE '%' || searchTerm || '%')
+    ORDER BY
+        CASE WHEN sortBy = 'name' THEN products.name END ASC,
+        CASE WHEN sortBy = 'sales_price_vat' THEN products.sales_price_vat END ASC,
+        CASE WHEN sortBy = 'date_added' THEN products.date_added END ASC;
 END;
 $$ LANGUAGE plpgsql;
 
-SELECT * FROM FindProducts(NULL, NULL); -- Test
-SELECT * FROM products;
+SELECT * FROM FindProducts('Gaming', 'Pro', 'sales_price_vat', 'DESC');
+
