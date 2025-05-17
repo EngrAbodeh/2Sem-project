@@ -7,7 +7,7 @@
    <Grid Background="White"> 
         <Border Width="350" Height="370" Background="White" CornerRadius="12" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="20" BorderBrush="SteelBlue" BorderThickness="2">
             <StackPanel Spacing="12">
-                <TextBlock Text="WELCOME BACK" FontSize="22" FontWeight="Bold" Foreground="SteelBlue" HorizontalAlignment="Center" />
+                <TextBlock Text="WELCOME TO PIM" FontSize="22" FontWeight="Bold" Foreground="SteelBlue" HorizontalAlignment="Center" />
 
                 <TextBox Name="Username_LogIn" Watermark="Username" Background="AliceBlue" BorderBrush="SteelBlue" CornerRadius="6" />
 

@@ -43,6 +43,8 @@ namespace PIM
                     Button_LogIn.IsEnabled = false;
                     Button_LogOut.IsEnabled = true;
                     UserButton.IsEnabled = true;
+                    Username_LogIn.IsEnabled = false;
+                    Password_LogIn.IsEnabled = false;
                     // Access MainWindow and call method
                     var mainWindow = (MainWindow)TopLevel.GetTopLevel(this);
                     mainWindow.ShowAllTabs();
@@ -110,6 +112,8 @@ namespace PIM
                 Button_LogIn.IsEnabled = true;
                 Button_LogOut.IsEnabled = false;
                 UserButton.IsEnabled = false;
+                Username_LogIn.IsEnabled = true;
+                Password_LogIn.IsEnabled = true;
                 // Access MainWindow and call method
                 var mainWindow = (MainWindow)TopLevel.GetTopLevel(this);
                 mainWindow.HideAllTabs();
