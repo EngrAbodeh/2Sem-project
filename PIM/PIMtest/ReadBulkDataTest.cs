@@ -1,22 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.IO;
-using NUnit.Framework;
-using PIM.Data;
-using System.Reflection;
+﻿using PIM.Data;
 
-namespace PIMtest {
+namespace PIMtest
+{
     [TestFixture]
-    internal class AddBulkDataTest {
+    internal class ReadBulkDataTest {
         [Test]
         public void ReadFileTest() {
             string pathNoMistake = new FindPath("File\\TestNewProducts.csv").GetPath();
-            AddBulkData noMistakes = new AddBulkData(pathNoMistake);
+            ReadBulkData noMistakes = new ReadBulkData(pathNoMistake);
 
-            List <List<object>> data = noMistakes.GetProductParameters();
+            List <List<object>> data = noMistakes.GetProductInfo();
             List<List<string>> categoryData = noMistakes.GetCategoriesSortedByProduct();
 
             Assert.That(data[0][1], Is.EqualTo("SteelSeries"));//name
@@ -31,28 +24,28 @@ namespace PIMtest {
         [Test]
         public void AllInformationAvalibleTest() {
             string pathNoMistake = new FindPath("File\\TestNewProducts.csv").GetPath();
-            AddBulkData noMistakes = new AddBulkData(pathNoMistake);
+            ReadBulkData noMistakes = new ReadBulkData(pathNoMistake);
 
-            Assert.That(noMistakes.GetAllInformationAvalible, Is.EqualTo(true));
+            Assert.That(noMistakes.GetAllInformationAvailable, Is.EqualTo(true));
 
             string pathWithMistake = new FindPath("File\\TestNewProductsWithMistakes.csv").GetPath();
-            AddBulkData WithMistakes = new AddBulkData(pathWithMistake);
+            ReadBulkData WithMistakes = new ReadBulkData(pathWithMistake);
 
-            Assert.That(WithMistakes.GetAllInformationAvalible, Is.EqualTo(false));
+            Assert.That(WithMistakes.GetAllInformationAvailable, Is.EqualTo(false));
         }
 
         [Test]
         public void GetAmountOfProductsTest() {
             string pathNoMistake = new FindPath("File\\TestNewProducts.csv").GetPath();
-            AddBulkData noMistakes = new AddBulkData(pathNoMistake);
+            ReadBulkData noMistakes = new ReadBulkData(pathNoMistake);
 
-            Assert.That(noMistakes.GetAmountOfProducts, Is.EqualTo(6));
+            Assert.That(noMistakes.GetProductsAmount, Is.EqualTo(6));
         }
 
         [Test]
         public void GetMistakesInFileTest() {
             string pathWithMistake = new FindPath("File\\TestNewProductsWithMistakes.csv").GetPath();
-            AddBulkData WithMistakes = new AddBulkData(pathWithMistake);
+            ReadBulkData WithMistakes = new ReadBulkData(pathWithMistake);
 
             Assert.That(WithMistakes.GetMistakesInFile()[0], Is.EqualTo("Line 1 is missing information"));
             Assert.That(WithMistakes.GetMistakesInFile()[1], Is.EqualTo("Line 2 has incorrect information"));

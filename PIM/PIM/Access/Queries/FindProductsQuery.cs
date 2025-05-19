@@ -2,9 +2,6 @@
 using PIM.Models;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace PIM.Data.Queries
 {
@@ -13,7 +10,7 @@ namespace PIM.Data.Queries
         public FindProductsQuery(Dictionary<string, object?> parameters) : base(parameters)
         {
             //base.query = "SELECT * FROM products;";
-            base.query = "SELECT * FROM FindProducts(@filterTerm, @searchTerm, @sortBy, @sortOrder);";
+            base.query = "SELECT * FROM FindProducts(@filterTerm, @searchTerm);";
         }
         
 

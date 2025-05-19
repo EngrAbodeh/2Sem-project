@@ -2,13 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml;
 using Avalonia.Media.Imaging;
 using Npgsql;
-using PIM.Access.Queries;
 using PIM.Data;
 using PIM.Data.Queries;
 using PIM.Models;
@@ -17,11 +14,13 @@ namespace PIM;
 
 public partial class PictureIdentifierView : UserControl
 {
-    ProductsAPI productsAPI; 
-    public PictureIdentifierView()
+    ProductsAPI productsAPI;
+    int selectedSku;
+    public PictureIdentifierView(int sku)
     {
-        InitializeComponent();
+        selectedSku = sku;
         productsAPI = ProductsAPI.GetProductAPI();
+        InitializeComponent();
     }
     
     public static async Task<NpgsqlConnection> GetConnectionAsync()
@@ -31,95 +30,97 @@ public partial class PictureIdentifierView : UserControl
         return connection;
     }
     
-    public async void ClickHandlerShowPicture(object sender, RoutedEventArgs e)
+    public async Task ClickHandlerShowPicture()
 {
     
     IDamPictureProvider damPictureProvider = new ImageProvider();
     
-    var writeProductIdPictureTextBox = this.FindControl<TextBox>("TextBoxWriteProductId"); // sku / productId textbox
-    var sku = writeProductIdPictureTextBox?.Text?.Trim(); // The input from textbox is put into a variable called sku, is trimmed
     var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayerPicture"); // defining TextBoxMessageDisplayer
 
     try
     {
         
-        if (string.IsNullOrWhiteSpace(sku)) // Checks if sku is empty
+        // Query that fetches all product information
+
+        DatabaseConnection connection = productsAPI.GetConnection();
+        if (connection == null)
         {
-            textBoxMessageDisplayer.Text =
-                "ProductId is required"; // display message if sku is empty
+            throw new Exception("Cannot access method \"FindProducts\" without supplying DatabaseConnection first");
         }
 
-        if (int.TryParse(sku, out int productId)) // checks if input is incorrect format, if its not a number
+        if (!connection.isConnected())
         {
+            throw new Exception(
+                "Cannot access method \"FindProducts\" without starting DatabaseConnection first \n(Use method StartAsync)");
+        }
 
-            DatabaseConnection connection = productsAPI.GetConnection();
-            if (connection == null)
+
+        Dictionary<string, object?> param = new Dictionary<string, object?>()
+        {
+            { "@sku", selectedSku }
+        };
+        GetPictureInfoQuery getEditableQuery = new GetPictureInfoQuery(param);
+        List<ProductPicture> productList = await connection.ExecuteQueryAsync<ProductPicture>(getEditableQuery);
+        ProductPicture product = productList[0];
+
+
+        this.FindControl<TextBox>("TextBoxName").Text = product.name;
+        this.FindControl<TextBox>("TextBoxPrice").Text = product.priceInclVAT.ToString();
+        this.FindControl<TextBox>("TextBoxHeight").Text = product.size[0].ToString();
+        this.FindControl<TextBox>("TextBoxWidth").Text = product.size[1].ToString();
+        this.FindControl<TextBox>("TextBoxDepth").Text = product.size[2].ToString();
+        this.FindControl<TextBox>("TextBoxWeight").Text = product.weight.ToString();
+        this.FindControl<TextBox>("TextBoxColor").Text = product.color;
+
+        textBoxMessageDisplayer.Text = "Information Shown. Well Done!";
+
+
+
+        byte[] productImage =
+            damPictureProvider.GetPicture(selectedSku); // uses interface method with parameter productId
+
+        if (productImage != null && productImage.Length > 0)
+        {
+            using (var ms = new MemoryStream(productImage)) // Runs a memorystream
             {
-                throw new Exception("Cannot access method \"FindProducts\" without supplying DatabaseConnection first");
-            }
+                ms.Position = 0;
 
-            if (!connection.isConnected())
-            {
-                throw new Exception(
-                    "Cannot access method \"FindProducts\" without starting DatabaseConnection first \n(Use method StartAsync)");
-            }
+                Bitmap picture = new Avalonia.Media.Imaging.Bitmap(ms);
+                this.FindControl<Image>("ProductImage").Source = picture; // Picture is set as the source
 
-
-            Dictionary<string, object?> param = new Dictionary<string, object?>()
-            {
-                { "@sku", productId }
-            };
-            GetPictureInformationQuery getEditableQuery = new GetPictureInformationQuery(param);
-            List<PictureIdentifier> productList =
-                await connection.ExecuteQueryAsync<PictureIdentifier>(getEditableQuery);
-            PictureIdentifier product = productList[0];
-
-            this.FindControl<TextBox>("TextBoxName").Text = product.name;
-            this.FindControl<TextBox>("TextBoxPrice").Text = product.priceInclVAT.ToString();
-            this.FindControl<TextBox>("TextBoxHeight").Text = product.size[0].ToString();
-            this.FindControl<TextBox>("TextBoxWidth").Text = product.size[1].ToString();
-            this.FindControl<TextBox>("TextBoxDepth").Text = product.size[2].ToString();
-            this.FindControl<TextBox>("TextBoxWeight").Text = product.weight.ToString();
-            this.FindControl<TextBox>("TextBoxColor").Text = product.color;
-
-            textBoxMessageDisplayer.Text = "Information Shown. Well Done!";
-
-
-
-            byte[] productImage =
-                damPictureProvider.GetPicture(productId); // using interface method with parameter productId
-                                                          
-
-            if (productImage != null && productImage.Length > 0)
-            {
-                using (var ms = new MemoryStream(productImage)) // runs a memorystream
-                {
-                    ms.Position = 0;
-
-                    Bitmap picture = new Avalonia.Media.Imaging.Bitmap(ms);
-                    this.FindControl<Image>("ProductImage").Source = picture; // setting the picture into a soruce
-
-                    textBoxMessageDisplayer.Text += "\nPicture Shown. Well Done!";
-
-                }
+                textBoxMessageDisplayer.Text += "\nPicture Shown. Well Done!";
 
             }
-            else
-            {
-                textBoxMessageDisplayer.Text += "\nNo image found!";
-            }
-
 
         }
-        else // hvis productId / sku er forkert format
+        else
         {
-            textBoxMessageDisplayer.Text = $"Incorrect input format,\nProductId is a number.";
+            textBoxMessageDisplayer.Text += "\nNo image found!";
         }
     }
     catch
     {
-        textBoxMessageDisplayer.Text = $"Not a product in the database";
-    }
+        this.FindControl<TextBox>("TextBoxName").Text = " ";
+        this.FindControl<TextBox>("TextBoxPrice").Text = " ";
+        this.FindControl<TextBox>("TextBoxHeight").Text = " ";
+        this.FindControl<TextBox>("TextBoxWidth").Text  = " ";
+        this.FindControl<TextBox>("TextBoxDepth").Text = " ";
+        this.FindControl<TextBox>("TextBoxWeight").Text = " ";
+        this.FindControl<TextBox>("TextBoxColor").Text  = " ";
 
+        this.FindControl<Image>("ProductImage").Source = null;
+        
+        textBoxMessageDisplayer.Text = "Not a product in database";
+    }
 }
+
+    private void BackButton(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        MainWindow main = (MainWindow)this.VisualRoot;
+        TabItem productsTab = main.FindControl<TabItem>("ViewProductsTab");
+        if (productsTab.Content is ViewAllProducts viewAllProducts)
+        {
+            viewAllProducts.ProductsContent.Content = new ViewAllProducts();
+        }
+    }
 }

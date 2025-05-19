@@ -1,8 +1,10 @@
 using System;
-using System.IO;
 using static System.IO.File;
 
 namespace PIM;
+
+
+// Mocking a picture into the picture identifier
 
 public class ImageProvider : IDamPictureProvider
 {
