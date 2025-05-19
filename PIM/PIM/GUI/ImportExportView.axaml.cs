@@ -54,8 +54,11 @@ public partial class ImportExportView : UserControl {
         }
     }
     public async void ExportFile_Click(object sender, RoutedEventArgs e) {
+         string? categoryTerm = categoryTermBox.Text;
+        string? SearchTerm = SearchTermBox.Text;   
+        
         ExportData exportData = new ExportData();
-        await exportData.ExportNow();
+        await exportData.ExportNow(categoryTerm, SearchTerm);
 
         displayInformation.Text = "Find the file in your downloads folder";
     }
