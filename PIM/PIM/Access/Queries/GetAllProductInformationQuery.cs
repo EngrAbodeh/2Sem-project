@@ -8,28 +8,25 @@ namespace PIM.Access.Queries
 {
     internal class GetAllProductInformationQuery : QueryBase {
         public GetAllProductInformationQuery(Dictionary<string, object?> parameters) : base(parameters) {
-            base.query = "select * FROM AllDetails_view;";
+            base.query = "select * FROM exportSearch(@categoryTerm,@searchTerm);";
         }
         public override ProductView MapFromReader(NpgsqlDataReader reader) {
             var a = reader.GetColumnSchema();
-            int sku = reader.GetInt32(0);
-            string name = reader.GetString(1);
-            string manufacturer = reader.GetString(2);
-            float salesPrice = reader.GetFloat(3);
-            float priceExclVAT = reader.GetFloat(4);
+            string name = reader.GetString(0);
+            string manufacturer = reader.GetString(1);
+            float retail_price = reader.GetFloat(2);
+            float sales_price_vat = reader.GetFloat(3);
             int[] size = new int[]
             {
+                reader.GetInt32(4),
                 reader.GetInt32(5),
-                reader.GetInt32(6),
-                reader.GetInt32(7)
+                reader.GetInt32(6)
             };
-            float weight = reader.GetFloat(8);
-            string color = reader.GetString(9);
-            string longDesc = reader.GetString(10);
-            string shortDesc = reader.GetString(11);
-            string categories = reader.GetString(12);
-            DateTime date = reader.GetDateTime(13);
-            return new ProductView(sku, name, manufacturer, salesPrice, priceExclVAT, size, weight, color, longDesc, shortDesc,categories, date);
+            float weight = reader.GetFloat(7);
+            string color = reader.GetString(8);
+            string longDesc = reader.GetString(9);
+            string categories = reader.GetString(10);
+            return new ProductView(name, manufacturer, retail_price, sales_price_vat, size, weight, color, longDesc, categories);
         }
     }
 }

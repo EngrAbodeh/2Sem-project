@@ -318,7 +318,7 @@ public class ProductsAPI : IProductAPI
 
         return results[0];
     }
-    internal async Task<List<ProductView>> GetAllProductInformation() {
+    internal async Task<List<ProductView>> GetAllProductInformation(string? categoryTerm = null, string? searchTerm = null) {
         if (connection == null) {
             throw new Exception("Cannot access method \"GetAllProductInformation\" without supplying DatabaseConnection first");
         }
@@ -327,6 +327,8 @@ public class ProductsAPI : IProductAPI
         }
 
         Dictionary<string, object?> param = new Dictionary<string, object?>();
+        param.Add("@categoryTerm", categoryTerm ?? (object)DBNull.Value);
+        param.Add("@searchTerm", searchTerm ?? (object)DBNull.Value);
 
         GetAllProductInformationQuery query = new GetAllProductInformationQuery(param);
 
