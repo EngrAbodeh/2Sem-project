@@ -71,6 +71,9 @@ namespace OMS.Process
                 }
 
 
+                // . 
+
+
                 // Creating temperary object of the "new" order. 
                 Order new_order = new Order(customer_info, item_List, shipping_info, shipping_address);
 
@@ -102,26 +105,26 @@ namespace OMS.Process
 
         // Get
 
-        public Order Get_Order_Info(int order_id)
+        public Order Get_Order_Info(int order_ID)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (order_id == null)
+                if (order_ID == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (order_id < 0)
+                if (order_ID < 0)
                 {
                     throw new ArgumentException("Order ID can't be below zero.");
                 }
 
 
                 // . 
-                return access_instance.Fetch_Order_Database(order_id);
+                return access_instance.Fetch_Order_Database(order_ID);
             }
             catch (ArgumentNullException e)
             {
@@ -136,65 +139,65 @@ namespace OMS.Process
         }
 
 
-        public string Get_Order_Info_Str(int order_id)
+        public string Get_Order_Info_Str(int order_ID)
         {
-            return (Get_Order_Info(order_id)).ToString();
+            return (Get_Order_Info(order_ID)).ToString();
         }
 
 
-        public List<string> Get_Order_Info_StrList(int order_id)
+        public List<string> Get_Order_Info_StrList(int order_ID)
         {
-            return (Get_Order_Info(order_id)).ToString_List();
-        }
-
-
-
-
-
-        public Address Get_Order_ShippingAddress(int order_id)
-        {
-            return (Get_Order_Info(order_id)).Get_shipping_Address();
-        }
-
-
-        public string Get_Order_ShippingAddress_Str(int order_id)
-        {
-            return (Get_Order_ShippingAddress(order_id)).ToString();
-        }
-
-
-        public List<string> Get_Order_ShippingAddress_StrList(int order_id)
-        {
-            return (Get_Order_ShippingAddress(order_id)).ToString_List();
+            return (Get_Order_Info(order_ID)).ToString_List();
         }
 
 
 
-        public Item Get_OrderItem(int order_id, int product_id)
+
+
+        public Address Get_Order_ShippingAddress(int order_ID)
+        {
+            return (Get_Order_Info(order_ID)).Get_shipping_Address();
+        }
+
+
+        public string Get_Order_ShippingAddress_Str(int order_ID)
+        {
+            return (Get_Order_ShippingAddress(order_ID)).ToString();
+        }
+
+
+        public List<string> Get_Order_ShippingAddress_StrList(int order_ID)
+        {
+            return (Get_Order_ShippingAddress(order_ID)).ToString_List();
+        }
+
+
+
+        public Item Get_OrderItem(int order_ID, int product_ID)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (product_id == null)
+                if (product_ID == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (product_id < 0)
+                if (product_ID < 0)
                 {
                     throw new ArgumentException("Item ID can't be below zero.");
                 }
 
 
                 // 
-                Order temp_order = Get_Order_Info(order_id);
+                Order temp_order = Get_Order_Info(order_ID);
 
 
                 foreach (Item item in temp_order.Get_item_List()) 
                 {
-                    if ( item.product_ID == product_id)
+                    if ( item.product_ID == product_ID)
                     {
                         return item;
                     }
@@ -202,7 +205,7 @@ namespace OMS.Process
 
 
                 // . 
-                throw new Exception("Item was not found id " + product_id + " was not found in order " + order_id); 
+                throw new Exception("Item was not found ID " + product_ID + " was not found in order " + order_ID); 
 
 
             }
@@ -225,39 +228,39 @@ namespace OMS.Process
         }
 
 
-        public List<Item> Get_OrderItem_List(int order_id)
+        public List<Item> Get_OrderItem_List(int order_ID)
         {
-            return (Get_Order_Info(order_id)).Get_item_List();
+            return (Get_Order_Info(order_ID)).Get_item_List();
         }
 
 
-        public double Get_OrderItem_PricePerUnit(int order_id, int product_id)
+        public double Get_OrderItem_PricePerUnit(int order_ID, int product_ID)
         {
-            return (Get_OrderItem(order_id, product_id)).price_per_unit;
+            return (Get_OrderItem(order_ID, product_ID)).price_per_unit;
         }
 
 
-        public int Get_OrderItem_Quantity(int order_id, int product_id)
+        public int Get_OrderItem_Quantity(int order_ID, int product_ID)
         {
-            return (Get_OrderItem(order_id, product_id)).quantity;
+            return (Get_OrderItem(order_ID, product_ID)).quantity;
         }
 
 
-        public ItemStatus Get_OrderItem_Status(int order_id, int product_id)
+        public ItemStatus Get_OrderItem_Status(int order_ID, int product_ID)
         {
-            return (Get_OrderItem(order_id, product_id)).status;
+            return (Get_OrderItem(order_ID, product_ID)).status;
         }
 
 
-        public ReturnStatus Get_OrderItem_ReturnedStatus(int order_id, int product_id)
+        public ReturnStatus Get_OrderItem_ReturnedStatus(int order_ID, int product_ID)
         {
-            return (Get_OrderItem(order_id, product_id)).returned_status;
+            return (Get_OrderItem(order_ID, product_ID)).returned_status;
         }
 
 
-        public int Get_OrderItem_ReturnedQuantity(int order_id, int product_id)
+        public int Get_OrderItem_ReturnedQuantity(int order_ID, int product_ID)
         {
-            return (Get_OrderItem(order_id, product_id)).returned_quantity;
+            return (Get_OrderItem(order_ID, product_ID)).returned_quantity;
         }
 
 
@@ -268,29 +271,29 @@ namespace OMS.Process
 
         // Update 
 
-        public bool Update_Order_Customer(int order_id, int customer_id)
+        public bool Update_Order_Customer(int order_ID, int customer_ID)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (order_id == null || customer_id == null)
+                if (order_ID == null || customer_ID == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (order_id < 0 || customer_id < 0)
+                if (order_ID < 0 || customer_ID < 0)
                 {
                     throw new ArgumentException("ID can't be below zero.");
                 }
 
                 // . 
-                Customer temp_Customer_Info = access_instance.Fetch_Customer_Database(customer_id);
-                Order temp_Order_Info = access_instance.Fetch_Order_Database(order_id);
+                Customer temp_Customer_Info = access_instance.Fetch_Customer_Database(customer_ID);
+                Order temp_Order_Info = access_instance.Fetch_Order_Database(order_ID);
 
                 // . 
-                Order Updated_Order_Info = new Order(temp_Order_Info.Get_Order_ID(), customer_id, temp_Order_Info.Get_Shipping_ID(), temp_Order_Info.Get_CreatedOn_TimeStamp(), temp_Customer_Info, temp_Order_Info.Get_shipping_info(), temp_Order_Info.Get_item_List(), temp_Order_Info.Get_shipping_Address());
+                Order Updated_Order_Info = new Order(temp_Order_Info.Get_Order_ID(), customer_ID, temp_Order_Info.Get_Shipping_ID(), temp_Order_Info.Get_CreatedOn_TimeStamp(), temp_Customer_Info, temp_Order_Info.Get_shipping_info(), temp_Order_Info.Get_item_List(), temp_Order_Info.Get_shipping_Address());
 
 
                 // . 
@@ -317,25 +320,25 @@ namespace OMS.Process
         }
 
 
-        public bool Update_Order_Address(int order_id, Address new_shipping_address)
+        public bool Update_Order_Address(int order_ID, Address new_shipping_address)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (order_id == null || new_shipping_address == null)
+                if (order_ID == null || new_shipping_address == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (order_id < 0)
+                if (order_ID < 0)
                 {
                     throw new ArgumentException("Order ID can't be below zero.");
                 }
 
                 // . 
-                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_id);
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
 
                 // . 
                 Updated_Order_Info.Set_shipping_Address(new_shipping_address);
@@ -364,25 +367,25 @@ namespace OMS.Process
         }
 
 
-        public bool Update_Order_Status(int order_id, OrderStatus status)
+        public bool Update_Order_Status(int order_ID, OrderStatus status)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (order_id == null || status == null)
+                if (order_ID == null || status == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (order_id < 0)
+                if (order_ID < 0)
                 {
                     throw new ArgumentException("item ID can't be below zero.");
                 }
 
                 // . 
-                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_id);
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
 
                 // . 
                 Updated_Order_Info.Set_order_status(status);
@@ -411,25 +414,25 @@ namespace OMS.Process
         }
 
 
-        public bool Update_Order_Procent_Discount(int order_id, double new_procent_discount)
+        public bool Update_Order_Procent_Discount(int order_ID, double new_procent_discount)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (order_id == null || new_procent_discount == null)
+                if (order_ID == null || new_procent_discount == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (order_id < 0)
+                if (order_ID < 0)
                 {
                     throw new ArgumentException("item ID can't be below zero.");
                 }
 
                 // . 
-                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_id);
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
 
                 // . 
                 Updated_Order_Info.Set_procent_discount(new_procent_discount);
@@ -458,25 +461,25 @@ namespace OMS.Process
         }
 
 
-        public bool Update_Order_Flat_Discount(int order_id, double new_flat_discount)
+        public bool Update_Order_Flat_Discount(int order_ID, double new_flat_discount)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (order_id == null || new_flat_discount == null)
+                if (order_ID == null || new_flat_discount == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (order_id < 0)
+                if (order_ID < 0)
                 {
                     throw new ArgumentException("item ID can't be below zero.");
                 }
 
                 // . 
-                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_id);
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
 
                 // . 
                 Updated_Order_Info.Set_flat_discount(new_flat_discount);
@@ -507,25 +510,25 @@ namespace OMS.Process
 
 
 
-        public bool Add_Order_Procent_Discount(int order_id, double addTo_procent_discount)
+        public bool Add_Order_Procent_Discount(int order_ID, double addTo_procent_discount)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (order_id == null || addTo_procent_discount == null)
+                if (order_ID == null || addTo_procent_discount == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (order_id < 0)
+                if (order_ID < 0)
                 {
                     throw new ArgumentException("item ID can't be below zero.");
                 }
 
                 // . 
-                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_id);
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
 
                 // . 
                 Updated_Order_Info.Set_procent_discount( Updated_Order_Info.Get_procent_discount() + addTo_procent_discount );
@@ -554,25 +557,25 @@ namespace OMS.Process
         }
 
 
-        public bool Add_Order_Flat_Discount(int order_id, double addTo_flat_discount)
+        public bool Add_Order_Flat_Discount(int order_ID, double addTo_flat_discount)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (order_id == null || addTo_flat_discount == null)
+                if (order_ID == null || addTo_flat_discount == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (order_id < 0)
+                if (order_ID < 0)
                 {
                     throw new ArgumentException("item ID can't be below zero.");
                 }
 
                 // . 
-                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_id);
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
 
                 // . 
                 Updated_Order_Info.Set_flat_discount(Updated_Order_Info.Get_flat_discount() + addTo_flat_discount);
@@ -601,19 +604,19 @@ namespace OMS.Process
         }
 
 
-        public bool Add_Order_Item(int order_id, Item add_Item_to_ItemList)
+        public bool Add_Order_Item(int order_ID, Item add_Item_to_ItemList)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (order_id == null || add_Item_to_ItemList == null)
+                if (order_ID == null || add_Item_to_ItemList == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (order_id < 0)
+                if (order_ID < 0)
                 {
                     throw new ArgumentException("Order ID can't be below zero.");
                 }
@@ -623,7 +626,7 @@ namespace OMS.Process
                 }
 
                 // . 
-                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_id);
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
 
                 // . 
                 Updated_Order_Info.AddTo_item_List(add_Item_to_ItemList);
@@ -654,29 +657,29 @@ namespace OMS.Process
 
 
 
-        public bool Update_OrderItem_PricePerUnit(int order_id, int product_id, double new_pricePerUnit)
+        public bool Update_OrderItem_PricePerUnit(int order_ID, int product_ID, double new_pricePerUnit)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (order_id == null || product_id == null || new_pricePerUnit == null)
+                if (order_ID == null || product_ID == null || new_pricePerUnit == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (order_id < 0)
+                if (order_ID < 0)
                 {
                     throw new ArgumentException("Order ID can't be below zero.");
                 }
-                else if (product_id < 0)
+                else if (product_ID < 0)
                 {
                     throw new ArgumentException("Product ID can't be below zero.");
                 }
 
                 // . 
-                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_id);
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
 
                 // . 
                 List<Item> temp_ItemList = Updated_Order_Info.Get_item_List();
@@ -684,7 +687,7 @@ namespace OMS.Process
                 // .  
                 foreach (Item item in temp_ItemList)
                 {
-                    if (item.product_ID == product_id)
+                    if (item.product_ID == product_ID)
                     {
                         item.price_per_unit = new_pricePerUnit;
                     }
@@ -718,23 +721,23 @@ namespace OMS.Process
         }
 
 
-        public bool Update_OrderItem_Quantity(int order_id, int product_id, int new_quantity)
+        public bool Update_OrderItem_Quantity(int order_ID, int product_ID, int new_quantity)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (order_id == null || product_id == null || new_quantity == null)
+                if (order_ID == null || product_ID == null || new_quantity == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (order_id < 0)
+                if (order_ID < 0)
                 {
                     throw new ArgumentException("Order ID can't be below zero.");
                 }
-                else if (product_id < 0)
+                else if (product_ID < 0)
                 {
                     throw new ArgumentException("Product ID can't be below zero.");
                 }
@@ -744,7 +747,7 @@ namespace OMS.Process
                 }
 
                 // . 
-                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_id);
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
 
                 // . 
                 List<Item> temp_ItemList = Updated_Order_Info.Get_item_List();
@@ -752,7 +755,7 @@ namespace OMS.Process
                 // .  
                 foreach (Item item in temp_ItemList)
                 {
-                    if (item.product_ID == product_id)
+                    if (item.product_ID == product_ID)
                     {
                         item.quantity = new_quantity;
                     }
@@ -786,29 +789,29 @@ namespace OMS.Process
         }
 
 
-        public bool Update_OrderItem_Status(int order_id, int product_id, ItemStatus new_status)
+        public bool Update_OrderItem_Status(int order_ID, int product_ID, ItemStatus new_status)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (order_id == null || product_id == null || new_status == null)
+                if (order_ID == null || product_ID == null || new_status == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (order_id < 0)
+                if (order_ID < 0)
                 {
                     throw new ArgumentException("Order ID can't be below zero.");
                 }
-                else if (product_id < 0)
+                else if (product_ID < 0)
                 {
                     throw new ArgumentException("Product ID can't be below zero.");
                 }
 
                 // . 
-                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_id);
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
 
                 // . 
                 List<Item> temp_ItemList = Updated_Order_Info.Get_item_List();
@@ -816,7 +819,7 @@ namespace OMS.Process
                 // .  
                 foreach (Item item in temp_ItemList)
                 {
-                    if (item.product_ID == product_id)
+                    if (item.product_ID == product_ID)
                     {
                         item.status = new_status;
                     }
@@ -850,29 +853,29 @@ namespace OMS.Process
         }
 
 
-        public bool Update_OrderItem_ReturnedStatus(int order_id, int product_id, ReturnStatus new_returnedStatus)
+        public bool Update_OrderItem_ReturnedStatus(int order_ID, int product_ID, ReturnStatus new_returnedStatus)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (order_id == null || product_id == null || new_returnedStatus == null)
+                if (order_ID == null || product_ID == null || new_returnedStatus == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (order_id < 0)
+                if (order_ID < 0)
                 {
                     throw new ArgumentException("Order ID can't be below zero.");
                 }
-                else if (product_id < 0)
+                else if (product_ID < 0)
                 {
                     throw new ArgumentException("Product ID can't be below zero.");
                 }
 
                 // . 
-                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_id);
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
 
                 // . 
                 List<Item> temp_ItemList = Updated_Order_Info.Get_item_List();
@@ -880,7 +883,7 @@ namespace OMS.Process
                 // .  
                 foreach (Item item in temp_ItemList)
                 {
-                    if (item.product_ID == product_id)
+                    if (item.product_ID == product_ID)
                     {
                         item.returned_status = new_returnedStatus;
                     }
@@ -914,29 +917,29 @@ namespace OMS.Process
         }
 
 
-        public bool Update_OrderItem_ReturnedQuantity(int order_id, int product_id, int new_returnedQuantity)
+        public bool Update_OrderItem_ReturnedQuantity(int order_ID, int product_ID, int new_returnedQuantity)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (order_id == null || product_id == null || new_returnedQuantity == null)
+                if (order_ID == null || product_ID == null || new_returnedQuantity == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (order_id < 0)
+                if (order_ID < 0)
                 {
                     throw new ArgumentException("Order ID can't be below zero.");
                 }
-                else if (product_id < 0)
+                else if (product_ID < 0)
                 {
                     throw new ArgumentException("Product ID can't be below zero.");
                 }
 
                 // . 
-                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_id);
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
 
                 // . 
                 List<Item> temp_ItemList = Updated_Order_Info.Get_item_List();
@@ -944,7 +947,7 @@ namespace OMS.Process
                 // .  
                 foreach (Item item in temp_ItemList)
                 {
-                    if (item.product_ID == product_id)
+                    if (item.product_ID == product_ID)
                     {
                         item.returned_quantity = new_returnedQuantity;
                     }
@@ -1175,26 +1178,26 @@ namespace OMS.Process
 
         // Delete 
 
-        public bool Delete_Order(int order_id)
+        public bool Delete_Order(int order_ID)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (order_id == null)
+                if (order_ID == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (order_id < 0)
+                if (order_ID < 0)
                 {
                     throw new ArgumentException("Order ID can't be below zero.");
                 }
 
 
                 // . 
-                if (access_instance.Delete_Order_Database(order_id) >= 0)
+                if (access_instance.Delete_Order_Database(order_ID) >= 0)
                 {
                     return true;
                 }
@@ -1217,29 +1220,29 @@ namespace OMS.Process
         }
 
 
-        public bool Delete_OrderItem(int order_id, int product_id)
+        public bool Delete_OrderItem(int order_ID, int product_ID)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (order_id == null || product_id == null)
+                if (order_ID == null || product_ID == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (order_id < 0)
+                if (order_ID < 0)
                 {
                     throw new ArgumentException("Order ID can't be below zero.");
                 }
-                else if (product_id < 0)
+                else if (product_ID < 0)
                 {
                     throw new ArgumentException("Product ID can't be below zero.");
                 }
 
                 // . 
-                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_id);
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
 
                 // . 
                 List<Item> temp_ItemList = Updated_Order_Info.Get_item_List();
@@ -1248,7 +1251,7 @@ namespace OMS.Process
                 // .  
                 foreach (Item item in temp_ItemList)
                 {
-                    if (item.product_ID != product_id)
+                    if (item.product_ID != product_ID)
                     {
                         new_ItemList.Add(item);
                     }
@@ -1293,7 +1296,7 @@ namespace OMS.Process
         /// </summary>
         /// <param name="item_List"></param>
         /// <returns></returns>
-        private int Check_Database_ProductID_Exist(List<Item> item_List)
+        private List<int> Check_Database_ProductID_Exist(List<Item> item_List)
         {
             // Goes through all Items on the list and checks if the product exists.
             foreach (Item item in item_List)
@@ -1304,18 +1307,6 @@ namespace OMS.Process
                 }
             }
             return 0;
-        }
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="product_ID"></param>
-        /// <returns></returns>
-        private bool Check_Database_ProductID_Exist(int product_ID)
-        {
-
-            return true ; // add function call to the datebase, if the product_ID exists. 
         }
 
 

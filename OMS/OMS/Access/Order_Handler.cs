@@ -70,9 +70,9 @@ namespace OMS.Access
                 // Creates the Quary to be send/executed by the database. 
                 // "RETURNING order_id" returns the ID.
                 using var cmd = new NpgsqlCommand(@"
-            INSERT INTO orders (shipping_option_id, delivery_fee, status, created_on, total, shipping_address, customer_id, vat_total)
-            VALUES (@shipping_option_id, @delivery_fee, @status, @created_on, @total, @shipping_address, @customer_id, @vat_total)
-            RETURNING order_id", conn);
+                INSERT INTO orders (shipping_option_id, delivery_fee, status, created_on, total, shipping_address, customer_id, vat_total)
+                VALUES (@shipping_option_id, @delivery_fee, @status, @created_on, @total, @shipping_address, @customer_id, @vat_total)
+                RETURNING order_id", conn);
 
                 // Fills up the quary with the data needed. 
                 cmd.Parameters.AddWithValue("shipping_option_id", shipping_option_id);
@@ -118,9 +118,9 @@ namespace OMS.Access
                 // Creates the Quary to be send/executed by the database. 
                 // "RETURNING order_id" returns the ID.
                 using var cmd = new NpgsqlCommand(@"
-            INSERT INTO product (name, price, stock_quantity) 
-            VALUES (@name, @price, @stock_quantity) 
-            RETURNING product_id", conn);
+                INSERT INTO product (name, price, stock_quantity) 
+                VALUES (@name, @price, @stock_quantity) 
+                RETURNING product_id", conn);
 
                 // Fills up the quary with the data needed. 
                 cmd.Parameters.AddWithValue("name", product_name);
@@ -161,9 +161,9 @@ namespace OMS.Access
                 // Creates the Quary to be send/executed by the database. 
                 // "RETURNING order_id" returns the ID.
                 using var cmd = new NpgsqlCommand(@"
-            INSERT INTO item_list (order_id, product_id, quantity, price_per_unit) 
-            VALUES (@order_id, @product_id, @quantity, @price_per_unit) 
-            RETURNING item_id", conn);
+                INSERT INTO item_list (order_id, product_id, quantity, price_per_unit) 
+                VALUES (@order_id, @product_id, @quantity, @price_per_unit) 
+                RETURNING item_id", conn);
 
                 // Fills up the quary with the data needed. 
                 cmd.Parameters.AddWithValue("order_id", order_id);
@@ -203,10 +203,10 @@ namespace OMS.Access
                 // Creates the Quary to be send/executed by the database. 
                 // "RETURNING order_id" returns the ID.
                 using var cmd = new NpgsqlCommand(@"
-            INSERT INTO shipping (order_id, tracking_number, shipping_options_id) 
-            VALUES (@order_id, @tracking_number, @shipping_options_id) 
-            ON CONFLICT (tracking_number) DO NOTHING
-            RETURNING shipping_id", conn);
+                INSERT INTO shipping (order_id, tracking_number, shipping_options_id) 
+                VALUES (@order_id, @tracking_number, @shipping_options_id) 
+                ON CONFLICT (tracking_number) DO NOTHING
+                RETURNING shipping_id", conn);
 
                 // Fills up the quary with the data needed. 
                 cmd.Parameters.AddWithValue("order_id", order_id);
@@ -260,8 +260,8 @@ namespace OMS.Access
                 // Creates the Quary to be send/executed by the database. 
                 // "RETURNING order_id" returns the ID.
                 using var cmd = new NpgsqlCommand(@"
-            INSERT INTO shipping_options (delivery_option, price, delivery_company) 
-            VALUES (@delivery_option, @price, @delivery_company) RETURNING id", conn);
+                INSERT INTO shipping_options (delivery_option, price, delivery_company) 
+                VALUES (@delivery_option, @price, @delivery_company) RETURNING id", conn);
 
                 // Fills up the quary with the data needed. 
                 cmd.Parameters.AddWithValue("delivery_option", delivery_option);
@@ -322,12 +322,12 @@ namespace OMS.Access
             conn.Open();
 
             using var cmd = new NpgsqlCommand(@"
-        SELECT 
+            SELECT 
             s.shipping_id, s.tracking_number,
             so.delivery_option, so.price, so.delivery_company
-        FROM shipping s
-        JOIN shipping_options so ON s.shipping_options_id = so.id
-        WHERE s.order_id = @order_id", conn);
+            FROM shipping s
+            JOIN shipping_options so ON s.shipping_options_id = so.id
+            WHERE s.order_id = @order_id", conn);
 
             cmd.Parameters.AddWithValue("order_id", order_id);
 
@@ -352,9 +352,9 @@ namespace OMS.Access
             conn.Open();
 
             using var cmd = new NpgsqlCommand(@"
-        SELECT order_id, customer_id, created_on, shipping_option_id, shipping_address, status, total, vat_total
-        FROM orders
-        WHERE order_id = @order_id", conn);
+            SELECT order_id, customer_id, created_on, shipping_option_id, shipping_address, status, total, vat_total
+            FROM orders
+            WHERE order_id = @order_id", conn);
 
             cmd.Parameters.AddWithValue("order_id", order_id);
 
@@ -390,10 +390,10 @@ namespace OMS.Access
             conn.Open();
 
             using var cmd = new NpgsqlCommand(@"
-        SELECT 
+            SELECT 
             i.item_id, i.order_id, i.product_id, i.quantity, i.price_per_unit
-        FROM item_list i
-        WHERE i.order_id = @order_id", conn);
+            FROM item_list i
+            WHERE i.order_id = @order_id", conn);
             cmd.Parameters.AddWithValue("order_id", order_id);
 
             using var reader = cmd.ExecuteReader();

@@ -160,26 +160,26 @@ namespace OMS.Process
 
         // Get 
 
-        public Customer Get_Customer_Info(int customer_id)
+        public Customer Get_Customer_Info(int customer_ID)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (customer_id == null)
+                if (customer_ID == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (customer_id < 0)
+                if (customer_ID < 0)
                 {
-                    throw new ArgumentException("Customer Id can't be below zero.");
+                    throw new ArgumentException("Customer ID can't be below zero.");
                 }
 
 
                 // . 
-                return access_instance.Fetch_Customer_Database(customer_id);
+                return access_instance.Fetch_Customer_Database(customer_ID);
             }
             catch (ArgumentNullException e)
             {
@@ -194,40 +194,40 @@ namespace OMS.Process
         }
 
 
-        public string Get_Customer_Info_Str(int customer_id)
+        public string Get_Customer_Info_Str(int customer_ID)
         {
-            return (Get_Customer_Info(customer_id)).ToString();
+            return (Get_Customer_Info(customer_ID)).ToString();
         }
 
 
-        public List<string> Get_Customer_Info_StrList(int customer_id)
+        public List<string> Get_Customer_Info_StrList(int customer_ID)
         {
-            return (Get_Customer_Info(customer_id)).ToString_Array();
+            return (Get_Customer_Info(customer_ID)).ToString_Array();
         }
 
 
 
 
-        public List<Order> Get_CustomerOrders_List(int customer_id)
+        public List<Order> Get_CustomerOrders_List(int customer_ID)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (customer_id == null)
+                if (customer_ID == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (customer_id < 0)
+                if (customer_ID < 0)
                 {
-                    throw new ArgumentException("Customer Id can't be below zero.");
+                    throw new ArgumentException("Customer ID can't be below zero.");
                 }
 
 
                 // . 
-                return access_instance.Fetch_CustomerOrders_Database(customer_id);
+                return access_instance.Fetch_CustomerOrders_Database(customer_ID);
             }
             catch (ArgumentNullException e)
             {
@@ -242,9 +242,9 @@ namespace OMS.Process
         }
 
 
-        public string Get_CustomerOrders_List_Str(int customer_id)
+        public string Get_CustomerOrders_List_Str(int customer_ID)
         {
-            List<Order> temp_OrderList = Get_CustomerOrders_List(customer_id);
+            List<Order> temp_OrderList = Get_CustomerOrders_List(customer_ID);
             string combined_string = "";
 
             foreach (Order temp_Order in temp_OrderList)
@@ -256,9 +256,9 @@ namespace OMS.Process
         }
 
 
-        public List<string> Get_CustomerOrders_List_StrList(int customer_id)
+        public List<string> Get_CustomerOrders_List_StrList(int customer_ID)
         {
-            List<Order> temp_OrderList = Get_CustomerOrders_List(customer_id);
+            List<Order> temp_OrderList = Get_CustomerOrders_List(customer_ID);
             List<string> combined_string = new List<string>();
 
             for (int i = 0; i < temp_OrderList.Count; i++)
@@ -310,32 +310,32 @@ namespace OMS.Process
 
         // Update 
 
-        public bool Update_Customer_FirstName(int customer_id, string new_firstName)
+        public bool Update_Customer_FirstName(int customer_ID, string new_firstName)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (customer_id == null || new_firstName == null)
+                if (customer_ID == null || new_firstName == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (customer_id < 0)
+                if (customer_ID < 0)
                 {
                     throw new ArgumentException("Customer ID can't be below zero.");
                 }
 
                 // . 
-                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_id);
+                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_ID);
 
                 // . 
                 Updated_Customer_Info.first_name = new_firstName;
 
 
                 // . 
-                if (access_instance.Update_Customer_Database(customer_id, Updated_Customer_Info) >= 0)
+                if (access_instance.Update_Customer_Database(customer_ID, Updated_Customer_Info) >= 0)
                 {
                     return true;
                 }
@@ -357,32 +357,32 @@ namespace OMS.Process
         }
 
 
-        public bool Update_Customer_LastName(int customer_id, string new_lastName)
+        public bool Update_Customer_LastName(int customer_ID, string new_lastName)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (customer_id == null || new_lastName == null)
+                if (customer_ID == null || new_lastName == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (customer_id < 0)
+                if (customer_ID < 0)
                 {
                     throw new ArgumentException("Customer ID can't be below zero.");
                 }
 
                 // . 
-                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_id);
+                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_ID);
 
                 // . 
                 Updated_Customer_Info.last_name = new_lastName;
 
 
                 // . 
-                if (access_instance.Update_Customer_Database(customer_id, Updated_Customer_Info) >= 0)
+                if (access_instance.Update_Customer_Database(customer_ID, Updated_Customer_Info) >= 0)
                 {
                     return true;
                 }
@@ -404,32 +404,32 @@ namespace OMS.Process
         }
 
 
-        public bool Update_Customer_Address(int customer_id, Address new_address)
+        public bool Update_Customer_Address(int customer_ID, Address new_address)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (customer_id == null || new_address == null)
+                if (customer_ID == null || new_address == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (customer_id < 0)
+                if (customer_ID < 0)
                 {
                     throw new ArgumentException("Customer ID can't be below zero.");
                 }
 
                 // . 
-                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_id);
+                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_ID);
 
                 // . 
                 Updated_Customer_Info.address = new_address;
 
 
                 // . 
-                if (access_instance.Update_Customer_Database(customer_id, Updated_Customer_Info) >= 0)
+                if (access_instance.Update_Customer_Database(customer_ID, Updated_Customer_Info) >= 0)
                 {
                     return true;
                 }
@@ -451,32 +451,32 @@ namespace OMS.Process
         }
 
 
-        public bool Update_Customer_Email(int customer_id, string new_email)
+        public bool Update_Customer_Email(int customer_ID, string new_email)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (customer_id == null || new_email == null)
+                if (customer_ID == null || new_email == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (customer_id < 0)
+                if (customer_ID < 0)
                 {
                     throw new ArgumentException("Customer ID can't be below zero.");
                 }
 
                 // . 
-                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_id);
+                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_ID);
 
                 // . 
                 Updated_Customer_Info.email = new_email;
 
 
                 // . 
-                if (access_instance.Update_Customer_Database(customer_id, Updated_Customer_Info) >= 0)
+                if (access_instance.Update_Customer_Database(customer_ID, Updated_Customer_Info) >= 0)
                 {
                     return true;
                 }
@@ -498,32 +498,32 @@ namespace OMS.Process
         }
 
 
-        public bool Update_Customer_PhoneNumber(int customer_id, int new_phoneNumber)
+        public bool Update_Customer_PhoneNumber(int customer_ID, int new_phoneNumber)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (customer_id == null || new_phoneNumber == null)
+                if (customer_ID == null || new_phoneNumber == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (customer_id < 0)
+                if (customer_ID < 0)
                 {
                     throw new ArgumentException("Customer ID can't be below zero.");
                 }
 
                 // . 
-                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_id);
+                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_ID);
 
                 // . 
                 Updated_Customer_Info.phone_number = new_phoneNumber;
 
 
                 // . 
-                if (access_instance.Update_Customer_Database(customer_id, Updated_Customer_Info) >= 0)
+                if (access_instance.Update_Customer_Database(customer_ID, Updated_Customer_Info) >= 0)
                 {
                     return true;
                 }
@@ -545,32 +545,32 @@ namespace OMS.Process
         }
 
 
-        public bool Update_Customer_Type(int customer_id, CustomerType new_type)
+        public bool Update_Customer_Type(int customer_ID, CustomerType new_type)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (customer_id == null || new_type == null)
+                if (customer_ID == null || new_type == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (customer_id < 0)
+                if (customer_ID < 0)
                 {
                     throw new ArgumentException("Customer ID can't be below zero.");
                 }
 
                 // . 
-                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_id);
+                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_ID);
 
                 // . 
                 Updated_Customer_Info.customer_type = new_type;
 
 
                 // . 
-                if (access_instance.Update_Customer_Database(customer_id, Updated_Customer_Info) >= 0)
+                if (access_instance.Update_Customer_Database(customer_ID, Updated_Customer_Info) >= 0)
                 {
                     return true;
                 }
@@ -592,32 +592,32 @@ namespace OMS.Process
         }
 
 
-        public bool Update_Customer_Affiliation(int customer_id, Affiliation new_affiliation)
+        public bool Update_Customer_Affiliation(int customer_ID, Affiliation new_affiliation)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (customer_id == null || new_affiliation == null)
+                if (customer_ID == null || new_affiliation == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (customer_id < 0)
+                if (customer_ID < 0)
                 {
                     throw new ArgumentException("Customer ID can't be below zero.");
                 }
 
                 // . 
-                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_id);
+                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_ID);
 
                 // . 
                 Updated_Customer_Info.affiliation = new_affiliation;
 
 
                 // . 
-                if (access_instance.Update_Customer_Database(customer_id, Updated_Customer_Info) >= 0)
+                if (access_instance.Update_Customer_Database(customer_ID, Updated_Customer_Info) >= 0)
                 {
                     return true;
                 }
@@ -786,26 +786,26 @@ namespace OMS.Process
 
         // Delete 
 
-        public bool Delete_Customer(int customer_id)
+        public bool Delete_Customer(int customer_ID)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (customer_id == null)
+                if (customer_ID == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (customer_id < 0)
+                if (customer_ID < 0)
                 {
                     throw new ArgumentException("Customer ID can't be below zero.");
                 }
 
 
                 // . 
-                if (access_instance.Delete_Customer_Database(customer_id) >= 0)
+                if (access_instance.Delete_Customer_Database(customer_ID) >= 0)
                 {
                     return true;
                 }

@@ -60,9 +60,9 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="product_id"></param>
+        /// <param name="product_ID"></param>
         /// <returns></returns>
-        public Product Get_Product(int product_id);
+        public Product Get_Product(int product_ID);
 
         /// <summary>
         /// 
@@ -73,16 +73,16 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="product_id"></param>
+        /// <param name="product_ID"></param>
         /// <returns></returns>
-        public int Get_Product_CurrentlyInstock(int product_id);
+        public int Get_Product_CurrentlyInstock(int product_ID);
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="product_id"></param>
+        /// <param name="product_ID"></param>
         /// <returns></returns>
-        public int Get_Product_CurrentlyAvaliable(int product_id);
+        public int Get_Product_CurrentlyAvaliable(int product_ID);
 
 
 
@@ -97,26 +97,26 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="product_id"></param>
+        /// <param name="product_ID"></param>
         /// <param name="new_name"></param>
         /// <returns></returns>
-        public bool Update_Product_Name(int product_id, string new_name);
+        public bool Update_Product_Name(int product_ID, string new_name);
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="product_id"></param>
+        /// <param name="product_ID"></param>
         /// <param name="new_instock"></param>
         /// <returns></returns>
-        public bool Update_Product_Instock(int product_id, int new_instock);
+        public bool Update_Product_Instock(int product_ID, int new_instock);
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="product_id"></param>
+        /// <param name="product_ID"></param>
         /// <param name="new_avaliable"></param>
         /// <returns></returns>
-        public bool Update_Product_Avaliable(int product_id, int new_avaliable);
+        public bool Update_Product_Avaliable(int product_ID, int new_avaliable);
 
 
 
@@ -175,9 +175,9 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="product_id"></param>
+        /// <param name="product_ID"></param>
         /// <returns></returns>
-        public bool Delete_Product(int product_id);
+        public bool Delete_Product(int product_ID);
 
 
 

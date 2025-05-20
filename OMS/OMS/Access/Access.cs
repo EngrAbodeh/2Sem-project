@@ -264,47 +264,50 @@ namespace OMS.Access
 
         public int Create_Product_Database(Product new_Product)
         {
-            return
+            return stock_handler.Create_Product_Database(new_Product);
         }
 
 
         public Product Fetch_Product_Database(int product_ID)
         {
-            return
+            return stock_handler.Fetch_Product_Database(product_ID);
         }
 
 
         public List<Product> Fetch_All_Products_Database()
         {
-            return
+            return stock_handler.Fetch_All_Products_Database();
         }
 
 
 
         public int Update_Product_Database(int product_ID, Product updated_Product)
         {
-            return
+            return stock_handler.Update_Product_Database(product_ID, updated_Product);
         }
 
 
-        public List<Product> Search_forProduct_Name(string product_name);
+        public List<Product> Search_forProduct_Name(string product_name)
+        {
+            return stock_handler.Search_forProduct_Name(product_name);
+        }
 
 
         public List<Product> Search_forProduct_Price(double product_minPrice, double product_maxPrice)
         {
-            return
+            return stock_handler.Search_forProduct_Price(product_minPrice, product_maxPrice);
         }
 
 
         public List<Order> Search_forOrders_Product_Date(int product_ID, DateTime soldOn_Date, TimeStamp_Duration time_period)
         {
-            return
+            return stock_handler.Search_forOrders_Product_Date(product_ID, soldOn_Date, time_period);
         }
 
 
         public int Delete_Product_Database(int product_ID)
         {
-            return
+            return stock_handler.Delete_Product_Database(product_ID);
         }
 
 

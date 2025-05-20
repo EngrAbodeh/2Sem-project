@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace OMS.Process
 {
@@ -39,13 +40,17 @@ namespace OMS.Process
                 // .  
                 if (product_ID < 0)
                 {
-                    throw new ArgumentException("Product Id can't be below zero.");
+                    throw new ArgumentException("Product ID can't be below zero.");
                 }
-                else if (avalible_quantity < 0)
+                if (string.IsNullOrEmpty(product_name))
+                {
+                    throw new ArgumentException("Product name can't be empty.");
+                }
+                if (avalible_quantity < 0)
                 {
                     throw new ArgumentException("Avalible quantity can't be below zero.");
                 }
-                else if (stock_quantity < 0)
+                if (stock_quantity < 0)
                 {
                     throw new ArgumentException("Quantity in stock can't be below zero.");
                 }
@@ -101,26 +106,26 @@ namespace OMS.Process
 
 
         // Get 
-        public Product Get_Product(int product_id)
+        public Product Get_Product(int product_ID)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (product_id == null)
+                if (product_ID == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (product_id < 0)
+                if (product_ID < 0)
                 {
-                    throw new ArgumentException("Product Id can't be below zero.");
+                    throw new ArgumentException("Product ID can't be below zero.");
                 }
 
 
                 // Creating temperary object of the "new" order. 
-                return access_instance.Fetch_Product_Database(product_id);
+                return access_instance.Fetch_Product_Database(product_ID);
             }
             catch (ArgumentNullException e)
             {
@@ -153,25 +158,25 @@ namespace OMS.Process
             }
         }
 
-        public int Get_Product_CurrentlyInstock(int product_id)
+        public int Get_Product_CurrentlyInstock(int product_ID)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (product_id == null)
+                if (product_ID == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (product_id < 0)
+                if (product_ID < 0)
                 {
-                    throw new ArgumentException("Product Id can't be below zero.");
+                    throw new ArgumentException("Product ID can't be below zero.");
                 }
 
                 // Creating temperary object of the "new" order. 
-                Product temp_product = access_instance.Fetch_Product_Database(product_id);
+                Product temp_product = access_instance.Fetch_Product_Database(product_ID);
 
 
                 // Creating temperary object of the "new" order. 
@@ -189,25 +194,25 @@ namespace OMS.Process
             }
         }
 
-        public int Get_Product_CurrentlyAvaliable(int product_id)
+        public int Get_Product_CurrentlyAvaliable(int product_ID)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (product_id == null)
+                if (product_ID == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (product_id < 0)
+                if (product_ID < 0)
                 {
-                    throw new ArgumentException("Product Id can't be below zero.");
+                    throw new ArgumentException("Product ID can't be below zero.");
                 }
 
                 // Creating temperary object of the "new" order. 
-                Product temp_product = access_instance.Fetch_Product_Database(product_id);
+                Product temp_product = access_instance.Fetch_Product_Database(product_ID);
 
 
                 // Creating temperary object of the "new" order. 
@@ -230,26 +235,26 @@ namespace OMS.Process
 
 
         // Update 
-        public bool Update_Product_Name(int product_id, string new_name)
+        public bool Update_Product_Name(int product_ID, string new_name)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (product_id == null || new_name == null)
+                if (product_ID == null || new_name == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (product_id < 0)
+                if (product_ID < 0)
                 {
-                    throw new ArgumentException("Product Id can't be below zero.");
+                    throw new ArgumentException("Product ID can't be below zero.");
                 }
 
 
                 // Creating temperary object of the "new" order. 
-                Product updated_product = access_instance.Fetch_Product_Database(product_id);
+                Product updated_product = access_instance.Fetch_Product_Database(product_ID);
 
 
                 // . 
@@ -278,26 +283,26 @@ namespace OMS.Process
             }
         }
 
-        public bool Update_Product_Instock(int product_id, int new_instock)
+        public bool Update_Product_Instock(int product_ID, int new_instock)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (product_id == null || new_instock == null)
+                if (product_ID == null || new_instock == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (product_id < 0)
+                if (product_ID < 0)
                 {
-                    throw new ArgumentException("Product Id can't be below zero.");
+                    throw new ArgumentException("Product ID can't be below zero.");
                 }
 
 
                 // Creating temperary object of the "new" order. 
-                Product updated_product = access_instance.Fetch_Product_Database(product_id);
+                Product updated_product = access_instance.Fetch_Product_Database(product_ID);
 
 
                 // . 
@@ -326,26 +331,26 @@ namespace OMS.Process
             }
         }
 
-        public bool Update_Product_Avaliable(int product_id, int new_avaliable)
+        public bool Update_Product_Avaliable(int product_ID, int new_avaliable)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (product_id == null || new_avaliable == null)
+                if (product_ID == null || new_avaliable == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (product_id < 0)
+                if (product_ID < 0)
                 {
-                    throw new ArgumentException("Product Id can't be below zero.");
+                    throw new ArgumentException("Product ID can't be below zero.");
                 }
 
 
                 // Creating temperary object of the "new" order. 
-                Product updated_product = access_instance.Fetch_Product_Database(product_id);
+                Product updated_product = access_instance.Fetch_Product_Database(product_ID);
 
 
                 // . 
@@ -529,26 +534,26 @@ namespace OMS.Process
 
 
         // Delete 
-        public bool Delete_Product(int product_id)
+        public bool Delete_Product(int product_ID)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (product_id == null)
+                if (product_ID == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (product_id < 0)
+                if (product_ID < 0)
                 {
-                    throw new ArgumentException("Product Id can't be below zero.");
+                    throw new ArgumentException("Product ID can't be below zero.");
                 }
 
 
                 // 
-                if (access_instance.Delete_Product_Database(product_id) >= 0)
+                if (access_instance.Delete_Product_Database(product_ID) >= 0)
                 {
                     return true;
                 }
