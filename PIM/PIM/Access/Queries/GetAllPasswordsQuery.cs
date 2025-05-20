@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using Npgsql;
 using PIM.Data.Queries;
-using PIM.Models;
 
 namespace PIM.Access.Queries;
 

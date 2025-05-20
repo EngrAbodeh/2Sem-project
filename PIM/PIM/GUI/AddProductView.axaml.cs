@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.Data.Common;
 using System.Linq;
 using System.Threading.Tasks;
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml;
 using Npgsql;
 using PIM.Data;
 using PIM.Data.Queries;
@@ -23,20 +21,12 @@ public partial class AddProductView : UserControl
     {
         InitializeComponent();
         MyComboBox.ItemsSource = _availableTags;
-        _ = LoadCategoriesFromDatabase();
         productsAPI = ProductsAPI.GetProductAPI();
+        LoadCategoriesFromDatabase();
     }
-    /*
-    public static async Task<NpgsqlConnection> GetConnectionAsync()
-    {
-        
-        var connection = new NpgsqlConnection(UserCredentials.ConnectionString);
-        await connection.OpenAsync();
-        return connection;
-    }*/
     
     private async Task LoadCategoriesFromDatabase()
-    {   // connection to Joachims API
+    {   // connection to API
         
         DatabaseConnection connection = productsAPI.GetConnection();
         
@@ -51,25 +41,13 @@ public partial class AddProductView : UserControl
         
         
         _availableTags.Clear(); // Clear local cache
-    
-        /*
-        using var connection = await GetConnectionAsync();
-        using var command = new NpgsqlCommand("SELECT category FROM categories", connection);
-        using var reader = await command.ExecuteReaderAsync();
-        */
+        
         
         Dictionary<string, object?> param = new Dictionary<string, object?>(){ };
 
         GetCategoryNamesQuery query = new GetCategoryNamesQuery(param);
 
         _availableTags = await connection.ExecuteQueryAsync<string>(query); // Executing the query via (DatabaseConnection) connection
-        
-        /*
-        while (await reader.ReadAsync())
-        {
-            _availableTags.Add(reader.GetString(0));
-        }
-        */
         
         MyComboBox.ItemsSource = null;
         MyComboBox.ItemsSource = _availableTags;
@@ -170,18 +148,18 @@ public partial class AddProductView : UserControl
     
     private async void NewCategory(object? sender, RoutedEventArgs e)
     {
-        string newTag = NewTagTextBox.Text.Trim();
+        string? newTag = NewTagTextBox?.Text?.Trim();
+
+        if (string.IsNullOrEmpty(newTag))
+        {
+            NewTagConfirm.Text = "Please enter a valid tag";
+            return;
+        }
         
         if (!string.IsNullOrEmpty(newTag))
         {
-            /* using var connection = await GetConnectionAsync();*/
             try
             {
-                /*
-                var cmd = new NpgsqlCommand("INSERT INTO categories (category) VALUES (@name) ON CONFLICT DO NOTHING", connection);
-                cmd.Parameters.AddWithValue("@name", newTag);
-                await cmd.ExecuteNonQueryAsync();*/
-
                 await LoadCategoriesFromDatabase(); // Refresh UI
                 NewTagConfirm.Text = $"Created tag: {newTag}";
             }
@@ -191,6 +169,8 @@ public partial class AddProductView : UserControl
             }
         }
     }
+    
+    
 
     private void ClearHandler(object? sender, RoutedEventArgs e)
     {
@@ -251,4 +231,13 @@ public partial class AddProductView : UserControl
         }
     }
 
+    private void BackButton(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        MainWindow main = (MainWindow)this.VisualRoot;
+        TabItem productsTab = main.FindControl<TabItem>("ViewProductsTab");
+        if (productsTab.Content is ViewAllProducts viewAllProducts)
+        {
+            viewAllProducts.ProductsContent.Content = new ViewAllProducts();
+        }
+    }
 }

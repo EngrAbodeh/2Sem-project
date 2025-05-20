@@ -1,8 +1,6 @@
 using System.Threading.Tasks;
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml;
 using Npgsql;
 
 namespace PIM;
@@ -19,6 +17,14 @@ public partial class UserManagementView : UserControl
         await connection.OpenAsync();
         return connection;
     }
+    //back button
+    private void BackButton(object? sender, RoutedEventArgs e)
+    {
+        var main = (MainWindow)this.VisualRoot;
+        var tabControl = main.FindControl<TabControl>("MainTabs");
+        tabControl.SelectedIndex = 0; // 0 = Login tab
+    }
+
 
     // Add user button
     private async void Button_Add_User(object? sender, RoutedEventArgs e)

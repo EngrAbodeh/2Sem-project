@@ -22,16 +22,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Update="GUI\AddFileView.axaml.cs">
-      <DependentUpon>AddFileView.axaml</DependentUpon>
+    <Compile Update="GUI\ImportExportView.axaml.cs">
+      <DependentUpon>ImportExportView.axaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="GUI\AddProductView.axaml.cs">
       <DependentUpon>AddProductView.axaml</DependentUpon>
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Update="GUI\DeleteProductView.axaml.cs">
-      <DependentUpon>DeleteProductView.axaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="GUI\LoginView.axaml.cs">
@@ -46,6 +42,9 @@
       <DependentUpon>UpdateProductView.axaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="GUI\ViewAllProducts.axaml.cs">
+      <DependentUpon>ViewAllProducts.axaml</DependentUpon>
+    </Compile>
     <Compile Update="GUI\UserManagementView.axaml.cs">
       <DependentUpon>UserManagementView.axaml</DependentUpon>
       <SubType>Code</SubType>
@@ -55,6 +54,10 @@
       <SubType>Code</SubType>
     </Compile>
 		<AvaloniaResource Include="Assets\**" />
+		<Compile Update="GUI\App.axaml.cs">
+		  <DependentUpon>App.axaml</DependentUpon>
+		  <SubType>Code</SubType>
+		</Compile>
   </ItemGroup>
 
   <ItemGroup>

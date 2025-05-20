@@ -5,69 +5,64 @@
         xmlns:pim="clr-namespace:PIM"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="PIM.MainWindow"
-        Title="PIM">
-  <Grid>
-    <Grid.RowDefinitions>
-      <RowDefinition Height="1*"/>
-    </Grid.RowDefinitions>
-    
-    <TabControl Grid.Row="0">
-      <!-- Log in Tab -->
-      <TabItem>
-        <TabItem.Header>
-          <TextBlock>Log in</TextBlock>
-        </TabItem.Header>
-        <pim:LoginView/>
-      </TabItem>
-      
-      <!-- User Management Tab -->
-      <TabItem Name="UserManagementTab" IsVisible="False">
-        <TabItem.Header>
-          <TextBlock>User Management</TextBlock>
-        </TabItem.Header>
-        <pim:UserManagementView/>
-      </TabItem>
-      
-      <!-- Delete Product Tab -->
-      <TabItem Name="DeleteProductTab" IsVisible="False">
-        <TabItem.Header>
-          <TextBlock>Delete Product</TextBlock>
-        </TabItem.Header>
-        <pim:DeleteProductView/>
-      </TabItem>
-      
-      <!-- Add Product Tab -->
-      <TabItem Name="AddProductTab" IsVisible="False">
-        <TabItem.Header>
-          <TextBlock>Add Product</TextBlock>
-        </TabItem.Header>
-        <pim:AddProductView/>
-      </TabItem>
-      
-      <!-- Update Product Tab -->
-      <TabItem Name="UpdateProductTab" IsVisible="False">
-        <TabItem.Header>
-          <TextBlock>Update Product</TextBlock>
-        </TabItem.Header>
-        <pim:UpdateProductView/>
-      </TabItem>
-      
-      <!-- Picture Identifier Tab -->
-      <TabItem Name="PictureIdentifierTab" IsVisible="False">
-        <TabItem.Header>
-          <TextBlock>Picture Identifier</TextBlock>
-        </TabItem.Header>
-        <pim:PictureIdentifierView/>
-      </TabItem>
-      
-      <!-- Add File Tab -->
-      <TabItem Name="AddFileTab" IsVisible="False">
-        <TabItem.Header>
-          <TextBlock>Add File</TextBlock>
-        </TabItem.Header>
-        <pim:AddFileView/>
-      </TabItem>
-      
-    </TabControl>
-  </Grid>
+        Title="PIM"
+        WindowState="Maximized"
+        Background="White"> 
+
+    <!--styling all the tabs at the same time with style-->
+    <Window.Styles>
+        <Style Selector="TextBlock.tab">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="SteelBlue"/>
+            <Setter Property="Margin" Value="12,6"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+        </Grid.RowDefinitions>
+        <TabControl x:Name="MainTabs" Grid.Row="0">
+
+            <!-- Home -->
+            <TabItem>
+                <TabItem.Header>
+                    <TextBlock Classes="tab">HOME</TextBlock>
+                </TabItem.Header>
+                <pim:LoginView/>
+            </TabItem>
+            
+            <!-- User Management  -->
+            <TabItem Name="UserManagementTab" IsVisible="False">
+                <TabItem.Header>
+                    <TextBlock Classes="tab">USER MANAGEMENT</TextBlock>
+                </TabItem.Header>
+                <pim:UserManagementView/>
+            </TabItem>
+
+            
+            <!-- View all products -->
+            <TabItem Name="ViewProductsTab" IsVisible="False">
+                <TabItem.Header>
+                    <TextBlock Classes="tab">MANAGE PRODUCTS</TextBlock>
+                </TabItem.Header>
+                <pim:ViewAllProducts/>
+            </TabItem>
+            
+            
+
+
+            <!-- Import / Export Tab -->
+            <TabItem Name="ImportExportTab" IsVisible="False">
+                <TabItem.Header>
+                    <TextBlock Classes="tab">IMPORT / EXPORT</TextBlock>
+                </TabItem.Header>
+                <pim:ImportExportView/>
+            </TabItem>
+
+            
+
+        </TabControl>
+    </Grid>
 </Window>

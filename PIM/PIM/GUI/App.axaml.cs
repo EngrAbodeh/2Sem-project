@@ -1,13 +1,7 @@
-using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using Avalonia.Platform;
-using System.IO;
-using System.Reflection;
-using Avalonia.Media.Imaging;
-using Avalonia.Utilities;
 
 namespace PIM
 {
