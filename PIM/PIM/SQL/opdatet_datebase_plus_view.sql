@@ -2,7 +2,9 @@ DROP VIEW IF EXISTS
     export_view;
 
 DROP FUNCTION IF EXISTS
-    FindProducts,
+    FindProducts;
+
+DROP FUNCTION IF EXISTS
     exportSearch;
 
 DROP TABLE IF EXISTS
