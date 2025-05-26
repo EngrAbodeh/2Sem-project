@@ -10,11 +10,13 @@ namespace OMS.DataTypes
     /// <c> Order : </c> <br/>  
     /// A class that represent a specific order in the OMS system. <br/>  
     /// </summary>
-    public class Order : Order_Data, IOrder
+    public class Order : Order_Data, IOrder, IComparable<Order>
     {
         private readonly int order_ID;
         private readonly int customer_ID;
         private readonly int shipping_ID;
+
+        private readonly DateTime created_on;
 
 
         /// <summary>
@@ -25,9 +27,10 @@ namespace OMS.DataTypes
         /// <param name="shipping_info"></param>
         public Order(Customer customer_info, List<Item> item_List, Shipping shipping_info) : base(customer_info, item_List, shipping_info)
         {
-            order_ID = -1;
-            customer_ID = -1;
-            shipping_ID = -1;
+            this.order_ID = -1;
+            this.customer_ID = -1;
+            this.shipping_ID = -1;
+            this.created_on = DateTime.MinValue;
         }
 
 
@@ -40,9 +43,10 @@ namespace OMS.DataTypes
         /// <param name="shipping_Address"></param>
         public Order(Customer customer_info, List<Item> item_List, Shipping shipping_info, Address shipping_Address) : base(customer_info, item_List, shipping_info, shipping_Address)
         {
-            order_ID = -1;
-            customer_ID = -1;
-            shipping_ID = -1;
+            this.order_ID = -1;
+            this.customer_ID = -1;
+            this.shipping_ID = -1;
+            this.created_on = DateTime.MinValue;
         }
 
 
@@ -55,11 +59,12 @@ namespace OMS.DataTypes
         /// <param name="customer_info"></param>
         /// <param name="shipping_info"></param>
         /// <param name="item_List"></param>
-        public Order(int order_ID, int customer_ID, int shipping_ID, Customer customer_info, Shipping shipping_info, List<Item> item_List) : base(customer_info, item_List, shipping_info)
+        public Order(int order_ID, int customer_ID, int shipping_ID, DateTime created_on, Customer customer_info, Shipping shipping_info, List<Item> item_List) : base(customer_info, item_List, shipping_info)
         {
             this.order_ID = order_ID;
             this.customer_ID = customer_ID;
             this.shipping_ID = shipping_ID;
+            this.created_on = created_on;
         }
 
 
@@ -73,11 +78,12 @@ namespace OMS.DataTypes
         /// <param name="shipping_info"></param>
         /// <param name="item_List"></param>
         /// <param name="shipping_Address"></param>
-        public Order(int order_ID, int customer_ID, int shipping_ID, Customer customer_info, Shipping shipping_info, List<Item> item_List, Address shipping_Address) : base(customer_info, item_List, shipping_info, shipping_Address)
+        public Order(int order_ID, int customer_ID, int shipping_ID, DateTime created_on, Customer customer_info, Shipping shipping_info, List<Item> item_List, Address shipping_Address) : base(customer_info, item_List, shipping_info, shipping_Address)
         {
             this.order_ID = order_ID;
             this.customer_ID = customer_ID;
             this.shipping_ID = shipping_ID;
+            this.created_on= created_on;
         }
 
 
@@ -97,6 +103,11 @@ namespace OMS.DataTypes
         public int Get_Shipping_ID()
         {
             return shipping_ID;
+        }
+
+        public DateTime Get_CreatedOn_TimeStamp()
+        {
+            return created_on;
         }
 
 
@@ -312,9 +323,37 @@ namespace OMS.DataTypes
 
 
 
-        public static int Compare(Order order_1, Order order_2)
+        public int CompareTo(Order? order_1)
         {
-            return -1;
+            if (order_1 == null) return 1;
+
+            if ((this.order_ID - order_1.order_ID) != 0)
+            {
+                return this.order_ID - order_1.order_ID;
+            }
+
+            if ((this.customer_ID - order_1.customer_ID) != 0)
+            {
+                return this.customer_ID - order_1.customer_ID;
+            }
+
+            if ((this.shipping_ID - order_1.shipping_ID) != 0)
+            {
+                return this.shipping_ID - order_1.shipping_ID;
+            }
+
+            if (DateTime.Compare(this.created_on, order_1.created_on) != 0)
+            {
+                return DateTime.Compare(this.created_on, order_1.created_on);
+            }
+
+            if (base.CompareTo( (Order_Data) order_1 ) != 0)
+            {
+                return base.CompareTo((Order_Data)order_1);
+            }
+
+
+            return 0;
         }
 
 
@@ -326,22 +365,30 @@ namespace OMS.DataTypes
 
         public override string ToString_Custom(string assign_string = ":", string separator_string = "\n")
         {
-            return String.Join(separator_string, ToString_Array(assign_string));
+            return String.Join(separator_string, ToString_List(assign_string));
         }
 
 
-        public override string[] ToString_Array(string assign_string = ":")
+        public override List<string> ToString_List(string assign_string = ":")
         {
-            string[] stringArray = new string[1];
-            stringArray[0] = "";
-            return stringArray;
+            List<string> temp_string_1 = new List<string>();
+
+            List<string> temp_string_2 = base.ToString_List(assign_string);
+
+            List<string> stringList = new List<string>();
+
+            temp_string_1.Add( "Order ID " + assign_string + " " + this.order_ID );
+            temp_string_1.Add( "Customer ID " + assign_string + " " + this.customer_ID );
+            temp_string_1.Add( "Shipping ID " + assign_string + " " + this.shipping_ID );
+
+            stringList.AddRange(temp_string_1);
+            stringList.AddRange(temp_string_2);
+
+            return stringList;
         }
-
-
-
-
 
     }
+
 
 
 

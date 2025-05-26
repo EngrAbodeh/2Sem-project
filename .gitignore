@@ -30,3 +30,4 @@ appsettings*.json
 pgdata/
 *.pgsql
 *.psql
+/DAM/DAM 1/DAMDatabase/Media

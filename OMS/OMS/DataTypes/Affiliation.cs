@@ -4,7 +4,6 @@ using System.Linq;
 using System.Runtime.ConstrainedExecution;
 using System.Text;
 using System.Threading.Tasks;
-using System.Xml.Linq;
 
 namespace OMS.DataTypes
 {
@@ -14,7 +13,7 @@ namespace OMS.DataTypes
     /// <c> Addiliation : </c> <br/>  
     /// A class that contains the informations related to an affiliation like instituts, companies or groups. <br/>
     /// </summary>
-    public class Affiliation
+    public class Affiliation : IComparable<Affiliation>
     {
         public int CVR;
         public string name;
@@ -37,9 +36,26 @@ namespace OMS.DataTypes
 
 
 
-        public static int Compare(Affiliation affiliation_1, Affiliation affiliation_2)
+        public int CompareTo(Affiliation? affiliation_1)
         {
-            return -1;
+            if (affiliation_1 == null) return 1;
+
+            if ((this.CVR - affiliation_1.CVR) != 0)
+            {
+                return this.CVR - affiliation_1.CVR;
+            }
+
+            if (string.Compare(this.name, affiliation_1.name) != 0)
+            {
+                return string.Compare(this.name, affiliation_1.name);
+            }
+
+            if (address.CompareTo(affiliation_1.address) != 0)
+            {
+                return address.CompareTo(affiliation_1.address);
+            }
+
+            return 0;
         }
 
 
@@ -51,18 +67,30 @@ namespace OMS.DataTypes
 
         public string ToString_Custom(string assign_string = ":", string separator_string = "\n")
         {
-            return String.Join(separator_string, ToString_Array(assign_string));
+            return String.Join(separator_string, ToString_List(assign_string));
         }
 
 
-        public string[] ToString_Array(string assign_string = ":")
+        public List<string> ToString_List(string assign_string = ":")
         {
-            string[] stringArray = new string[1];
-            stringArray[0] = "";
-            return stringArray;
+            List<string> temp_string_1 = new List<string>();
+
+            List<string> temp_string_2 = address.ToString_List(assign_string);
+
+            List<string> stringList = new List<string>();
+
+            temp_string_1.Add( "CVR " + assign_string + " " + this.CVR );
+            temp_string_1.Add( "name " + assign_string + " " + this.name );
+
+            stringList.AddRange(temp_string_1);
+            stringList.AddRange(temp_string_2);
+
+            return stringList;
         }
 
     }
+
+
 
 
 }

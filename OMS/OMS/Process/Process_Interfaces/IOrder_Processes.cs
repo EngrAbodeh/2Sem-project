@@ -35,16 +35,6 @@ namespace OMS.Process.Process_Interfaces
 
 
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="delivery_option"></param>
-        /// <param name="shipping_price"></param>
-        /// <param name="company_name"></param>
-        /// <returns></returns>
-        public int Create_Shipping_Options(Delivery_option delivery_option, double shipping_price, string company_name);
-
-
 
 
 
@@ -56,25 +46,25 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
+        /// <param name="order_ID"></param>
         /// <returns></returns>
-        public Order Get_Order_Info(int order_id);
+        public Order Get_Order_Info(int order_ID);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
+        /// <param name="order_ID"></param>
         /// <returns></returns>
-        public string Get_Order_Info_Str(int order_id);
+        public string Get_Order_Info_Str(int order_ID);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
+        /// <param name="order_ID"></param>
         /// <returns></returns>
-        public string[] Get_Order_Info_StrArray(int order_id);
+        public List<string> Get_Order_Info_StrList(int order_ID);
 
 
 
@@ -83,25 +73,25 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
+        /// <param name="order_ID"></param>
         /// <returns></returns>
-        public Address Get_Order_ShippingAddress(int order_id);
+        public Address Get_Order_ShippingAddress(int order_ID);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
+        /// <param name="order_ID"></param>
         /// <returns></returns>
-        public string Get_Order_ShippingAddress_Str(int order_id);
+        public string Get_Order_ShippingAddress_Str(int order_ID);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
+        /// <param name="order_ID"></param>
         /// <returns></returns>
-        public string[] Get_Order_ShippingAddress_StrArray(int order_id);
+        public List<string> Get_Order_ShippingAddress_StrList(int order_ID);
 
 
 
@@ -114,46 +104,37 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
-        /// <param name="customer_id"></param>
-        /// <returns></returns>
-        public bool Update_Order_Customer(int order_id, int customer_id);
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="order_id"></param>
+        /// <param name="order_ID"></param>
         /// <param name="shipping_address"></param>
         /// <returns></returns>
-        public bool Update_Order_Address(int order_id, Address shipping_address);
+        public bool Update_Order_Address(int order_ID, Address shipping_address);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
+        /// <param name="order_ID"></param>
         /// <param name="status"></param>
         /// <returns></returns>
-        public bool Update_Order_Status(int order_id, OrderStatus status);
+        public bool Update_Order_Status(int order_ID, OrderStatus status);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
+        /// <param name="order_ID"></param>
         /// <param name="new_procent_discount"></param>
         /// <returns></returns>
-        public bool Update_Order_Procent_Discount(int order_id, double new_procent_discount);
+        public bool Update_Order_Procent_Discount(int order_ID, double new_procent_discount);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
+        /// <param name="order_ID"></param>
         /// <param name="new_flat_discount"></param>
         /// <returns></returns>
-        public bool Update_Order_Flat_Discount(int order_id, double new_flat_discount);
+        public bool Update_Order_Flat_Discount(int order_ID, double new_flat_discount);
 
 
 
@@ -161,28 +142,71 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
+        /// <param name="order_ID"></param>
         /// <param name="addTo_procent_discount"></param>
         /// <returns></returns>
-        public bool Add_Order_Procent_Discount(int order_id, double addTo_procent_discount);
+        public bool Add_Order_Procent_Discount(int order_ID, double addTo_procent_discount);
         
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
+        /// <param name="order_ID"></param>
         /// <param name="addTo_flat_discount"></param>
         /// <returns></returns>
-        public bool Add_Order_Flat_Discount(int order_id, double addTo_flat_discount);
+        public bool Add_Order_Flat_Discount(int order_ID, double addTo_flat_discount);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
+        /// <param name="order_ID"></param>
         /// <param name="add_Item_to_ItemList"></param>
         /// <returns></returns>
-        public bool Add_Order_Item(int order_id, Item add_Item_to_ItemList);
+        public bool Add_Order_Item(int order_ID, Item add_Item_to_ItemList);
+
+
+
+
+
+
+
+
+        // Search
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="customer_ID"></param>
+        /// <returns></returns>
+        public List<Order> Search_forOrder_CustomerID(int customer_ID);
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="product_ID"></param>
+        /// <returns></returns>
+        public List<Order> Search_forOrder_ProductID(int product_ID);
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="email"></param>
+        /// <returns></returns>
+        public List<Order> Search_forOrder_Email(string email);
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="created_on"></param>
+        /// <returns></returns>
+        public List<Order> Search_forOrder_Date(DateTime created_on);
+
+
+
 
 
 
@@ -194,9 +218,9 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
+        /// <param name="order_ID"></param>
         /// <returns></returns>
-        public bool Delete_Order(int order_id);
+        public bool Delete_Order(int order_ID);
 
 
 

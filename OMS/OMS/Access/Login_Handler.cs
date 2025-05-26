@@ -17,6 +17,7 @@ namespace OMS.Access
 
         public Login_Handler(string connString)
         {
+            this.connString = connString;
         }
 
 

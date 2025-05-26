@@ -27,4 +27,8 @@
     <ProjectReference Include="..\OMS\OMS.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="DataTypes\" />
+  </ItemGroup>
+
 </Project>

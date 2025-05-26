@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace OMS.DataTypes
 {
-    public class Shipping
+    public class Shipping : IComparable<Shipping>
     {
         public int shipping_ID;
         public Shipping_Option shipping_option;
@@ -14,7 +14,7 @@ namespace OMS.DataTypes
 
         public Shipping(Shipping_Option shipping_option)
         {
-            shipping_ID = -1;
+            this.shipping_ID = -1;
             this.shipping_option = shipping_option;
             this.tracking_number = string.Empty;
         }
@@ -30,9 +30,37 @@ namespace OMS.DataTypes
 
 
 
-        public static int Compare(Shipping shipping_1, Shipping shipping_2)
+        public int CompareTo(Shipping? shipping_1)
         {
-            return -1;
+            if (shipping_1 == null) return 1;
+
+            if ((this.shipping_ID - shipping_1.shipping_ID) != 0)
+            {
+                return this.shipping_ID - shipping_1.shipping_ID;
+            }
+
+            if ((this.shipping_option.CompareTo(shipping_1.shipping_option)) != 0)
+            {
+                return this.shipping_option.CompareTo(shipping_1.shipping_option);
+            }
+
+            if ((this.tracking_number != null) && (shipping_1.tracking_number != null))
+            {
+                if (tracking_number.CompareTo(shipping_1.tracking_number) != 0)
+                {
+                    return tracking_number.CompareTo(shipping_1.tracking_number);
+                }
+            }
+            else if ((this.tracking_number == null) && (shipping_1.tracking_number != null))
+            {
+                return -1;
+            }
+            else if ((this.tracking_number != null) && (shipping_1.tracking_number == null))
+            {
+                return 1;
+            }
+
+            return 0;
         }
 
 
@@ -44,19 +72,28 @@ namespace OMS.DataTypes
 
         public string ToString_Custom(string assign_string = ":", string separator_string = "\n")
         {
-            return String.Join(separator_string, ToString_Array(assign_string));
+            return String.Join(separator_string, ToString_List(assign_string));
         }
 
 
-        public string[] ToString_Array(string assign_string = ":")
+        public List<string> ToString_List(string assign_string = ":")
         {
-            string[] stringArray = new string[1];
-            stringArray[0] = "";
-            return stringArray;
+            List<string> temp_string_1 = new List<string>();
+
+            List<string> temp_string_2 = shipping_option.ToString_List(assign_string);
+
+            List<string> stringList = new List<string>();
+
+            temp_string_1.Add( "Tracking number " + assign_string + " " + this.tracking_number );
+
+            stringList.AddRange(temp_string_1);
+
+            return stringList;
         }
-
-
-
 
     }
+
+
+
+
 }

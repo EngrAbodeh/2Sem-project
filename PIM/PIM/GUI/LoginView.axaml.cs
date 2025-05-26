@@ -2,9 +2,6 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using PIM.Data;
-using System.Threading.Tasks;
 
 namespace PIM
 {
@@ -16,7 +13,14 @@ namespace PIM
         {
             InitializeComponent();
         }
-
+        
+        private void UserManagementButton(object? sender, RoutedEventArgs e)
+        {
+            var mainWindow = (MainWindow)TopLevel.GetTopLevel(this);
+            var tabControl = mainWindow.FindControl<TabControl>("MainTabs");
+            tabControl.SelectedIndex = 1; // Index of the User Management tab
+        }
+        
         // Log in
         private async void LoginButton_Click(object? sender, RoutedEventArgs e)
         {
@@ -38,6 +42,9 @@ namespace PIM
                     Password_LogIn.Text = "";
                     Button_LogIn.IsEnabled = false;
                     Button_LogOut.IsEnabled = true;
+                    UserButton.IsEnabled = true;
+                    Username_LogIn.IsEnabled = false;
+                    Password_LogIn.IsEnabled = false;
                     // Access MainWindow and call method
                     var mainWindow = (MainWindow)TopLevel.GetTopLevel(this);
                     mainWindow.ShowAllTabs();
@@ -78,6 +85,7 @@ namespace PIM
                 Username_LogIn.IsEnabled = true;
                 Supervisor_Code.IsEnabled = false;
                 SecretCodeApply.IsEnabled = false;
+                UserButton.IsEnabled = true;
 
                 Supervisor_Code.Text = "";
                 Username_LogIn.Text = "";
@@ -95,21 +103,17 @@ namespace PIM
         // Log out
         private async void LogOutButton_Click(object? sender, RoutedEventArgs e)
         {
-            outputLogIn.Text = "Logged Out Successfully";
-            Supervisor_Code.Text = "";
-            Username_LogIn.Text = "";
-            Password_LogIn.Text = "";
-
-            Button_LogOut.IsEnabled = false;
-            Button_LogIn.IsEnabled = true;
-            
             await Dispatcher.UIThread.InvokeAsync(() =>
             {
-                outputLogIn.Text = "Logged In Successfully";
+                outputLogIn.Text = "Logged Out Successfully";
+                Supervisor_Code.Text = "";
                 Username_LogIn.Text = "";
                 Password_LogIn.Text = "";
-                Button_LogIn.IsEnabled = false;
-                Button_LogOut.IsEnabled = true;
+                Button_LogIn.IsEnabled = true;
+                Button_LogOut.IsEnabled = false;
+                UserButton.IsEnabled = false;
+                Username_LogIn.IsEnabled = true;
+                Password_LogIn.IsEnabled = true;
                 // Access MainWindow and call method
                 var mainWindow = (MainWindow)TopLevel.GetTopLevel(this);
                 mainWindow.HideAllTabs();

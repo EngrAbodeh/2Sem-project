@@ -23,7 +23,7 @@ public class Order_HandlerTest
         [SetUp]
         public void Setup()
         {
-            customerHandler = new Customer_Handler(connString); // assume constructor exists
+            customerHandler = new Customer_Handler(connString);
             orderHandler = new Order_Handler(connString, ref customerHandler);
         }
 

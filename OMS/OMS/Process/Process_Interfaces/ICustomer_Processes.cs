@@ -72,25 +72,25 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="customer_id"></param>
+        /// <param name="customer_ID"></param>
         /// <returns></returns>
-        public Customer Get_Customer_Info(int customer_id);
+        public Customer Get_Customer_Info(int customer_ID);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="customer_id"></param>
+        /// <param name="customer_ID"></param>
         /// <returns></returns>
-        public string Get_Customer_Info_Str(int customer_id);
+        public string Get_Customer_Info_Str(int customer_ID);
 
         
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="customer_id"></param>
+        /// <param name="customer_ID"></param>
         /// <returns></returns>
-        public string[] Get_Customer_Info_StrArray(int customer_id);
+        public List<string> Get_Customer_Info_StrList(int customer_ID);
 
 
 
@@ -98,34 +98,34 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="customer_id"></param>
+        /// <param name="customer_ID"></param>
         /// <returns></returns>
-        public List<Order> Get_CustomerOrders_List(int customer_id);
+        public List<Order> Get_CustomerOrders_List(int customer_ID);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="customer_id"></param>
+        /// <param name="customer_ID"></param>
         /// <returns></returns>
-        public string Get_CustomerOrders_List_Str(int customer_id);
+        public string Get_CustomerOrders_List_Str(int customer_ID);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="customer_id"></param>
+        /// <param name="customer_ID"></param>
         /// <returns></returns>
-        public string[] Get_CustomerOrders_List_StrArray(int customer_id);
+        public List<string> Get_CustomerOrders_List_StrList(int customer_ID);
 
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="CVR"></param>
+        /// <param name="affiliation_ID"></param>
         /// <returns></returns>
-        public int Get_Affiliation(int CVR);
+        public Affiliation Get_Affiliation(int affiliation_ID);
 
 
 
@@ -136,64 +136,109 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="customer_id"></param>
+        /// <param name="customer_ID"></param>
         /// <param name="new_firstName"></param>
         /// <returns></returns>
-        public bool Update_Customer_FirstName(int customer_id, string new_firstName);
+        public bool Update_Customer_FirstName(int customer_ID, string new_firstName);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="customer_id"></param>
+        /// <param name="customer_ID"></param>
         /// <param name="new_lastName"></param>
         /// <returns></returns>
-        public bool Update_Customer_LastName(int customer_id, string new_lastName);
+        public bool Update_Customer_LastName(int customer_ID, string new_lastName);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="customer_id"></param>
+        /// <param name="customer_ID"></param>
         /// <param name="new_address"></param>
         /// <returns></returns>
-        public bool Update_Customer_Address(int customer_id, Address new_address);
+        public bool Update_Customer_Address(int customer_ID, Address new_address);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="customer_id"></param>
+        /// <param name="customer_ID"></param>
         /// <param name="new_email"></param>
         /// <returns></returns>
-        public bool Update_Customer_Email(int customer_id, string new_email);
+        public bool Update_Customer_Email(int customer_ID, string new_email);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="customer_id"></param>
+        /// <param name="customer_ID"></param>
         /// <param name="new_phoneNumber"></param>
         /// <returns></returns>
-        public bool Update_Customer_PhoneNumber(int customer_id, int new_phoneNumber);
+        public bool Update_Customer_PhoneNumber(int customer_ID, int new_phoneNumber);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="customer_id"></param>
+        /// <param name="customer_ID"></param>
         /// <param name="new_type"></param>
         /// <returns></returns>
-        public bool Update_Customer_Type(int customer_id, CustomerType new_type);
+        public bool Update_Customer_Type(int customer_ID, CustomerType new_type);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="customer_id"></param>
+        /// <param name="customer_ID"></param>
         /// <param name="new_affiliation"></param>
         /// <returns></returns>
-        public bool Update_Customer_Affiliation(int customer_id, Affiliation new_affiliation);
+        public bool Update_Customer_Affiliation(int customer_ID, Affiliation new_affiliation);
+
+
+
+
+
+
+
+        // Search
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="order_ID"></param>
+        /// <returns></returns>
+        public List<Customer> Search_forCustomer_OrderID(int order_ID);
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="product_ID"></param>
+        /// <returns></returns>
+        public List<Customer> Search_forCustomer_ProductID(int product_ID);
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="email"></param>
+        /// <returns></returns>
+        public List<Customer> Search_forCustomer_Email(string email);
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        public List<Customer> Search_forCustomer_Name(string name);
+
+
+
+
+
+
 
 
 
@@ -204,25 +249,17 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="customer_id"></param>
+        /// <param name="customer_ID"></param>
         /// <returns></returns>
-        public bool Delete_Customer(int customer_id);
+        public bool Delete_Customer(int customer_ID);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="zip"></param>
+        /// <param name="affiliation_ID"></param>
         /// <returns></returns>
-        public bool Delete_ZIP(int zip);
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="cvr"></param>
-        /// <returns></returns>
-        public bool Delete_Affiliation(int cvr);
+        public bool Delete_Affiliation(int affiliation_ID);
 
 
 

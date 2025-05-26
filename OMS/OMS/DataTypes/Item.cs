@@ -1,8 +1,10 @@
-﻿using System;
+﻿using DynamicData;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Tmds.DBus.Protocol;
 
 namespace OMS.DataTypes
 {
@@ -10,7 +12,7 @@ namespace OMS.DataTypes
     /// <c> Item : </c> <br/>  
     /// A class that contains the informations related to an specific item, such as item Id, name, price, quantity, status and return status. <br/>  
     /// </summary>
-    public class Item
+    public class Item : IComparable<Item>
     {
         public int product_ID;
         public string name;
@@ -93,9 +95,61 @@ namespace OMS.DataTypes
 
 
 
-        public static int Compare(Item item_1, Item item_2)
+        public int CompareTo(Item? item_1)
         {
-            return -1;
+            if (item_1 == null) return 1;
+
+            if ((this.product_ID - item_1.product_ID) != 0)
+            {
+                return this.product_ID - item_1.product_ID;
+            }
+
+            if (this.name.CompareTo(item_1.name) != 0)
+            {
+                return this.name.CompareTo(item_1.name);
+            }
+
+            if ((this.price_per_unit - item_1.price_per_unit) != 0.0D)
+            {
+                return (int) (this.price_per_unit - item_1.price_per_unit);
+            }
+
+            if ((this.procent_discount - item_1.procent_discount) != 0.0D)
+            {
+                return (int)(this.procent_discount - item_1.procent_discount);
+            }
+
+            if ((this.flat_discount - item_1.flat_discount) != 0.0D)
+            {
+                return (int)(this.flat_discount - item_1.flat_discount);
+            }
+
+            if ((this.vat_procent - item_1.vat_procent) != 0.0D)
+            {
+                return (int)(this.vat_procent - item_1.vat_procent);
+            }
+
+            if ((this.quantity - item_1.quantity) != 0)
+            {
+                return this.quantity - item_1.quantity;
+            }
+
+            if ((this.status - item_1.status) != 0)
+            {
+                return this.status - item_1.status;
+            }
+
+            if ((this.returned_quantity - item_1.returned_quantity) != 0)
+            {
+                return this.returned_quantity - item_1.returned_quantity;
+            }
+
+            if ((this.returned_status - item_1.returned_status) != 0)
+            {
+                return this.returned_status - item_1.returned_status;
+            }
+
+            return 0;
         }
 
 
@@ -107,63 +161,71 @@ namespace OMS.DataTypes
 
         public string ToString_Custom(string assign_string = ":", string separator_string = "\n")
         {
-            return String.Join(separator_string, ToString_Array(assign_string));
+            return String.Join(separator_string, ToString_List(assign_string));
         }
 
 
-        public string[] ToString_Array(string assign_string = ":")
+        public List<string> ToString_List(string assign_string = ":")
         {
-            string[] stringArray = new string[1];
-            stringArray[0] = "";
-            return stringArray;
+            List<string> temp_string_1 = new List<string>();
+
+            List<string> stringList = new List<string>();
+
+            temp_string_1.Add( "Product ID " + assign_string + " " + this.product_ID );
+            temp_string_1.Add( "Product Name " + assign_string + " " + this.name );
+            temp_string_1.Add( "Price per " + assign_string + " " + this.price_per_unit );
+            temp_string_1.Add( "Discount % " + assign_string + " " + this.procent_discount );
+            temp_string_1.Add( "Discount flat " + assign_string + " " + this.flat_discount );
+            temp_string_1.Add( "VAT % " + assign_string + " " + this.vat_procent );
+            temp_string_1.Add( "Quantity " + assign_string + " " + this.quantity );
+            temp_string_1.Add( "Status " + assign_string + " " + this.status.ToString() );
+            temp_string_1.Add( "Quantity returned " + assign_string + " " + this.returned_quantity );
+            temp_string_1.Add( "Return status " + assign_string + " " + this.returned_status.ToString() );
+
+            stringList.AddRange(temp_string_1);
+
+            return stringList;
         }
 
-        ItemStatus Awaiting = (ItemStatus)Enum.Parse(typeof(ItemStatus), "Awaiting");
-        ItemStatus Ordered = (ItemStatus)Enum.Parse(typeof(ItemStatus), "Ordered");
-        ItemStatus Backorder = (ItemStatus)Enum.Parse(typeof(ItemStatus), "Backorder");
-        ItemStatus Processing = (ItemStatus)Enum.Parse(typeof(ItemStatus), "Processing");
-        ItemStatus Packing = (ItemStatus)Enum.Parse(typeof(ItemStatus), "Packing");
-        ItemStatus Shipped = (ItemStatus)Enum.Parse(typeof(ItemStatus), "Shipped");
-        ItemStatus Delivered = (ItemStatus)Enum.Parse(typeof(ItemStatus), "Delivered");
-
-        /// <summary>
-        /// <c> ItemStatus : </c> <br/>  
-        /// A enum indicating the status of a item in relation to an order. <br/>
-        /// </summary>
-        public enum ItemStatus
-        {
-            Awaiting,
-            Ordered,
-            Backorder,
-            Processing,
-            Packing,
-            Shipped,
-            Delivered
-        }
-
-        ReturnStatus None = (ReturnStatus)Enum.Parse(typeof(ReturnStatus), "None");
-        ReturnStatus Requested = (ReturnStatus)Enum.Parse(typeof(ReturnStatus), "Requested");
-        ReturnStatus Confirmed = (ReturnStatus)Enum.Parse(typeof(ReturnStatus), "Confirmed");
-        ReturnStatus Returned = (ReturnStatus)Enum.Parse(typeof(ReturnStatus), "Returned");
-        ReturnStatus Accepted = (ReturnStatus)Enum.Parse(typeof(ReturnStatus), "Accepted");
-        ReturnStatus Replaced = (ReturnStatus)Enum.Parse(typeof(ReturnStatus), "Replaced");
-        ReturnStatus Refunded = (ReturnStatus)Enum.Parse(typeof(ReturnStatus), "Refunded");
-        ReturnStatus Denied = (ReturnStatus)Enum.Parse(typeof(ReturnStatus), "Denied");
-
-        /// <summary>
-        /// <c> ReturnStatus : </c> <br/>  
-        /// A enum indicating the status of return-request of a item, in relation to an order. <br/>
-        /// </summary>
-        public enum ReturnStatus
-        {
-            None,
-            Requested,
-            Confirmed,
-            Returned,
-            Accepted,
-            Replaced,
-            Refunded,
-            Denied
-        }
     }
+
+
+
+
+
+
+    /// <summary>
+    /// <c> ItemStatus : </c> <br/>  
+    /// A enum indicating the status of a item in relation to an order. <br/>
+    /// </summary>
+    public enum ItemStatus
+    {
+        Awaiting,
+        Ordered,
+        Backorder,
+        Processing,
+        Packing,
+        Shipped,
+        Delivered
+    }
+
+
+
+    /// <summary>
+    /// <c> ReturnStatus : </c> <br/>  
+    /// A enum indicating the status of return-request of a item, in relation to an order. <br/>
+    /// </summary>
+    public enum ReturnStatus
+    {
+        None,
+        Requested,
+        Confirmed,
+        Returned,
+        Accepted,
+        Replaced,
+        Refunded,
+        Denied
+    }
+
+
 }

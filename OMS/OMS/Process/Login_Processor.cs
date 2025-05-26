@@ -15,9 +15,9 @@ namespace OMS.Process
 
 
 
-        public Login_Processor()
+        public Login_Processor(OMS.Access.Access access_instance)
         {
-            this.access_instance = OMS.Access.Access.GetInstance();
+            this.access_instance = access_instance;
         }
 
 

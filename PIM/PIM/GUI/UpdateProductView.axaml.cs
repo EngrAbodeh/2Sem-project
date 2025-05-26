@@ -1,10 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Markup.Xaml;
 using Npgsql;
 using PIM.Access.Queries;
 using PIM.Data;
@@ -15,11 +13,13 @@ namespace PIM;
 
 public partial class UpdateProductView : UserControl
 {
-    ProductsAPI productsAPI;    
-    public UpdateProductView()
+    ProductsAPI productsAPI;
+    int selectedSKu;
+    public UpdateProductView(int sku)
     {
-        InitializeComponent();
         productsAPI = ProductsAPI.GetProductAPI();
+        selectedSKu = sku;
+        InitializeComponent();
     }
     
     
@@ -30,11 +30,14 @@ public partial class UpdateProductView : UserControl
         return connection;
         
     }
-    // Show product information
-    public async void OnShowcaseInformationClick(object sender, RoutedEventArgs e)
+    // Show product info
+    public async Task ShowcaseInformation()
     {
-        
-            //making them read only
+        var sku = $"{selectedSKu}";
+        var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer");
+        try
+        {
+            //Read Only
             this.FindControl<TextBox>("TextBoxShowName").IsReadOnly = true;
             this.FindControl<TextBox>("TextBoxShowManufacturer").IsReadOnly = true;
             this.FindControl<TextBox>("TextBoxShowRetailPrice").IsReadOnly = true;
@@ -47,10 +50,7 @@ public partial class UpdateProductView : UserControl
             this.FindControl<TextBox>("TextBoxShowColor").IsReadOnly = true;
             this.FindControl<TextBox>("TextBoxShowLongDescription").IsReadOnly = true;
 
-            var writeProductIdTextBox = this.FindControl<TextBox>("WriteProductIdTextBox");
-            var sku = writeProductIdTextBox?.Text?.Trim();
-            var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer");
-        try{
+
 
             
 
@@ -62,6 +62,8 @@ public partial class UpdateProductView : UserControl
 
             if (int.TryParse(sku, out int productId))
             {
+
+
                 DatabaseConnection connection = productsAPI.GetConnection();
                 if (connection == null)
                 {
@@ -110,12 +112,25 @@ public partial class UpdateProductView : UserControl
         }
         catch
         {
-            textBoxMessageDisplayer.Text = $"Not a product in the database";
+
+            this.FindControl<TextBox>("TextBoxShowName").Text = null;
+            this.FindControl<TextBox>("TextBoxShowManufacturer").Text = null;
+            this.FindControl<TextBox>("TextBoxShowRetailPrice").Text = null;
+            this.FindControl<TextBox>("TextBoxShowSalesPriceVAT").Text = null;
+            this.FindControl<TextBox>("TextBoxShowSalesPrice").Text = null;
+            this.FindControl<TextBox>("TextBoxShowWidth").Text = null;
+            this.FindControl<TextBox>("TextBoxShowDepth").Text = null;
+            this.FindControl<TextBox>("TextBoxShowWeight").Text = null;
+            this.FindControl<TextBox>("TextBoxShowColor").Text = null;
+            this.FindControl<TextBox>("TextBoxShowHeight").Text = null;
+            this.FindControl<TextBox>("TextBoxShowLongDescription").Text = null;
+            
+            textBoxMessageDisplayer.Text = "Not a product in database";
         }
     }
 
-    // Making information editable
-    public async void OnUpdateProductClick(object sender, RoutedEventArgs e)
+    // Abling ability to edit info
+    public void OnUpdateProductClick()
     {
         var textBoxShowName = this.FindControl<TextBox>("TextBoxShowName");
         var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer");
@@ -141,12 +156,9 @@ public partial class UpdateProductView : UserControl
         }
     }
     
-    // Updating product information
+    // Saving and updating the product info
     public async void OnSaveProductInformationClick(object sender, RoutedEventArgs e)
     {
-        
-
-        var productId = this.FindControl<TextBox>("WriteProductIdTextBox").Text;
         var name = this.FindControl<TextBox>("TextBoxShowName").Text;
         var manufacturer = this.FindControl<TextBox>("TextBoxShowManufacturer").Text;
         var retailPriceTextBox = this.FindControl<TextBox>("TextBoxShowRetailPrice").Text;
@@ -161,7 +173,7 @@ public partial class UpdateProductView : UserControl
         
         
         
-        int.TryParse(productId, out int sku);
+        
         decimal.TryParse(retailPriceTextBox, out decimal retailPrice);
         decimal.TryParse(salesPriceVATTextBox, out decimal salesPriceVAT);
         int.TryParse(heightTextBox, out int height);
@@ -181,7 +193,7 @@ public partial class UpdateProductView : UserControl
 
             
         Dictionary<string, object?> param = new Dictionary<string, object?>(){
-            { "@sku", sku}, 
+            { "@sku", selectedSKu}, 
             { "@name", name}, 
             { "@manufacturer", manufacturer}, 
             { "@retailPrice", retailPrice}, 
@@ -195,6 +207,8 @@ public partial class UpdateProductView : UserControl
         UpdateProductQuery UpdateProductQuery = new UpdateProductQuery(param);
         await connection.ExecuteQueryAsync(UpdateProductQuery);
         
+        
+
         this.FindControl<TextBox>("TextBoxShowName").Text = null;
         this.FindControl<TextBox>("TextBoxShowManufacturer").Text = null;
         this.FindControl<TextBox>("TextBoxShowRetailPrice").Text = null;
@@ -208,6 +222,19 @@ public partial class UpdateProductView : UserControl
         this.FindControl<TextBox>("TextBoxShowLongDescription").Text = null;
 
         var textBoxMessageDisplayer = this.FindControl<TextBox>("TextBoxMessageDisplayer");
-        textBoxMessageDisplayer.Text = $"Product:{productId} is updated.";
+        textBoxMessageDisplayer.Text = $"Product:{selectedSKu} is updated.";
+
+        ShowcaseInformation();
+        OnUpdateProductClick();
+    }
+
+    private void BackButton(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        MainWindow main = (MainWindow)this.VisualRoot;
+        TabItem productsTab = main.FindControl<TabItem>("ViewProductsTab");
+        if (productsTab.Content is ViewAllProducts viewAllProducts)
+        {
+            viewAllProducts.ProductsContent.Content = new ViewAllProducts();
+        }
     }
 }

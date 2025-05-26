@@ -10,7 +10,7 @@ namespace OMS.DataTypes
     /// <c> Address : </c> <br/>  
     /// A class that contains the informations related to an specific address. <br/>  
     /// </summary>
-    public class Address
+    public class Address : IComparable<Address>
     {
         public string road;
         public int zip;
@@ -37,9 +37,31 @@ namespace OMS.DataTypes
 
 
 
-        public static int Compare(Address address_1, Address address_2)
+        public int CompareTo(Address? address_1)
         {
-            return -1;
+            if (address_1 == null) return 1;
+
+            if ( (this.zip - address_1.zip) != 0 )
+            {
+                return this.zip - address_1.zip;
+            }
+
+            if ( string.Compare(this.country, address_1.country) != 0 )
+            {
+                return string.Compare(this.country, address_1.country);
+            }
+            
+            if (string.Compare(this.city, address_1.city) != 0)
+            {
+                return string.Compare(this.city, address_1.city);
+            }
+            
+            if (string.Compare(this.road, address_1.road) != 0)
+            {
+                return string.Compare(this.road, address_1.road);
+            }
+            
+            return 0;
         }
 
 
@@ -51,19 +73,33 @@ namespace OMS.DataTypes
 
         public string ToString_Custom(string assign_string = ":", string separator_string = "\n")
         {
-            return String.Join(separator_string, ToString_Array(assign_string));
+            return String.Join(separator_string, ToString_List(assign_string));
         }
 
 
-        public string[] ToString_Array(string assign_string = ":")
+        public List<string> ToString_List(string assign_string = ":")
         {
-            string[] stringArray = new string[1];
-            stringArray[0] = "";
-            return stringArray;
-        }
+            List<string> temp_string_1 = new List<string>();
 
+            List<string> stringList = new List<string>();
+
+            temp_string_1.Add( "Road " + assign_string + " " + this.road );
+            temp_string_1.Add( "ZIP " + assign_string + " " + this.zip );
+            temp_string_1.Add( "City " + assign_string + " " + this.city );
+            temp_string_1.Add( "Country " + assign_string + " " + this.country );
+
+            stringList.AddRange(temp_string_1);
+
+            return stringList;
+        }
 
     }
+
+
+
+
+
+
 
 }
 

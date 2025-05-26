@@ -20,15 +20,15 @@ namespace OMS.Process
 
 
 
-        public Order_Processor()
+        public Order_Processor(OMS.Access.Access access_instance)
         {
-            this.access_instance = OMS.Access.Access.GetInstance();
+            this.access_instance = access_instance;
         }
 
 
 
 
-
+        
 
         // Create
 
@@ -58,24 +58,28 @@ namespace OMS.Process
                     }
                 }
 
-
-                // Checking if the products in the "item_List" exists in the database.
-                int productID_Check_Result = Check_Database_ProductID_Exist(item_List);
-                if (productID_Check_Result < 0)
+                // .  
+                if (item_List.Count != 0)
                 {
-                    throw new ArgumentException("Product ID doesn't exist in database. ID = " + productID_Check_Result);
+                    foreach (Item item in item_List)
+                    {
+                        if (item.product_ID < 0)
+                        {
+                            throw new ArgumentException("Product ID can't be below zero.");
+                        }
+                    }
                 }
 
 
-                // Checking if the customer already exists in the database.
-
+                // . 
 
 
                 // Creating temperary object of the "new" order. 
                 Order new_order = new Order(customer_info, item_List, shipping_info, shipping_address);
 
+
                 // 
-                return access_instance.Add_Order_toDatabase(new_order);
+                return access_instance.Create_Order_Database(new_order);
 
             }
             catch (ArgumentNullException e)
@@ -91,44 +95,6 @@ namespace OMS.Process
         }
 
 
-
-
-        public int Create_Shipping_Options(Delivery_option delivery_option, double shipping_price, string company_name)
-        {
-            try
-            {
-                // Checking for non-initiate parameter. 
-                if (delivery_option == null || shipping_price == null || company_name == null)
-                {
-                    throw new ArgumentNullException();
-                }
-
-
-                // Checking if the shipping option already exists in the database.
-
-
-
-                // Creating temperary object of the "new" order. 
-                Shipping_Option new_shipping_option = new Shipping_Option(delivery_option, shipping_price, company_name);
-
-
-
-                // 
-                return access_instance.Add_ShippingOption_toDatabase(new_shipping_option);
-
-
-            }
-            catch (ArgumentNullException e)
-            {
-                Console.WriteLine(e.Message);
-                return -10;
-            }
-            catch (ArgumentException e)
-            {
-                Console.WriteLine(e.Message);
-                return -20;
-            }
-        }
 
 
 
@@ -139,85 +105,162 @@ namespace OMS.Process
 
         // Get
 
-        public Order Get_Order_Info(int order_id)
+        public Order Get_Order_Info(int order_ID)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("Order ID can't be below zero.");
+                }
+
+
+                // . 
+                return access_instance.Fetch_Order_Database(order_ID);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+        public string Get_Order_Info_Str(int order_ID)
+        {
+            return (Get_Order_Info(order_ID)).ToString();
+        }
+
+
+        public List<string> Get_Order_Info_StrList(int order_ID)
+        {
+            return (Get_Order_Info(order_ID)).ToString_List();
+        }
+
+
+
+
+
+        public Address Get_Order_ShippingAddress(int order_ID)
+        {
+            return (Get_Order_Info(order_ID)).Get_shipping_Address();
+        }
+
+
+        public string Get_Order_ShippingAddress_Str(int order_ID)
+        {
+            return (Get_Order_ShippingAddress(order_ID)).ToString();
+        }
+
+
+        public List<string> Get_Order_ShippingAddress_StrList(int order_ID)
+        {
+            return (Get_Order_ShippingAddress(order_ID)).ToString_List();
+        }
+
+
+
+        public Item Get_OrderItem(int order_ID, int product_ID)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (product_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // .  
+                if (product_ID < 0)
+                {
+                    throw new ArgumentException("Item ID can't be below zero.");
+                }
+
+
+                // 
+                Order temp_order = Get_Order_Info(order_ID);
+
+
+                foreach (Item item in temp_order.Get_item_List()) 
+                {
+                    if ( item.product_ID == product_ID)
+                    {
+                        return item;
+                    }
+                }
+
+
+                // . 
+                throw new Exception("Item was not found ID " + product_ID + " was not found in order " + order_ID); 
+
+
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
 
         }
 
 
-        public string Get_Order_Info_Str(int order_id)
+        public List<Item> Get_OrderItem_List(int order_ID)
         {
-            return (Get_Order_Info(order_id)).ToString();
+            return (Get_Order_Info(order_ID)).Get_item_List();
         }
 
 
-        public string[] Get_Order_Info_StrArray(int order_id)
+        public double Get_OrderItem_PricePerUnit(int order_ID, int product_ID)
         {
-            return (Get_Order_Info(order_id)).ToString_Array();
+            return (Get_OrderItem(order_ID, product_ID)).price_per_unit;
         }
 
 
-
-
-
-        public Address Get_Order_ShippingAddress(int order_id)
+        public int Get_OrderItem_Quantity(int order_ID, int product_ID)
         {
-
+            return (Get_OrderItem(order_ID, product_ID)).quantity;
         }
 
 
-        public string Get_Order_ShippingAddress_Str(int order_id)
+        public ItemStatus Get_OrderItem_Status(int order_ID, int product_ID)
         {
-
+            return (Get_OrderItem(order_ID, product_ID)).status;
         }
 
 
-        public string[] Get_Order_ShippingAddress_StrArray(int order_id)
+        public ReturnStatus Get_OrderItem_ReturnedStatus(int order_ID, int product_ID)
         {
-
+            return (Get_OrderItem(order_ID, product_ID)).returned_status;
         }
 
 
-
-        public Item Get_OrderItem(int order_id, int item_id)
+        public int Get_OrderItem_ReturnedQuantity(int order_ID, int product_ID)
         {
-
-        }
-
-
-        public List<Item> Get_OrderItem_List(int order_id)
-        {
-
-        }
-
-
-        public double Get_OrderItem_PricePerUnit(int order_id, int item_id)
-        {
-
-        }
-
-
-        public int Get_OrderItem_Quantity(int order_id, int item_id)
-        {
-
-        }
-
-
-        public ItemStatus Get_OrderItem_Status(int order_id, int item_id)
-        {
-
-        }
-
-
-        public ReturnStatus Get_OrderItem_ReturnedStatus(int order_id, int item_id)
-        {
-
-        }
-
-
-        public int Get_OrderItem_ReturnedQuantity(int order_id, int item_id)
-        {
-
+            return (Get_OrderItem(order_ID, product_ID)).returned_quantity;
         }
 
 
@@ -228,85 +271,904 @@ namespace OMS.Process
 
         // Update 
 
-        public bool Update_Order_Customer(int order_id, int customer_id)
+        public bool Update_Order_Customer(int order_ID, int customer_ID)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null || customer_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (order_ID < 0 || customer_ID < 0)
+                {
+                    throw new ArgumentException("ID can't be below zero.");
+                }
+
+                // . 
+                Customer temp_Customer_Info = access_instance.Fetch_Customer_Database(customer_ID);
+                Order temp_Order_Info = access_instance.Fetch_Order_Database(order_ID);
+
+                // . 
+                Order Updated_Order_Info = new Order(temp_Order_Info.Get_Order_ID(), customer_ID, temp_Order_Info.Get_Shipping_ID(), temp_Order_Info.Get_CreatedOn_TimeStamp(), temp_Customer_Info, temp_Order_Info.Get_shipping_info(), temp_Order_Info.Get_item_List(), temp_Order_Info.Get_shipping_Address());
+
+
+                // . 
+                if (access_instance.Update_Order_Database(Updated_Order_Info.Get_Order_ID(), Updated_Order_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                return false;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                return false;
+            }
         }
 
 
-        public bool Update_Order_Address(int order_id, Address shipping_address)
+        public bool Update_Order_Address(int order_ID, Address new_shipping_address)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null || new_shipping_address == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("Order ID can't be below zero.");
+                }
+
+                // . 
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
+
+                // . 
+                Updated_Order_Info.Set_shipping_Address(new_shipping_address);
+
+
+                // . 
+                if (access_instance.Update_Order_Database(Updated_Order_Info.Get_Order_ID(), Updated_Order_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
-        public bool Update_Order_Status(int order_id, OrderStatus status)
+        public bool Update_Order_Status(int order_ID, OrderStatus status)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null || status == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("item ID can't be below zero.");
+                }
+
+                // . 
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
+
+                // . 
+                Updated_Order_Info.Set_order_status(status);
+
+
+                // . 
+                if (access_instance.Update_Order_Database(Updated_Order_Info.Get_Order_ID(), Updated_Order_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
-        public bool Update_Order_Procent_Discount(int order_id, double new_procent_discount)
+        public bool Update_Order_Procent_Discount(int order_ID, double new_procent_discount)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null || new_procent_discount == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("item ID can't be below zero.");
+                }
+
+                // . 
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
+
+                // . 
+                Updated_Order_Info.Set_procent_discount(new_procent_discount);
+
+
+                // . 
+                if (access_instance.Update_Order_Database(Updated_Order_Info.Get_Order_ID(), Updated_Order_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
-        public bool Update_Order_Flat_Discount(int order_id, double new_flat_discount)
+        public bool Update_Order_Flat_Discount(int order_ID, double new_flat_discount)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null || new_flat_discount == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("item ID can't be below zero.");
+                }
+
+                // . 
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
+
+                // . 
+                Updated_Order_Info.Set_flat_discount(new_flat_discount);
+
+
+                // . 
+                if (access_instance.Update_Order_Database(Updated_Order_Info.Get_Order_ID(), Updated_Order_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
 
 
-        public bool Add_Order_Procent_Discount(int order_id, double addTo_procent_discount)
+        public bool Add_Order_Procent_Discount(int order_ID, double addTo_procent_discount)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null || addTo_procent_discount == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("item ID can't be below zero.");
+                }
+
+                // . 
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
+
+                // . 
+                Updated_Order_Info.Set_procent_discount( Updated_Order_Info.Get_procent_discount() + addTo_procent_discount );
+
+
+                // . 
+                if (access_instance.Update_Order_Database(Updated_Order_Info.Get_Order_ID(), Updated_Order_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
-        public bool Add_Order_Flat_Discount(int order_id, double addTo_flat_discount)
+        public bool Add_Order_Flat_Discount(int order_ID, double addTo_flat_discount)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null || addTo_flat_discount == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("item ID can't be below zero.");
+                }
+
+                // . 
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
+
+                // . 
+                Updated_Order_Info.Set_flat_discount(Updated_Order_Info.Get_flat_discount() + addTo_flat_discount);
+
+
+                // . 
+                if (access_instance.Update_Order_Database(Updated_Order_Info.Get_Order_ID(), Updated_Order_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
-        public bool Add_Order_Item(int order_id, Item add_Item_to_ItemList)
+        public bool Add_Order_Item(int order_ID, Item add_Item_to_ItemList)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null || add_Item_to_ItemList == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("Order ID can't be below zero.");
+                }
+                else if (add_Item_to_ItemList.product_ID < 0)
+                {
+                    throw new ArgumentException("Product ID can't be below zero.");
+                }
+
+                // . 
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
+
+                // . 
+                Updated_Order_Info.AddTo_item_List(add_Item_to_ItemList);
+
+
+                // . 
+                if (access_instance.Update_Order_Database(Updated_Order_Info.Get_Order_ID(), Updated_Order_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
 
-        public bool Update_OrderItem_PricePerUnit(int order_id, int item_id, double new_pricePerUnit)
+        public bool Update_OrderItem_PricePerUnit(int order_ID, int product_ID, double new_pricePerUnit)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null || product_ID == null || new_pricePerUnit == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("Order ID can't be below zero.");
+                }
+                else if (product_ID < 0)
+                {
+                    throw new ArgumentException("Product ID can't be below zero.");
+                }
+
+                // . 
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
+
+                // . 
+                List<Item> temp_ItemList = Updated_Order_Info.Get_item_List();
+
+                // .  
+                foreach (Item item in temp_ItemList)
+                {
+                    if (item.product_ID == product_ID)
+                    {
+                        item.price_per_unit = new_pricePerUnit;
+                    }
+                }
+
+                // . 
+                Updated_Order_Info.Set_item_List(temp_ItemList);
+
+
+                // . 
+                if (access_instance.Update_Order_Database(Updated_Order_Info.Get_Order_ID(), Updated_Order_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
-        public bool Update_OrderItem_Quantity(int order_id, int item_id, int new_quantity)
+        public bool Update_OrderItem_Quantity(int order_ID, int product_ID, int new_quantity)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null || product_ID == null || new_quantity == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("Order ID can't be below zero.");
+                }
+                else if (product_ID < 0)
+                {
+                    throw new ArgumentException("Product ID can't be below zero.");
+                }
+                else if (new_quantity < 0)
+                {
+                    throw new ArgumentException("New quantity can't be below zero.");
+                }
+
+                // . 
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
+
+                // . 
+                List<Item> temp_ItemList = Updated_Order_Info.Get_item_List();
+
+                // .  
+                foreach (Item item in temp_ItemList)
+                {
+                    if (item.product_ID == product_ID)
+                    {
+                        item.quantity = new_quantity;
+                    }
+                }
+
+                // . 
+                Updated_Order_Info.Set_item_List(temp_ItemList);
+
+
+                // . 
+                if (access_instance.Update_Order_Database(Updated_Order_Info.Get_Order_ID(), Updated_Order_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
-        public bool Update_OrderItem_Status(int order_id, int item_id, ItemStatus new_status)
+        public bool Update_OrderItem_Status(int order_ID, int product_ID, ItemStatus new_status)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null || product_ID == null || new_status == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("Order ID can't be below zero.");
+                }
+                else if (product_ID < 0)
+                {
+                    throw new ArgumentException("Product ID can't be below zero.");
+                }
+
+                // . 
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
+
+                // . 
+                List<Item> temp_ItemList = Updated_Order_Info.Get_item_List();
+
+                // .  
+                foreach (Item item in temp_ItemList)
+                {
+                    if (item.product_ID == product_ID)
+                    {
+                        item.status = new_status;
+                    }
+                }
+
+                // . 
+                Updated_Order_Info.Set_item_List(temp_ItemList);
+
+
+                // . 
+                if (access_instance.Update_Order_Database(Updated_Order_Info.Get_Order_ID(), Updated_Order_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
-        public bool Update_OrderItem_ReturnedStatus(int order_id, int item_id, ReturnStatus new_returnedStatus)
+        public bool Update_OrderItem_ReturnedStatus(int order_ID, int product_ID, ReturnStatus new_returnedStatus)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null || product_ID == null || new_returnedStatus == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("Order ID can't be below zero.");
+                }
+                else if (product_ID < 0)
+                {
+                    throw new ArgumentException("Product ID can't be below zero.");
+                }
+
+                // . 
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
+
+                // . 
+                List<Item> temp_ItemList = Updated_Order_Info.Get_item_List();
+
+                // .  
+                foreach (Item item in temp_ItemList)
+                {
+                    if (item.product_ID == product_ID)
+                    {
+                        item.returned_status = new_returnedStatus;
+                    }
+                }
+
+                // . 
+                Updated_Order_Info.Set_item_List(temp_ItemList);
+
+
+                // . 
+                if (access_instance.Update_Order_Database(Updated_Order_Info.Get_Order_ID(), Updated_Order_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
-        public bool Update_OrderItem_ReturnedQuantity(int order_id, int item_id, int new_returnedQuantity)
+        public bool Update_OrderItem_ReturnedQuantity(int order_ID, int product_ID, int new_returnedQuantity)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null || product_ID == null || new_returnedQuantity == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("Order ID can't be below zero.");
+                }
+                else if (product_ID < 0)
+                {
+                    throw new ArgumentException("Product ID can't be below zero.");
+                }
+
+                // . 
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
+
+                // . 
+                List<Item> temp_ItemList = Updated_Order_Info.Get_item_List();
+
+                // .  
+                foreach (Item item in temp_ItemList)
+                {
+                    if (item.product_ID == product_ID)
+                    {
+                        item.returned_quantity = new_returnedQuantity;
+                    }
+                }
+
+                // . 
+                Updated_Order_Info.Set_item_List(temp_ItemList);
+
+
+                // . 
+                if (access_instance.Update_Order_Database(Updated_Order_Info.Get_Order_ID(), Updated_Order_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
+
+
+
+
+
+
+
+
+
+
+
+        // Search
+
+        public List<Order> Search_forOrder_CustomerID(int customer_ID)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (customer_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // .  
+                if (customer_ID < 0)
+                {
+                    throw new ArgumentException("Customer ID can't be below zero.");
+                }
+
+
+                // . 
+                return access_instance.Search_forOrder_CustomerID(customer_ID);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+        public List<Order> Search_forOrder_ProductID(int product_ID)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (product_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // .  
+                if (product_ID < 0)
+                {
+                    throw new ArgumentException("Product ID can't be below zero.");
+                }
+
+
+                // . 
+                return access_instance.Search_forOrder_ProductID(product_ID);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+        public List<Order> Search_forOrder_Email(string email)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (email == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // . 
+                return access_instance.Search_forOrder_Email(email);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+        public List<Order> Search_forOrder_Date(DateTime created_on)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (created_on == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // . 
+                return access_instance.Search_forOrder_Date(created_on);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+        public List<Item> Search_forOrderItem_ProductID(int order_ID, int product_ID)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null || product_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("Order ID can't be below zero.");
+                }
+                if (product_ID < 0)
+                {
+                    throw new ArgumentException("Product ID can't be below zero.");
+                }
+
+                // .  
+                List<Item> sorted_OrderItem_List = new List<Item>();
+                List<Item> temp_OrderItem_List = Get_OrderItem_List(order_ID);
+
+                // .  
+                foreach (Item item in temp_OrderItem_List)
+                {
+                    if ( item.product_ID == product_ID )
+                    {
+                        sorted_OrderItem_List.Add(item);
+                    }
+                }
+
+                // .  
+                return sorted_OrderItem_List;
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+
+
 
 
 
@@ -316,17 +1178,112 @@ namespace OMS.Process
 
         // Delete 
 
-        public bool Delete_Order(int order_id)
+        public bool Delete_Order(int order_ID)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("Order ID can't be below zero.");
+                }
+
+
+                // . 
+                if (access_instance.Delete_Order_Database(order_ID) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
-        public bool Delete_OrderItem(int order_id, int item_id)
+        public bool Delete_OrderItem(int order_ID, int product_ID)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null || product_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("Order ID can't be below zero.");
+                }
+                else if (product_ID < 0)
+                {
+                    throw new ArgumentException("Product ID can't be below zero.");
+                }
+
+                // . 
+                Order Updated_Order_Info = access_instance.Fetch_Order_Database(order_ID);
+
+                // . 
+                List<Item> temp_ItemList = Updated_Order_Info.Get_item_List();
+                List<Item> new_ItemList = new List<Item>();
+
+                // .  
+                foreach (Item item in temp_ItemList)
+                {
+                    if (item.product_ID != product_ID)
+                    {
+                        new_ItemList.Add(item);
+                    }
+                }
+
+                // . 
+                Updated_Order_Info.Set_item_List(new_ItemList);
+
+
+                // . 
+                if (access_instance.Update_Order_Database(Updated_Order_Info.Get_Order_ID(), Updated_Order_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
-
+        
 
 
 
@@ -339,7 +1296,7 @@ namespace OMS.Process
         /// </summary>
         /// <param name="item_List"></param>
         /// <returns></returns>
-        private int Check_Database_ProductID_Exist(List<Item> item_List)
+        private List<int> Check_Database_ProductID_Exist(List<Item> item_List)
         {
             // Goes through all Items on the list and checks if the product exists.
             foreach (Item item in item_List)
@@ -353,24 +1310,7 @@ namespace OMS.Process
         }
 
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="product_ID"></param>
-        /// <returns></returns>
-        private bool Check_Database_ProductID_Exist(int product_ID)
-        {
-
-            return true /* add function call to the datebase, if the product_ID exists. */ ;
-        }
-
-
-
-
-
-
-
-
-
     }
+
+
 }

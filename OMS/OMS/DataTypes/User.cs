@@ -3,11 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static OMS.DataTypes.Item;
 
 namespace OMS.DataTypes
 {
-    internal class User
+    internal class User : IComparable<User>
     {
 
         private int user_ID;
@@ -36,9 +35,26 @@ namespace OMS.DataTypes
 
 
 
-        public static int Compare(User user_1, User user_2)
+        public int CompareTo(User? user_1)
         {
-            return -1;
+            if (user_1 == null) return 1;
+
+            if ((this.user_ID - user_1.user_ID) != 0)
+            {
+                return this.user_ID - user_1.user_ID;
+            }
+
+            if (this.user_name.CompareTo(user_1.user_name) != 0)
+            {
+                return this.user_name.CompareTo(user_1.user_name);
+            }
+
+            if ((this.security_role - user_1.security_role) != 0)
+            {
+                return this.security_role - user_1.security_role;
+            }
+
+            return 0;
         }
 
 
@@ -50,29 +66,41 @@ namespace OMS.DataTypes
 
         public string ToString_Custom(string assign_string = ":", string separator_string = "\n")
         {
-            return String.Join(separator_string, ToString_Array(assign_string));
+            return String.Join(separator_string, ToString_List(assign_string));
         }
 
 
-        public string[] ToString_Array(string assign_string = ":")
+        public List<string> ToString_List(string assign_string = ":")
         {
-            string[] stringArray = new string[1];
-            stringArray[0] = "";
-            return stringArray;
+            List<string> temp_string_1 = new List<string>();
+
+            List<string> stringList = new List<string>();
+
+            temp_string_1.Add( "User ID " + assign_string + " " + this.user_ID );
+            temp_string_1.Add( "User name " + assign_string + " " + this.user_name );
+            temp_string_1.Add( "Security role " + assign_string + " " + this.security_role.ToString() );
+
+            stringList.AddRange(temp_string_1);
+
+            return stringList;
         }
 
-        Access_Level Admin = (Access_Level)Enum.Parse(typeof(Access_Level), "Admin");
-        Access_Level Super_User = (Access_Level)Enum.Parse(typeof(Access_Level), "Super_User");
-        Access_Level Basic_User = (Access_Level)Enum.Parse(typeof(Access_Level), "Basic_User");
-        Access_Level Customer = (Access_Level)Enum.Parse(typeof(Access_Level), "Customer");
-
-
-        public enum Access_Level
-        {
-            Admin,
-            Super_User,
-            Basic_User,
-            Customer
-        }
     }
+
+
+
+
+
+    /// <summary>
+    /// 
+    /// </summary>
+    public enum Access_Level
+    {
+        Admin,
+        Super_User,
+        Basic_User,
+        Customer
+    }
+
+
 }

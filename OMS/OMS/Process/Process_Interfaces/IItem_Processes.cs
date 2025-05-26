@@ -19,63 +19,63 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
-        /// <param name="item_id"></param>
+        /// <param name="order_ID"></param>
+        /// <param name="item_ID"></param>
         /// <returns></returns>
-        public Item Get_OrderItem(int order_id, int item_id);
+        public Item Get_OrderItem(int order_ID, int item_ID);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
+        /// <param name="order_ID"></param>
         /// <returns></returns>
-        public List<Item> Get_OrderItem_List(int order_id);
+        public List<Item> Get_OrderItem_List(int order_ID);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
-        /// <param name="item_id"></param>
+        /// <param name="order_ID"></param>
+        /// <param name="item_ID"></param>
         /// <returns></returns>
-        public double Get_OrderItem_PricePerUnit(int order_id, int item_id);
+        public double Get_OrderItem_PricePerUnit(int order_ID, int item_ID);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
-        /// <param name="item_id"></param>
+        /// <param name="order_ID"></param>
+        /// <param name="item_ID"></param>
         /// <returns></returns>
-        public int Get_OrderItem_Quantity(int order_id, int item_id);
+        public int Get_OrderItem_Quantity(int order_ID, int item_ID);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
-        /// <param name="item_id"></param>
+        /// <param name="order_ID"></param>
+        /// <param name="item_ID"></param>
         /// <returns></returns>
-        public ItemStatus Get_OrderItem_Status(int order_id, int item_id);
+        public ItemStatus Get_OrderItem_Status(int order_ID, int item_ID);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
-        /// <param name="item_id"></param>
+        /// <param name="order_ID"></param>
+        /// <param name="item_ID"></param>
         /// <returns></returns>
-        public ReturnStatus Get_OrderItem_ReturnedStatus(int order_id, int item_id);
+        public ReturnStatus Get_OrderItem_ReturnedStatus(int order_ID, int item_ID);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
-        /// <param name="item_id"></param>
+        /// <param name="order_ID"></param>
+        /// <param name="item_ID"></param>
         /// <returns></returns>
-        public int Get_OrderItem_ReturnedQuantity(int order_id, int item_id);
+        public int Get_OrderItem_ReturnedQuantity(int order_ID, int item_ID);
 
 
 
@@ -86,51 +86,72 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
-        /// <param name="item_id"></param>
+        /// <param name="order_ID"></param>
+        /// <param name="item_ID"></param>
         /// <param name="new_pricePerUnit"></param>
         /// <returns></returns>
-        public bool Update_OrderItem_PricePerUnit(int order_id, int item_id, double new_pricePerUnit);
+        public bool Update_OrderItem_PricePerUnit(int order_ID, int item_ID, double new_pricePerUnit);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
-        /// <param name="item_id"></param>
+        /// <param name="order_ID"></param>
+        /// <param name="item_ID"></param>
         /// <param name="new_quantity"></param>
         /// <returns></returns>
-        public bool Update_OrderItem_Quantity(int order_id, int item_id, int new_quantity);
+        public bool Update_OrderItem_Quantity(int order_ID, int item_ID, int new_quantity);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
-        /// <param name="item_id"></param>
+        /// <param name="order_ID"></param>
+        /// <param name="item_ID"></param>
         /// <param name="new_status"></param>
         /// <returns></returns>
-        public bool Update_OrderItem_Status(int order_id, int item_id, ItemStatus new_status);
+        public bool Update_OrderItem_Status(int order_ID, int item_ID, ItemStatus new_status);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
-        /// <param name="item_id"></param>
+        /// <param name="order_ID"></param>
+        /// <param name="item_ID"></param>
         /// <param name="new_returnedStatus"></param>
         /// <returns></returns>
-        public bool Update_OrderItem_ReturnedStatus(int order_id, int item_id, ReturnStatus new_returnedStatus);
+        public bool Update_OrderItem_ReturnedStatus(int order_ID, int item_ID, ReturnStatus new_returnedStatus);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
-        /// <param name="item_id"></param>
+        /// <param name="order_ID"></param>
+        /// <param name="item_ID"></param>
         /// <param name="new_returnedQuantity"></param>
         /// <returns></returns>
-        public bool Update_OrderItem_ReturnedQuantity(int order_id, int item_id, int new_returnedQuantity);
+        public bool Update_OrderItem_ReturnedQuantity(int order_ID, int item_ID, int new_returnedQuantity);
+
+
+
+        
+
+
+
+
+        // Search
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="order_ID"></param>
+        /// <param name="product_ID"></param>
+        /// <returns></returns>
+        public List<Item> Search_forOrderItem_ProductID(int order_ID, int product_ID);
+
+
+
+
 
 
 
@@ -142,10 +163,10 @@ namespace OMS.Process.Process_Interfaces
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="order_id"></param>
-        /// <param name="item_id"></param>
+        /// <param name="order_ID"></param>
+        /// <param name="item_ID"></param>
         /// <returns></returns>
-        public bool Delete_OrderItem(int order_id, int item_id);
+        public bool Delete_OrderItem(int order_ID, int item_ID);
 
 
 

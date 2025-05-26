@@ -3,30 +3,33 @@
 using System;
 using System.Collections.Generic; // Allows us to work with lists and collections.
 using System.IO;
-using System.Linq;
-using System.Text.RegularExpressions;
-using Avalonia;
 using Avalonia.Controls; // Gives us access to user interface (UI) components such as buttons, text boxes, and lists.
-using Avalonia.Controls.Shapes;
 using Avalonia.Interactivity;
+using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
-using HarfBuzzSharp;
 using Npgsql; // Allows us to work with the database
+using DAM_1;
 
-namespace Search_and_Replace;
+namespace DAM;
 
 public partial class MainWindow : Window
 {
     // The connection to the database
-    private readonly string connString = "Host=localhost; Port=5432; Database=2nd_sem-2-DAM; Username=2nd_sem_user; Password=Password";
+    private readonly string connString = "Host=localhost; Port=5432; Database=2nd_sem-2-DAM; Username=2nd_sem_user; Password=Password"; //The user needs to be a superuser before the code can run
+
+    private Image _imageDisplay;
 
     // Constructor: This function is called when the application starts.
     public MainWindow()
     {
         InitializeComponent(); // This sets up the user interface (UI) using the XAML file.
-        LoadFiles();//  Commented this out since I had problem with database. This needs to be fixed.
+        Title = "DAM";
+        _imageDisplay = this.FindControl<Image>("ImageDisplay");
+        ResultsList.SelectionChanged += OnResultsListSelectionChanged;
+        LoadFiles();
 
     }
+
 
     /// <summary>
     /// This function is triggered when the search button is clicked.
@@ -41,170 +44,121 @@ public partial class MainWindow : Window
         // If the input is empty, show the original hardcoded items.
         if (string.IsNullOrWhiteSpace(query))
         {
-            ResultsList.ItemsSource = new List<string> { "Please enter your search." };
+            ResultsList.ItemsSource = new List<Product>();
             return;
         }
 
-        try
+
+        using var conn = new NpgsqlConnection(connString);
+        conn.Open();
+
+        var results = new List<Product>();
+
+        // Check if the input is a number. If it is, treat it as a product ID.
+        if (int.TryParse(query, out int productId))
         {
-            using var conn = new NpgsqlConnection(connString);
-            conn.Open();
-
-            var results = new List<string>();
-
-            // Check if the input is a number. If it is, treat it as a product ID.
-            if (int.TryParse(query, out int productId))
-            {
-                // SQL query to get product details and tags by product ID
-                string sql = @"
-                SELECT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags
+            // SQL query to get product details and tags by product ID
+            string sql = @"
+                SELECT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags, p.path
                 FROM products p
                 LEFT JOIN productTag pt ON p.id = pt.product_id
                 LEFT JOIN tags t ON pt.tag_id = t.id
                 WHERE p.id = @id
                 GROUP BY p.id, p.filename;";
 
-                using var cmd = new NpgsqlCommand(sql, conn);
-                cmd.Parameters.AddWithValue("@id", productId);
+            using var cmd = new NpgsqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@id", productId);
 
-                using var idReader = cmd.ExecuteReader();
+            using var idReader = cmd.ExecuteReader();
 
-                // Read the result and format the output string
-                while (idReader.Read())
-                {
-                    int id = idReader.GetInt32(0);
-                    string filename = idReader.GetString(1);
-                    string tags = idReader.IsDBNull(2) ? "No tags" : idReader.GetString(2);
-                    results.Add($"ID: {id}, Filename: {filename}, Tags: {tags}");
-                }
-            }
-
-            else
+            // Read the result and format the output string
+            while (idReader.Read())
             {
-                //Check if input is Filename.
+                int id = idReader.GetInt32(0);
+                string filename = idReader.GetString(1);
+                string tags = idReader.IsDBNull(2) ? "No tags" : idReader.GetString(2);
+                string path = idReader.GetString(3);
+                results.Add(new Product
+                {
+                    Id = id,
+                    Filename = filename,
+                    Tag = tags,
+                    Path = path
+                });
+            }
+            idReader.Close();
+        }
 
-                // SQL query to get product details and tags by product filename
-                string nameQuery = @"
-                SELECT DISTINCT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags
+        else
+        {
+            //Check if input is Filename.
+
+            // SQL query to get product details and tags by product filename
+            string nameQuery = @"
+                SELECT DISTINCT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags, p.path
                 FROM products p
                 LEFT JOIN productTag pt ON p.id = pt.product_id
                 LEFT JOIN tags t ON pt.tag_id = t.id
                 WHERE LOWER(p.filename) LIKE LOWER(@filename)
                 GROUP BY p.id, p.filename; ";
 
-                using var nameCmd = new NpgsqlCommand(nameQuery, conn);
-                nameCmd.Parameters.AddWithValue("@filename", $"%{query}%");
-                using var nameReader = nameCmd.ExecuteReader();
+            using var nameCmd = new NpgsqlCommand(nameQuery, conn);
+            nameCmd.Parameters.AddWithValue("@filename", $"%{query}%");
+            using var nameReader = nameCmd.ExecuteReader();
 
-                while (nameReader.Read())
+            while (nameReader.Read())
+            {
+                int id = nameReader.GetInt32(0);
+                string filename = nameReader.GetString(1);
+                string tags = nameReader.IsDBNull(2) ? "No tags" : nameReader.GetString(2);
+                string path = nameReader.GetString(3);
+                results.Add(new Product
                 {
-                    int id = nameReader.GetInt32(0);
-                    string filename = nameReader.GetString(1);
-                    string tags = nameReader.IsDBNull(2) ? "No tags" : nameReader.GetString(2);
-                    results.Add($"ID: {id}, Filename: {filename}, Tags: {tags}");
-                }
+                    Id = id,
+                    Filename = filename,
+                    Tag = tags,
+                    Path = path
+                });
+            }
 
-                nameReader.Close();
+            nameReader.Close();
 
-                //Check if input is a Tag.
+            //Check if input is a Tag.
 
-                // SQL query to get product details and tags by product Tag
-                string tagQuery = @"
-                SELECT DISTINCT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags
+            // SQL query to get product details and tags by product Tag
+            string tagQuery = @"
+                SELECT DISTINCT p.id, p.filename, COALESCE(string_agg(t.tagname, ', '), 'No tags') AS tags, p.path
                 FROM products p
                 LEFT JOIN productTag pt ON p.id = pt.product_id
                 LEFT JOIN tags t ON pt.tag_id = t.id
                 WHERE LOWER(t.tagname) LIKE LOWER(@tag)
                 GROUP BY p.id, p.filename; ";
 
-                using var tagCmd = new NpgsqlCommand(tagQuery, conn);
-                tagCmd.Parameters.AddWithValue("@tag", $"%{query}%");
-                using var tagReader = tagCmd.ExecuteReader();
+            using var tagCmd = new NpgsqlCommand(tagQuery, conn);
+            tagCmd.Parameters.AddWithValue("@tag", $"%{query}%");
+            using var tagReader = tagCmd.ExecuteReader();
 
-                while (tagReader.Read())
+            while (tagReader.Read())
+            {
+                int id = tagReader.GetInt32(0);
+                string filename = tagReader.GetString(1);
+                string tags = tagReader.IsDBNull(2) ? "No tags" : tagReader.GetString(2);
+                string path = tagReader.GetString(3);
+                results.Add(new Product
                 {
-                    int id = tagReader.GetInt32(0);
-                    string filename = tagReader.GetString(1);
-                    string tags = tagReader.IsDBNull(2) ? "No tags" : tagReader.GetString(2);
-                    results.Add($"ID: {id}, Filename: {filename}, Tags: {tags}");
-                }
+                    Id = id,
+                    Filename = filename,
+                    Tag = tags,
+                    Path = path
+                });
             }
-
-            if (results.Count == 0)
-            {
-                results.Add("No results found.");
-            }
-
-            ResultsList.ItemsSource = results;
-
-            conn.Close();
-        }
-        catch (Exception ex)
-        {
-            ResultsList.ItemsSource = new List<string> { $"Error: {ex.Message}" };
+            tagReader.Close();
         }
 
-    }
 
-    /// <summary>
-    /// This function is triggered when the "Open File" button is clicked.
-    /// </summary>
-    /// <param name="sender"></param>
-    /// <param name="e"></param>
-    private async void OpenFile(object? sender, RoutedEventArgs e)
-    {
-        // Get the top-level window to display the file picker dialog.
-        var topLevel = TopLevel.GetTopLevel(this);
+        ResultsList.ItemsSource = results;
 
-        // Open the file picker dialog for the user to choose a file.
-        var files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
-        {
-            Title = "Open Text File", // The title of the dialog window.
-            AllowMultiple = false // The user can only select one file at a time.
-        });
-
-        // If at least one file was selected:
-        if (files.Count >= 1)
-        {
-            // Open the first selected file for reading.
-            await using var stream = await files[0].OpenReadAsync();
-            using var streamReader = new StreamReader(stream);
-
-            // Read the content of the file into a string.
-            var fileContent = await streamReader.ReadToEndAsync();
-
-            // Display the file content in the text box.
-            if (ContentBox != null)
-            {
-                ContentBox.Text = fileContent;
-            }
-        }
-    }
-
-    /// <summary>
-    /// This function is triggered when the "Save File" button is clicked.
-    /// </summary>
-    /// <param name="sender"></param>
-    /// <param name="e"></param>
-    private async void SaveFile(object? sender, RoutedEventArgs e)
-    {
-        // Get the top-level window to display the save file dialog.
-        var topLevel = this.VisualRoot as TopLevel;
-
-        // Open the save file dialog for the user to choose a location.
-        var file = await topLevel.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
-        {
-            Title = "Save Text File" // The title of the dialog window.
-        });
-
-        if (file is not null)
-        {
-            // Open writing stream from the file.
-            await using var stream = await file.OpenWriteAsync();
-            using var streamWriter = new StreamWriter(stream);
-            // Write some content to the file.
-            await streamWriter.WriteLineAsync(ContentBox.Text);
-        }
+        conn.Close();
     }
 
     // for the Tags
@@ -212,7 +166,7 @@ public partial class MainWindow : Window
     /// <summary>
     /// findes the filename and displays as a dropdown list
     /// </summary>
-    private void LoadFiles() 
+    private void LoadFiles()
     {
         try
         {
@@ -235,12 +189,12 @@ public partial class MainWindow : Window
                     });
                 }
             }
-            
+
             fileDropdown.ItemsSource = products;
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"[ERROR] Failed to load products: {ex.Message}");
+            Results_List.ItemsSource = new List<string> { $"[ERROR] Failed to load products: {ex.Message}" };
         }
     }
 
@@ -249,7 +203,7 @@ public partial class MainWindow : Window
     /// </summary>
     /// <param name="sender"></param>
     /// <param name="e"></param>
-    private void SaveTags(object? sender, RoutedEventArgs e) 
+    private void SaveTags(object? sender, RoutedEventArgs e)
     {
         var fileDropdown = this.FindControl<ComboBox>("FileDropdown");
         var tagInput = this.FindControl<TextBox>("TagInput");
@@ -267,13 +221,10 @@ public partial class MainWindow : Window
     /// </summary>
     /// <param name="filename"></param>
     /// <param name="newTags"></param>
-    private void AddTagsToMedia(string filename, string[] newTags) 
+    private void AddTagsToMedia(string filename, string[] newTags)
     {
         using var conn = new NpgsqlConnection(connString);
         conn.Open();
-
-        Console.WriteLine($"Adding tags for file: {filename}");
-        Console.WriteLine($"Tags: {string.Join(", ", newTags)}");
 
         // Get the product ID
         int? productId = null;
@@ -285,8 +236,7 @@ public partial class MainWindow : Window
 
             if (productId == null)
             {
-                Console.WriteLine($"Error: No product found with filename '{filename}'");
-                return;
+                throw new FileNotFoundException($"Error: No product found with filename '{filename}'");
             }
         }
 
@@ -329,7 +279,7 @@ public partial class MainWindow : Window
             }
         }
 
-        Console.WriteLine("Tags successfully linked to the product.");
+        Results_List.ItemsSource = new List<string> { "Tags successfully linked to the product." };
     }
 
 
@@ -346,7 +296,7 @@ public partial class MainWindow : Window
         }
         else
         {
-            ResultsList.ItemsSource = new List<string> { "Please enter a valid ID." };
+            Results_List.ItemsSource = new List<string> { "Please enter a valid ID." };
         }
     }
 
@@ -366,7 +316,7 @@ public partial class MainWindow : Window
 
         if (filename == null)
         {
-            ResultsList.ItemsSource = new List<string> { $"No product found with ID {assetId}." };
+            Results_List.ItemsSource = new List<string> { $"No product found with ID {assetId}." };
             return;
         }
 
@@ -388,10 +338,42 @@ public partial class MainWindow : Window
             File.Delete(filename);
         }
 
-        ResultsList.ItemsSource = new List<string> { $"Asset {assetId} deleted." };
+        Results_List.ItemsSource = new List<string> { $"File {filename} deleted." };
     }
 
+    /// <summary>
+    /// The hander for batch upload
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    private async void OnUploadBatchCliked(object? sender, RoutedEventArgs e)
+    {
+        var topLevel = GetTopLevel(this);
+        if (topLevel == null)
+        {
+            return;
+        }
 
+        var selectedFolder = await topLevel.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
+        {
+            Title = "Select Directory to Upload Files",
+            AllowMultiple = false,
+        });
+
+        if (selectedFolder.Count == 0)
+        {
+            return;
+        }
+
+        var service = new FileDatabaseService(connString);
+        var folderPath = selectedFolder[0].Path.LocalPath;
+        service.InsertFilesFromDirectory(folderPath);
+
+        // Get only the name of the folder (e.g., "Images" from "C:\Projects\Assets\Images")
+        var folderName = Path.GetFileName(folderPath.TrimEnd(Path.DirectorySeparatorChar));
+
+        Results_List.ItemsSource = new List<string> { $"Folder '{folderName}' added." };
+    }
 
 
     /// <summary>
@@ -405,4 +387,52 @@ public partial class MainWindow : Window
         public override string ToString() => Filename;
     }
 
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    private void OnResultsListSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (e.AddedItems.Count > 0)
+        {
+            DisplayImage((Product)e.AddedItems[0]);
+        }
+    }
+
+
+    /// <summary>
+    /// The method for display image
+    /// </summary>
+    /// <param name="selectedResult"></param>
+    private void DisplayImage(Product selectedResult)
+    {
+        if (selectedResult == null)
+        {
+            _imageDisplay.Source = null;
+            return;
+        }
+
+        string projectRoot = System.IO.Path.GetFullPath(System.IO.Path.Combine(Directory.GetCurrentDirectory(), "..", "..", ".."));
+        string imagePath = $"{projectRoot.Replace('\\', '/')}/DAMDatabase{selectedResult.Path}";
+
+        if (!File.Exists(imagePath))
+        {
+            throw new FileNotFoundException($"File not found: {imagePath}");
+        }
+
+        LoadImageFromFile(imagePath);
+    }
+
+    /// <summary>
+    /// Loads image from file
+    /// </summary>
+    /// <param name="filePath"></param>
+    private void LoadImageFromFile(string filePath)
+    {
+        Bitmap bitmap = new Bitmap(filePath);
+        _imageDisplay.Source = bitmap;
+    }
 }
+

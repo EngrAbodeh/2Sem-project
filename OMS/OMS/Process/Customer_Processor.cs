@@ -2,12 +2,14 @@
 using OMS.Process.Process_Interfaces;
 using System;
 using System.Collections.Generic;
-using System.Linq;
+using System.Net;
+using System.Runtime.ConstrainedExecution;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace OMS.Process
 {
+
     internal class Customer_Processor : ICustomer_Processes
     {
 
@@ -16,26 +18,76 @@ namespace OMS.Process
 
 
 
-        public Customer_Processor()
+        public Customer_Processor(OMS.Access.Access access_instance)
         {
-            this.access_instance = OMS.Access.Access.GetInstance();
+            this.access_instance = access_instance;
         }
 
 
 
-
+        
 
         // Create 
 
         public int Create_Customer(CustomerType customer_type, string first_name, string last_name, string email, int phone_number, Address address)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (customer_type == null || first_name == null || last_name == null || email == null || phone_number == null || address == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // Creating temperary object of the "new" Customer. 
+                Customer new_customer = new Customer(customer_type, first_name, last_name, email, phone_number, address);
+
+
+                // 
+                return access_instance.Create_Customer_Database(new_customer);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                return -10;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                return -20;
+            }
         }
 
 
         public int Create_Customer(CustomerType customer_type, string first_name, string last_name, string email, int phone_number, Address address, Affiliation affiliation)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (customer_type == null || first_name == null || last_name == null || email == null || phone_number == null || address == null || affiliation == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // Creating temperary object of the "new" Customer. 
+                Customer new_customer = new Customer(customer_type, first_name, last_name, email, phone_number, address, affiliation);
+
+
+                // 
+                return access_instance.Create_Customer_Database(new_customer);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                return -10;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                return -20;
+            }
         }
 
 
@@ -43,13 +95,63 @@ namespace OMS.Process
 
         public int Create_Affiliation(int CVR, string name, Address address)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (CVR == null || name == null || address == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // Creating temperary object of the "new" Customer. 
+                Affiliation new_affiliation = new Affiliation(CVR, name, address);
+
+
+                // 
+                return access_instance.Create_Affiliation_Database(new_affiliation);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                return -10;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                return -20;
+            }
         }
 
 
         public int Create_Affiliation(int CVR, string name, string road, int zip, string country, string city)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (CVR == null || name == null || road == null || zip == null || country == null || city == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // Creating temperary object of the "new" Customer. 
+                Address new_address = new Address(road, zip, country, city);
+
+
+                // 
+                return Create_Affiliation(CVR, name, new_address);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                return -10;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                return -20;
+            }
         }
 
 
@@ -58,48 +160,148 @@ namespace OMS.Process
 
         // Get 
 
-        public Customer Get_Customer_Info(int customer_id)
+        public Customer Get_Customer_Info(int customer_ID)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (customer_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (customer_ID < 0)
+                {
+                    throw new ArgumentException("Customer ID can't be below zero.");
+                }
+
+
+                // . 
+                return access_instance.Fetch_Customer_Database(customer_ID);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
-        public string Get_Customer_Info_Str(int customer_id)
+        public string Get_Customer_Info_Str(int customer_ID)
         {
-
+            return (Get_Customer_Info(customer_ID)).ToString();
         }
 
 
-        public string[] Get_Customer_Info_StrArray(int customer_id)
+        public List<string> Get_Customer_Info_StrList(int customer_ID)
         {
-
-        }
-
-
-
-
-        public List<Order> Get_CustomerOrders_List(int customer_id)
-        {
-
-        }
-
-
-        public string Get_CustomerOrders_List_Str(int customer_id)
-        {
-
-        }
-
-
-        public string[] Get_CustomerOrders_List_StrArray(int customer_id)
-        {
-
+            return (Get_Customer_Info(customer_ID)).ToString_Array();
         }
 
 
 
-        public int Get_Affiliation(int CVR)
-        {
 
+        public List<Order> Get_CustomerOrders_List(int customer_ID)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (customer_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // .  
+                if (customer_ID < 0)
+                {
+                    throw new ArgumentException("Customer ID can't be below zero.");
+                }
+
+
+                // . 
+                return access_instance.Fetch_CustomerOrders_Database(customer_ID);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+        public string Get_CustomerOrders_List_Str(int customer_ID)
+        {
+            List<Order> temp_OrderList = Get_CustomerOrders_List(customer_ID);
+            string combined_string = "";
+
+            foreach (Order temp_Order in temp_OrderList)
+            {
+                combined_string += temp_Order.ToString();
+            }
+
+            return combined_string;
+        }
+
+
+        public List<string> Get_CustomerOrders_List_StrList(int customer_ID)
+        {
+            List<Order> temp_OrderList = Get_CustomerOrders_List(customer_ID);
+            List<string> combined_string = new List<string>();
+
+            for (int i = 0; i < temp_OrderList.Count; i++)
+            {
+                combined_string[i] = temp_OrderList[i].ToString();
+            }
+
+            return combined_string;
+        }
+
+
+
+        public Affiliation Get_Affiliation(int affiliation_ID)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (affiliation_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // .  
+                if (affiliation_ID < 0)
+                {
+                    throw new ArgumentException("Affiliation ID can't be below zero.");
+                }
+
+
+                // . 
+                return access_instance.Fetch_Affiliation_Database(affiliation_ID);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
@@ -108,46 +310,475 @@ namespace OMS.Process
 
         // Update 
 
-        public bool Update_Customer_FirstName(int customer_id, string new_firstName)
+        public bool Update_Customer_FirstName(int customer_ID, string new_firstName)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (customer_ID == null || new_firstName == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (customer_ID < 0)
+                {
+                    throw new ArgumentException("Customer ID can't be below zero.");
+                }
+
+                // . 
+                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_ID);
+
+                // . 
+                Updated_Customer_Info.first_name = new_firstName;
+
+
+                // . 
+                if (access_instance.Update_Customer_Database(customer_ID, Updated_Customer_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
-        public bool Update_Customer_LastName(int customer_id, string new_lastName)
+        public bool Update_Customer_LastName(int customer_ID, string new_lastName)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (customer_ID == null || new_lastName == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (customer_ID < 0)
+                {
+                    throw new ArgumentException("Customer ID can't be below zero.");
+                }
+
+                // . 
+                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_ID);
+
+                // . 
+                Updated_Customer_Info.last_name = new_lastName;
+
+
+                // . 
+                if (access_instance.Update_Customer_Database(customer_ID, Updated_Customer_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
-        public bool Update_Customer_Address(int customer_id, Address new_address)
+        public bool Update_Customer_Address(int customer_ID, Address new_address)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (customer_ID == null || new_address == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (customer_ID < 0)
+                {
+                    throw new ArgumentException("Customer ID can't be below zero.");
+                }
+
+                // . 
+                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_ID);
+
+                // . 
+                Updated_Customer_Info.address = new_address;
+
+
+                // . 
+                if (access_instance.Update_Customer_Database(customer_ID, Updated_Customer_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
-        public bool Update_Customer_Email(int customer_id, string new_email)
+        public bool Update_Customer_Email(int customer_ID, string new_email)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (customer_ID == null || new_email == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (customer_ID < 0)
+                {
+                    throw new ArgumentException("Customer ID can't be below zero.");
+                }
+
+                // . 
+                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_ID);
+
+                // . 
+                Updated_Customer_Info.email = new_email;
+
+
+                // . 
+                if (access_instance.Update_Customer_Database(customer_ID, Updated_Customer_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
-        public bool Update_Customer_PhoneNumber(int customer_id, int new_phoneNumber)
+        public bool Update_Customer_PhoneNumber(int customer_ID, int new_phoneNumber)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (customer_ID == null || new_phoneNumber == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (customer_ID < 0)
+                {
+                    throw new ArgumentException("Customer ID can't be below zero.");
+                }
+
+                // . 
+                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_ID);
+
+                // . 
+                Updated_Customer_Info.phone_number = new_phoneNumber;
+
+
+                // . 
+                if (access_instance.Update_Customer_Database(customer_ID, Updated_Customer_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
-        public bool Update_Customer_Type(int customer_id, CustomerType new_type)
+        public bool Update_Customer_Type(int customer_ID, CustomerType new_type)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (customer_ID == null || new_type == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (customer_ID < 0)
+                {
+                    throw new ArgumentException("Customer ID can't be below zero.");
+                }
+
+                // . 
+                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_ID);
+
+                // . 
+                Updated_Customer_Info.customer_type = new_type;
+
+
+                // . 
+                if (access_instance.Update_Customer_Database(customer_ID, Updated_Customer_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
-        public bool Update_Customer_Affiliation(int customer_id, Affiliation new_affiliation)
+        public bool Update_Customer_Affiliation(int customer_ID, Affiliation new_affiliation)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (customer_ID == null || new_affiliation == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (customer_ID < 0)
+                {
+                    throw new ArgumentException("Customer ID can't be below zero.");
+                }
+
+                // . 
+                Customer Updated_Customer_Info = access_instance.Fetch_Customer_Database(customer_ID);
+
+                // . 
+                Updated_Customer_Info.affiliation = new_affiliation;
+
+
+                // . 
+                if (access_instance.Update_Customer_Database(customer_ID, Updated_Customer_Info) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
+
+
+
+
+
+
+
+        // Search
+
+        public List<Customer> Search_forCustomer_OrderID(int order_ID)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (order_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // .  
+                if (order_ID < 0)
+                {
+                    throw new ArgumentException("Order ID can't be below zero.");
+                }
+
+
+                // . 
+                return access_instance.Search_forCustomer_OrderID(order_ID);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+        public List<Customer> Search_forCustomer_ProductID(int product_ID)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (product_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // .  
+                if (product_ID < 0)
+                {
+                    throw new ArgumentException("Product ID can't be below zero.");
+                }
+
+
+                // . 
+                return access_instance.Search_forCustomer_ProductID(product_ID);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+        public List<Customer> Search_forCustomer_Email(string email)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (email == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // . 
+                return access_instance.Search_forCustomer_Email(email);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+        public List<Customer> Search_forCustomer_Name(string name)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (name == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // . 
+                return access_instance.Search_forCustomer_Name(name);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -155,23 +786,87 @@ namespace OMS.Process
 
         // Delete 
 
-        public bool Delete_Customer(int customer_id)
+        public bool Delete_Customer(int customer_ID)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (customer_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (customer_ID < 0)
+                {
+                    throw new ArgumentException("Customer ID can't be below zero.");
+                }
+
+
+                // . 
+                if (access_instance.Delete_Customer_Database(customer_ID) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
 
 
-        public bool Delete_ZIP(int zip)
+        public bool Delete_Affiliation(int affiliation_ID)
         {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (affiliation_ID == null)
+                {
+                    throw new ArgumentNullException();
+                }
 
+
+                // .  
+                if (affiliation_ID < 0)
+                {
+                    throw new ArgumentException("affiliation ID can't be below zero.");
+                }
+
+
+                // . 
+                if (access_instance.Delete_Affiliation_Database(affiliation_ID) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
         }
-
-
-        public bool Delete_Affiliation(int cvr)
-        {
-
-        }
-
+        
 
     }
 }

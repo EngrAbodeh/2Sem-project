@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using OMS.DataTypes;
-
+// Creater: Rasmus R
 namespace OMS.Access
 {
     public class Customer_Handler
