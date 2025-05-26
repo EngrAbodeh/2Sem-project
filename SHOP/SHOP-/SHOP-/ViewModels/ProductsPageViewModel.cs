@@ -8,7 +8,6 @@ using CommunityToolkit.Mvvm.Input;
 using SHOP.Data;
 using SHOP.Factories;
 using SHOP.Models;
-using SHOP.ViewModels.SubCategories;
 using PIM.Data;
 using SHOP.Interfaces;
 
