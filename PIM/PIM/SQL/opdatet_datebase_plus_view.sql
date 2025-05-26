@@ -147,7 +147,7 @@ INSERT INTO types (product, category) VALUES
 
 --login--
 INSERT INTO users (username, password) VALUES
-('moha', 'Pakistan4Ever'),
+('moha', 'PIM'),
 ('test', 'test'),
 ('Amalie', 'Amalie');
 
