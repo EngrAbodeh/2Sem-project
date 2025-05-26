@@ -88,8 +88,8 @@ public partial class App : Application
       
         // database PIM connection:
 
-        //string connectionString = $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.password};Database=PIM Clone";
-         string connectionString = $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.password};Database=Pim Clone"; // database laptop
+        string connectionString = $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.password};Database= PIM";
+        // string connectionString = $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.password};Database=Pim Clone"; // database laptop
  
         //var conn = new NpgsqlConnection(connectionString);
         //conn.Open();

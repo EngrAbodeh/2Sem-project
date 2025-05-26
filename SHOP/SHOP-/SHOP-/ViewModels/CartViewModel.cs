@@ -9,6 +9,7 @@ using SHOP.Interfaces;
 using SHOP.Models;
 using SHOP.Services;
 using System.Collections.Generic;
+
 //using OMS.DataTypes;
 
 
@@ -21,13 +22,14 @@ public partial class CartViewModel : PageViewModel
     
     [ObservableProperty] private ObservableCollection<KeyValuePair<ProductModel, int>> _productslist;
     
-    [ObservableProperty] private float totalPrice;
+    [ObservableProperty] private float _totalPrice;
+    
+    //[ObservableProperty] private Customer _myCustomer;
+    
+    private readonly MainWindowViewModel _main;
+
 
     public string EstimatedDelivery => $"Estimated Delivery: {DateTime.Now.AddDays(1):dd MMMM yyyy}";
-
-    
-    //[ObservableProperty]
-    //private Customer customer;
     
     public CartViewModel() : base(ApplicationPageNames.Cart)
     {
@@ -37,7 +39,16 @@ public partial class CartViewModel : PageViewModel
     public CartViewModel(MainWindowViewModel main, ICartService cartService) : this()
     {
         CartService = cartService;
-        //customer = new Customer(CustomerType.Private, "Emilio",  "Jaijeh", "EmilioJaijeh@gmail.com", 1, new Address("Maniak street", 60821, "Muzambik", "Madrid"));
+        /*MyCustomer = new Customer(
+            CustomerType.Private,
+            "Emilio",
+            "Jaijeh",
+            "EmilioJaijeh@gmail.com",
+            1, 
+            new Address("Maniak street", 60821, "Muzambik", "Madrid")
+            );*/
+
+        _main = main;
 
     }
 
@@ -49,15 +60,42 @@ public partial class CartViewModel : PageViewModel
         var total = await CartService.getTotal();
         TotalPrice = total;
     }
-    
-    /*
-     * [RelayCommand]
-    public void RemoveItem(int sku)
+
+    [RelayCommand]
+    public async Task RemoveItem(int sku)
     {
-        _cartService.RemoveItem(sku);
+        CartService.RemoveItem(sku);
+        
+        foreach (var p in Productslist)
+        {
+            if(p.Key.SKU == sku)
+            {
+                Productslist.Remove(p);
+                break;
+            }
+        }
+        
+        var total = await CartService.getTotal();
+        TotalPrice = total;
+        
+        
     }
-     * 
-     */
+    
+    
+    [RelayCommand]
+    public async Task Checkout()
+    {
+        CartService.ResetCart();
+        Productslist = new ObservableCollection<KeyValuePair<ProductModel, int>>();
+        var total = await CartService.getTotal();
+        TotalPrice = total;
+        
+        var orderConfirmationDialog = new OrderConfirmationDialogViewModel("Your order has been placed successfully!");
+                
+        await _main.ShowOrderDialogAsync();
+    }
+    
+    
     
     
 }
