@@ -34,6 +34,7 @@ namespace OMS.Process
         private Shipping_Processor shipping_processor;
         private Stock_Processor stock_processor;
         private Login_Processor login_processor;
+        private Sales_Processor sales_processor;
 
         // .  
         private readonly string connString;
@@ -59,6 +60,7 @@ namespace OMS.Process
             this.shipping_processor = new Shipping_Processor(this.access_instance);
             this.stock_processor = new Stock_Processor(this.access_instance);
             this.login_processor = new Login_Processor(this.access_instance);
+            this.sales_processor = new Sales_Processor(this.access_instance, this.order_processor);
         }
 
 
@@ -132,19 +134,19 @@ namespace OMS.Process
 
         public string Generate_SalesReport()
         {
-            return stock_processor.Generate_SalesReport();
+            return sales_processor.Generate_SalesReport();
         }
 
 
         public List<string> Generate_SalesReport_List()
         {
-            return stock_processor.Generate_SalesReport_List();
+            return sales_processor.Generate_SalesReport_List();
         }
 
 
         public Dictionary<int, string> Generate_SalesReport_Dict()
         {
-            return stock_processor.Generate_SalesReport_Dict();
+            return sales_processor.Generate_SalesReport_Dict();
         }
 
 
@@ -173,7 +175,7 @@ namespace OMS.Process
 
 
 
-        public List<Order> Get_CustomerOrders_List(int customer_ID)
+        public List<Order>? Get_CustomerOrders_List(int customer_ID)
         {
             return customer_processor.Get_CustomerOrders_List(customer_ID);
         }
@@ -244,7 +246,7 @@ namespace OMS.Process
 
 
 
-        public Customer Get_Customer_Info(int customer_ID)
+        public Customer? Get_Customer_Info(int customer_ID)
         {
             return customer_processor.Get_Customer_Info(customer_ID);
         }
@@ -254,7 +256,7 @@ namespace OMS.Process
             return customer_processor.Get_Customer_Info_Str(customer_ID);
         }
 
-        public List<string> Get_Customer_Info_StrList(int customer_ID)
+        public List<string>? Get_Customer_Info_StrList(int customer_ID)
         {
             return customer_processor.Get_Customer_Info_StrList(customer_ID);
         }
@@ -281,9 +283,9 @@ namespace OMS.Process
             return stock_processor.Get_Product(product_ID);
         }
 
-        public List<Product> Get_Product_List()
+        public List<Product> Get_All_Products()
         {
-            return stock_processor.Get_Product_List();
+            return stock_processor.Get_All_Products();
         }
 
         public int Get_Product_CurrentlyInstock(int product_ID)
@@ -298,7 +300,7 @@ namespace OMS.Process
 
 
 
-        public Affiliation Get_Affiliation(int CVR)
+        public Affiliation? Get_Affiliation(int CVR)
         {
             return customer_processor.Get_Affiliation(CVR);
         }
@@ -470,34 +472,40 @@ namespace OMS.Process
         }
 
 
+        public List<Order>? Search_forOrder_Date(DateTime created_on, TimeStamp_Duration time_period)
+        {
+            return order_processor.Search_forOrder_Date(created_on, time_period);
+        }
 
 
 
 
-        public List<Customer> Search_forCustomer_OrderID(int order_ID)
+
+
+        public List<Customer>? Search_forCustomer_OrderID(int order_ID)
         {
             return customer_processor.Search_forCustomer_OrderID(order_ID);
         }
 
 
 
-        public List<Customer> Search_forCustomer_ProductID(int product_ID)
+        public List<Customer>? Search_forCustomer_ProductID(int product_ID)
         {
             return customer_processor.Search_forCustomer_ProductID(product_ID);
         }
 
 
 
-        public List<Customer> Search_forCustomer_Email(string email)
+        public List<Customer>? Search_forCustomer_Email(string email)
         {
             return customer_processor.Search_forCustomer_Email(email);
         }
 
 
 
-        public List<Customer> Search_forCustomer_Name(string name)
+        public List<Customer>? Search_forCustomer_Name(string first_Name, string last_Name)
         {
-            return customer_processor.Search_forCustomer_Name(name);
+            return customer_processor.Search_forCustomer_Name(first_Name, last_Name);
         }
 
 
@@ -517,23 +525,30 @@ namespace OMS.Process
 
 
 
-        public List<Product> Search_forProduct_Price(double product_minPrice, double product_maxPrice)
+        public List<Product>? Search_forProduct_Avaliable(double product_minAvaliable, double product_maxAvaliable)
         {
-            return stock_processor.Search_forProduct_Price(product_minPrice, product_maxPrice);
+            return stock_processor.Search_forProduct_Avaliable(product_minAvaliable, product_maxAvaliable);
         }
 
 
 
-        public List<Order> Search_forOrders_Product_Date(int product_ID, DateTime soldOn_Date, TimeStamp_Duration time_period = TimeStamp_Duration.Day)
+        public List<Product>? Search_forProduct_Stock(double product_minStock, double product_maxStock)
         {
-            return stock_processor.Search_forOrders_Product_Date(product_ID, soldOn_Date, time_period);
+            return stock_processor.Search_forProduct_Stock(product_minStock, product_maxStock);
+        }
+
+
+
+        public List<Order>? Search_forOrders_Product_Date(int product_ID, DateTime soldOn_Date, TimeStamp_Duration time_period = TimeStamp_Duration.Day)
+        {
+            return sales_processor.Search_forOrders_Product_Date(product_ID, soldOn_Date, time_period);
         }
 
 
 
         public int Search_forSold_Product_Date(int product_ID, DateTime soldOn_Date, TimeStamp_Duration time_period = TimeStamp_Duration.Day)
         {
-            return stock_processor.Search_forSold_Product_Date(product_ID,soldOn_Date, time_period);    
+            return sales_processor.Search_forSold_Product_Date(product_ID,soldOn_Date, time_period);    
         }
 
 

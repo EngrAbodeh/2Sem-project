@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace OMS.DataTypes
 {
-    public class Shipping : IComparable<Shipping>
+    public class Shipping : IComparable<Shipping>, IToString_Interface
     {
         public int shipping_ID;
         public Shipping_Option shipping_option;

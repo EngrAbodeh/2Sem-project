@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace OMS.DataTypes
 {
-    public class Product : IComparable<Product>
+    public class Product : IComparable<Product>, IToString_Interface
     {
 
         private int product_ID;
@@ -144,19 +144,6 @@ namespace OMS.DataTypes
             return stringList;
         }
 
-    }
-
-
-
-
-    public enum TimeStamp_Duration
-    {
-        Day,
-        Week,
-        Month,
-        Quarter,
-        Half_year,
-        Year
     }
 
 

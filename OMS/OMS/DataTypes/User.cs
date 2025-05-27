@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace OMS.DataTypes
 {
-    internal class User : IComparable<User>
+    internal class User : IComparable<User>, IToString_Interface
     {
 
         private int user_ID;

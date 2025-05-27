@@ -9,7 +9,7 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace OMS.Process
 {
-    internal class Stock_Processor : IStock_Processes
+    public class Stock_Processor : IStock_Processes
     {
         
         private OMS.Access.Access access_instance;
@@ -76,27 +76,6 @@ namespace OMS.Process
         }
 
 
-        
-        public string Generate_SalesReport()
-        {
-            return  
-        }
-
-
-
-        public List<string> Generate_SalesReport_List()
-        {
-            return  
-        }
-
-
-
-        public Dictionary<int, string> Generate_SalesReport_Dict()
-        {
-            return  
-        }
-
-
 
 
 
@@ -139,7 +118,7 @@ namespace OMS.Process
             }
         }
 
-        public List<Product> Get_Product_List()
+        public List<Product> Get_All_Products()
         {
             try
             {
@@ -415,26 +394,27 @@ namespace OMS.Process
 
 
 
-        public List<Product> Search_forProduct_Price(double product_minPrice, double product_maxPrice)
+
+        public List<Product>? Search_forProduct_Avaliable(double product_minAvaliable, double product_maxAvaliable)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (product_minPrice == null || product_maxPrice == null)
+                if (product_minAvaliable == null || product_maxAvaliable == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if ( !(product_minPrice <= product_maxPrice) )
+                if (!(product_minAvaliable <= product_maxAvaliable))
                 {
-                    throw new ArgumentException("product_minPrice was greater then product_maxPrice.");
+                    throw new ArgumentException("product_minAvaliable was greater then product_maxAvaliable.");
                 }
 
 
                 // . 
-                return access_instance.Search_forProduct_Price(product_minPrice, product_maxPrice);
+                return access_instance.Search_forProduct_Avaliable(product_minAvaliable, product_maxAvaliable);
             }
             catch (ArgumentNullException e)
             {
@@ -450,26 +430,27 @@ namespace OMS.Process
 
 
 
-        public List<Order> Search_forOrders_Product_Date(int product_ID, DateTime soldOn_Date, TimeStamp_Duration time_period = TimeStamp_Duration.Day)
+
+        public List<Product>? Search_forProduct_Stock(double product_minStock, double product_maxStock)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (product_ID == null || soldOn_Date == null || time_period == null)
+                if (product_minStock == null || product_maxStock == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // .  
-                if (product_ID < 0)
+                if (!(product_minStock <= product_maxStock))
                 {
-                    throw new ArgumentException("Product ID can't be below zero.");
-                }
+                    throw new ArgumentException("product_minStock was greater then product_maxStock.");
+                } 
 
 
                 // . 
-                return access_instance.Search_forOrders_Product_Date(product_ID, soldOn_Date, time_period);
+                return access_instance.Search_forProduct_Stock(product_minStock, product_maxStock);
             }
             catch (ArgumentNullException e)
             {
@@ -482,48 +463,6 @@ namespace OMS.Process
                 throw;
             }
         }
-
-
-
-        public int Search_forSold_Product_Date(int product_ID, DateTime soldOn_Date, TimeStamp_Duration time_period = TimeStamp_Duration.Day)
-        {
-            try
-            {
-                // .  
-                List<Order> temp_Order_List = Search_forOrders_Product_Date(product_ID, soldOn_Date, time_period);
-
-                int productsSold_Counter = 0;
-
-                // . 
-                foreach (Order order in temp_Order_List)
-                {
-                    List<Item> temp_Item_List = order.Get_item_List();
-
-                    // .  
-                    foreach (Item item in temp_Item_List)
-                    {
-                        if (item.product_ID == product_ID)
-                        {
-                            productsSold_Counter += item.quantity; 
-                        }
-                    }
-                }
-
-                return productsSold_Counter;
-
-            }
-            catch (ArgumentNullException e)
-            {
-                Console.WriteLine(e.Message);
-                throw;
-            }
-            catch (ArgumentException e)
-            {
-                Console.WriteLine(e.Message);
-                throw;
-            }
-        }
-
 
 
 

@@ -30,14 +30,14 @@ namespace OMS.Access.Access_Interfaces
         /// </summary>
         /// <param name="product_ID"></param>
         /// <returns></returns>
-        public Product Fetch_Product_Database(int product_ID);
+        public Product? Fetch_Product_Database(int product_ID);
 
 
         /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
-        public List<Product> Fetch_All_Products_Database();
+        public List<Product>? Fetch_All_Products_Database();
 
 
 
@@ -66,26 +66,25 @@ namespace OMS.Access.Access_Interfaces
         /// </summary>
         /// <param name="product_name"></param>
         /// <returns></returns>
-        public List<Product> Search_forProduct_Name(string product_name);
+        public List<Product>? Search_forProduct_Name(string product_name);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="product_minPrice"></param>
-        /// <param name="product_maxPrice"></param>
+        /// <param name="product_minAvaliable"></param>
+        /// <param name="product_maxAvaliable"></param>
         /// <returns></returns>
-        public List<Product> Search_forProduct_Price(double product_minPrice, double product_maxPrice);
+        public List<Product>? Search_forProduct_Avaliable(double product_minAvaliable, double product_maxAvaliable);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="product_ID"></param>
-        /// <param name="soldOn_Date"></param>
-        /// <param name="time_period"></param>
+        /// <param name="product_minStock"></param>
+        /// <param name="product_maxStock"></param>
         /// <returns></returns>
-        public List<Order> Search_forOrders_Product_Date(int product_ID, DateTime soldOn_Date, TimeStamp_Duration time_period);
+        public List<Product>? Search_forProduct_Stock(double product_minStock, double product_maxStock);
 
 
 

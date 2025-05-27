@@ -10,15 +10,12 @@ namespace OMS.DataTypes
     /// <c> Address : </c> <br/>  
     /// A class that contains the informations related to an specific address. <br/>  
     /// </summary>
-    public class Address : IComparable<Address>
+    public class Address : ZIPCode, IComparable<Address>, IToString_Interface
     {
         public string road;
-        public int zip;
-        public string country;
-        public string city;
 
 
-        public Address(string road, int zip, string country, string city)
+        public Address(string road, int zip, string country, string city) : base(zip, country, city)
         {
             this.road = road;
             this.zip = zip;
@@ -26,12 +23,12 @@ namespace OMS.DataTypes
             this.city = city;
         }
 
-        public Address(Address address)
+        public Address(Address address) : base(address.zip, address.country, address.city)
         {
-            road = address.road;
-            zip = address.zip;
-            country = address.country;
-            city = address.city;
+            this.road = address.road;
+            this.zip = address.zip;
+            this.country = address.country;
+            this.city = address.city;
         }
 
 
@@ -41,19 +38,9 @@ namespace OMS.DataTypes
         {
             if (address_1 == null) return 1;
 
-            if ( (this.zip - address_1.zip) != 0 )
+            if ( base.CompareTo( (ZIPCode) address_1 ) != 0 )
             {
-                return this.zip - address_1.zip;
-            }
-
-            if ( string.Compare(this.country, address_1.country) != 0 )
-            {
-                return string.Compare(this.country, address_1.country);
-            }
-            
-            if (string.Compare(this.city, address_1.city) != 0)
-            {
-                return string.Compare(this.city, address_1.city);
+                return base.CompareTo((ZIPCode)address_1);
             }
             
             if (string.Compare(this.road, address_1.road) != 0)
@@ -71,22 +58,21 @@ namespace OMS.DataTypes
         }
 
 
-        public string ToString_Custom(string assign_string = ":", string separator_string = "\n")
+        public override string ToString_Custom(string assign_string = ":", string separator_string = "\n")
         {
             return String.Join(separator_string, ToString_List(assign_string));
         }
 
 
-        public List<string> ToString_List(string assign_string = ":")
+        public override List<string> ToString_List(string assign_string = ":")
         {
             List<string> temp_string_1 = new List<string>();
+
+            List<string> temp_string_2 = base.ToString_List(assign_string);
 
             List<string> stringList = new List<string>();
 
             temp_string_1.Add( "Road " + assign_string + " " + this.road );
-            temp_string_1.Add( "ZIP " + assign_string + " " + this.zip );
-            temp_string_1.Add( "City " + assign_string + " " + this.city );
-            temp_string_1.Add( "Country " + assign_string + " " + this.country );
 
             stringList.AddRange(temp_string_1);
 

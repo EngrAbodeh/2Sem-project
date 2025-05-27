@@ -9,7 +9,7 @@ using OMS.DataTypes;
 
 namespace OMS.Process
 {
-    internal class Shipping_Processor : IShippingOptions_Processes
+    public class Shipping_Processor : IShippingOptions_Processes
     {
 
 

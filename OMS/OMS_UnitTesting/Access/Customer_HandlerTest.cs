@@ -31,7 +31,7 @@ public class CustomerHandlerTests
     [Test]
     public void ZIP_test()
     {
-        int zip_ID = handler.InsertZIP("Testland", "Testville", 12345);
+        int zip_ID = handler.Create_ZIPCode_Database(12345, "Testland", "Testville");
 
         Assert.That(zip_ID, Is.GreaterThan(0));
     }
@@ -51,7 +51,7 @@ public class CustomerHandlerTests
             "Testville"
         );
 
-        int customerId = handler.Add_Customer_toDatabase(customer);
+        int customerId = handler.Create_Customer_Database(customer);
 
         Assert.That(customerId, Is.GreaterThan(0));
     }

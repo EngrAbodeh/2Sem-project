@@ -11,7 +11,7 @@ namespace OMS.DataTypes
     /// <c> Customer : </c> <br/>  
     /// A class that contains the informations related to an specific customer, such as customer, address and affiliation. <br/>  
     /// </summary>
-    public class Customer : IComparable<Customer>
+    public class Customer : IComparable<Customer>, IToString_Interface
     {
         public CustomerType customer_type;
         public string first_name;
@@ -130,11 +130,11 @@ namespace OMS.DataTypes
 
         public string ToString_Custom(string assign_string = ":", string separator_string = "\n")
         {
-            return String.Join(separator_string, ToString_Array(assign_string));
+            return String.Join(separator_string, ToString_List(assign_string));
         }
 
 
-        public List<string> ToString_Array(string assign_string = ":")
+        public List<string> ToString_List(string assign_string = ":")
         {
             List<string> temp_string_1 = new List<string>();
 

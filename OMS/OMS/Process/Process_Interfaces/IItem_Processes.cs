@@ -22,7 +22,7 @@ namespace OMS.Process.Process_Interfaces
         /// <param name="order_ID"></param>
         /// <param name="item_ID"></param>
         /// <returns></returns>
-        public Item Get_OrderItem(int order_ID, int item_ID);
+        public Item? Get_OrderItem(int order_ID, int item_ID);
 
 
         /// <summary>
@@ -30,7 +30,7 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="order_ID"></param>
         /// <returns></returns>
-        public List<Item> Get_OrderItem_List(int order_ID);
+        public List<Item>? Get_OrderItem_List(int order_ID);
 
 
         /// <summary>
@@ -147,7 +147,7 @@ namespace OMS.Process.Process_Interfaces
         /// <param name="order_ID"></param>
         /// <param name="product_ID"></param>
         /// <returns></returns>
-        public List<Item> Search_forOrderItem_ProductID(int order_ID, int product_ID);
+        public List<Item>? Search_forOrderItem_ProductID(int order_ID, int product_ID);
 
 
 

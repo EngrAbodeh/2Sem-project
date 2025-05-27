@@ -29,7 +29,15 @@ namespace OMS.Access.Access_Interfaces
         /// </summary>
         /// <param name="order_ID"></param>
         /// <returns></returns>
-        public Order Fetch_Order_Database(int order_ID);
+        public Order? Fetch_Order_Database(int order_ID);
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="customer_ID"></param>
+        /// <returns></returns>
+        public List<Order>? Fetch_CustomerOrders_Database(int customer_ID);
 
 
 
@@ -53,6 +61,7 @@ namespace OMS.Access.Access_Interfaces
 
 
 
+
         // Search
 
         /// <summary>
@@ -60,7 +69,7 @@ namespace OMS.Access.Access_Interfaces
         /// </summary>
         /// <param name="customer_ID"></param>
         /// <returns></returns>
-        public List<Order> Search_forOrder_CustomerID(int customer_ID);
+        public List<Order>? Search_forOrder_CustomerID(int customer_ID);
 
 
         /// <summary>
@@ -68,7 +77,7 @@ namespace OMS.Access.Access_Interfaces
         /// </summary>
         /// <param name="product_ID"></param>
         /// <returns></returns>
-        public List<Order> Search_forOrder_ProductID(int product_ID);
+        public List<Order>? Search_forOrder_ProductID(int product_ID);
 
 
         /// <summary>
@@ -76,7 +85,7 @@ namespace OMS.Access.Access_Interfaces
         /// </summary>
         /// <param name="email"></param>
         /// <returns></returns>
-        public List<Order> Search_forOrder_Email(string email);
+        public List<Order>? Search_forOrder_Email(string email);
 
 
         /// <summary>
@@ -84,7 +93,7 @@ namespace OMS.Access.Access_Interfaces
         /// </summary>
         /// <param name="created_on"></param>
         /// <returns></returns>
-        public List<Order> Search_forOrder_Date(DateTime created_on);
+        public List<Order>? Search_forOrder_Date(DateTime created_on);
 
 
 

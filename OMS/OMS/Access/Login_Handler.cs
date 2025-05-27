@@ -3,11 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using OMS.Access.Access_Interfaces;
 using OMS.DataTypes;
 
 namespace OMS.Access
 {
-    public class Login_Handler
+    public class Login_Handler : ILogin_Handler
     {
         
         private readonly string connString;
@@ -21,7 +22,7 @@ namespace OMS.Access
         }
 
 
-
+        // Notes: 
         // Protect against SQL Injection. 
         // Check input.
 
