@@ -18,7 +18,7 @@ public class CartModel
    // private int _cartItemCount = 0;
     // The Model that represents the shopping Cart itself
 
-    public Dictionary<int, int> Items { get; } = new Dictionary<int, int>();
+    public Dictionary<int, int> Items { get; set; } = new Dictionary<int, int>();
     
     // --- Methods related to querying the Cart state ---
 
@@ -47,7 +47,10 @@ public class CartModel
 
    
 
-    
+    public void resetCart()
+    {
+        Items = new Dictionary<int, int>();
+    }
     
 
     

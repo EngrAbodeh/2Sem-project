@@ -16,7 +16,7 @@ using SHOP.Interfaces;
 using SHOP.Models;
 using SHOP.Services;
 using SHOP.ViewModels;
-using SHOP.ViewModels.SubCategories;
+
 using SHOP.Views;
 
 namespace SHOP_;
@@ -88,7 +88,7 @@ public partial class App : Application
       
         // database PIM connection:
 
-        string connectionString = $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.password};Database=PIM Clone";
+        string connectionString = $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.password};Database= PIM";
         // string connectionString = $"Host=localhost;Port=5432;Username={UserCredentials.username};Password={UserCredentials.password};Database=Pim Clone"; // database laptop
  
         //var conn = new NpgsqlConnection(connectionString);

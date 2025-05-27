@@ -5,7 +5,8 @@ namespace SHOP.ViewModels;
 
 public partial class ItemsNotFoundDialogViewModel : DialogViewModel
 {
-    [ObservableProperty] private string _message = "The Item you searched for is not found"; // [ Bindable]
+    [ObservableProperty] private string _message = "The Item you searched for is not found";
+    
 
     [ObservableProperty] private bool _confirmed;
 

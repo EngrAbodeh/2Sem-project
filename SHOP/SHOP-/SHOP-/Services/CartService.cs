@@ -77,8 +77,12 @@ public partial class CartService : ObservableObject, ICartService
                  UpdateCount(); // Update the count
              }
         }
-
         
+        public void ResetCart()
+        {
+            _currentCart.resetCart();
+            UpdateCount();
+        }
        
 
         // Method to update the observable property based on the Cart instance

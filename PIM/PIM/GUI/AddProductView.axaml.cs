@@ -160,12 +160,13 @@ public partial class AddProductView : UserControl
         {
             try
             {
+                await productsAPI.AddCategory(newTag);
                 await LoadCategoriesFromDatabase(); // Refresh UI
                 NewTagConfirm.Text = $"Created tag: {newTag}";
             }
             catch (Exception ex)
             {
-                NewTagConfirm.Text = $"Error: {ex.Message}";
+                Console.WriteLine($"Error: {ex.Message}");
             }
         }
     }

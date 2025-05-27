@@ -15,7 +15,7 @@ namespace DAM;
 public partial class MainWindow : Window
 {
     // The connection to the database
-    private readonly string connString = "Host=localhost; Port=5432; Database=2nd_sem-2-DAM; Username=2nd_sem_user; Password=Password";
+    private readonly string connString = "Host=localhost; Port=5432; Database=2nd_sem-2-DAM; Username=2nd_sem_user; Password=Password"; //The user needs to be a superuser before the code can run
 
     private Image _imageDisplay;
 

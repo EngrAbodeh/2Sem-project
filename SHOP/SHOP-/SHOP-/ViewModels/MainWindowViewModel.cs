@@ -9,7 +9,7 @@ using SHOP.Data;
 using SHOP.Factories;
 using SHOP.Interfaces;
 using SHOP.Services;
-using SHOP.ViewModels.SubCategories;
+
 
 namespace SHOP.ViewModels;
 
@@ -35,14 +35,19 @@ public partial class MainWindowViewModel: ViewModelBase
     [ObservableProperty]
     private DialogViewModel _currentDialog = new ItemsNotFoundDialogViewModel { IsDialogOpen = false };
 
-    
-   
-
-
     public async Task ShowDialogAsync()
     {
+        CurrentDialog = new ItemsNotFoundDialogViewModel();
         CurrentDialog.IsDialogOpen = true;
         await CurrentDialog.WaitAsync(); // Wait for dialog completion
+        OnPropertyChanged(nameof(CurrentDialog));
+    }
+
+    public async Task ShowOrderDialogAsync()
+    {
+        CurrentDialog = new ItemsNotFoundDialogViewModel("The order has been placed successfully!");
+        CurrentDialog.IsDialogOpen = true;
+        await CurrentDialog.WaitAsync();
         OnPropertyChanged(nameof(CurrentDialog));
     }
 

@@ -18,5 +18,7 @@ public interface ICartService : INotifyPropertyChanged
     
     public Task<float> getTotal();
 
+    public void ResetCart();
+
 
 }
