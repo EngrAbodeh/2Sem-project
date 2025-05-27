@@ -16,7 +16,16 @@ namespace OMS.Access.Access_Interfaces
         /// </summary>
         /// <param name="new_ShippingOption"></param>
         /// <returns></returns>
+        public int Create_ShippingOption_Database(string delivery_option, double shipping_price, string company_name);
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="new_ShippingOption"></param>
+        /// <returns></returns>
         public int Create_ShippingOption_Database(Shipping_Option new_ShippingOption);
+
 
 
 
@@ -25,7 +34,7 @@ namespace OMS.Access.Access_Interfaces
         /// </summary>
         /// <param name="shippingOption_ID"></param>
         /// <returns></returns>
-        public Shipping_Option Fetch_ShippingOption_Database(int shippingOption_ID);
+        public Shipping_Option? Fetch_ShippingOption_Database(int shippingOption_ID);
 
 
 
@@ -33,7 +42,7 @@ namespace OMS.Access.Access_Interfaces
         /// 
         /// </summary>
         /// <returns></returns>
-        public List<Shipping_Option> Fetch_All_ShippingOptions_Database();
+        public List<Shipping_Option>? Fetch_All_ShippingOptions_Database();
 
 
 

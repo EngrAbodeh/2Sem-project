@@ -8,7 +8,7 @@ using OMS.Process.Process_Interfaces;
 
 namespace OMS.Process
 {
-    internal class Order_Processor : IOrder_Processes, IItem_Processes
+    public class Order_Processor : IOrder_Processes, IItem_Processes
     {
 
         private OMS.Access.Access access_instance;
@@ -1117,6 +1117,58 @@ namespace OMS.Process
         }
 
 
+        public List<Order> Search_forOrder_Date(DateTime created_on, TimeStamp_Duration time_period)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (created_on == null || time_period == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // Combined list of all Orders, in that time period. 
+                List<Order> combined_Orders = new List<Order>();
+
+                // Setting the start and end date for the 2
+                DateTime startDate = created_on, endDate = created_on;
+
+                if (time_period == TimeStamp_Duration.Day) { endDate.AddDays(1); }
+                else if (time_period == TimeStamp_Duration.Week) { endDate.AddDays(1); }
+                else if (time_period == TimeStamp_Duration.Month) { endDate.AddMonths(1); }
+                else if (time_period == TimeStamp_Duration.Quarter) { endDate.AddMonths(3); }
+                else if (time_period == TimeStamp_Duration.Half_year) { endDate.AddMonths(6); }
+                else if (time_period == TimeStamp_Duration.Year) { endDate.AddYears(1); }
+
+                // .
+                for (DateTime date = startDate.Date; date <= endDate.Date; date = date.AddDays(1))
+                {
+                    List<Order>? ordersOnDate = access_instance.Search_forOrder_Date(date);
+
+                    if (ordersOnDate != null)
+                    {
+                        combined_Orders.AddRange(ordersOnDate);
+                    }
+                }
+
+                // .  
+                return combined_Orders;
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
         public List<Item> Search_forOrderItem_ProductID(int order_ID, int product_ID)
         {
             try
@@ -1296,18 +1348,18 @@ namespace OMS.Process
         /// </summary>
         /// <param name="item_List"></param>
         /// <returns></returns>
-        private List<int> Check_Database_ProductID_Exist(List<Item> item_List)
-        {
-            // Goes through all Items on the list and checks if the product exists.
-            foreach (Item item in item_List)
-            {
-                if ( Check_Database_ProductID_Exist(item.product_ID) == false )
-                {
-                    return -(item.product_ID);
-                }
-            }
-            return 0;
-        }
+        //private List<int> Check_Database_ProductID_Exist(List<Item> item_List)
+        //{
+        //    // Goes through all Items on the list and checks if the product exists.
+        //    foreach (Item item in item_List)
+        //    {
+        //        if ( Check_Database_ProductID_Exist(item.product_ID) == false )
+        //        {
+        //            return -(item.product_ID);
+        //        }
+        //    }
+        //    return 0;
+        //}
 
 
     }

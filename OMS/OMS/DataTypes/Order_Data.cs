@@ -11,7 +11,7 @@ namespace OMS.DataTypes
     /// <c> Order_Data : </c> <br/>  
     /// A class that contains the informations related to an specific order, such as customer informations, items and shipping address. <br/>  
     /// </summary>
-    public class Order_Data : IComparable<Order_Data>
+    public class Order_Data : IComparable<Order_Data>, IToString_Interface
     {
 
         protected Customer customer_info;
@@ -23,8 +23,9 @@ namespace OMS.DataTypes
 
         protected double procent_discount;
         protected double flat_discount;
-        protected double price_Total;
+        protected double net_price_Total;
         protected double vat_Total;
+        protected double price_Total;
 
 
 
@@ -139,7 +140,7 @@ namespace OMS.DataTypes
         {
             List<string> temp_string_1 = new List<string>();
 
-            List<string> temp_string_2 = customer_info.ToString_Array(assign_string);
+            List<string> temp_string_2 = customer_info.ToString_List(assign_string);
 
             List<string> temp_string_3 = shipping_info.ToString_List(assign_string);
 

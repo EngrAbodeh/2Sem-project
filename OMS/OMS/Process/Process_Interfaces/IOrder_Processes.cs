@@ -48,7 +48,7 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="order_ID"></param>
         /// <returns></returns>
-        public Order Get_Order_Info(int order_ID);
+        public Order? Get_Order_Info(int order_ID);
 
 
         /// <summary>
@@ -64,7 +64,7 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="order_ID"></param>
         /// <returns></returns>
-        public List<string> Get_Order_Info_StrList(int order_ID);
+        public List<string>? Get_Order_Info_StrList(int order_ID);
 
 
 
@@ -75,7 +75,7 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="order_ID"></param>
         /// <returns></returns>
-        public Address Get_Order_ShippingAddress(int order_ID);
+        public Address? Get_Order_ShippingAddress(int order_ID);
 
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="order_ID"></param>
         /// <returns></returns>
-        public List<string> Get_Order_ShippingAddress_StrList(int order_ID);
+        public List<string>? Get_Order_ShippingAddress_StrList(int order_ID);
 
 
 
@@ -179,7 +179,7 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="customer_ID"></param>
         /// <returns></returns>
-        public List<Order> Search_forOrder_CustomerID(int customer_ID);
+        public List<Order>? Search_forOrder_CustomerID(int customer_ID);
 
 
         /// <summary>
@@ -187,7 +187,7 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="product_ID"></param>
         /// <returns></returns>
-        public List<Order> Search_forOrder_ProductID(int product_ID);
+        public List<Order>? Search_forOrder_ProductID(int product_ID);
 
 
         /// <summary>
@@ -195,7 +195,7 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="email"></param>
         /// <returns></returns>
-        public List<Order> Search_forOrder_Email(string email);
+        public List<Order>? Search_forOrder_Email(string email);
 
 
         /// <summary>
@@ -203,7 +203,16 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="created_on"></param>
         /// <returns></returns>
-        public List<Order> Search_forOrder_Date(DateTime created_on);
+        public List<Order>? Search_forOrder_Date(DateTime created_on);
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="created_on"></param>
+        /// <param name="time_period"></param>
+        /// <returns></returns>
+        public List<Order>? Search_forOrder_Date(DateTime created_on, TimeStamp_Duration time_period);
 
 
 

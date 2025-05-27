@@ -28,24 +28,6 @@ namespace OMS.Process.Process_Interfaces
         /// <returns></returns>
         public int Create_Product(int product_ID, string product_name, int avalible_quantity, int stock_quantity);
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        public string Generate_SalesReport();
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        public List<string> Generate_SalesReport_List();
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        public Dictionary<int, string> Generate_SalesReport_Dict();
-
 
 
 
@@ -62,13 +44,13 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="product_ID"></param>
         /// <returns></returns>
-        public Product Get_Product(int product_ID);
+        public Product? Get_Product(int product_ID);
 
         /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
-        public List<Product> Get_Product_List();
+        public List<Product>? Get_All_Products();
 
         /// <summary>
         /// 
@@ -124,6 +106,7 @@ namespace OMS.Process.Process_Interfaces
 
 
 
+
         // Search
 
         /// <summary>
@@ -131,36 +114,25 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="product_name"></param>
         /// <returns></returns>
-        public List<Product> Search_forProduct_Name(string product_name);
+        public List<Product>? Search_forProduct_Name(string product_name);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="product_minPrice"></param>
-        /// <param name="product_maxPrice"></param>
+        /// <param name="product_minAvaliable"></param>
+        /// <param name="product_maxAvaliable"></param>
         /// <returns></returns>
-        public List<Product> Search_forProduct_Price(double product_minPrice, double product_maxPrice);
+        public List<Product>? Search_forProduct_Avaliable(double product_minAvaliable, double product_maxAvaliable);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="product_ID"></param>
-        /// <param name="soldOn_Date"></param>
-        /// <param name="time_period"></param>
+        /// <param name="product_minStock"></param>
+        /// <param name="product_maxStock"></param>
         /// <returns></returns>
-        public List<Order> Search_forOrders_Product_Date(int product_ID, DateTime soldOn_Date, TimeStamp_Duration time_period = TimeStamp_Duration.Day);
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="product_ID"></param>
-        /// <param name="soldOn_Date"></param>
-        /// <param name="time_period"></param>
-        /// <returns></returns>
-        public int Search_forSold_Product_Date(int product_ID, DateTime soldOn_Date, TimeStamp_Duration time_period = TimeStamp_Duration.Day);
+        public List<Product>? Search_forProduct_Stock(double product_minStock, double product_maxStock);
 
 
 

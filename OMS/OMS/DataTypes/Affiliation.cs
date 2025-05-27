@@ -13,7 +13,7 @@ namespace OMS.DataTypes
     /// <c> Addiliation : </c> <br/>  
     /// A class that contains the informations related to an affiliation like instituts, companies or groups. <br/>
     /// </summary>
-    public class Affiliation : IComparable<Affiliation>
+    public class Affiliation : IComparable<Affiliation>, IToString_Interface
     {
         public int CVR;
         public string name;

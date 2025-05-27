@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace OMS.Process
 {
-    internal class Login_Processor : ILogin_Processes
+    public class Login_Processor : ILogin_Processes
     {
 
         private OMS.Access.Access access_instance;

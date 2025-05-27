@@ -14,7 +14,7 @@ CREATE TABLE customer (
                           last_name VARCHAR(150) NOT NULL,
                           email VARCHAR(255) UNIQUE NOT NULL,
                           phone_number VARCHAR(20),
-                          address VARCHAR(500) NOT NULL,
+                          address VARCHAR(500) NOT NULL,    
                           zip_id INT NOT NULL,
                           FOREIGN KEY (zip_id) REFERENCES zip(id) ON DELETE CASCADE
 );
@@ -47,7 +47,6 @@ CREATE TABLE orders (
 CREATE TABLE product (
                          product_id SERIAL PRIMARY KEY,
                          name VARCHAR(255) NOT NULL,
-                         price DECIMAL(10,2) NOT NULL CHECK (price > 0),
                          stock_quantity INT NOT NULL CHECK (stock_quantity >= 0),
                          avaliable_quantity INT NOT NULL
 );
@@ -59,7 +58,9 @@ CREATE TABLE item_list (
                            product_id INT NOT NULL,
                            quantity INT NOT NULL CHECK (quantity > 0),
                            price_per_unit DECIMAL(10,2) NOT NULL,
-                           total_price DECIMAL(10,2) GENERATED ALWAYS AS (quantity * price_per_unit) STORED,
+                           procent_discount DECIMAL(10,2) NOT NULL,
+                           flat_discount DECIMAL(10,2) NOT NULL,
+                           total_price DECIMAL(10,2) NOT NULL,
                            FOREIGN KEY (order_id) REFERENCES orders(order_id) ON DELETE CASCADE,
                            FOREIGN KEY (product_id) REFERENCES product(product_id) ON DELETE CASCADE
 );

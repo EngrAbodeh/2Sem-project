@@ -10,7 +10,7 @@ namespace OMS.DataTypes
     /// <c> Order : </c> <br/>  
     /// A class that represent a specific order in the OMS system. <br/>  
     /// </summary>
-    public class Order : Order_Data, IOrder, IComparable<Order>
+    public class Order : Order_Data, IOrder, IComparable<Order>, IToString_Interface
     {
         private readonly int order_ID;
         private readonly int customer_ID;

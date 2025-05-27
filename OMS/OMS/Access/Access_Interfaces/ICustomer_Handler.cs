@@ -26,16 +26,7 @@ namespace OMS.Access.Access_Interfaces
         /// </summary>
         /// <param name="order_ID"></param>
         /// <returns></returns>
-        public Customer Fetch_Customer_Database(int customer_ID);
-
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="customer_ID"></param>
-        /// <returns></returns>
-        public List<Order> Fetch_CustomerOrders_Database(int customer_ID);
+        public Customer? Fetch_Customer_Database(int customer_ID);
 
 
 
@@ -69,7 +60,7 @@ namespace OMS.Access.Access_Interfaces
         /// </summary>
         /// <param name="order_ID"></param>
         /// <returns></returns>
-        public List<Customer> Search_forCustomer_OrderID(int order_ID);
+        public List<Customer>? Search_forCustomer_OrderID(int order_ID);
 
 
         /// <summary>
@@ -77,7 +68,7 @@ namespace OMS.Access.Access_Interfaces
         /// </summary>
         /// <param name="product_ID"></param>
         /// <returns></returns>
-        public List<Customer> Search_forCustomer_ProductID(int product_ID);
+        public List<Customer>? Search_forCustomer_ProductID(int product_ID);
 
 
         /// <summary>
@@ -85,15 +76,16 @@ namespace OMS.Access.Access_Interfaces
         /// </summary>
         /// <param name="email"></param>
         /// <returns></returns>
-        public List<Customer> Search_forCustomer_Email(string email);
+        public List<Customer>? Search_forCustomer_Email(string email);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="name"></param>
+        /// <param name="first_Name"></param>
+        /// <param name="last_Name"></param>
         /// <returns></returns>
-        public List<Customer> Search_forCustomer_Name(string name);
+        public List<Customer>? Search_forCustomer_Name(string first_Name, string last_Name);
 
 
 
@@ -104,48 +96,7 @@ namespace OMS.Access.Access_Interfaces
 
 
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="new_Affiliation"></param>
-        /// <returns></returns>
-        public int Create_Affiliation_Database(Affiliation new_Affiliation);
-
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="affiliation_ID"></param>
-        /// <returns></returns>
-        public Affiliation Fetch_Affiliation_Database(int affiliation_ID);
-
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <returns></returns>
-        public List<Affiliation> Fetch_All_Affiliation_Database();
-
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="affiliation_ID"></param>
-        /// <param name="updated_Customer"></param>
-        /// <returns></returns>
-        public int Update_Affiliation_Database(int affiliation_ID, Affiliation updated_Customer);
-
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="affiliation_ID"></param>
-        /// <returns></returns>
-        public int Delete_Affiliation_Database(int affiliation_ID);
+        
 
 
 

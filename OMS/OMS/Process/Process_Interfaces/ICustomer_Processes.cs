@@ -41,29 +41,6 @@ namespace OMS.Process.Process_Interfaces
 
 
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="CVR"></param>
-        /// <param name="name"></param>
-        /// <param name="address"></param>
-        /// <returns></returns>
-        public int Create_Affiliation(int CVR, string name, Address address);
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="CVR"></param>
-        /// <param name="name"></param>
-        /// <param name="road"></param>
-        /// <param name="zip"></param>
-        /// <param name="country"></param>
-        /// <param name="city"></param>
-        /// <returns></returns>
-        public int Create_Affiliation(int CVR, string name, string road, int zip, string country, string city);
-
-
 
 
 
@@ -74,7 +51,7 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="customer_ID"></param>
         /// <returns></returns>
-        public Customer Get_Customer_Info(int customer_ID);
+        public Customer? Get_Customer_Info(int customer_ID);
 
 
         /// <summary>
@@ -90,7 +67,7 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="customer_ID"></param>
         /// <returns></returns>
-        public List<string> Get_Customer_Info_StrList(int customer_ID);
+        public List<string>? Get_Customer_Info_StrList(int customer_ID);
 
 
 
@@ -100,7 +77,7 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="customer_ID"></param>
         /// <returns></returns>
-        public List<Order> Get_CustomerOrders_List(int customer_ID);
+        public List<Order>? Get_CustomerOrders_List(int customer_ID);
 
 
         /// <summary>
@@ -116,16 +93,9 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="customer_ID"></param>
         /// <returns></returns>
-        public List<string> Get_CustomerOrders_List_StrList(int customer_ID);
+        public List<string>? Get_CustomerOrders_List_StrList(int customer_ID);
 
 
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="affiliation_ID"></param>
-        /// <returns></returns>
-        public Affiliation Get_Affiliation(int affiliation_ID);
 
 
 
@@ -208,7 +178,7 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="order_ID"></param>
         /// <returns></returns>
-        public List<Customer> Search_forCustomer_OrderID(int order_ID);
+        public List<Customer>? Search_forCustomer_OrderID(int order_ID);
 
 
         /// <summary>
@@ -216,7 +186,7 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="product_ID"></param>
         /// <returns></returns>
-        public List<Customer> Search_forCustomer_ProductID(int product_ID);
+        public List<Customer>? Search_forCustomer_ProductID(int product_ID);
 
 
         /// <summary>
@@ -224,15 +194,16 @@ namespace OMS.Process.Process_Interfaces
         /// </summary>
         /// <param name="email"></param>
         /// <returns></returns>
-        public List<Customer> Search_forCustomer_Email(string email);
+        public List<Customer>? Search_forCustomer_Email(string email);
 
 
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="name"></param>
+        /// <param name="first_Name"></param>
+        /// <param name="last_Name"></param>
         /// <returns></returns>
-        public List<Customer> Search_forCustomer_Name(string name);
+        public List<Customer>? Search_forCustomer_Name(string first_Name, string last_Name);
 
 
 
@@ -252,14 +223,6 @@ namespace OMS.Process.Process_Interfaces
         /// <param name="customer_ID"></param>
         /// <returns></returns>
         public bool Delete_Customer(int customer_ID);
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="affiliation_ID"></param>
-        /// <returns></returns>
-        public bool Delete_Affiliation(int affiliation_ID);
 
 
 

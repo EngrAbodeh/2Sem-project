@@ -12,7 +12,7 @@ namespace OMS.DataTypes
     /// <c> Item : </c> <br/>  
     /// A class that contains the informations related to an specific item, such as item Id, name, price, quantity, status and return status. <br/>  
     /// </summary>
-    public class Item : IComparable<Item>
+    public class Item : IComparable<Item>, IToString_Interface
     {
         public int product_ID;
         public string name;
@@ -20,6 +20,8 @@ namespace OMS.DataTypes
         public double procent_discount;
         public double flat_discount;
         public double vat_procent;
+        public double total_net_price;
+        public double total_vat;
 
         // The quantity of this item. 
         public int quantity;
@@ -33,34 +35,44 @@ namespace OMS.DataTypes
         // The status of a return-request. 
         public ReturnStatus returned_status;
 
+        // .
+        public string reason_returned;
 
-        public Item(int product_ID, double price, int quantity, double vat_procent = 0.0D)
+
+        public Item(int product_ID, string name, double price, int quantity, double procent_discount = 0.0D, double flat_discount = 0.0D, double vat_procent = 0.0D)
         {
             this.product_ID = product_ID;
+            this.name = name;
             this.quantity = quantity;
-            price_per_unit = price;
-            procent_discount = 0.0;
-            flat_discount = 0.0;
+            this.price_per_unit = price;
+            this.procent_discount = procent_discount;
+            this.flat_discount = flat_discount;
             this.vat_procent = vat_procent;
 
 
             // The status is set to "Awaiting" by default, ready to be processed.  
-            status = new ItemStatus();
-            status = ItemStatus.Awaiting;
+            this.status = new ItemStatus();
+            this.status = ItemStatus.Awaiting;
 
             // The return-status is set to "None" by default, since no return request has been made.  
-            returned_status = new ReturnStatus();
-            returned_status = ReturnStatus.None;
-            returned_quantity = 0;
+            this.returned_status = new ReturnStatus();
+            this.returned_status = ReturnStatus.None;
+            this.returned_quantity = 0;
+            this.reason_returned = "";
+
+            // .  
+            this.total_net_price = Calculate_Total_Price();
+            this.total_vat = Calculate_Total_VAT();
         }
 
-        public Item(int product_ID, double price, int quantity, ItemStatus status, double vat_procent = 0.0D)
+        public Item(int product_ID, string name, double price, int quantity, ItemStatus status, double procent_discount = 0.0D, double flat_discount = 0.0D, double vat_procent = 0.0D)
         {
             this.product_ID = product_ID;
+            this.name = name;
             this.quantity = quantity;
-            price_per_unit = price;
-            procent_discount = 0.0;
-            flat_discount = 0.0;
+            this.price_per_unit = price;
+            this.procent_discount = procent_discount;
+            this.flat_discount = flat_discount;
             this.vat_procent = vat_procent;
 
             // The status is set based on the parameter. 
@@ -68,18 +80,24 @@ namespace OMS.DataTypes
             this.status = status;
 
             // The return-status is set to "None" by default, since no return request has been made.  
-            returned_status = new ReturnStatus();
-            returned_status = ReturnStatus.None;
-            returned_quantity = 0;
+            this.returned_status = new ReturnStatus();
+            this.returned_status = ReturnStatus.None;
+            this.returned_quantity = 0;
+            this.reason_returned = "";
+
+            // .  
+            this.total_net_price = Calculate_Total_Price();
+            this.total_vat = Calculate_Total_VAT();
         }
 
-        public Item(int product_ID, double price, int quantity, ItemStatus status, ReturnStatus returned_status, int returned_quantity, double vat_procent = 0.0D)
+        public Item(int product_ID, string name, double price, int quantity, ItemStatus status, ReturnStatus returned_status, int returned_quantity, string reason_returned, double procent_discount = 0.0D, double flat_discount = 0.0D, double vat_procent = 0.0D)
         {
             this.product_ID = product_ID;
+            this.name = name;
             this.quantity = quantity;
-            price_per_unit = price;
-            procent_discount = 0.0;
-            flat_discount = 0.0;
+            this.price_per_unit = price;
+            this.procent_discount = procent_discount;
+            this.flat_discount = flat_discount;
             this.vat_procent = vat_procent;
 
             // The status is set based on the parameter. 
@@ -90,8 +108,25 @@ namespace OMS.DataTypes
             this.returned_status = new ReturnStatus();
             this.returned_status = returned_status;
             this.returned_quantity = returned_quantity;
+            this.reason_returned = reason_returned;
+
+            // .  
+            this.total_net_price = Calculate_Total_Price();
+            this.total_vat = Calculate_Total_VAT();
         }
 
+
+
+        public double Calculate_Total_Price()
+        {
+            return this.price_per_unit * this.quantity * (1.0D - this.procent_discount) - this.flat_discount;
+        }
+
+
+        public double Calculate_Total_VAT()
+        {
+            return Calculate_Total_Price() * (1.0D - this.vat_procent);
+        }
 
 
 
@@ -127,6 +162,16 @@ namespace OMS.DataTypes
             if ((this.vat_procent - item_1.vat_procent) != 0.0D)
             {
                 return (int)(this.vat_procent - item_1.vat_procent);
+            }
+
+            if ((this.total_net_price - item_1.total_net_price) != 0.0D)
+            {
+                return (int)(this.total_net_price - item_1.total_net_price);
+            }
+
+            if ((this.total_vat - item_1.total_vat) != 0.0D)
+            {
+                return (int)(this.total_vat - item_1.total_vat);
             }
 
             if ((this.quantity - item_1.quantity) != 0)
@@ -178,9 +223,12 @@ namespace OMS.DataTypes
             temp_string_1.Add( "Discount flat " + assign_string + " " + this.flat_discount );
             temp_string_1.Add( "VAT % " + assign_string + " " + this.vat_procent );
             temp_string_1.Add( "Quantity " + assign_string + " " + this.quantity );
+            temp_string_1.Add( "Total net price " + assign_string + " " + this.total_net_price );
+            temp_string_1.Add( "Total VAT " + assign_string + " " + this.total_vat );
             temp_string_1.Add( "Status " + assign_string + " " + this.status.ToString() );
             temp_string_1.Add( "Quantity returned " + assign_string + " " + this.returned_quantity );
             temp_string_1.Add( "Return status " + assign_string + " " + this.returned_status.ToString() );
+            temp_string_1.Add("Reason for return " + assign_string + " " + this.reason_returned);
 
             stringList.AddRange(temp_string_1);
 

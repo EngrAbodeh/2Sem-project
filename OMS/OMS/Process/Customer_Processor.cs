@@ -6,11 +6,12 @@ using System.Net;
 using System.Runtime.ConstrainedExecution;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace OMS.Process
 {
 
-    internal class Customer_Processor : ICustomer_Processes
+    public class Customer_Processor : ICustomer_Processes, IAffiliation_Processes
     {
 
         private OMS.Access.Access access_instance;
@@ -160,7 +161,7 @@ namespace OMS.Process
 
         // Get 
 
-        public Customer Get_Customer_Info(int customer_ID)
+        public Customer? Get_Customer_Info(int customer_ID)
         {
             try
             {
@@ -200,15 +201,15 @@ namespace OMS.Process
         }
 
 
-        public List<string> Get_Customer_Info_StrList(int customer_ID)
+        public List<string>? Get_Customer_Info_StrList(int customer_ID)
         {
-            return (Get_Customer_Info(customer_ID)).ToString_Array();
+            return (Get_Customer_Info(customer_ID)).ToString_List();
         }
 
 
 
 
-        public List<Order> Get_CustomerOrders_List(int customer_ID)
+        public List<Order>? Get_CustomerOrders_List(int customer_ID)
         {
             try
             {
@@ -271,7 +272,7 @@ namespace OMS.Process
 
 
 
-        public Affiliation Get_Affiliation(int affiliation_ID)
+        public Affiliation? Get_Affiliation(int affiliation_ID)
         {
             try
             {
@@ -291,6 +292,27 @@ namespace OMS.Process
 
                 // . 
                 return access_instance.Fetch_Affiliation_Database(affiliation_ID);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+        public List<Affiliation>? Get_All_Affiliation()
+        {
+            try
+            {
+                // . 
+                return access_instance.Fetch_All_Affiliation_Database();
             }
             catch (ArgumentNullException e)
             {
@@ -639,6 +661,52 @@ namespace OMS.Process
         }
 
 
+        public bool Update_Affiliation(int affiliation_ID, Affiliation new_affiliation)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (affiliation_ID == null || new_affiliation == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // .  
+                if (affiliation_ID < 0)
+                {
+                    throw new ArgumentException("Customer ID can't be below zero.");
+                }
+
+
+                // . 
+                if (access_instance.Update_Affiliation_Database(affiliation_ID, new_affiliation) >= 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+
+
+
+
 
 
 
@@ -646,7 +714,7 @@ namespace OMS.Process
 
         // Search
 
-        public List<Customer> Search_forCustomer_OrderID(int order_ID)
+        public List<Customer>? Search_forCustomer_OrderID(int order_ID)
         {
             try
             {
@@ -681,7 +749,7 @@ namespace OMS.Process
 
 
 
-        public List<Customer> Search_forCustomer_ProductID(int product_ID)
+        public List<Customer>? Search_forCustomer_ProductID(int product_ID)
         {
             try
             {
@@ -716,7 +784,7 @@ namespace OMS.Process
 
 
 
-        public List<Customer> Search_forCustomer_Email(string email)
+        public List<Customer>? Search_forCustomer_Email(string email)
         {
             try
             {
@@ -744,19 +812,19 @@ namespace OMS.Process
 
 
 
-        public List<Customer> Search_forCustomer_Name(string name)
+        public List<Customer>? Search_forCustomer_Name(string first_Name, string last_Name)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (name == null)
+                if (first_Name == null || last_Name == null)
                 {
                     throw new ArgumentNullException();
                 }
 
 
                 // . 
-                return access_instance.Search_forCustomer_Name(name);
+                return access_instance.Search_forCustomer_Name(first_Name, last_Name);
             }
             catch (ArgumentNullException e)
             {
@@ -769,6 +837,94 @@ namespace OMS.Process
                 throw;
             }
         }
+
+
+        public List<Affiliation>? Search_forAffiliation_CVR(int cvr)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (cvr == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // . 
+                return access_instance.Search_forAffiliation_CVR(cvr);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+        public List<Affiliation>? Search_forAffiliation_Name(string name)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (name == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // . 
+                return access_instance.Search_forAffiliation_Name(name);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+        public List<Affiliation>? Search_forAffiliation_Address(Address address)
+        {
+            try
+            {
+                // Checking for non-initiate parameter. 
+                if (address == null)
+                {
+                    throw new ArgumentNullException();
+                }
+
+
+                // . 
+                return access_instance.Search_forAffiliation_Address(address);
+            }
+            catch (ArgumentNullException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+            catch (ArgumentException e)
+            {
+                Console.WriteLine(e.Message);
+                throw;
+            }
+        }
+
+
+
+
+
 
 
 
