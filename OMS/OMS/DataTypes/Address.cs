@@ -15,20 +15,14 @@ namespace OMS.DataTypes
         public string road;
 
 
-        public Address(string road, int zip, string country, string city) : base(zip, country, city)
+        public Address(string road, ZIPCode zip_object) : base(zip_object)
         {
             this.road = road;
-            this.zip = zip;
-            this.country = country;
-            this.city = city;
         }
 
-        public Address(Address address) : base(address.zip, address.country, address.city)
+        public Address(Address address) : base(address.Get_ID(), address.zip, address.country, address.city)
         {
             this.road = address.road;
-            this.zip = address.zip;
-            this.country = address.country;
-            this.city = address.city;
         }
 
 

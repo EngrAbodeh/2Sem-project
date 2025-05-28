@@ -28,8 +28,8 @@ namespace OMS.DataTypes
         public Order(Customer customer_info, List<Item> item_List, Shipping shipping_info) : base(customer_info, item_List, shipping_info)
         {
             this.order_ID = -1;
-            this.customer_ID = -1;
-            this.shipping_ID = -1;
+            this.customer_ID = customer_info.Get_ID();
+            this.shipping_ID = shipping_info.Get_ID();
             this.created_on = DateTime.MinValue;
         }
 
@@ -44,8 +44,8 @@ namespace OMS.DataTypes
         public Order(Customer customer_info, List<Item> item_List, Shipping shipping_info, Address shipping_Address) : base(customer_info, item_List, shipping_info, shipping_Address)
         {
             this.order_ID = -1;
-            this.customer_ID = -1;
-            this.shipping_ID = -1;
+            this.customer_ID = customer_info.Get_ID();
+            this.shipping_ID = shipping_info.Get_ID();
             this.created_on = DateTime.MinValue;
         }
 
@@ -59,11 +59,11 @@ namespace OMS.DataTypes
         /// <param name="customer_info"></param>
         /// <param name="shipping_info"></param>
         /// <param name="item_List"></param>
-        public Order(int order_ID, int customer_ID, int shipping_ID, DateTime created_on, Customer customer_info, Shipping shipping_info, List<Item> item_List) : base(customer_info, item_List, shipping_info)
+        public Order(int order_ID, DateTime created_on, Customer customer_info, Shipping shipping_info, List<Item> item_List) : base(customer_info, item_List, shipping_info)
         {
             this.order_ID = order_ID;
-            this.customer_ID = customer_ID;
-            this.shipping_ID = shipping_ID;
+            this.customer_ID = customer_info.Get_ID();
+            this.shipping_ID = shipping_info.Get_ID();
             this.created_on = created_on;
         }
 
@@ -78,11 +78,11 @@ namespace OMS.DataTypes
         /// <param name="shipping_info"></param>
         /// <param name="item_List"></param>
         /// <param name="shipping_Address"></param>
-        public Order(int order_ID, int customer_ID, int shipping_ID, DateTime created_on, Customer customer_info, Shipping shipping_info, List<Item> item_List, Address shipping_Address) : base(customer_info, item_List, shipping_info, shipping_Address)
+        public Order(int order_ID, DateTime created_on, Customer customer_info, Shipping shipping_info, List<Item> item_List, Address shipping_Address) : base(customer_info, item_List, shipping_info, shipping_Address)
         {
             this.order_ID = order_ID;
-            this.customer_ID = customer_ID;
-            this.shipping_ID = shipping_ID;
+            this.customer_ID = customer_info.Get_ID();
+            this.shipping_ID = shipping_info.Get_ID();
             this.created_on= created_on;
         }
 
@@ -173,9 +173,9 @@ namespace OMS.DataTypes
             // . 
             foreach (Item item in item_List)
             {
-                temp_itemPrice = item.price_per_unit * item.quantity * (1.0D - item.procent_discount) - item.flat_discount;
+                temp_itemPrice = item.Calculate_Total_Price();
 
-                temp_vat_Total += temp_itemPrice * (1.0D - item.vat_procent);
+                temp_vat_Total += item.Calculate_Total_VAT();
 
                 temp_price_Total += temp_itemPrice;
             }

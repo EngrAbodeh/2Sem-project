@@ -435,10 +435,10 @@ namespace OMS.Access
 
             // Fetch related entities
             Customer customer = customer_handler.Fetch_Customer_Database(customer_id);
-            List<Item> Product = Fetch_ItemList_Database(order_id);
+            List<Item> itemList = Fetch_ItemList_Database(order_id);
             Shipping shipping = GetShippingByOrderId(order_id);
 
-            var order = new Order(order_id, customer_id, shipping.shipping_ID, created_on, customer, shipping, Product);
+            var order = new Order(order_id, created_on, customer, shipping, itemList);
             order.Set_flat_discount(0);
             order.Set_procent_discount(1);
             order.Set_order_status(Enum.Parse<OrderStatus>(status, true));
@@ -576,7 +576,7 @@ namespace OMS.Access
                 int quantity = reader.GetInt32(reader.GetOrdinal("quantity"));
                 decimal price_per_unit = reader.GetDecimal(reader.GetOrdinal("price_per_unit"));
 
-                var new_item = new Item(product_id, item_name, (double)price_per_unit, quantity);
+                var new_item = new Item(item_id, product_id, item_name, (double)price_per_unit, quantity);
                 items.Add(new_item);
             }
 
@@ -790,8 +790,8 @@ namespace OMS.Access
                     cmd.Parameters.AddWithValue("status_value", (updated_Order.Get_order_status()).ToString() );
                     cmd.Parameters.AddWithValue("total_value_:", updated_Order.Get_price_Total());
                     cmd.Parameters.AddWithValue("vat_total_value", updated_Order.Get_vat_Total());
-                    cmd.Parameters.AddWithValue("shipping_option_id_value", (updated_Order.Get_shipping_info()).shipping_option.shipping_option_ID);
-                    cmd.Parameters.AddWithValue("shipping_address_value", (updated_Order.Get_shipping_info()).shipping_option.shipping_option_ID);
+                    cmd.Parameters.AddWithValue("shipping_option_id_value", (updated_Order.Get_shipping_info()).shipping_option.Get_ID());
+                    cmd.Parameters.AddWithValue("shipping_address_value", (updated_Order.Get_shipping_info()).shipping_option.Get_ID());
 
                     // Sends/executer the quary and returns an int value (the ID). 
                     result = cmd.ExecuteNonQuery();

@@ -62,7 +62,7 @@ public class Order_HandlerTest
         public void AddOrderToDatabaseValidOrderReturnsOrderId()
         {
             // Arrange
-            var customer = new Customer(0, "Test", "User", "test@example.com", 12345678, "Shipping Street", 5000, "Denmark", "Odense");
+            var customer = new Customer(0, "Test", "User", "test@example.com", 12345678, new Address("Shipping Street", new ZIPCode(5000, "Denmark", "Odense") ));
             var items = new List<Item>
             {
                 new Item(0, "Name", 49.99, 2)
@@ -71,7 +71,7 @@ public class Order_HandlerTest
             var shipping = new Shipping(0, new Shipping_Option(0, Delivery_option.At_home, 20, "UPS"), "1");
 
             var order = new Order(customer, items, shipping);
-            order.Set_shipping_Address(new Address("Shipping Street", 5000, "Denmark", "Odense"));
+            order.Set_shipping_Address(new Address("Shipping Street", new ZIPCode(5000, "Denmark", "Odense") ));
 
             // Act
             int orderId = orderHandler.Create_Order_Database(order);

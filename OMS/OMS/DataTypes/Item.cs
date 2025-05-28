@@ -14,6 +14,7 @@ namespace OMS.DataTypes
     /// </summary>
     public class Item : IComparable<Item>, IToString_Interface
     {
+        private int item_ID;
         public int product_ID;
         public string name;
         public double price_per_unit;
@@ -38,9 +39,34 @@ namespace OMS.DataTypes
         // .
         public string reason_returned;
 
+        public Item(Item item_object)
+        {
+            this.item_ID = item_object.Get_ID();
+            this.product_ID = item_object.product_ID;
+            this.name = item_object.name;
+            this.quantity = item_object.quantity;
+            this.price_per_unit = item_object.price_per_unit;
+            this.procent_discount = item_object.procent_discount;
+            this.flat_discount = item_object.flat_discount;
+            this.vat_procent = item_object.vat_procent;
+
+
+            // The status is set to "Awaiting" by default, ready to be processed.  
+            this.status = item_object.status;
+
+            // The return-status is set to "None" by default, since no return request has been made.  
+            this.returned_status = item_object.returned_status;
+            this.returned_quantity = item_object.returned_quantity;
+            this.reason_returned = item_object.reason_returned;
+
+            // .  
+            this.total_net_price = Calculate_Total_Price();
+            this.total_vat = Calculate_Total_VAT();
+        }
 
         public Item(int product_ID, string name, double price, int quantity, double procent_discount = 0.0D, double flat_discount = 0.0D, double vat_procent = 0.0D)
         {
+            this.item_ID = -1;
             this.product_ID = product_ID;
             this.name = name;
             this.quantity = quantity;
@@ -67,6 +93,7 @@ namespace OMS.DataTypes
 
         public Item(int product_ID, string name, double price, int quantity, ItemStatus status, double procent_discount = 0.0D, double flat_discount = 0.0D, double vat_procent = 0.0D)
         {
+            this.item_ID = -1;
             this.product_ID = product_ID;
             this.name = name;
             this.quantity = quantity;
@@ -92,6 +119,7 @@ namespace OMS.DataTypes
 
         public Item(int product_ID, string name, double price, int quantity, ItemStatus status, ReturnStatus returned_status, int returned_quantity, string reason_returned, double procent_discount = 0.0D, double flat_discount = 0.0D, double vat_procent = 0.0D)
         {
+            this.item_ID = -1;
             this.product_ID = product_ID;
             this.name = name;
             this.quantity = quantity;
@@ -113,6 +141,91 @@ namespace OMS.DataTypes
             // .  
             this.total_net_price = Calculate_Total_Price();
             this.total_vat = Calculate_Total_VAT();
+        }
+
+        public Item(int item_ID, int product_ID, string name, double price, int quantity, double procent_discount = 0.0D, double flat_discount = 0.0D, double vat_procent = 0.0D)
+        {
+            this.item_ID = item_ID;
+            this.product_ID = product_ID;
+            this.name = name;
+            this.quantity = quantity;
+            this.price_per_unit = price;
+            this.procent_discount = procent_discount;
+            this.flat_discount = flat_discount;
+            this.vat_procent = vat_procent;
+
+
+            // The status is set to "Awaiting" by default, ready to be processed.  
+            this.status = new ItemStatus();
+            this.status = ItemStatus.Awaiting;
+
+            // The return-status is set to "None" by default, since no return request has been made.  
+            this.returned_status = new ReturnStatus();
+            this.returned_status = ReturnStatus.None;
+            this.returned_quantity = 0;
+            this.reason_returned = "";
+
+            // .  
+            this.total_net_price = Calculate_Total_Price();
+            this.total_vat = Calculate_Total_VAT();
+        }
+
+        public Item(int item_ID, int product_ID, string name, double price, int quantity, ItemStatus status, double procent_discount = 0.0D, double flat_discount = 0.0D, double vat_procent = 0.0D)
+        {
+            this.item_ID = item_ID;
+            this.product_ID = product_ID;
+            this.name = name;
+            this.quantity = quantity;
+            this.price_per_unit = price;
+            this.procent_discount = procent_discount;
+            this.flat_discount = flat_discount;
+            this.vat_procent = vat_procent;
+
+            // The status is set based on the parameter. 
+            this.status = new ItemStatus();
+            this.status = status;
+
+            // The return-status is set to "None" by default, since no return request has been made.  
+            this.returned_status = new ReturnStatus();
+            this.returned_status = ReturnStatus.None;
+            this.returned_quantity = 0;
+            this.reason_returned = "";
+
+            // .  
+            this.total_net_price = Calculate_Total_Price();
+            this.total_vat = Calculate_Total_VAT();
+        }
+
+        public Item(int item_ID, int product_ID, string name, double price, int quantity, ItemStatus status, ReturnStatus returned_status, int returned_quantity, string reason_returned, double procent_discount = 0.0D, double flat_discount = 0.0D, double vat_procent = 0.0D)
+        {
+            this.item_ID = item_ID;
+            this.product_ID = product_ID;
+            this.name = name;
+            this.quantity = quantity;
+            this.price_per_unit = price;
+            this.procent_discount = procent_discount;
+            this.flat_discount = flat_discount;
+            this.vat_procent = vat_procent;
+
+            // The status is set based on the parameter. 
+            this.status = new ItemStatus();
+            this.status = status;
+
+            // The return-status is set based on the parameter.  
+            this.returned_status = new ReturnStatus();
+            this.returned_status = returned_status;
+            this.returned_quantity = returned_quantity;
+            this.reason_returned = reason_returned;
+
+            // .  
+            this.total_net_price = Calculate_Total_Price();
+            this.total_vat = Calculate_Total_VAT();
+        }
+
+
+        public int Get_ID()
+        {
+            return item_ID;
         }
 
 

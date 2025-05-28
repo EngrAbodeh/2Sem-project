@@ -139,36 +139,12 @@ namespace OMS.Process
         }
 
 
-        public string Get_Order_Info_Str(int order_ID)
-        {
-            return (Get_Order_Info(order_ID)).ToString();
-        }
-
-
-        public List<string> Get_Order_Info_StrList(int order_ID)
-        {
-            return (Get_Order_Info(order_ID)).ToString_List();
-        }
-
-
 
 
 
         public Address Get_Order_ShippingAddress(int order_ID)
         {
             return (Get_Order_Info(order_ID)).Get_shipping_Address();
-        }
-
-
-        public string Get_Order_ShippingAddress_Str(int order_ID)
-        {
-            return (Get_Order_ShippingAddress(order_ID)).ToString();
-        }
-
-
-        public List<string> Get_Order_ShippingAddress_StrList(int order_ID)
-        {
-            return (Get_Order_ShippingAddress(order_ID)).ToString_List();
         }
 
 
@@ -293,7 +269,7 @@ namespace OMS.Process
                 Order temp_Order_Info = access_instance.Fetch_Order_Database(order_ID);
 
                 // . 
-                Order Updated_Order_Info = new Order(temp_Order_Info.Get_Order_ID(), customer_ID, temp_Order_Info.Get_Shipping_ID(), temp_Order_Info.Get_CreatedOn_TimeStamp(), temp_Customer_Info, temp_Order_Info.Get_shipping_info(), temp_Order_Info.Get_item_List(), temp_Order_Info.Get_shipping_Address());
+                Order Updated_Order_Info = new Order(temp_Order_Info.Get_Order_ID(), temp_Order_Info.Get_CreatedOn_TimeStamp(), temp_Customer_Info, temp_Order_Info.Get_shipping_info(), temp_Order_Info.Get_item_List(), temp_Order_Info.Get_shipping_Address());
 
 
                 // . 

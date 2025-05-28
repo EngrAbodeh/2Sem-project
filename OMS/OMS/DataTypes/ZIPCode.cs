@@ -8,15 +8,22 @@ namespace OMS.DataTypes
 {
     public class ZIPCode : IComparable<ZIPCode>, IToString_Interface
     {
-        public int ID;
+        private int zip_ID;
         public int zip;
         public string country;
         public string city;
 
+        public ZIPCode(ZIPCode zip_object)
+        {
+            this.zip_ID = zip_object.Get_ID();
+            this.zip = zip_object.zip;
+            this.country = zip_object.country;
+            this.city = zip_object.city;
+        }
 
         public ZIPCode(int zip, string country, string city)
         {
-            this.ID = -1;
+            this.zip_ID = -1;
             this.zip = zip;
             this.country = country;
             this.city = city;
@@ -24,10 +31,16 @@ namespace OMS.DataTypes
 
         public ZIPCode(int ID, int zip, string country, string city)
         {
-            this.ID = ID;
+            this.zip_ID = ID;
             this.zip = zip;
             this.country = country;
             this.city = city;
+        }
+
+
+        public int Get_ID()
+        {
+            return zip_ID;
         }
 
 

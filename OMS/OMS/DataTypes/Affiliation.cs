@@ -15,22 +15,39 @@ namespace OMS.DataTypes
     /// </summary>
     public class Affiliation : IComparable<Affiliation>, IToString_Interface
     {
+        private int affiliation_ID;
         public int CVR;
         public string name;
         public Address address;
 
-        public Affiliation(int CVR, string name, string road, int zip, string country, string city)
+        public Affiliation(Affiliation affiliation)
         {
-            this.CVR = CVR;
-            this.name = name;
-            address = new Address(road, zip, country, city);
+            this.affiliation_ID = affiliation.Get_ID();
+            this.CVR = affiliation.CVR;
+            this.name = affiliation.name;
+            this.address = affiliation.address;
         }
 
         public Affiliation(int CVR, string name, Address address)
         {
+            this.affiliation_ID = -1;
             this.CVR = CVR;
             this.name = name;
             this.address = address;
+        }
+
+        public Affiliation(int affiliation_ID, int CVR, string name, Address address)
+        {
+            this.affiliation_ID = affiliation_ID;
+            this.CVR = CVR;
+            this.name = name;
+            this.address = address;
+        }
+
+
+        public int Get_ID ()
+        {
+            return affiliation_ID;
         }
 
 

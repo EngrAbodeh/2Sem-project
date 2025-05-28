@@ -13,6 +13,7 @@ namespace OMS.DataTypes
     /// </summary>
     public class Customer : IComparable<Customer>, IToString_Interface
     {
+        private int customer_ID;
         public CustomerType customer_type;
         public string first_name;
         public string last_name;
@@ -22,40 +23,36 @@ namespace OMS.DataTypes
         public Affiliation? affiliation;
 
 
-
-        public Customer(CustomerType customer_type, string first_name, string last_name, string email, int phone_number, string road, int zip, string country, string city)
+        public Customer(Customer customer_object)
         {
-            this.customer_type = customer_type;
-            this.first_name = first_name;
-            this.last_name = last_name;
-            this.email = email;
-            this.phone_number = phone_number;
-            address = new Address(road, zip, country, city);
+            this.customer_ID = customer_object.Get_ID();
+            this.customer_type = customer_object.customer_type;
+            this.first_name = customer_object.first_name;
+            this.last_name = customer_object.last_name;
+            this.email = customer_object.email;
+            this.phone_number = customer_object.phone_number;
+            this.address = customer_object.address;
+
+            if (customer_object.affiliation != null)
+            {
+                this.affiliation = customer_object.affiliation;
+            }
         }
 
         public Customer(CustomerType customer_type, string first_name, string last_name, string email, int phone_number, Address address)
         {
+            this.customer_ID = -1;
             this.customer_type = customer_type;
             this.first_name = first_name;
             this.last_name = last_name;
             this.email = email;
             this.phone_number = phone_number;
             this.address = address;
-        }
-
-        public Customer(CustomerType customer_type, string first_name, string last_name, string email, int phone_number, string road, int zip, string country, string city, Affiliation affiliation)
-        {
-            this.customer_type = customer_type;
-            this.first_name = first_name;
-            this.last_name = last_name;
-            this.email = email;
-            this.phone_number = phone_number;
-            address = new Address(road, zip, country, city);
-            this.affiliation = affiliation;
         }
 
         public Customer(CustomerType customer_type, string first_name, string last_name, string email, int phone_number, Address address, Affiliation affiliation)
         {
+            this.customer_ID = -1;
             this.customer_type = customer_type;
             this.first_name = first_name;
             this.last_name = last_name;
@@ -63,6 +60,35 @@ namespace OMS.DataTypes
             this.phone_number = phone_number;
             this.address = address;
             this.affiliation = affiliation;
+        }
+
+        public Customer(int customer_ID, CustomerType customer_type, string first_name, string last_name, string email, int phone_number, Address address)
+        {
+            this.customer_ID = customer_ID;
+            this.customer_type = customer_type;
+            this.first_name = first_name;
+            this.last_name = last_name;
+            this.email = email;
+            this.phone_number = phone_number;
+            this.address = address;
+        }
+
+        public Customer(int customer_ID, CustomerType customer_type, string first_name, string last_name, string email, int phone_number, Address address, Affiliation affiliation)
+        {
+            this.customer_ID = customer_ID;
+            this.customer_type = customer_type;
+            this.first_name = first_name;
+            this.last_name = last_name;
+            this.email = email;
+            this.phone_number = phone_number;
+            this.address = address;
+            this.affiliation = affiliation;
+        }
+
+
+        public int Get_ID()
+        {
+            return customer_ID;
         }
 
 
