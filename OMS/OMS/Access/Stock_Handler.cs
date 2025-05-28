@@ -21,16 +21,7 @@ namespace OMS.Access
             this.connString = connString;
 
         }
-
-
-
-        
-
-
-
-
-
-
+   
         public int Create_Product_Database(int product_ID, string product_name, int stock_quantity)
         {
             // . 
