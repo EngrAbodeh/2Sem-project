@@ -2,7 +2,7 @@ using System;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using OMS_GUI.ViewModels;
-
+// Joachim Low
 namespace OMS_GUI
 {
     public class ViewLocator : IDataTemplate
