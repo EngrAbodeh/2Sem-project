@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using static System.Runtime.InteropServices.JavaScript.JSType;
-
+// Creator : Alexander Maach
 namespace OMS.Process
 {
     public class Stock_Processor : IStock_Processes

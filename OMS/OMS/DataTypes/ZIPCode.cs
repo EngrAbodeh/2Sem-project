@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
+// Creator : Alexander Maach
 namespace OMS.DataTypes
 {
     public class ZIPCode : IComparable<ZIPCode>, IToString_Interface

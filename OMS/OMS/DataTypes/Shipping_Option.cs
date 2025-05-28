@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
+// Creator : Alexander Maach
 namespace OMS.DataTypes
 {
     public class Shipping_Option : IComparable<Shipping_Option>, IToString_Interface
