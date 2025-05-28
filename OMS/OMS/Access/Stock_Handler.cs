@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using Npgsql;
 using OMS.Access.Access_Interfaces;
 using OMS.DataTypes;
-
+// Creator : Alexander Maach
 namespace OMS.Access
 {
     public class Stock_Handler : IStock_Handler

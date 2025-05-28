@@ -1,4 +1,5 @@
--- ZIP Table (with surrogate key)
+-- Creater : Rasmus Rothausen
+-- ZIP Table 
 CREATE TABLE zip (
                      id SERIAL PRIMARY KEY,
                      zip_code INT NOT NULL,

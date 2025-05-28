@@ -43,9 +43,9 @@ public partial class MainWindowViewModel: ViewModelBase
         OnPropertyChanged(nameof(CurrentDialog));
     }
 
-    public async Task ShowOrderDialogAsync()
+    public async Task ShowOrderDialogAsync(float total, string orderId)
     {
-        CurrentDialog = new ItemsNotFoundDialogViewModel("The order has been placed successfully!");
+        CurrentDialog = new ItemsNotFoundDialogViewModel("The order " + orderId + " has been placed successfully! " + "Total: " + total.ToString(CultureInfo.InvariantCulture) );
         CurrentDialog.IsDialogOpen = true;
         await CurrentDialog.WaitAsync();
         OnPropertyChanged(nameof(CurrentDialog));

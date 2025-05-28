@@ -9,6 +9,7 @@ using SHOP.Interfaces;
 using SHOP.Models;
 using SHOP.Services;
 using System.Collections.Generic;
+using System.Linq;
 
 //using OMS.DataTypes;
 
@@ -85,14 +86,32 @@ public partial class CartViewModel : PageViewModel
     [RelayCommand]
     public async Task Checkout()
     {
-        CartService.ResetCart();
-        Productslist = new ObservableCollection<KeyValuePair<ProductModel, int>>();
+        // Get total BEFORE resetting (if you want accurate summary before wipe)
         var total = await CartService.getTotal();
         TotalPrice = total;
+
+        // Build product summary BEFORE resetting list
+        var productSummaries = Productslist.Select(p =>
+            $"{p.Key.Name} x{p.Value} - {(p.Key.SalesPrice * p.Value):C}"
+        ).ToList();
+
         
-        var orderConfirmationDialog = new OrderConfirmationDialogViewModel("Your order has been placed successfully!");
-                
-        await _main.ShowOrderDialogAsync();
+
+        // Create and populate dialog view model
+       /* var orderConfirmationDialog = new OrderConfirmationDialogViewModel("Your order has been placed successfully!")
+        {
+            ProductSummary = new ObservableCollection<string>(productSummaries),
+            OrderId = Guid.NewGuid().ToString().Substring(0, 8).ToUpper()
+     
+       };
+
+        */
+        // Reset cart *after* capturing the data
+        CartService.ResetCart();
+        Productslist = new ObservableCollection<KeyValuePair<ProductModel, int>>();
+
+        // Show dialog (make sure this binds to the populated VM)
+        await _main.ShowOrderDialogAsync(TotalPrice, Guid.NewGuid().ToString().Substring(0, 8).ToUpper());
     }
     
     
