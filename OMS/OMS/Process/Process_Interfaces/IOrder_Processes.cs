@@ -51,22 +51,6 @@ namespace OMS.Process.Process_Interfaces
         public Order? Get_Order_Info(int order_ID);
 
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="order_ID"></param>
-        /// <returns></returns>
-        public string Get_Order_Info_Str(int order_ID);
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="order_ID"></param>
-        /// <returns></returns>
-        public List<string>? Get_Order_Info_StrList(int order_ID);
-
-
 
 
 
@@ -76,22 +60,6 @@ namespace OMS.Process.Process_Interfaces
         /// <param name="order_ID"></param>
         /// <returns></returns>
         public Address? Get_Order_ShippingAddress(int order_ID);
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="order_ID"></param>
-        /// <returns></returns>
-        public string Get_Order_ShippingAddress_Str(int order_ID);
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="order_ID"></param>
-        /// <returns></returns>
-        public List<string>? Get_Order_ShippingAddress_StrList(int order_ID);
 
 
 

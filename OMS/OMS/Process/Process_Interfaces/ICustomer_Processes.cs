@@ -54,22 +54,6 @@ namespace OMS.Process.Process_Interfaces
         public Customer? Get_Customer_Info(int customer_ID);
 
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="customer_ID"></param>
-        /// <returns></returns>
-        public string Get_Customer_Info_Str(int customer_ID);
-
-        
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="customer_ID"></param>
-        /// <returns></returns>
-        public List<string>? Get_Customer_Info_StrList(int customer_ID);
-
-
 
 
         /// <summary>
@@ -78,22 +62,6 @@ namespace OMS.Process.Process_Interfaces
         /// <param name="customer_ID"></param>
         /// <returns></returns>
         public List<Order>? Get_CustomerOrders_List(int customer_ID);
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="customer_ID"></param>
-        /// <returns></returns>
-        public string Get_CustomerOrders_List_Str(int customer_ID);
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="customer_ID"></param>
-        /// <returns></returns>
-        public List<string>? Get_CustomerOrders_List_StrList(int customer_ID);
 
 
 

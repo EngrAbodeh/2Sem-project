@@ -32,7 +32,7 @@ namespace OMS.Process.Process_Interfaces
         /// <param name="country"></param>
         /// <param name="city"></param>
         /// <returns></returns>
-        public int Create_Affiliation(int CVR, string name, string road, int zip, string country, string city);
+        public int Create_Affiliation(int CVR, string name, string road, ZIPCode zip_object);
 
 
 

@@ -45,10 +45,7 @@ public class CustomerHandlerTests
             "Tester",
             "test@example.com",
             12345678,
-            "Test Street",
-            12345,
-            "Testland",
-            "Testville"
+            new Address("Test Street", new ZIPCode(12345, "Testland", "Testville") )
         );
 
         int customerId = handler.Create_Customer_Database(customer);

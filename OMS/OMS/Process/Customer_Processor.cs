@@ -125,19 +125,24 @@ namespace OMS.Process
         }
 
 
-        public int Create_Affiliation(int CVR, string name, string road, int zip, string country, string city)
+        public int Create_Affiliation(int CVR, string name, string road, ZIPCode zip_object)
         {
             try
             {
                 // Checking for non-initiate parameter. 
-                if (CVR == null || name == null || road == null || zip == null || country == null || city == null)
+                if (CVR == null || name == null || road == null || zip_object == null)
                 {
                     throw new ArgumentNullException();
                 }
 
+                if (zip_object.Get_ID() < 0)
+                {
+                    throw new ArgumentException();
+                }
+
 
                 // Creating temperary object of the "new" Customer. 
-                Address new_address = new Address(road, zip, country, city);
+                Address new_address = new Address(road, zip_object);
 
 
                 // 
@@ -195,18 +200,6 @@ namespace OMS.Process
         }
 
 
-        public string Get_Customer_Info_Str(int customer_ID)
-        {
-            return (Get_Customer_Info(customer_ID)).ToString();
-        }
-
-
-        public List<string>? Get_Customer_Info_StrList(int customer_ID)
-        {
-            return (Get_Customer_Info(customer_ID)).ToString_List();
-        }
-
-
 
 
         public List<Order>? Get_CustomerOrders_List(int customer_ID)
@@ -240,34 +233,6 @@ namespace OMS.Process
                 Console.WriteLine(e.Message);
                 throw;
             }
-        }
-
-
-        public string Get_CustomerOrders_List_Str(int customer_ID)
-        {
-            List<Order> temp_OrderList = Get_CustomerOrders_List(customer_ID);
-            string combined_string = "";
-
-            foreach (Order temp_Order in temp_OrderList)
-            {
-                combined_string += temp_Order.ToString();
-            }
-
-            return combined_string;
-        }
-
-
-        public List<string> Get_CustomerOrders_List_StrList(int customer_ID)
-        {
-            List<Order> temp_OrderList = Get_CustomerOrders_List(customer_ID);
-            List<string> combined_string = new List<string>();
-
-            for (int i = 0; i < temp_OrderList.Count; i++)
-            {
-                combined_string[i] = temp_OrderList[i].ToString();
-            }
-
-            return combined_string;
         }
 
 

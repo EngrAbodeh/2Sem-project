@@ -8,26 +8,17 @@ namespace OMS.DataTypes
 {
     public class Product : IComparable<Product>, IToString_Interface
     {
-
         private int product_ID;
         private string product_name;
-        private int avalible_quantity;
+        private int avaliable_quantity;
         private int stock_quantity;
 
-
-        public Product() 
-        {
-            this.product_ID = -1;
-            this.product_name = string.Empty;
-            this.avalible_quantity = 0;
-            this.stock_quantity = 0;
-        }
 
         public Product(int product_ID, string product_name, int avalible_quantity, int stock_quantity)
         {
             this.product_ID = product_ID;
             this.product_name = product_name;
-            this.avalible_quantity = avalible_quantity;
+            this.avaliable_quantity = avalible_quantity;
             this.stock_quantity = stock_quantity;
         }
 
@@ -48,7 +39,7 @@ namespace OMS.DataTypes
 
         public int Get_Avaliable_Quantity()
         {
-            return this.avalible_quantity;
+            return this.avaliable_quantity;
         }
 
 
@@ -69,8 +60,8 @@ namespace OMS.DataTypes
 
         public int Set_Avaliable_Quantity(int new_avaliable_quantity)
         {
-            this.avalible_quantity = new_avaliable_quantity;
-            return this.avalible_quantity;
+            this.avaliable_quantity = new_avaliable_quantity;
+            return this.avaliable_quantity;
         }
 
 
@@ -102,9 +93,9 @@ namespace OMS.DataTypes
                 return string.Compare(this.product_name, product_1.Get_Name());
             }
 
-            if ((this.avalible_quantity - product_1.Get_Avaliable_Quantity()) != 0)
+            if ((this.avaliable_quantity - product_1.Get_Avaliable_Quantity()) != 0)
             {
-                return this.avalible_quantity - product_1.Get_Avaliable_Quantity();
+                return this.avaliable_quantity - product_1.Get_Avaliable_Quantity();
             }
 
             if ((this.stock_quantity - product_1.Get_Stock_Quantity()) != 0)
@@ -136,7 +127,7 @@ namespace OMS.DataTypes
 
             temp_string_1.Add( "Product ID " + assign_string + " " + this.product_ID );
             temp_string_1.Add( "Product Name " + assign_string + " " + this.product_name );
-            temp_string_1.Add( "Avalible " + assign_string + " " + this.avalible_quantity );
+            temp_string_1.Add( "Avalible " + assign_string + " " + this.avaliable_quantity );
             temp_string_1.Add( "In stock " + assign_string + " " + this.stock_quantity );
 
             stringList.AddRange(temp_string_1);

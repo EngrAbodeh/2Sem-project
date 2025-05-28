@@ -8,7 +8,7 @@ namespace OMS.DataTypes
 {
     public class Shipping : IComparable<Shipping>, IToString_Interface
     {
-        public int shipping_ID;
+        private int shipping_ID;
         public Shipping_Option shipping_option;
         public string? tracking_number;
 
@@ -25,6 +25,12 @@ namespace OMS.DataTypes
             this.shipping_ID = shipping_ID;
             this.shipping_option = shipping_option;
             this.tracking_number = tracking_number;
+        }
+
+
+        public int Get_ID()
+        {
+            return shipping_ID;
         }
 
 

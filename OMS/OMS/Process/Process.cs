@@ -127,7 +127,7 @@ namespace OMS.Process
 
         public int Create_Affiliation(int CVR, string name, string road, int zip, string country, string city)
         {
-            return customer_processor.Create_Affiliation(CVR, name, road, zip, country, city);
+            return customer_processor.Create_Affiliation(CVR, name, new Address( road, new ZIPCode(zip, country, city ) ));
         }
 
 
@@ -163,31 +163,11 @@ namespace OMS.Process
             return order_processor.Get_Order_Info(order_ID);
         }
 
-        public string Get_Order_Info_Str(int order_ID)
-        {
-            return order_processor.Get_Order_Info_Str(order_ID);
-        }
-
-        public List<string> Get_Order_Info_StrList(int order_ID)
-        {
-            return order_processor.Get_Order_Info_StrList(order_ID);
-        }
-
 
 
         public List<Order>? Get_CustomerOrders_List(int customer_ID)
         {
             return customer_processor.Get_CustomerOrders_List(customer_ID);
-        }
-
-        public string Get_CustomerOrders_List_Str(int customer_ID)
-        {
-            return customer_processor.Get_CustomerOrders_List_Str(customer_ID);
-        }
-
-        public List<string> Get_CustomerOrders_List_StrList(int customer_ID)
-        {
-            return customer_processor.Get_CustomerOrders_List_StrList(customer_ID);
         }
 
 
@@ -234,31 +214,11 @@ namespace OMS.Process
             return order_processor.Get_Order_ShippingAddress(order_ID);
         }
 
-        public string Get_Order_ShippingAddress_Str(int order_ID)
-        {
-            return order_processor.Get_Order_ShippingAddress_Str(order_ID);
-        }
-
-        public List<string> Get_Order_ShippingAddress_StrList(int order_ID)
-        {
-            return order_processor.Get_Order_ShippingAddress_StrList(order_ID);
-        }
-
 
 
         public Customer? Get_Customer_Info(int customer_ID)
         {
             return customer_processor.Get_Customer_Info(customer_ID);
-        }
-
-        public string Get_Customer_Info_Str(int customer_ID)
-        {
-            return customer_processor.Get_Customer_Info_Str(customer_ID);
-        }
-
-        public List<string>? Get_Customer_Info_StrList(int customer_ID)
-        {
-            return customer_processor.Get_Customer_Info_StrList(customer_ID);
         }
 
 

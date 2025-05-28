@@ -5,6 +5,7 @@ using OMS.Access;
 using OMS.DataTypes;
 using System;
 using System.Collections.Generic;
+using ICSharpCode.SharpZipLib.GZip;
 namespace OMS_UnitTesting.Access;
 // Rasmus Rothausen
 
@@ -63,7 +64,7 @@ public class Order_HandlerTest
         public void Add_Order_toDatabase_ValidOrder_ReturnsOrderId()
         {
             // Arrange
-            var customer = new Customer(0, "Test", "User", "test@example.com", 12345678, "Shipping Street", 5000, "Denmark", "Odense");
+            var customer = new Customer(0, "Test", "User", "test@example.com", 12345678, new Address("Shipping Street", new ZIPCode(5000, "Denmark", "Odense") ));
             var items = new List<Item>
             {
                 new Item(0, "name", 49.99, 2)
@@ -72,7 +73,7 @@ public class Order_HandlerTest
             var shipping = new Shipping(0, new Shipping_Option(0, Delivery_option.At_home, 20, "UPS"), "1");
 
             var order = new Order(customer, items, shipping);
-            order.Set_shipping_Address(new Address("Shipping Street", 5000, "Denmark", "Odense"));
+            order.Set_shipping_Address(new Address("Shipping Street", new ZIPCode(5000, "Denmark", "Odense") ));
 
             // Act
             int order_id = orderHandler.Create_Order_Database(order);

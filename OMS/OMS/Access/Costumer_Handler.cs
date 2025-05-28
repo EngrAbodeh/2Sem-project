@@ -299,6 +299,7 @@ namespace OMS.Access
                 string country = reader.GetString(7);
                 string city = reader.GetString(8);
                 string customerTypeStr = reader.GetString(9);
+                int zip_id = reader.GetInt32(10);
 
                 // Parse customer_type enum from string
                 if (!Enum.TryParse<CustomerType>(customerTypeStr, out var customerType))
@@ -309,15 +310,13 @@ namespace OMS.Access
 
                 // Create the Customer object with the retrieved values
                 return new Customer(
+                    customer_ID,
                     customerType,
                     firstName,
                     lastName,
                     email,
                     phoneNumber,
-                    road,
-                    zip,
-                    country,
-                    city
+                    new Address(road, new ZIPCode(zip_id, zip, country, city))
                 );
             }
 
@@ -363,7 +362,7 @@ namespace OMS.Access
                     cmd.Parameters.AddWithValue("email_value", updated_Customer.email);
                     cmd.Parameters.AddWithValue("phone_number_value", updated_Customer.phone_number);
                     cmd.Parameters.AddWithValue("address_value", updated_Customer.address.road);
-                    cmd.Parameters.AddWithValue("zip_id_value", updated_Customer.address.ID);
+                    cmd.Parameters.AddWithValue("zip_id_value", updated_Customer.address.Get_ID());
 
 
 
@@ -371,7 +370,7 @@ namespace OMS.Access
                     result = cmd.ExecuteNonQuery();
                 }
 
-                result += Update_ZIPCode_Database(( (ZIPCode)updated_Customer.address ).ID, (ZIPCode)updated_Customer.address);
+                result += Update_ZIPCode_Database(( (ZIPCode)updated_Customer.address ).Get_ID(), (ZIPCode)updated_Customer.address);
 
                 // Incase there is a conflict on .  
                 if (result == null)
@@ -431,7 +430,7 @@ namespace OMS.Access
                 WHERE id = @id_value", conn))
                 {
                     // Fills up the quary with the data needed. 
-                    cmd.Parameters.AddWithValue("id_value", zipCode.ID);
+                    cmd.Parameters.AddWithValue("id_value", zipCode.Get_ID());
                     cmd.Parameters.AddWithValue("zip_code_value", zipCode.zip);
                     cmd.Parameters.AddWithValue("country_value", zipCode.country);
                     cmd.Parameters.AddWithValue("city_value", zipCode.city);
@@ -532,7 +531,7 @@ namespace OMS.Access
                             string city = reader.GetString(reader.GetOrdinal("z.city"));
 
                             // Create the Customer object with the retrieved values
-                            customer_List.Add(new Customer(CustomerType.Private, firstName, lastName, email, phoneNumber, road, zip_code, country, city));
+                            customer_List.Add(new Customer(CustomerType.Private, firstName, lastName, email, phoneNumber, new Address(road, new ZIPCode(zip_id, zip_code, country, city))));
                         }
                     }
                 }
@@ -618,7 +617,7 @@ namespace OMS.Access
                             string city = reader.GetString(reader.GetOrdinal("z.city"));
 
                             // Create the Customer object with the retrieved values
-                            customer_List.Add(new Customer(CustomerType.Private, firstName, lastName, email, phoneNumber, road, zip_code, country, city));
+                            customer_List.Add(new Customer(CustomerType.Private, firstName, lastName, email, phoneNumber, new Address(road, new ZIPCode(zip_id, zip_code, country, city) )));
                         }
                     }
                 }
@@ -703,7 +702,7 @@ namespace OMS.Access
                             string city = reader.GetString(reader.GetOrdinal("z.city"));
 
                             // Create the Customer object with the retrieved values
-                            customer_List.Add(new Customer(CustomerType.Private, firstName, lastName, email, phoneNumber, road, zip_code, country, city));
+                            customer_List.Add(new Customer(CustomerType.Private, firstName, lastName, email, phoneNumber, new Address(road, new ZIPCode(zip_id, zip_code, country, city) )));
                         }
                     }
                 }
@@ -789,7 +788,7 @@ namespace OMS.Access
                             string city = reader.GetString(reader.GetOrdinal("z.city"));
 
                             // Create the Customer object with the retrieved values
-                            customer_List.Add(new Customer(CustomerType.Private, firstName, lastName, email, phoneNumber, road, zip_code, country, city));
+                            customer_List.Add(new Customer(CustomerType.Private, firstName, lastName, email, phoneNumber, new Address(road, new ZIPCode(zip_id, zip_code, country, city) )));
                         }
                     }
                 }
