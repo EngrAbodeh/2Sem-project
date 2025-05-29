@@ -11,7 +11,7 @@
 
 	<Application.Styles>
 		<FluentTheme />
-		<StyleInclude Source="/Styles/AppDefaultStyle.axaml"></StyleInclude>
+		<StyleInclude Source="Styles\AppDefaultStyle.axaml"></StyleInclude>
 	</Application.Styles>
 
 	<Application.Resources>

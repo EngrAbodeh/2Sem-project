@@ -8,7 +8,6 @@
         x:Class="OMS_GUI.Views.MainWindow"
 		xmlns:view="clr-namespace:OMS_GUI.Views"
         x:DataType="vm:MainWindowViewModel"
-        Icon="/Assets/avalonia-logo.ico"
         Title="Order Management System v1.0">
 	
 	<Grid Background="{DynamicResource ResourceKey=PrimaryBackground}" ColumnDefinitions="200,*">
