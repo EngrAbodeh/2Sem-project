@@ -11,6 +11,7 @@
     <Border Padding="90">
         <StackPanel Spacing="25">
             <TabItem Header="Home" HorizontalAlignment="Center" FontSize="50" FontWeight="Bold" Foreground="Black"></TabItem>
+			<Label HorizontalAlignment="Center" Content="Welcome, admin!"></Label>
             <StackPanel Spacing="15" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
                 <StackPanel Spacing="20">
                     <Button Content="Order finder" HorizontalAlignment="Stretch" Height="75" Width="200" FontSize="20" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"></Button>

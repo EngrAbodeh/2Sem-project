@@ -10,8 +10,8 @@ namespace OMS_GUI.ViewModels
 {
     public partial class MainWindowViewModel : ViewModelBase
     {
-		private Process processInstance;
-		private ProductsAPI productsAPI;
+		private readonly Process processInstance;
+		private readonly ProductsAPI productsAPI;
 		private readonly string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
 		
         [ObservableProperty]

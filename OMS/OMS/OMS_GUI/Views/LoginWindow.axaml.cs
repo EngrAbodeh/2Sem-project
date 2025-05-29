@@ -20,21 +20,21 @@ public partial class LoginWindow : Window
         var id = EmployeeIdBox.Text;
         var pw = PasswordBox.Text;
         
-        bool isLoginValid = (id == "admin" && pw == "password");
+        bool isLoginValid = (id == "admin" && pw == "password"); // Authorization checkpoint
 
         if (isLoginValid)
         {
-            var mainWindow = new MainWindow();
+            var mainWindow = new MainWindow(); // Initialize mainWindow and mainWindowViewModel
             var mainWindowViewModel = new MainWindowViewModel();
 
-            mainWindow.DataContext = mainWindowViewModel;
-            mainWindow.Show();
+            mainWindow.DataContext = mainWindowViewModel; // Change datacontext
+            mainWindow.Show(); // Show mainWindow
             
             Close(); // Close login window
         }
         else
         {
-            // Optionally show message
+            // Show invalid login message
             ErrorMessage.Text = "Invalid username or password.";
             ErrorMessage.IsVisible = true;
         }
