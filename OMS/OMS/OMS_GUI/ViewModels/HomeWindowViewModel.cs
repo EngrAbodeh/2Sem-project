@@ -10,7 +10,6 @@ namespace OMS_GUI.ViewModels
     {
         public HomeWindowViewModel()
         {
-
         }
     }
 }

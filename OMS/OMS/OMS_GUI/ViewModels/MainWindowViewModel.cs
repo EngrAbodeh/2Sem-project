@@ -10,14 +10,14 @@ namespace OMS_GUI.ViewModels
 {
     public partial class MainWindowViewModel : ViewModelBase
     {
-		private readonly Process processInstance;
-		private readonly ProductsAPI productsAPI;
-		private readonly string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
-		
+        private readonly Process processInstance;
+        private readonly ProductsAPI productsAPI;
+        private readonly string connString = "Host=localhost;Port=5432;Database=oms;Username=postgres;Password=1234";
+
         [ObservableProperty]
         private ViewModelBase _currentWindow;
 
-        private readonly HomeWindowViewModel _homeWindow = new ();
+        private readonly HomeWindowViewModel _homeWindow = new();
         private readonly CurrentOrderWindowViewModel _currentOrderWindow = new();
         private readonly OrderChangerWindowViewModel _orderChangerWindow = new();
         private readonly OrderFinderWindowViewModel _orderFinderWindow = new();
@@ -34,6 +34,8 @@ namespace OMS_GUI.ViewModels
             processInstance = Process.GetInstance(connString, productsAPI);
 
             DatabaseConnection? connection = new DatabaseConnection(connString);
+
+
 
             try
             {
@@ -52,43 +54,41 @@ namespace OMS_GUI.ViewModels
         {
             CurrentWindow = _homeWindow;
         }
-        
+
         [RelayCommand]
         private void GoToCurrentOrder()
         {
             CurrentWindow = _currentOrderWindow;
         }
-        
+
         [RelayCommand]
         private void GoToOrderChanger()
         {
             CurrentWindow = _orderChangerWindow;
         }
-        
+
         [RelayCommand]
         private void GoToOrderFinder()
         {
             CurrentWindow = _orderFinderWindow;
         }
-        
+
         [RelayCommand]
         private void GoToSalesReport()
         {
             CurrentWindow = _salesReportWindow;
         }
-        
+
         [RelayCommand]
         private void GoToStockStatus()
         {
             CurrentWindow = _stockStatusWindow;
         }
-        
+
         [RelayCommand]
         private void GoToStockUpdate()
         {
             CurrentWindow = _stockUpdateWindow;
         }
-		
-		
     }
 }
